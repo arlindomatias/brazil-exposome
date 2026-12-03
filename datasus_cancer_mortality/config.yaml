@@ -27,3 +27,61 @@ population:
 plots:
   # Cancer sites drawn in the per-site line chart (most deaths over the period first; at most 8)
   top_sites: 8
+
+asr:
+  # Direct age standardisation, 2000-2024 (population years). Standard: Segi world population modified
+  # by Doll (as used by INCA), 5-year groups with 80+ = 80-84 + 85+ (POPSVS stops at 80+).
+  standard: data/standard_population_segi.tsv
+  # Label -> 3-character ICD-10 codes ("ALL" = C00-C97). Sites are not grouped (project decision).
+  sites:
+    "All cancers": ALL
+    "Lung (C34)": [C34]
+    "Breast (C50)": [C50]
+    "Stomach (C16)": [C16]
+    "Prostate (C61)": [C61]
+    "Colon (C18)": [C18]
+    "Pancreas (C25)": [C25]
+    "Liver (C22)": [C22]
+    "Oesophagus (C15)": [C15]
+    "Brain (C71)": [C71]
+    "Cervix uteri (C53)": [C53]
+  # Sites analysed for one sex only (female breast; the few male breast deaths are left out)
+  sex_only:
+    "Breast (C50)": female
+    "Prostate (C61)": male
+    "Cervix uteri (C53)": female
+
+joinpoint:
+  # Log-linear segmented regression on the yearly ASR (weighted by 1/variance of ln ASR), joinpoints at
+  # observed years, grid search, number of joinpoints (0 to max_joinpoints) chosen by BIC. Conservative
+  # settings in the spirit of the NCI Joinpoint program (not its exact defaults): at most 3 joinpoints for
+  # 25 annual points, at least min_obs_end points between a joinpoint and either end of the series and
+  # min_obs_between points between two joinpoints.
+  area: Brazil
+  max_joinpoints: 3
+  min_obs_end: 2
+  min_obs_between: 2
+  sensitivity:
+    # Each series refitted in these scenarios; AAPC compared over common_window (years in every scenario)
+    common_window: [2000, 2019]
+    scenarios:
+      pre_covid: {last_year: 2019, max_joinpoints: 3}
+      covid_excluded: {exclude_years: [2020, 2021], max_joinpoints: 3}
+      main_max2: {max_joinpoints: 2}
+
+stl:
+  # STL decomposition of the monthly death counts (Cleveland et al. 1990, statsmodels STL), Brazil.
+  # Fitted on ln(deaths): the seasonal swing grows with the level, so the decomposition is multiplicative
+  # (components are read as % effects). Robust fitting down-weights outlying months (COVID-19 2020-2021).
+  period: 12
+  seasonal_window: 13   # odd; larger = seasonal pattern changes more slowly between years
+  trend_window: 25      # odd, > period; about 2 years
+  robust: true
+  # The same decomposition of deaths per day (count / days in month) separates the calendar effect
+  # (28-31 days) from seasonality proper.
+  diagnostics:
+    # ACF/PACF and Ljung-Box tests of the remainder, for the whole series and for the months before
+    # split_year (COVID-19 years excluded)
+    max_lag: 24
+    ljungbox_lags: [12, 24]
+    split_year: 2020

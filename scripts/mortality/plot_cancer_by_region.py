@@ -1,5 +1,5 @@
-"""Line charts by region and for Brazil: cancer share of all deaths, and cancer deaths per 100,000
-inhabitants. Snakemake script; reads results/cancer_by_region_year.tsv.
+"""Line chart by region and for Brazil: cancer share of all deaths. Snakemake script; reads
+results/cancer_by_region_year.tsv. (Rates per 100,000 are drawn age-standardised by plot_asr.py.)
 """
 import sys
 
@@ -51,17 +51,5 @@ ps.title(ax, f"Share of all deaths caused by cancer, Brazil and regions, {first}
          "Underlying cause ICD-10 C00–C97 · region of residence · DATASUS SIM")
 fig.tight_layout()
 fig.savefig(sm.output.share, dpi=200)
-plt.close(fig)
-# </figure>
-
-# <figure name="cancer_rate_per_100k">
-fig, ax = plt.subplots(figsize=(10, 5.2))
-first, last = lines(ax, "rate_per_100k", lambda v: f"{v:.1f}")
-ax.yaxis.set_major_formatter(ps.THOUSANDS)
-ax.set_ylabel("Cancer deaths per 100,000 inhabitants")
-ps.title(ax, f"Cancer deaths per 100,000 inhabitants, Brazil and regions, {first}–{last}",
-         "Crude rate (not age-standardised) · DATASUS SIM and POPSVS")
-fig.tight_layout()
-fig.savefig(sm.output.rate, dpi=200)
 plt.close(fig)
 # </figure>

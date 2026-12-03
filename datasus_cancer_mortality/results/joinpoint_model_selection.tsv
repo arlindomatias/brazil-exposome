@@ -1,0 +1,81 @@
+site	sex	k	joinpoints	sse	bic
+All cancers	all	0		2980.3314	125.9606
+All cancers	all	1	2011	818.3740	100.0866
+All cancers	all	2	2015,2021	612.3098	99.2723
+All cancers	all	3	2008,2018,2021	194.6199	77.0553
+All cancers	male	0		2532.4765	121.8897
+All cancers	male	1	2011	474.7279	86.4722
+All cancers	male	2	2008,2015	362.6169	86.1750
+All cancers	male	3	2008,2018,2021	147.6207	70.1453
+All cancers	female	0		833.4203	94.1043
+All cancers	female	1	2011	382.8051	81.0918
+All cancers	female	2	2018,2021	190.0165	70.0191
+All cancers	female	3	2008,2018,2021	85.2135	56.4081
+Lung (C34)	male	0		531.2444	82.8464
+Lung (C34)	male	1	2015	115.2352	51.0780
+Lung (C34)	male	2	2016,2022	75.9718	47.1004
+Lung (C34)	male	3	2007,2018,2021	37.3436	35.7832
+Lung (C34)	female	0		476.9192	80.1495
+Lung (C34)	female	1	2014	76.8264	40.9423
+Lung (C34)	female	2	2015,2021	43.3411	33.0689
+Lung (C34)	female	3	2008,2017,2021	25.5749	26.3194
+Breast (C50)	female	0		106.1801	42.5943
+Breast (C50)	female	1	2017	75.3401	40.4539
+Breast (C50)	female	2	2018,2021	24.9115	19.2246
+Breast (C50)	female	3	2015,2018,2021	21.2344	21.6696
+Stomach (C16)	male	0		217.0053	60.4639
+Stomach (C16)	male	1	2013	88.3684	44.4415
+Stomach (C16)	male	2	2004,2016	69.7053	44.9483
+Stomach (C16)	male	3	2005,2018,2021	49.0947	42.6229
+Stomach (C16)	female	0		110.3481	43.5569
+Stomach (C16)	female	1	2012	72.8527	39.6146
+Stomach (C16)	female	2	2016,2022	64.6347	43.0602
+Stomach (C16)	female	3	2006,2009,2012	53.3115	44.6829
+Prostate (C61)	male	0		999.2014	98.6398
+Prostate (C61)	male	1	2008	48.6731	29.5318
+Prostate (C61)	male	2	2007,2014	40.5088	31.3794
+Prostate (C61)	male	3	2007,2017,2020	15.6221	13.9962
+Colon (C18)	male	0		125.9905	46.8710
+Colon (C18)	male	1	2022	76.4436	40.8174
+Colon (C18)	male	2	2017,2021	35.5259	28.0979
+Colon (C18)	male	3	2010,2018,2021	31.9199	31.8598
+Colon (C18)	female	0		105.2657	42.3781
+Colon (C18)	female	1	2022	65.0364	36.7773
+Colon (C18)	female	2	2018,2021	37.3129	29.3248
+Colon (C18)	female	3	2002,2018,2021	34.6393	33.9038
+Pancreas (C25)	male	0		63.1557	29.6059
+Pancreas (C25)	male	1	2017	32.6547	19.5533
+Pancreas (C25)	male	2	2019,2022	20.4785	14.3257
+Pancreas (C25)	male	3	2007,2019,2022	19.3217	19.3099
+Pancreas (C25)	female	0		61.0516	28.7589
+Pancreas (C25)	female	1	2008	48.6294	29.5093
+Pancreas (C25)	female	2	2018,2021	36.9913	29.1084
+Pancreas (C25)	female	3	2007,2019,2022	33.2960	32.9151
+Liver (C22)	male	0		381.0160	74.5369
+Liver (C22)	male	1	2015	61.5856	35.4143
+Liver (C22)	male	2	2018,2021	43.9344	33.4088
+Liver (C22)	male	3	2012,2018,2021	27.4147	28.0561
+Liver (C22)	female	0		133.9128	48.3956
+Liver (C22)	female	1	2015	30.4674	17.8201
+Liver (C22)	female	2	2012,2019	25.6083	19.9143
+Liver (C22)	female	3	2012,2019,2022	15.7258	14.1617
+Oesophagus (C15)	male	0		302.9925	68.8086
+Oesophagus (C15)	male	1	2010	46.0381	28.1403
+Oesophagus (C15)	male	2	2006,2015	26.2481	20.5312
+Oesophagus (C15)	male	3	2008,2018,2021	20.1044	20.3026
+Oesophagus (C15)	female	0		139.5409	49.4248
+Oesophagus (C15)	female	1	2008	27.7448	15.4799
+Oesophagus (C15)	female	2	2007,2018	13.8582	4.5632
+Oesophagus (C15)	female	3	2002,2007,2017	12.1419	7.6957
+Brain (C71)	male	0		152.8033	51.6946
+Brain (C71)	male	1	2012	36.3681	22.2459
+Brain (C71)	male	2	2014,2020	24.7535	19.0655
+Brain (C71)	male	3	2011,2015,2020	22.7335	23.3751
+Brain (C71)	female	0		148.5873	50.9952
+Brain (C71)	female	1	2012	28.2547	15.9351
+Brain (C71)	female	2	2005,2013	22.2484	16.3981
+Brain (C71)	female	3	2005,2014,2022	18.3523	18.0230
+Cervix uteri (C53)	female	0		124.9204	46.6578
+Cervix uteri (C53)	female	1	2013	41.4345	25.5065
+Cervix uteri (C53)	female	2	2014,2017	33.8469	26.8875
+Cervix uteri (C53)	female	3	2014,2018,2021	18.7018	18.4946

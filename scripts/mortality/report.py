@@ -6,6 +6,7 @@ Every number in the text is computed from the result tables.
 import os
 import sys
 
+import numpy as np
 import pandas as pd
 
 sm = snakemake  # noqa: F821
@@ -104,8 +105,8 @@ r.md(f"""The month comes from the date of death (`DTOBITO`). {len(monthly)} mont
 {'from ' + excl_years + ' ' if n_excl else ''}have an incomplete date without a month and are left out.
 Monthly deaths go from {int(low['deaths']):,} ({MONTHS[int(low['month']) - 1]} {int(low['year'])}) to
 {int(peak['deaths']):,} ({MONTHS[int(peak['month']) - 1]} {int(peak['year'])}). Besides the long-term rise, the
-line has a saw-tooth pattern within each year.""")
-r.figure(sm.input.plot_month, "Cancer deaths per month (underlying cause C00–C97).")
+series has a saw-tooth pattern within each year. The monthly series is drawn and decomposed into trend,
+season and remainder in the section *Seasonality: STL decomposition*.""")
 
 # Seasonality: share of each year's deaths by month, raw and corrected for the number of days
 days = monthly.apply(lambda x: pd.Period(year=int(x["year"]), month=int(x["month"]), freq="M").days_in_month, axis=1)
@@ -115,18 +116,18 @@ day_index = per_day.groupby("month")["index"].mean()
 hi, lo = share["mean_share_pct"].idxmax(), share["mean_share_pct"].idxmin()
 hi_d, lo_d = day_index.idxmax(), day_index.idxmin()
 y2020 = [MONTHS[m - 1] for m in share.index[share["max_year"] == 2020]]
-r.md(f"""The radar chart shows each month's **share of its year's deaths** (equal share = 100/12 = 8.33%),
-averaged over {monthly['year'].nunique()} years, with the range across years as a band. The radius starts at
-zero, so the differences look as small as they are: the mean share goes from
+r.md(f"""A simple first look at seasonality is each month's **share of its year's deaths** (equal share =
+100/12 = 8.33%), averaged over {monthly['year'].nunique()} years: the mean share goes from
 {share.loc[lo, 'mean_share_pct']:.2f}% ({MONTHS[lo - 1]}) to {share.loc[hi, 'mean_share_pct']:.2f}%
 ({MONTHS[hi - 1]}).
 
 Most of this pattern is the **calendar**: months have 28 to 31 days. Per day, the lowest month is
 {MONTHS[lo_d - 1]} ({day_index[lo_d]:.1f}% of the yearly daily mean) and the highest is {MONTHS[hi_d - 1]}
 ({day_index[hi_d]:.1f}%), so the seasonal signal left after the day-count correction is about
-{day_index.max() - day_index.min():.0f} percentage points.{(' ' + ', '.join(y2020) + ' reached their highest share in 2020, because the rest of that year had fewer deaths (the yearly total fell in 2020).') if y2020 else ''}""")
-r.figure(sm.input.plot_radar, "Share of each year's cancer deaths by month: mean across years (line), "
-         "range across years (band) and equal share (dashed).")
+{day_index.max() - day_index.min():.0f} percentage points. This simple index compares each month with the mean
+of its own year, so the rise in deaths during the year pushes the early months down and the late months
+up; the STL decomposition below removes the trend first and is the better estimate of the seasonal
+pattern.{(' ' + ', '.join(y2020) + ' reached their highest share in 2020, because the rest of that year had fewer deaths (the yearly total fell in 2020).') if y2020 else ''}""")
 tab = share.reset_index()
 tab["month"] = tab["month"].map(lambda m: MONTHS[m - 1])
 tab["per_day_index"] = day_index.values
@@ -180,9 +181,9 @@ r.md(f"""The crude cancer death rate in Brazil rose from {rate.loc['Brazil', qf]
 {rate.loc[lo_r, ql]:.1f} ({lo_r}) to {rate.loc[hi_r, ql]:.1f} ({hi_r}). Unlike the share, the rate has only a
 small dip, in {rdip} ({rb[rdip]:.1f}, against {rb[rdip - 1]:.1f} in {rdip - 1}), and is back above that level
 by {int(rb[(rb.index > rdip) & (rb > rb[rdip - 1])].index.min())}: the risk of dying of cancer changed little; the
-share fell because other deaths rose.""")
-r.figure(sm.input.plot_region_rate, f"Cancer deaths per 100,000 inhabitants (crude rate), Brazil (black) and "
-         f"regions, {qf}–{ql}.")
+share fell because other deaths rose. The crude regional rates also reflect age structure (older
+populations in the South and Southeast); the age-standardised rates by region are in the section
+*Age-standardised rates*.""")
 tab = reg[reg["year"].isin([rf, qf, ql])].copy()
 tab["year"] = tab["year"].astype(str)
 tab = tab.rename(columns={"year": "Year", "area": "Area", "deaths_cancer": "Cancer deaths",
@@ -190,6 +191,254 @@ tab = tab.rename(columns={"year": "Year", "area": "Area", "deaths_cancer": "Canc
                           "population": "Population", "rate_per_100k": "Per 100,000"})
 r.table(tab, f"Cancer deaths, deaths of all causes and population by area ({rf}, {qf} and {ql}); every year "
         "is in `results/cancer_by_region_year.tsv`.", digits=4, collapsed=True)
+
+# ---------------------------------------------------------------- age-standardised rates
+asr = pd.read_csv(sm.input.asr, sep="\t")
+asr_ex = pd.read_csv(sm.input.asr_excluded, sep="\t")
+std = pd.read_csv(sm.input.standard, sep="\t")
+ac = asr[asr["site"] == "All cancers"]
+af, al = int(ac["year"].min()), int(ac["year"].max())
+br_all = ac[(ac["area"] == "Brazil") & (ac["sex"] == "all")].set_index("year")
+v = lambda sex, y, col="asr": float(ac.query("area == 'Brazil' and sex == @sex and year == @y")[col].iloc[0])
+asr_peak = int(br_all["asr"].idxmax())
+_m = ac[(ac["area"] == "Brazil") & (ac["sex"] == "male")].set_index("year")["asr"]
+m_peak = (int(_m.idxmax()), float(_m.max()))
+n_age = int(asr_ex.loc[asr_ex["reason"] == "unknown age", "deaths"].sum())
+n_sex = int(asr_ex.loc[asr_ex["reason"].str.startswith("unknown sex"), "deaths"].sum())
+reg_asr = ac[(ac["sex"] == "all") & (ac["area"] != "Brazil")].pivot(index="area", columns="year", values="asr")
+ratio_f = reg_asr[af].max() / reg_asr[af].min()
+ratio_l = reg_asr[al].max() / reg_asr[al].min()
+r.h2("Age-standardised rates")
+r.md(f"""The crude rate mixes two things: the risk of dying of cancer at a given age, and the age structure
+of the population. Brazil is ageing fast, and cancer death rates rise steeply with age, so the crude rate
+would rise even if the risk at every age stayed the same. **Direct age standardisation** removes the second
+part: the age-specific rates of each year (5-year groups, {std['age_group'].iloc[0]} to {std['age_group'].iloc[-1]}) are
+averaged with fixed weights, those of a standard population. The standard is the **Segi–Doll world
+population**, the one used by INCA and GLOBOCAN, so the rates are comparable with theirs; its last group
+(85+) is merged into 80+ because POPSVS stops at 80+. The 95% confidence interval assumes Poisson deaths.
+Rates are computed for every year {af}–{al} × area (Brazil and regions) × sex × cancer site.
+{n_age:,} deaths with unknown age (all years together) are left out of every rate, and {n_sex:,} with
+unknown sex count only for both sexes (`results/asr_excluded.tsv`).
+
+For both sexes the crude rate went from {br_all.loc[af, 'crude_rate']:.1f} to {br_all.loc[al, 'crude_rate']:.1f}
+per 100,000 ({100 * (br_all.loc[al, 'crude_rate'] / br_all.loc[af, 'crude_rate'] - 1):+.0f}%), but the age-standardised
+rate only from **{br_all.loc[af, 'asr']:.1f}** to **{br_all.loc[al, 'asr']:.1f}**
+({100 * (br_all.loc[al, 'asr'] / br_all.loc[af, 'asr'] - 1):+.0f}%), with a maximum of {br_all['asr'].max():.1f} in
+{asr_peak}. Almost all of the rise in cancer deaths is population growth and ageing. Men have higher rates
+than women ({v('male', al):.1f} vs {v('female', al):.1f} in {al}). The male rate peaked at {m_peak[1]:.1f} in
+{m_peak[0]} and in {al} is close to its {af} level ({v('male', af):.1f}); the female rate rose from
+{v('female', af):.1f} to {v('female', al):.1f} ({100 * (v('female', al) / v('female', af) - 1):+.0f}%). Rates exclude
+deaths with unknown age, so the crude rate here differs slightly from the one above.""")
+r.figure(sm.input.plot_asr, f"Crude (dashed) and age-standardised (solid, with 95% CI band) cancer death rates, "
+         f"Brazil, {af}–{al}, by sex.")
+r.md(f"""Standardisation also changes the regional picture. Crude rates were higher in the South and
+Southeast in part because their populations are older. After standardisation the gap is smaller and
+shrinking: the highest regional rate was {ratio_f:.2f} times the lowest in {af} and {ratio_l:.2f} times in {al}.
+The North ({reg_asr.loc['North', af]:.1f} → {reg_asr.loc['North', al]:.1f}) and Northeast
+({reg_asr.loc['Northeast', af]:.1f} → {reg_asr.loc['Northeast', al]:.1f}) rose, while the South
+({reg_asr.loc['South', af]:.1f} → {reg_asr.loc['South', al]:.1f}) and Southeast
+({reg_asr.loc['Southeast', af]:.1f} → {reg_asr.loc['Southeast', al]:.1f}) fell. Part of the rise in the North
+and Northeast is better registration: in the early 2000s more deaths there had no certificate or an
+ill-defined cause, which hides cancer deaths.""")
+r.figure(sm.input.plot_asr_region, f"Age-standardised cancer death rate, both sexes, Brazil (black) and regions, "
+         f"{af}–{al}.")
+
+# ---------------------------------------------------------------- joinpoint
+seg = pd.read_csv(sm.input.jp_segments, sep="\t")
+aapc = pd.read_csv(sm.input.jp_aapc, sep="\t")
+sel = pd.read_csv(sm.input.jp_selection, sep="\t")
+jc = cfg["joinpoint"]
+n_series = len(aapc)
+covid = seg[(seg["start"] >= 2017) & (seg["end"] <= 2022) & (seg["apc_hi"] < 0)]
+n_covid = covid[["site", "sex"]].drop_duplicates().shape[0]
+lab = lambda r_: r_["site"] + ("" if r_["sex"] == "all" else f", {'men' if r_['sex'] == 'male' else 'women'}")
+sig = aapc[(aapc["aapc_lo"] > 0) | (aapc["aapc_hi"] < 0)]
+up = sig[sig["aapc"] > 0].sort_values("aapc", ascending=False)
+down = sig[sig["aapc"] < 0].sort_values("aapc")
+flat = aapc.drop(sig.index)
+fmt = lambda d: "; ".join(f"{lab(x)} {x['aapc']:+.2f}%" for _, x in d.iterrows())
+last_seg = seg.sort_values("segment").groupby(["site", "sex"]).tail(1)
+recent_up = last_seg[last_seg["apc_lo"] > 0].sort_values("apc", ascending=False)
+allc = seg[(seg["site"] == "All cancers") & (seg["sex"] == "all")]
+r.h2("Trends: joinpoint regression")
+r.md(f"""**Joinpoint regression** describes a trend as a few straight segments on the log scale, joined at
+the years where the trend changes (the *joinpoints*). Each segment has an **annual percent change (APC)**,
+and the **average annual percent change (AAPC)** summarises the whole period (the length-weighted mean of
+the segment slopes). It is the standard method for cancer trends (NCI Joinpoint program, INCA).
+
+Here it is fitted in Python to the yearly age-standardised rates of {jc['area']} ({af}–{al}, {n_series} series:
+all cancers by sex, and {len(cfg['asr']['sites']) - 1} sites set in `config.yaml` by sex, sex-specific sites for one sex
+only). Details: ln(ASR) is
+fitted by weighted least squares (weight = 1 / variance of ln ASR); joinpoints sit on observed years, with at
+least {jc['min_obs_end']} years between a joinpoint and either end and {jc['min_obs_between']} between two
+joinpoints; for 0 to {jc['max_joinpoints']} joinpoints every placement is tried (grid search) and the number
+is chosen by the **BIC**. Confidence intervals are conditional on the joinpoint years, as in the NCI program.
+The NCI program chooses the number of joinpoints by a permutation test by default, so its results can differ
+a little.
+
+For all cancers (both sexes) the selected model has {len(allc) - 1} joinpoints: """ +
+     "; ".join(f"{int(x.start)}–{int(x.end)} APC {x.apc:+.2f}% (95% CI {x.apc_lo:+.2f} to {x.apc_hi:+.2f})"
+               for x in allc.itertuples()) + f""".
+The rate rose until the late 2000s and was flat for a decade. The short falling segment around 2019–2021
+appears in **{n_covid} of the {n_series}** series: during the COVID-19 pandemic some deaths of people with
+cancer were certified as COVID-19, and fewer cancers were diagnosed. With yearly data the model can only
+describe this break as a joinpoint pair; it is a disruption, not a change in the long-term trend (see the
+sensitivity analysis below). The counterfactual analysis of the pandemic years (planned) will quantify it.""")
+r.figure(sm.input.plot_jp_trends, "Observed age-standardised rates (points) and fitted joinpoint models (lines; "
+         "ticks mark joinpoints), Brazil, by site and sex. Each panel has its own y scale.")
+r.md(f"""Over {af}–{al}, rates **rose** for {fmt(up)}; they **fell** for {fmt(down)}; the AAPC is not
+different from zero (95% CI includes 0) for {"; ".join(lab(x) for _, x in flat.iterrows()) or "none"}.
+
+The contrasts are consistent with known patterns (these data do not test the causes): lung cancer falls in men and rises in women (the tobacco epidemic
+started and ended later in women); stomach and oesophagus fall in both sexes (better food conservation, less
+*H. pylori*, less tobacco and alcohol); colon, pancreas and breast rise (westernised diet, obesity, less
+physical activity). In the last segment the steepest increases are """ +
+     ", ".join(f"{lab(x)} {x['apc']:+.1f}%/year ({int(x['start'])}–{int(x['end'])})" for _, x in recent_up.head(4).iterrows()) +
+     """; part of these may be a return to the pre-pandemic level after the 2020–2021 dip, so they need a
+few more years of data before they can be read as a new trend.""")
+r.figure(sm.input.plot_jp_aapc, f"Average annual percent change (AAPC) {af}–{al} of the age-standardised rates, "
+         "with 95% CI, Brazil.")
+t = seg.copy()
+t["Series"] = t.apply(lab, axis=1)
+t["Years"] = t["start"].astype(str) + "–" + t["end"].astype(str)
+t["APC (95% CI)"] = t.apply(lambda x: f"{x['apc']:+.2f} ({x['apc_lo']:+.2f} to {x['apc_hi']:+.2f})", axis=1)
+t["p"] = t["p_value"].map(lambda x: "<0.001" if x < 0.001 else f"{x:.3f}")
+r.table(t[["Series", "segment", "Years", "APC (95% CI)", "p"]].rename(columns={"segment": "Segment"}),
+        "Joinpoint segments: annual percent change per segment (`results/joinpoint_segments.tsv`). The number of "
+        "joinpoints chosen for every series and the BIC of each candidate are in "
+        "`results/joinpoint_model_selection.tsv`.", collapsed=True)
+
+sens = pd.read_csv(sm.input.jp_sensitivity, sep="\t")
+win = sens["window"].iloc[0].replace("-", "–")
+wide = sens.pivot_table(index=["site", "sex"], columns="scenario", values="aapc_window")
+same_sign = int((np.sign(wide).nunique(axis=1) == 1).sum())
+dev = wide.drop(columns="main").sub(wide["main"], axis=0).abs()
+worst = dev.max(axis=1).idxmax()
+full = sens.pivot_table(index=["site", "sex"], columns="scenario", values="aapc_own_period")
+dfull = (full["covid_excluded"] - full["main"]).abs()
+nj = sens.pivot_table(index=["site", "sex"], columns="scenario", values="n_joinpoints")
+ac1 = sens.groupby("scenario")["resid_lag1_autocorr"].median()
+same_jp = int((sens.assign(joinpoints=sens["joinpoints"].fillna("none").astype(str))
+               .pivot(index=["site", "sex"], columns="scenario", values="joinpoints").nunique(axis=1) == 1).sum())
+sc_cfg = jc["sensitivity"]["scenarios"]
+r.h3("Sensitivity of the joinpoint results")
+r.md(f"""With {al - af + 1} yearly points ({af}–{al}), the choice of joinpoints is uncertain. Every series was refitted in three
+other ways (`config.yaml`, `joinpoint.sensitivity`): **fitted to the pre-COVID years only** (to
+{sc_cfg['pre_covid']['last_year']}), **COVID years left out** ({", ".join(map(str, sc_cfg['covid_excluded']['exclude_years']))}
+dropped, the line runs through the gap), and **at most {sc_cfg['main_max2']['max_joinpoints']} joinpoints**.
+The AAPC is compared over the same window, {win}, which every scenario covers.
+
+- **Joinpoint years are not robust**: the four scenarios give the same joinpoints for only {same_jp} of
+  {len(nj)} series. Without the pandemic years the models need fewer joinpoints (median
+  {nj['pre_covid'].median():.0f} in the pre-COVID fit vs {nj['main'].median():.0f} in the main model): most of the extra
+  joinpoints of the main model describe the 2020–2021 dip. Individual joinpoint years should not be
+  over-interpreted.
+- **The AAPC is robust**: over {win} it has the same sign in all four scenarios for **{same_sign} of
+  {len(wide)}** series, and differs from the main model by at most {dev.values.max():.2f} percentage points
+  ({worst[0]}, {dict(all="both sexes", male="men", female="women")[worst[1]]}); the median difference is {np.nanmedian(dev.values):.2f}. The conclusions about which
+  cancers rise and which fall do not depend on the model choice.
+- **The pandemic does not bias the AAPC of {af}–{al}**: leaving out {", ".join(map(str, sc_cfg['covid_excluded']['exclude_years']))}
+  changes it by at most {dfull.max():.2f} points (median {dfull.median():.2f}); the dip is followed by a recovery.
+- **Residual autocorrelation**: the lag-1 autocorrelation of the standardised residuals has a median of
+  {ac1['main']:+.2f} in the main model, {ac1['covid_excluded']:+.2f} without the COVID years and
+  {ac1['main_max2']:+.2f} with at most {sc_cfg['main_max2']['max_joinpoints']} joinpoints. Negative values suggest that
+  the main model follows some year-to-year noise (slight over-fitting), positive values that two joinpoints
+  are too few to follow the series. With {al - af + 1} points per series these estimates are imprecise
+  (standard error about {1 / np.sqrt(al - af + 1):.1f}). There is no sign of the positive autocorrelation that
+  would make the confidence intervals too narrow.""")
+r.figure(sm.input.plot_jp_sensitivity, f"AAPC {win} (95% CI) of each series under the main model and the three "
+         "sensitivity scenarios.")
+
+# ---------------------------------------------------------------- STL decomposition
+stl = pd.read_csv(sm.input.stl, sep="\t")
+sbm = pd.read_csv(sm.input.stl_by_month, sep="\t").set_index(["series", "month"])
+ssum = pd.read_csv(sm.input.stl_summary, sep="\t").set_index("series")
+sc = cfg["stl"]
+MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+       "November", "December"]
+cnt, pdy = sbm.loc["deaths", "seasonal_pct_mean"], sbm.loc["deaths_per_day", "seasonal_pct_mean"]
+sf, sl = int(stl["year"].min()), int(stl["year"].max())
+d = stl[stl["series"] == "deaths"]
+tr = d.set_index(["year", "month"])["trend"]
+low = d[d["robust_weight"] < 0.5]
+feb_leap = low[(low["month"] == 2) & (low["year"] % 4 == 0) & (low["remainder_pct"] > 0)]
+covid = low[(low["year"].between(2020, 2022)) & (low["remainder_pct"] < 0)]
+high_p = pdy[pdy > 0].index
+r.h2("Seasonality: STL decomposition")
+r.md(f"""**STL** (Seasonal-Trend decomposition using Loess) splits the monthly series into a smooth
+**trend**, a **seasonal** pattern that repeats every {sc['period']} months (and may change slowly over the
+years), and a **remainder**. It is fitted to the logarithm of the counts, so the decomposition is
+multiplicative: the seasonal and remainder components are read as percentages of the trend, and the
+seasonal swing can grow with the number of deaths. Settings (`config.yaml`): seasonal window
+{sc['seasonal_window']} years, trend window {sc['trend_window']} months, robust fitting
+{'on' if sc['robust'] else 'off'} (outlying months get a low weight and do not distort trend and season).
+
+Part of any monthly pattern in counts is only the **calendar**: February has 28 or 29 days, other months
+30 or 31 (up to {100 * (31 / 28 - 1):.0f}% more). The same decomposition is therefore also fitted to
+**deaths per day** (count ÷ days in the month), which removes that effect.
+
+The trend rises from {tr.iloc[0]:,.0f} deaths per month in {sf} to {tr.iloc[-1]:,.0f} in {sl}, with
+a flat stretch in 2020–2021. It dominates the series (strength of trend
+{ssum.loc['deaths', 'strength_trend']:.3f} on a 0–1 scale). The seasonal component of the counts spans
+{ssum.loc['deaths', 'seasonal_range_pct']:.1f} percentage points, from {cnt.min():+.1f}% in {MON[cnt.idxmin() - 1]}
+to {cnt.max():+.1f}% in {MON[cnt.idxmax() - 1]}; the remainder has a standard deviation of
+{ssum.loc['deaths', 'remainder_sd_pct']:.1f}%. The robust fit down-weights {len(low)} of {len(d)} months: the
+largest are the pandemic months ({len(covid)} months in 2020–2022 below the expected level, down to
+{covid['remainder_pct'].min():.1f}% in {int(covid.loc[covid['remainder_pct'].idxmin(), 'year'])}-{int(covid.loc[covid['remainder_pct'].idxmin(), 'month']):02d})
+and **{len(feb_leap)} leap-year Februaries** ({", ".join(str(int(y)) for y in feb_leap['year'])}; one extra day
+= +3.6%), another calendar effect.""")
+r.figure(sm.input.plot_stl, f"STL decomposition of monthly cancer deaths, Brazil, {sf}–{sl}: data and trend "
+         "(top), seasonal component (middle) and remainder (bottom), as % of the trend; red points = months "
+         "down-weighted by the robust fit.")
+r.md(f"""Without the calendar the seasonal pattern is much smaller and simpler: over all years, the seasonal
+component of deaths per day spans
+{ssum.loc['deaths_per_day', 'seasonal_range_pct']:.1f} points instead of
+{ssum.loc['deaths', 'seasonal_range_pct']:.1f} (strength of seasonality {ssum.loc['deaths_per_day', 'strength_seasonal']:.2f}
+instead of {ssum.loc['deaths', 'strength_seasonal']:.2f}). Per day, deaths are above the trend from
+{MON[high_p.min() - 1]} to {MON[high_p.max() - 1]} (peak {MON[pdy.idxmax() - 1]}, {pdy.max():+.1f}%) and below it
+in the rest of the year (lowest {MON[pdy.idxmin() - 1]}, {pdy.min():+.1f}%): a single wave, higher in the
+Brazilian autumn and winter. This is a common pattern for deaths of people with chronic disease (respiratory
+infections and other cold-season causes precipitate the death of frail patients) and is a hypothesis here,
+not something these data test. The wave is small, about {pdy.max() - pdy.min():.0f}% from the mean peak to the mean trough,
+and the pattern was stable: the mean effect of each month in the first and last decade of the series
+differs by at most {(sbm.loc['deaths_per_day', 'seasonal_pct_first_decade'] - sbm.loc['deaths_per_day', 'seasonal_pct_last_decade']).abs().max():.1f}
+points. Brazil spans very different climates, so the national wave may average out stronger regional ones.""")
+r.figure(sm.input.plot_stl_month, f"Seasonal effect of each month (STL seasonal component, mean over {sf}–{sl}, "
+         "band = range across years), for deaths per month and deaths per day.")
+lbt = pd.read_csv(sm.input.stl_ljungbox, sep="\t")
+acft = pd.read_csv(sm.input.stl_acf, sep="\t")
+lbd = lbt[lbt["series"] == "deaths_per_day"].set_index(["period", "lags"])
+ad = acft[acft["series"] == "deaths_per_day"]
+per_all, per_pre = list(dict.fromkeys(ad["period"]))
+a_all = ad[ad["period"] == per_all].set_index("lag")
+a_pre = ad[ad["period"] == per_pre].set_index("lag")
+out_pre = a_pre[a_pre["acf"].abs() > a_pre["bound"]].index.tolist()
+fp = lambda x: "<0.001" if x < 0.001 else f"{x:.2f}"
+r.md(f"""**Residual diagnostics.** If the decomposition has captured the structure of the series, the
+remainder should be white noise: no correlation between a month and the months before it. The
+autocorrelation (ACF) and partial autocorrelation (PACF) of the remainder of deaths per day, and the
+Ljung–Box test (null hypothesis: no autocorrelation up to the given lag), check this.
+
+- **{per_pre.replace('-', '–')}** ({int(a_pre['n_months'].iloc[0])} months): lag-1 autocorrelation {a_pre.loc[1, 'acf']:+.2f}
+  (95% white-noise limits ±{a_pre['bound'].iloc[0]:.2f}); Ljung–Box p = {fp(lbd.loc[(per_pre, 12), 'p_value'])} at 12 lags
+  and {fp(lbd.loc[(per_pre, 24), 'p_value'])} at 24. The remainder is compatible with white noise: no hidden
+  cycle, leftover seasonality or month-to-month dependence. {"Only lag " + ", ".join(map(str, out_pre)) + " falls outside the limits (" + f"{a_pre.loc[out_pre[0], 'acf']:+.2f}" + "), a negative correlation at a multiple of the period that is typical of the seasonal smoothing of STL itself." if out_pre else ""}
+- **{per_all.replace('-', '–')}** ({int(a_all['n_months'].iloc[0])} months): lag-1 autocorrelation rises to
+  **{a_all.loc[1, 'acf']:+.2f}** and Ljung–Box p = {fp(lbd.loc[(per_all, 12), 'p_value'])}. The pandemic months fall
+  below the expected level **in a row**, so their remainders are correlated: COVID-19 was a sustained shock,
+  not isolated noisy months. This supports treating 2020–2022 as an intervention in the counterfactual
+  analysis rather than as noise.""")
+r.figure(sm.input.plot_stl_acf, "Autocorrelation (top) and partial autocorrelation (bottom) of the STL remainder "
+         "of deaths per day, for the whole series and before 2020; grey band = 95% limits for white noise.")
+tt = sbm.reset_index()
+tt["series"] = tt["series"].map({"deaths": "Deaths per month", "deaths_per_day": "Deaths per day"})
+tt["month"] = tt["month"].map(lambda m_: MON[m_ - 1])
+r.table(tt.rename(columns={"series": "Series", "month": "Month", "seasonal_pct_mean": "Mean (%)",
+                           "seasonal_pct_min": "Min (%)", "seasonal_pct_max": "Max (%)",
+                           "seasonal_pct_first_decade": f"{sf}–{sf + 9} (%)",
+                           "seasonal_pct_last_decade": f"{sl - 9}–{sl} (%)"}),
+        "Seasonal effect per month (`results/stl_seasonal_by_month.tsv`); every month's components are in "
+        "`results/stl_monthly.tsv`.", digits=2, collapsed=True)
 
 r.appendix(
     outputs=[("results/deaths_by_year.tsv", "Cancer deaths per year"),
@@ -201,12 +450,30 @@ r.appendix(
              ("results/deaths_by_month.tsv", "Cancer deaths per month, with the share of the year's deaths"),
              ("results/monthly_share.tsv", "Mean, minimum and maximum share of each month across years"),
              ("results/deaths_by_month_excluded.tsv", "Records without a month (incomplete date), per year"),
-             ("plots/deaths_by_month.png", "Figure 3"),
-             ("plots/monthly_share_radar.png", "Figure 4"),
              ("results/cancer_by_region_year.tsv", "Per year and area (Brazil, regions): cancer deaths, deaths of all causes, cancer share, population, rate per 100,000"),
-             ("plots/cancer_share_of_deaths.png", "Figure 5"),
-             ("plots/cancer_rate_per_100k.png", "Figure 6"),
+             ("plots/cancer_share_of_deaths.png", "Figure 3"),
              ("data/uf_regions.tsv", "IBGE state codes, abbreviations, names and regions"),
-             ("data/icd10_cancer_sites.tsv", "Short English names of the ICD-10 categories C00–C97")],
+             ("data/icd10_cancer_sites.tsv", "Short English names of the ICD-10 categories C00–C97"),
+             ("results/asr_by_year.tsv", "Crude and age-standardised rates (95% CI) per site, area, sex and year"),
+             ("results/asr_excluded.tsv", "Deaths left out of the rates (unknown age) or kept only for both sexes (unknown sex)"),
+             ("data/standard_population_segi.tsv", "Segi–Doll world standard population, 80+ merged"),
+             ("plots/asr_vs_crude.png", "Figure 4"),
+             ("plots/asr_by_region.png", "Figure 5"),
+             ("results/joinpoint_segments.tsv", "Joinpoint segments: years, APC with 95% CI, p-value"),
+             ("results/joinpoint_aapc.tsv", "AAPC with 95% CI, number and years of joinpoints, per series"),
+             ("results/joinpoint_fitted.tsv", "Observed and fitted rate per series and year"),
+             ("results/joinpoint_model_selection.tsv", "Best fit and BIC for each number of joinpoints"),
+             ("plots/joinpoint_trends.png", "Figure 6"),
+             ("plots/joinpoint_aapc.png", "Figure 7"),
+             ("results/stl_monthly.tsv", "STL components per month (deaths and deaths per day): trend, seasonal and remainder (%), robust weight"),
+             ("results/stl_seasonal_by_month.tsv", "Seasonal effect per calendar month: mean, range, first and last decade"),
+             ("results/stl_summary.tsv", "Strength of trend and seasonality, remainder SD, down-weighted months"),
+             ("plots/stl_decomposition.png", "Figure 9"),
+             ("plots/stl_seasonal_by_month.png", "Figure 10"),
+             ("results/stl_residual_acf.tsv", "ACF and PACF of the STL remainder per lag, series and period"),
+             ("results/stl_ljungbox.tsv", "Ljung-Box tests of the STL remainder"),
+             ("plots/stl_residual_acf.png", "Figure 11"),
+             ("results/joinpoint_sensitivity.tsv", "Joinpoint results per series under each sensitivity scenario"),
+             ("plots/joinpoint_sensitivity.png", "Figure 8")],
     env_files=list(sm.input.envs), config_files=[sm.input.config], session_file=sm.input.session)
 r.write(sm.output[0])

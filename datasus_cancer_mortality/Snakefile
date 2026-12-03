@@ -90,23 +90,6 @@ rule deaths_by_month:
         f"{S}/aggregate_by_month.py"
 
 
-rule plot_deaths_by_month:
-    """Line chart of deaths per month, and radar chart of the monthly share of each year's deaths."""
-    input:
-        monthly="results/deaths_by_month.tsv",
-        share="results/monthly_share.tsv",
-        style=f"{S}/plot_style.py",
-    output:
-        line="plots/deaths_by_month.png",
-        radar="plots/monthly_share_radar.png",
-    log:
-        "logs/plot_deaths_by_month.log",
-    conda:
-        "envs/report.yaml"
-    script:
-        f"{S}/plot_deaths_by_month.py"
-
-
 rule cancer_by_region:
     """Cancer deaths per year for Brazil and each region: share of all deaths and rate per 100,000."""
     input:
@@ -125,19 +108,127 @@ rule cancer_by_region:
 
 
 rule plot_cancer_by_region:
-    """Line charts by region and for Brazil: cancer share of all deaths, cancer deaths per 100,000."""
+    """Line chart by region and for Brazil: cancer share of all deaths."""
     input:
         table="results/cancer_by_region_year.tsv",
         style=f"{S}/plot_style.py",
     output:
         share="plots/cancer_share_of_deaths.png",
-        rate="plots/cancer_rate_per_100k.png",
     log:
         "logs/plot_cancer_by_region.log",
     conda:
         "envs/report.yaml"
     script:
         f"{S}/plot_cancer_by_region.py"
+
+
+rule age_standardised_rates:
+    """Direct age-standardised cancer death rates per year x area x sex x site (2000-2024)."""
+    input:
+        db=DATABASE,
+        population="data/population_uf_sex_age.tsv",
+        ufs="data/uf_regions.tsv",
+        standard=config["asr"]["standard"],
+    output:
+        asr="results/asr_by_year.tsv",
+        excluded="results/asr_excluded.tsv",
+    log:
+        "logs/age_standardised_rates.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        f"{S}/age_standardised_rates.py"
+
+
+rule plot_asr:
+    """Crude vs age-standardised rate (Brazil, by sex) and age-standardised rate by region."""
+    input:
+        asr="results/asr_by_year.tsv",
+        style=f"{S}/plot_style.py",
+    output:
+        crude_vs_asr="plots/asr_vs_crude.png",
+        region="plots/asr_by_region.png",
+    log:
+        "logs/plot_asr.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        f"{S}/plot_asr.py"
+
+
+rule joinpoint:
+    """Joinpoint regression (APC per segment, AAPC) of the yearly age-standardised rates."""
+    input:
+        asr="results/asr_by_year.tsv",
+    output:
+        segments="results/joinpoint_segments.tsv",
+        aapc="results/joinpoint_aapc.tsv",
+        fitted="results/joinpoint_fitted.tsv",
+        selection="results/joinpoint_model_selection.tsv",
+        sensitivity="results/joinpoint_sensitivity.tsv",
+    log:
+        "logs/joinpoint.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        f"{S}/joinpoint.py"
+
+
+rule plot_joinpoint:
+    """Observed and fitted joinpoint trends per site x sex, and AAPC with 95% CI."""
+    input:
+        fitted="results/joinpoint_fitted.tsv",
+        segments="results/joinpoint_segments.tsv",
+        aapc="results/joinpoint_aapc.tsv",
+        sensitivity="results/joinpoint_sensitivity.tsv",
+        style=f"{S}/plot_style.py",
+    output:
+        trends="plots/joinpoint_trends.png",
+        aapc="plots/joinpoint_aapc.png",
+        sensitivity="plots/joinpoint_sensitivity.png",
+    log:
+        "logs/plot_joinpoint.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        f"{S}/plot_joinpoint.py"
+
+
+rule stl_decomposition:
+    """STL decomposition (trend + season + remainder) of monthly deaths and of deaths per day."""
+    input:
+        monthly="results/deaths_by_month.tsv",
+    output:
+        components="results/stl_monthly.tsv",
+        by_month="results/stl_seasonal_by_month.tsv",
+        summary="results/stl_summary.tsv",
+        acf="results/stl_residual_acf.tsv",
+        ljungbox="results/stl_ljungbox.tsv",
+    log:
+        "logs/stl_decomposition.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        f"{S}/stl_decomposition.py"
+
+
+rule plot_stl:
+    """Four-panel STL decomposition of monthly deaths, and seasonal effect per month (count vs per day)."""
+    input:
+        components="results/stl_monthly.tsv",
+        by_month="results/stl_seasonal_by_month.tsv",
+        acf="results/stl_residual_acf.tsv",
+        style=f"{S}/plot_style.py",
+    output:
+        decomposition="plots/stl_decomposition.png",
+        seasonal="plots/stl_seasonal_by_month.png",
+        acf="plots/stl_residual_acf.png",
+    log:
+        "logs/plot_stl.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        f"{S}/plot_stl.py"
 
 
 rule session_info:
@@ -163,16 +254,35 @@ rule report:
         monthly="results/deaths_by_month.tsv",
         share="results/monthly_share.tsv",
         excluded="results/deaths_by_month_excluded.tsv",
-        plot_month="plots/deaths_by_month.png",
-        plot_radar="plots/monthly_share_radar.png",
         region="results/cancer_by_region_year.tsv",
         plot_region_share="plots/cancer_share_of_deaths.png",
-        plot_region_rate="plots/cancer_rate_per_100k.png",
+        asr="results/asr_by_year.tsv",
+        asr_excluded="results/asr_excluded.tsv",
+        standard=config["asr"]["standard"],
+        plot_asr="plots/asr_vs_crude.png",
+        plot_asr_region="plots/asr_by_region.png",
+        jp_segments="results/joinpoint_segments.tsv",
+        jp_aapc="results/joinpoint_aapc.tsv",
+        jp_selection="results/joinpoint_model_selection.tsv",
+        jp_sensitivity="results/joinpoint_sensitivity.tsv",
+        plot_jp_sensitivity="plots/joinpoint_sensitivity.png",
+        plot_jp_trends="plots/joinpoint_trends.png",
+        plot_jp_aapc="plots/joinpoint_aapc.png",
+        stl="results/stl_monthly.tsv",
+        stl_by_month="results/stl_seasonal_by_month.tsv",
+        stl_summary="results/stl_summary.tsv",
+        stl_acf="results/stl_residual_acf.tsv",
+        stl_ljungbox="results/stl_ljungbox.tsv",
+        plot_stl_acf="plots/stl_residual_acf.png",
+        plot_stl="plots/stl_decomposition.png",
+        plot_stl_month="plots/stl_seasonal_by_month.png",
         session="reports/sessionInfo.txt",
         config="config.yaml",
-        envs=["envs/report.yaml"],
+        envs=["envs/report.yaml", "envs/timeseries.yaml"],
         scripts=[f"{S}/report.py", "../scripts/html_report.py"],
-        code=[f"{S}/plot_deaths_by_year.py", f"{S}/plot_deaths_by_month.py", f"{S}/plot_cancer_by_region.py"],
+        code=[f"{S}/plot_deaths_by_year.py", f"{S}/plot_cancer_by_region.py",
+              f"{S}/plot_asr.py", f"{S}/plot_joinpoint.py",
+              f"{S}/plot_stl.py"],
     output:
         "reports/report.html",
     log:

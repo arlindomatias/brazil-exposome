@@ -6,7 +6,7 @@ not on differential omics.
 
 | Folder | Dataset | Input | What it does |
 |---|---|---|---|
-| [`datasus_cancer_mortality/`](datasus_cancer_mortality) | [DATASUS SIM](https://datasus.saude.gov.br/) (Brazilian Mortality Information System), 1996–2024 | SQLite database of cancer deaths (ICD-10 C00–C97 as underlying cause), one record per death | Aggregates the deaths into time series and analyses them over time. Done: yearly counts (total and by cancer site, with population), monthly counts and seasonality, cancer share of all deaths and crude rate per 100,000 for Brazil and its five regions. Planned: monthly series by region, sex and age; age-standardised rates |
+| [`datasus_cancer_mortality/`](datasus_cancer_mortality) | [DATASUS SIM](https://datasus.saude.gov.br/) (Brazilian Mortality Information System), 1996–2024 | SQLite database of cancer deaths (ICD-10 C00–C97 as underlying cause), one record per death | Aggregates the deaths into time series and analyses them over time. Done: yearly counts (total and by cancer site, with population); cancer share of all deaths by region; age-standardised rates (Brazil, regions, sex, site); joinpoint trend regression (APC/AAPC) with a sensitivity analysis; STL decomposition of the monthly series with residual diagnostics. Planned: COVID-19 counterfactual (SARIMA), seasonality by region |
 
 ## Data
 
@@ -100,12 +100,35 @@ an artificial break in 2000.
 |---|---|---|
 | `deaths_by_year`, `plot_deaths_by_year` | `results/deaths_by_year*.tsv`, `plots/deaths_by_year.png`, `plots/deaths_by_year_site.png` | Cancer deaths per year (with the population on a right axis), and per year for the 8 most frequent cancer sites (3-character ICD-10 code) |
 | `population` | `data/population_uf_sex_age.tsv`, `results/population_by_year.tsv` | Resident population per year × state × sex × age |
-| `deaths_by_month`, `plot_deaths_by_month` | `results/deaths_by_month.tsv`, `results/monthly_share.tsv`, `plots/deaths_by_month.png`, `plots/monthly_share_radar.png` | Cancer deaths per month (348 months), and each month's share of its year's deaths (radar) |
-| `cancer_by_region`, `plot_cancer_by_region` | `results/cancer_by_region_year.tsv`, `plots/cancer_share_of_deaths.png`, `plots/cancer_rate_per_100k.png` | For Brazil and its five regions: share of all deaths caused by cancer (1996–2024) and crude cancer deaths per 100,000 inhabitants (2000–2024) |
+| `deaths_by_month` | `results/deaths_by_month.tsv`, `results/monthly_share.tsv` | Cancer deaths per month (348 months), and each month's share of its year's deaths |
+| `cancer_by_region`, `plot_cancer_by_region` | `results/cancer_by_region_year.tsv`, `plots/cancer_share_of_deaths.png` | For Brazil and its five regions: share of all deaths caused by cancer (1996–2024, figure) and crude cancer deaths per 100,000 inhabitants (2000–2024, table) |
+| `age_standardised_rates`, `plot_asr` | `results/asr_by_year.tsv`, `results/asr_excluded.tsv`, `plots/asr_vs_crude.png`, `plots/asr_by_region.png` | Direct age-standardised death rates (Segi–Doll world standard, 5-year groups to 80+, Poisson 95% CI), 2000–2024, per year × area (Brazil, regions) × sex × site (all cancers and 10 sites set in `config.yaml`) |
+| `joinpoint`, `plot_joinpoint` | `results/joinpoint_*.tsv`, `plots/joinpoint_trends.png`, `plots/joinpoint_aapc.png`, `plots/joinpoint_sensitivity.png` | Joinpoint regression of the yearly age-standardised rates (Brazil, 20 site × sex series): annual percent change per segment and average annual percent change; refitted before COVID-19 only, without 2020–2021 and with at most 2 joinpoints to check robustness |
+| `stl_decomposition`, `plot_stl` | `results/stl_*.tsv`, `plots/stl_decomposition.png`, `plots/stl_seasonal_by_month.png`, `plots/stl_residual_acf.png` | STL decomposition (multiplicative, robust) of monthly deaths and of deaths per day (calendar removed); autocorrelation, partial autocorrelation and Ljung–Box tests of the remainder |
 | `report` | `reports/report.html` | Report that explains every step, with the figures and numbers computed from the tables |
 
 Small reference tables written by hand: `data/icd10_cancer_sites.tsv` (short English names of ICD-10
-C00–C97) and `data/uf_regions.tsv` (IBGE state codes, names and regions).
+C00–C97), `data/uf_regions.tsv` (IBGE state codes, names and regions) and
+`data/standard_population_segi.tsv` (Segi–Doll world standard population, 85+ merged into 80+ because
+POPSVS stops at 80+).
+
+### Methods
+
+- **Age standardisation.** Direct method: the age-specific rates of each year are averaged with the weights
+  of the Segi–Doll world standard population (used by INCA and GLOBOCAN). Deaths with unknown age are left
+  out; deaths with unknown sex count only for both sexes.
+- **Joinpoint regression.** Implemented in Python (`scripts/mortality/joinpoint.py`), following the NCI
+  Joinpoint method: ln(rate) fitted by weighted least squares as a continuous piecewise-linear function of
+  year, joinpoints on observed years found by grid search (0–3 joinpoints, at least 2 years from either end
+  and between joinpoints), number of joinpoints chosen by BIC. This is not the NCI program, whose default
+  selection is a permutation test, so results can differ slightly. The joinpoint years are sensitive to
+  the model choice; the AAPC is not.
+- **STL decomposition.** statsmodels STL on the log of the monthly counts (multiplicative), robust fit,
+  seasonal window 13 years, trend window 25 months. Fitted to deaths per day as well, to separate the
+  calendar (28–31 days, leap years) from seasonality.
+
+Environments: `envs/report.yaml` (aggregation, figures, report) and `envs/timeseries.yaml` (SciPy and
+statsmodels for the time-series analyses), each with a `*.linux-64.pin.txt` lock file.
 
 ## Reports
 
