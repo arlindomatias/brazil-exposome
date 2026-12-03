@@ -1,0 +1,61 @@
+series	age_group	local_drift	lo	hi
+All cancers, men	30–34	0.0282	-0.1662	0.2231
+All cancers, men	35–39	-0.6997	-0.8281	-0.5712
+All cancers, men	40–44	-1.2887	-1.3824	-1.1948
+All cancers, men	45–49	-1.5437	-1.6165	-1.4709
+All cancers, men	50–54	-1.1800	-1.2383	-1.1216
+All cancers, men	55–59	-0.5813	-0.6304	-0.5321
+All cancers, men	60–64	-0.2320	-0.2767	-0.1873
+All cancers, men	65–69	-0.1002	-0.1435	-0.0569
+All cancers, men	70–74	-0.1977	-0.2438	-0.1515
+All cancers, men	75–79	0.1178	0.0537	0.1820
+All cancers, women	30–34	0.9690	0.8114	1.1269
+All cancers, women	35–39	0.5072	0.4038	0.6106
+All cancers, women	40–44	0.0822	0.0029	0.1615
+All cancers, women	45–49	-0.2035	-0.2699	-0.1370
+All cancers, women	50–54	-0.1471	-0.2048	-0.0893
+All cancers, women	55–59	0.1051	0.0530	0.1572
+All cancers, women	60–64	0.1953	0.1454	0.2452
+All cancers, women	65–69	0.2554	0.2057	0.3051
+All cancers, women	70–74	0.2152	0.1616	0.2689
+All cancers, women	75–79	0.4250	0.3508	0.4992
+Lung (C34), men	30–34	-0.8482	-1.7857	0.0982
+Lung (C34), men	35–39	-2.1135	-2.6700	-1.5539
+Lung (C34), men	40–44	-3.5077	-3.8681	-3.1460
+Lung (C34), men	45–49	-4.2124	-4.4661	-3.9581
+Lung (C34), men	50–54	-3.5361	-3.7179	-3.3540
+Lung (C34), men	55–59	-2.3318	-2.4696	-2.1939
+Lung (C34), men	60–64	-1.4269	-1.5427	-1.3110
+Lung (C34), men	65–69	-1.1249	-1.2332	-1.0164
+Lung (C34), men	70–74	-1.0205	-1.1371	-0.9038
+Lung (C34), men	75–79	-0.3592	-0.5267	-0.1913
+Lung (C34), women	30–34	-0.3327	-1.3116	0.6559
+Lung (C34), women	35–39	-1.2325	-1.7994	-0.6623
+Lung (C34), women	40–44	-2.0889	-2.4668	-1.7094
+Lung (C34), women	45–49	-1.6522	-1.9271	-1.3766
+Lung (C34), women	50–54	-0.2347	-0.4461	-0.0227
+Lung (C34), women	55–59	1.2863	1.1116	1.4612
+Lung (C34), women	60–64	2.1145	1.9544	2.2749
+Lung (C34), women	65–69	2.2375	2.0784	2.3968
+Lung (C34), women	70–74	2.1468	1.9719	2.3219
+Lung (C34), women	75–79	2.5634	2.3051	2.8224
+Colon (C18), both sexes	30–34	1.6235	1.1153	2.1342
+Colon (C18), both sexes	35–39	1.5521	1.2275	1.8776
+Colon (C18), both sexes	40–44	1.5291	1.2871	1.7716
+Colon (C18), both sexes	45–49	1.4637	1.2671	1.6606
+Colon (C18), both sexes	50–54	1.6175	1.4530	1.7823
+Colon (C18), both sexes	55–59	1.7728	1.6301	1.9157
+Colon (C18), both sexes	60–64	1.7218	1.5892	1.8545
+Colon (C18), both sexes	65–69	1.6152	1.4884	1.7422
+Colon (C18), both sexes	70–74	1.2960	1.1640	1.4281
+Colon (C18), both sexes	75–79	1.0798	0.9030	1.2569
+Cervix uteri (C53), women	30–34	2.8463	2.5968	3.0965
+Cervix uteri (C53), women	35–39	2.0381	1.8652	2.2113
+Cervix uteri (C53), women	40–44	0.9639	0.8205	1.1076
+Cervix uteri (C53), women	45–49	-0.0899	-0.2222	0.0427
+Cervix uteri (C53), women	50–54	-0.7876	-0.9163	-0.6588
+Cervix uteri (C53), women	55–59	-1.0537	-1.1832	-0.9240
+Cervix uteri (C53), women	60–64	-1.2924	-1.4270	-1.1575
+Cervix uteri (C53), women	65–69	-1.1480	-1.2944	-1.0014
+Cervix uteri (C53), women	70–74	-0.8663	-1.0382	-0.6941
+Cervix uteri (C53), women	75–79	-0.1875	-0.4403	0.0660

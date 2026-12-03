@@ -1,0 +1,31 @@
+series	period	rr	lo	hi	reference
+All cancers, men	2000–2004	1.0113	1.0037	1.0189	False
+All cancers, men	2005–2009	1.0191	1.0125	1.0257	False
+All cancers, men	2010–2014	1.0000	1.0000	1.0000	True
+All cancers, men	2015–2019	0.9680	0.9622	0.9738	False
+All cancers, men	2020–2024	0.8996	0.8939	0.9054	False
+All cancers, women	2000–2004	0.9470	0.9397	0.9543	False
+All cancers, women	2005–2009	0.9825	0.9758	0.9894	False
+All cancers, women	2010–2014	1.0000	1.0000	1.0000	True
+All cancers, women	2015–2019	1.0137	1.0073	1.0202	False
+All cancers, women	2020–2024	0.9898	0.9836	0.9961	False
+Lung (C34), men	2000–2004	1.2004	1.1727	1.2288	False
+Lung (C34), men	2005–2009	1.1069	1.0868	1.1274	False
+Lung (C34), men	2010–2014	1.0000	1.0000	1.0000	True
+Lung (C34), men	2015–2019	0.9181	0.9022	0.9343	False
+Lung (C34), men	2020–2024	0.7841	0.7677	0.8008	False
+Lung (C34), women	2000–2004	0.8948	0.8689	0.9216	False
+Lung (C34), women	2005–2009	0.9605	0.9378	0.9836	False
+Lung (C34), women	2010–2014	1.0000	1.0000	1.0000	True
+Lung (C34), women	2015–2019	1.0221	1.0006	1.0440	False
+Lung (C34), women	2020–2024	0.9744	0.9515	0.9980	False
+Colon (C18), both sexes	2000–2004	0.8371	0.8190	0.8556	False
+Colon (C18), both sexes	2005–2009	0.9181	0.9011	0.9354	False
+Colon (C18), both sexes	2010–2014	1.0000	1.0000	1.0000	True
+Colon (C18), both sexes	2015–2019	1.0634	1.0459	1.0812	False
+Colon (C18), both sexes	2020–2024	1.1360	1.1172	1.1552	False
+Cervix uteri (C53), women	2000–2004	1.0298	1.0114	1.0486	False
+Cervix uteri (C53), women	2005–2009	1.0245	1.0070	1.0423	False
+Cervix uteri (C53), women	2010–2014	1.0000	1.0000	1.0000	True
+Cervix uteri (C53), women	2015–2019	1.0429	1.0261	1.0598	False
+Cervix uteri (C53), women	2020–2024	1.0292	1.0127	1.0458	False

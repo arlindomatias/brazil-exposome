@@ -1,0 +1,85 @@
+series	cohort	rr	lo	hi	reference
+All cancers, men	1925	1.0122	0.9961	1.0285	False
+All cancers, men	1930	1.0907	1.0769	1.1046	False
+All cancers, men	1935	1.0772	1.0652	1.0893	False
+All cancers, men	1940	1.0743	1.0638	1.0850	False
+All cancers, men	1945	1.0428	1.0335	1.0521	False
+All cancers, men	1950	1.0475	1.0387	1.0563	False
+All cancers, men	1955	1.0563	1.0478	1.0648	False
+All cancers, men	1960	1.0000	1.0000	1.0000	True
+All cancers, men	1965	0.9159	0.9071	0.9247	False
+All cancers, men	1970	0.8301	0.8201	0.8401	False
+All cancers, men	1975	0.7801	0.7677	0.7928	False
+All cancers, men	1980	0.7778	0.7612	0.7949	False
+All cancers, men	1985	0.7881	0.7648	0.8121	False
+All cancers, men	1990	0.8257	0.7908	0.8622	False
+All cancers, women	1925	0.8845	0.8687	0.9006	False
+All cancers, women	1930	0.9481	0.9347	0.9617	False
+All cancers, women	1935	0.9511	0.9394	0.9630	False
+All cancers, women	1940	0.9719	0.9614	0.9825	False
+All cancers, women	1945	0.9683	0.9590	0.9777	False
+All cancers, women	1950	0.9885	0.9796	0.9974	False
+All cancers, women	1955	1.0021	0.9935	1.0107	False
+All cancers, women	1960	1.0000	1.0000	1.0000	True
+All cancers, women	1965	0.9852	0.9759	0.9946	False
+All cancers, women	1970	0.9579	0.9471	0.9687	False
+All cancers, women	1975	0.9700	0.9564	0.9838	False
+All cancers, women	1980	1.0255	1.0074	1.0440	False
+All cancers, women	1985	1.0772	1.0517	1.1033	False
+All cancers, women	1990	1.1532	1.1134	1.1944	False
+Lung (C34), men	1925	1.3549	1.2964	1.4160	False
+Lung (C34), men	1930	1.4731	1.4228	1.5252	False
+Lung (C34), men	1935	1.4470	1.4035	1.4919	False
+Lung (C34), men	1940	1.3760	1.3392	1.4139	False
+Lung (C34), men	1945	1.2715	1.2407	1.3030	False
+Lung (C34), men	1950	1.2068	1.1791	1.2351	False
+Lung (C34), men	1955	1.1557	1.1300	1.1820	False
+Lung (C34), men	1960	1.0000	1.0000	1.0000	True
+Lung (C34), men	1965	0.7684	0.7460	0.7916	False
+Lung (C34), men	1970	0.5971	0.5732	0.6220	False
+Lung (C34), men	1975	0.5061	0.4764	0.5376	False
+Lung (C34), men	1980	0.5008	0.4590	0.5465	False
+Lung (C34), men	1985	0.4881	0.4271	0.5578	False
+Lung (C34), men	1990	0.4876	0.3949	0.6021	False
+Lung (C34), women	1925	0.4403	0.4137	0.4687	False
+Lung (C34), women	1930	0.5375	0.5127	0.5635	False
+Lung (C34), women	1935	0.5894	0.5659	0.6138	False
+Lung (C34), women	1940	0.6736	0.6504	0.6976	False
+Lung (C34), women	1945	0.7318	0.7098	0.7546	False
+Lung (C34), women	1950	0.8106	0.7881	0.8338	False
+Lung (C34), women	1955	0.9232	0.8992	0.9479	False
+Lung (C34), women	1960	1.0000	1.0000	1.0000	True
+Lung (C34), women	1965	0.8963	0.8679	0.9255	False
+Lung (C34), women	1970	0.7666	0.7342	0.8005	False
+Lung (C34), women	1975	0.6870	0.6456	0.7311	False
+Lung (C34), women	1980	0.6659	0.6086	0.7285	False
+Lung (C34), women	1985	0.6970	0.6092	0.7974	False
+Lung (C34), women	1990	0.6920	0.5552	0.8626	False
+Colon (C18), both sexes	1925	0.6185	0.5918	0.6463	False
+Colon (C18), both sexes	1930	0.6552	0.6320	0.6792	False
+Colon (C18), both sexes	1935	0.6842	0.6625	0.7065	False
+Colon (C18), both sexes	1940	0.7210	0.7007	0.7419	False
+Colon (C18), both sexes	1945	0.7706	0.7513	0.7904	False
+Colon (C18), both sexes	1950	0.8512	0.8312	0.8716	False
+Colon (C18), both sexes	1955	0.9392	0.9183	0.9607	False
+Colon (C18), both sexes	1960	1.0000	1.0000	1.0000	True
+Colon (C18), both sexes	1965	1.1024	1.0741	1.1314	False
+Colon (C18), both sexes	1970	1.1726	1.1358	1.2106	False
+Colon (C18), both sexes	1975	1.2464	1.1960	1.2989	False
+Colon (C18), both sexes	1980	1.3734	1.3016	1.4491	False
+Colon (C18), both sexes	1985	1.4959	1.3889	1.6112	False
+Colon (C18), both sexes	1990	1.5998	1.4299	1.7898	False
+Cervix uteri (C53), women	1925	1.2367	1.1655	1.3122	False
+Cervix uteri (C53), women	1930	1.3349	1.2784	1.3938	False
+Cervix uteri (C53), women	1935	1.3070	1.2612	1.3544	False
+Cervix uteri (C53), women	1940	1.3049	1.2667	1.3443	False
+Cervix uteri (C53), women	1945	1.1908	1.1606	1.2219	False
+Cervix uteri (C53), women	1950	1.1226	1.0967	1.1491	False
+Cervix uteri (C53), women	1955	1.0534	1.0310	1.0764	False
+Cervix uteri (C53), women	1960	1.0000	1.0000	1.0000	True
+Cervix uteri (C53), women	1965	0.9660	0.9451	0.9873	False
+Cervix uteri (C53), women	1970	0.9599	0.9372	0.9831	False
+Cervix uteri (C53), women	1975	1.0490	1.0209	1.0779	False
+Cervix uteri (C53), women	1980	1.2170	1.1789	1.2564	False
+Cervix uteri (C53), women	1985	1.4175	1.3620	1.4753	False
+Cervix uteri (C53), women	1990	1.6619	1.5723	1.7565	False

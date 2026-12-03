@@ -6,7 +6,7 @@ not on differential omics.
 
 | Folder | Dataset | Input | What it does |
 |---|---|---|---|
-| [`datasus_cancer_mortality/`](datasus_cancer_mortality) | [DATASUS SIM](https://datasus.saude.gov.br/) (Brazilian Mortality Information System), 1996–2024 | SQLite database of cancer deaths (ICD-10 C00–C97 as underlying cause), one record per death | Aggregates the deaths into time series and analyses them over time. Done: yearly counts (total and by cancer site, with population); cancer share of all deaths by region (table); age-standardised rates (Brazil, regions, sex, site); joinpoint trend regression (APC/AAPC) with a sensitivity analysis; STL decomposition of the monthly series with residual diagnostics; municipal maps of the age-standardised rate (2000 vs 2024, empirical Bayes smoothed). Planned: COVID-19 counterfactual (SARIMA), seasonality by region |
+| [`datasus_cancer_mortality/`](datasus_cancer_mortality) | [DATASUS SIM](https://datasus.saude.gov.br/) (Brazilian Mortality Information System), 1996–2024 | SQLite database of cancer deaths (ICD-10 C00–C97 as underlying cause), one record per death | Aggregates the deaths into time series and analyses them over time. Done: yearly counts (total and by cancer site, with population); cancer share of all deaths by region (table); age-standardised rates (Brazil, regions, sex, site); joinpoint trend regression (APC/AAPC) with a sensitivity analysis; STL decomposition of the monthly series with residual diagnostics; municipal maps of the age-standardised rate (2000 vs 2024, empirical Bayes smoothed); age at death, age–sex pyramid, age-specific rate trends and age-period-cohort models. Planned: COVID-19 counterfactual (SARIMA), seasonality by region |
 
 ## Data
 
@@ -106,6 +106,10 @@ an artificial break in 2000.
 | `joinpoint`, `plot_joinpoint` | `results/joinpoint_*.tsv`, `plots/joinpoint_trends.png`, `plots/joinpoint_aapc.png`, `plots/joinpoint_sensitivity.png` | Joinpoint regression of the yearly age-standardised rates (Brazil, 20 site × sex series): annual percent change per segment and average annual percent change; refitted before COVID-19 only, without 2020–2021 and with at most 2 joinpoints to check robustness |
 | `download_municipality_mesh`, `municipality_asr`, `plot_asr_map` | `cache/ibge_*.geojson` (not versioned), `results/asr_municipality*.tsv`, `plots/asr_municipality_map.png` | Age-standardised rate (both sexes) of each of the 5,570 municipalities in 2000 and 2024, raw and empirical Bayes smoothed towards the state rate; side-by-side choropleth maps on the current IBGE municipal boundaries |
 | `stl_decomposition`, `plot_stl` | `results/stl_*.tsv`, `plots/stl_decomposition.png`, `plots/stl_seasonal_by_month.png`, `plots/stl_residual_acf.png` | STL decomposition (multiplicative, robust) of monthly deaths and of deaths per day (calendar removed); autocorrelation, partial autocorrelation and Ljung–Box tests of the remainder |
+| `deaths_by_age` | `data/deaths_year_sex_age_site.tsv`, `results/age_at_death.tsv`, `results/deaths_by_age_excluded.tsv` | Cancer deaths per year × sex × 5-year age group × site; mean, median and quartiles of the age at death per site, sex and year (1996–2024) |
+| `age_specific_rates` | `results/age_specific_rates.tsv`, `results/age_specific_trends.tsv` | Age-specific death rates (7 age groups set in `config.yaml`) per site and sex, 2000–2024, and their annual percent change (quasi-Poisson regression on year) |
+| `apc_model` | `results/apc_*.tsv` | Age-period-cohort models (ages 30–79, five 5-year periods 2000–2024) for 6 series: net and local drifts, cohort and period rate ratios, tests of cohort and period effects |
+| `plot_age` | `plots/age_at_death.png`, `plots/death_pyramid.png`, `plots/age_specific_rates.png`, `plots/age_specific_trends.png`, `plots/apc_cohort_rr.png`, `plots/apc_local_drifts.png` | Figures of the age analyses |
 | `report` | `reports/report.html` | Report that explains every step, with the figures and numbers computed from the tables |
 
 Small reference tables written by hand: `data/icd10_cancer_sites.tsv` (short English names of ICD-10
@@ -132,6 +136,15 @@ POPSVS stops at 80+).
 - **STL decomposition.** statsmodels STL on the log of the monthly counts (multiplicative), robust fit,
   seasonal window 13 years, trend window 25 months. Fitted to deaths per day as well, to separate the
   calendar (28–31 days, leap years) from seasonality.
+- **Age-specific trends.** Poisson regression of the yearly deaths of each site × sex × age group on calendar
+  year, log population as offset, over-dispersion estimated (quasi-Poisson); APC = 100 (e^slope − 1). Cells
+  with fewer than 100 deaths over the period get no estimate.
+- **Age-period-cohort model.** Lexis table of 5-year age groups × 5-year periods, Poisson model with
+  over-dispersion, log rate = age + period + cohort effects. The linear trends are not identifiable
+  (cohort = period − age), so only estimable functions are reported, as in the NCI APC Web Tool (Rosenberg
+  et al. 2014): net drift, local drifts, and cohort and period rate ratios (curvature plus net drift,
+  relative to the middle cohort or period); F tests of the cohort and period curvatures against the
+  age-period and age-cohort models. Own Python implementation (`scripts/mortality/apc_model.py`).
 
 Environments: `envs/report.yaml` (aggregation, figures, report) and `envs/timeseries.yaml` (SciPy and
 statsmodels for the time-series analyses), each with a `*.linux-64.pin.txt` lock file.

@@ -268,6 +268,83 @@ rule plot_asr_map:
         f"{S}/plot_asr_map.py"
 
 
+rule deaths_by_age:
+    """Deaths per year x sex x 5-year age group x site, and age at death per series and year."""
+    input:
+        db=DATABASE,
+    output:
+        table="data/deaths_year_sex_age_site.tsv",
+        age_at_death="results/age_at_death.tsv",
+        excluded="results/deaths_by_age_excluded.tsv",
+    log:
+        "logs/deaths_by_age.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        f"{S}/aggregate_by_age.py"
+
+
+rule age_specific_rates:
+    """Age-specific death rates per year, and their annual percent change (quasi-Poisson regression)."""
+    input:
+        deaths="data/deaths_year_sex_age_site.tsv",
+        population="data/population_uf_sex_age.tsv",
+    output:
+        rates="results/age_specific_rates.tsv",
+        trends="results/age_specific_trends.tsv",
+    log:
+        "logs/age_specific_rates.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        f"{S}/age_specific_rates.py"
+
+
+rule apc_model:
+    """Age-period-cohort models: net and local drifts, period and cohort rate ratios, curvature tests."""
+    input:
+        deaths="data/deaths_year_sex_age_site.tsv",
+        population="data/population_uf_sex_age.tsv",
+    output:
+        summary="results/apc_summary.tsv",
+        local="results/apc_local_drifts.tsv",
+        cohort="results/apc_cohort_rr.tsv",
+        period="results/apc_period_rr.tsv",
+    log:
+        "logs/apc_model.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        f"{S}/apc_model.py"
+
+
+rule plot_age:
+    """Figures of the age analyses: age at death, pyramid, age-specific rates and trends, APC results."""
+    input:
+        table="data/deaths_year_sex_age_site.tsv",
+        age_at_death="results/age_at_death.tsv",
+        by_site="results/deaths_by_year_site.tsv",
+        rates="results/age_specific_rates.tsv",
+        trends="results/age_specific_trends.tsv",
+        local="results/apc_local_drifts.tsv",
+        cohort="results/apc_cohort_rr.tsv",
+        summary="results/apc_summary.tsv",
+        style=f"{S}/plot_style.py",
+    output:
+        age_at_death="plots/age_at_death.png",
+        pyramid="plots/death_pyramid.png",
+        rates="plots/age_specific_rates.png",
+        trends="plots/age_specific_trends.png",
+        cohort="plots/apc_cohort_rr.png",
+        local="plots/apc_local_drifts.png",
+    log:
+        "logs/plot_age.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        f"{S}/plot_age.py"
+
+
 rule session_info:
     """Python and package versions of the analysis environment."""
     output:
@@ -316,13 +393,30 @@ rule report:
         plot_stl_acf="plots/stl_residual_acf.png",
         plot_stl="plots/stl_decomposition.png",
         plot_stl_month="plots/stl_seasonal_by_month.png",
+        age_table="data/deaths_year_sex_age_site.tsv",
+        age_at_death="results/age_at_death.tsv",
+        age_excluded="results/deaths_by_age_excluded.tsv",
+        population_age="data/population_uf_sex_age.tsv",
+        age_rates="results/age_specific_rates.tsv",
+        age_trends="results/age_specific_trends.tsv",
+        apc_summary="results/apc_summary.tsv",
+        apc_local="results/apc_local_drifts.tsv",
+        apc_cohort="results/apc_cohort_rr.tsv",
+        apc_period="results/apc_period_rr.tsv",
+        plot_age_at_death="plots/age_at_death.png",
+        plot_pyramid="plots/death_pyramid.png",
+        plot_age_rates="plots/age_specific_rates.png",
+        plot_age_trends="plots/age_specific_trends.png",
+        plot_apc_cohort="plots/apc_cohort_rr.png",
+        plot_apc_local="plots/apc_local_drifts.png",
         session="reports/sessionInfo.txt",
         config="config.yaml",
         envs=["envs/report.yaml", "envs/timeseries.yaml"],
         scripts=[f"{S}/report.py", "../scripts/html_report.py"],
         code=[f"{S}/plot_deaths_by_year.py",
               f"{S}/plot_asr.py", f"{S}/plot_joinpoint.py",
-              f"{S}/plot_stl.py", f"{S}/plot_asr_map.py"],
+              f"{S}/plot_stl.py", f"{S}/plot_asr_map.py",
+              f"{S}/plot_age.py"],
     output:
         "reports/report.html",
     log:

@@ -512,6 +512,178 @@ r.table(tt.rename(columns={"series": "Series", "month": "Month", "seasonal_pct_m
         "Seasonal effect per month (`results/stl_seasonal_by_month.tsv`); every month's components are in "
         "`results/stl_monthly.tsv`.", digits=2, collapsed=True)
 
+# ---------------------------------------------------------------------------------------------------------
+r.h2("Age at death and age-specific trends")
+aad = pd.read_csv(sm.input.age_at_death, sep="\t")
+ab = pd.read_csv(sm.input.age_table, sep="\t")
+ex_age = pd.read_csv(sm.input.age_excluded, sep="\t").groupby("reason")["deaths"].sum()
+pop_sa = pd.read_csv(sm.input.population_age, sep="\t")
+aa = aad[(aad["site"] == "All cancers")].set_index(["sex", "year"])
+a0, a1 = int(aad["year"].min()), int(aad["year"].max())
+py0, py1 = cfg["age"]["pyramid_years"]
+
+
+sh70 = {y: 100 * ab[(ab["year"] == y) & (ab["age_start"] >= 70)]["deaths"].sum() / ab[ab["year"] == y]["deaths"].sum()
+        for y in (py0, py1)}
+sh50 = {y: 100 * ab[(ab["year"] == y) & (ab["age_start"] < 50)]["deaths"].sum() / ab[ab["year"] == y]["deaths"].sum()
+        for y in (py0, py1)}
+pop70 = {y: 100 * pop_sa[(pop_sa["year"] == y) & (pop_sa["age"] >= 70)]["population"].sum()
+         / pop_sa[pop_sa["year"] == y]["population"].sum() for y in (py0, py1)}
+r.md(f"""Age at death comes from the SIM field `IDADE` (unit + value; deaths under one year count as age 0).
+Age is unknown for only **{int(ex_age.get('unknown age', 0)):,}** deaths
+({100 * ex_age.get('unknown age', 0) / n_all:.2f}%) and sex for {int(ex_age.get('unknown sex', 0)):,}; both
+are left out of this section. Four views are shown: the age at death over time, the age–sex distribution
+of deaths, the trends of the age-specific rates, and an age-period-cohort model.""")
+
+r.h3("Age at death")
+m = aa["mean_age"]
+r.md(f"""The mean age at death from cancer rose from **{m[('all', a0)]:.1f}** years in {a0} to
+**{m[('all', a1)]:.1f}** in {a1} (median {aa.loc[('all', a0), 'median_age']:.0f} → {aa.loc[('all', a1), 'median_age']:.0f};
+men {m[('male', a0)]:.1f} → {m[('male', a1)]:.1f}, women {m[('female', a0)]:.1f} → {m[('female', a1)]:.1f}). The
+rise is steady and found for every site. It mostly reflects the **ageing of the population**, not a change
+in the disease: the share of Brazilians aged 70 or more went from {pop70[py0]:.1f}% to {pop70[py1]:.1f}%
+between {py0} and {py1}. Breast cancer kills the youngest (mean {aad[(aad['site'] == 'Breast (C50)') & (aad['year'] == a1)]['mean_age'].iloc[0]:.1f}
+years in {a1}) and prostate cancer the oldest ({aad[(aad['site'] == 'Prostate (C61)') & (aad['year'] == a1)]['mean_age'].iloc[0]:.1f}).""")
+r.figure(sm.input.plot_age_at_death, f"Mean age at death from cancer per year, {a0}–{a1}: all cancers (black) and "
+         "the eight sites with most deaths (same colours as Figure 2). Values in `results/age_at_death.tsv` "
+         "(also median and quartiles).")
+
+r.h3("Age and sex distribution of deaths")
+r.md(f"""The pyramid compares the **number** of cancer deaths by age and sex in {py0} and {py1}. Deaths at
+70 or older were {sh70[py0]:.0f}% of all cancer deaths in {py0} and **{sh70[py1]:.0f}%** in {py1}; deaths
+before 50 fell from {sh50[py0]:.0f}% to {sh50[py1]:.0f}%. In the youngest groups (under 20) the counts fell,
+because there are fewer children and adolescents. Women die of cancer younger than men (more deaths in
+the 30s–50s, from breast and cervix cancers), men outnumber women from the 60s to the late 80s. Counts mix risk and
+population size; the rates follow.""")
+r.figure(sm.input.plot_pyramid, f"Cancer deaths by 5-year age group and sex, {py0} (black outline) and {py1} "
+         "(bars). Counts per year, sex, age group and ICD-10 site in `data/deaths_year_sex_age_site.tsv`.")
+
+r.h3("Age-specific rates")
+ar = pd.read_csv(sm.input.age_rates, sep="\t")
+atr = pd.read_csv(sm.input.age_trends, sep="\t")
+ra = ar[(ar["site"] == "All cancers") & (ar["sex"] == "all")]
+rf_, rl_ = int(ra["year"].min()), int(ra["year"].max())
+rr_ = ra.pivot(index="age_group", columns="year", values="rate")
+ta = atr[(atr["site"] == "All cancers") & (atr["sex"] == "all")].set_index("age_group")
+SEXW = {"all": "both sexes", "male": "men", "female": "women"}
+
+
+def cell(site, sex, ag):
+    x = atr[(atr["site"] == site) & (atr["sex"] == sex) & (atr["age_group"] == ag)].iloc[0]
+    return f"{x['apc']:+.1f}%/yr (95% CI {x['apc_lo']:+.1f} to {x['apc_hi']:+.1f})"
+
+
+sig = atr.dropna(subset=["apc"])
+young = sig[(sig["age_group"] == "20–39") & (sig["apc_lo"] > 0)]
+r.md(f"""Age-specific rates (deaths per 100,000 people of that age, {rf_}–{rl_}, groups set in `config.yaml`)
+remove both population growth and ageing. For all cancers they changed little: the
+annual percent change (APC, quasi-Poisson regression of yearly deaths on calendar year with the log
+population as offset) is between {ta['apc'].min():+.1f}% and {ta['apc'].max():+.1f}% per year in every
+age group. The 80+ rate rose most ({rr_.loc['80+', rf_]:.0f} → {rr_.loc['80+', rl_]:.0f} per 100,000), but
+part of that is the open age group itself getting older (more people over 90 inside "80+").
+
+The heatmap shows where the risk changes, by site and age:
+
+- **Colon** rises in every adult age group, for both sexes, including the young: 20–39 years
+  {cell('Colon (C18)', 'male', '20–39')} in men and {cell('Colon (C18)', 'female', '20–39')} in women. The
+  increase of colorectal cancer in young adults described in high-income countries is also seen here,
+  but at about the same pace as in older adults.
+- **Cervix uteri** goes in opposite directions: it falls at 50–79 years, but rises in women aged 20–39
+  ({cell('Cervix uteri (C53)', 'female', '20–39')}; {ar[(ar['site'] == 'Cervix uteri (C53)') & (ar['age_group'] == '20–39') & (ar['year'] == rf_)]['rate'].iloc[0]:.1f}
+  → {ar[(ar['site'] == 'Cervix uteri (C53)') & (ar['age_group'] == '20–39') & (ar['year'] == rl_)]['rate'].iloc[0]:.1f} per 100,000).
+- **Lung**: in men it falls most at 40–59 years, i.e. in the generations that smoked less; in women it
+  falls at 40–49 and rises from 60 on ({cell('Lung (C34)', 'female', '80+')} at 80+), the late arrival
+  of the female smoking epidemic.
+- **Stomach** and **oesophagus** fall at almost every age; **pancreas** rises at every age.
+
+In total, {len(young)} of {int((sig['age_group'] == '20–39').sum())} series have a significant rise at 20–39 years
+({', '.join(young['site'].str.replace(r' \\(C..\\)', '', regex=True) + ' ' + young['sex'].map(SEXW))}).
+Rates at young ages rest on few deaths per year, and part of a rise can be better diagnosis and
+certification; they are a signal to follow, not a measure of incidence.""")
+r.figure(sm.input.plot_age_rates, f"Age-specific cancer death rates, all cancers, both sexes, {rf_}–{rl_} "
+         "(log scale). All series in `results/age_specific_rates.tsv`.")
+r.figure(sm.input.plot_age_trends, f"Annual percent change {rf_}–{rl_} of the age-specific death rate, per site, "
+         "sex and age group (quasi-Poisson regression on year). Bold: 95% CI excludes 0. Estimates and CIs in "
+         "`results/age_specific_trends.tsv`.")
+
+r.h3("Age-period-cohort model")
+apc_s = pd.read_csv(sm.input.apc_summary, sep="\t").set_index("series")
+apc_l = pd.read_csv(sm.input.apc_local, sep="\t")
+apc_c = pd.read_csv(sm.input.apc_cohort, sep="\t")
+acfg = cfg["apc"]
+ns = len(apc_s)
+n_coh = int((apc_s["p_cohort_curvature"] < 0.05).sum())
+
+
+def coh(series, c):
+    x = apc_c[(apc_c["series"] == series) & (apc_c["cohort"] == c)].iloc[0]
+    return f"{x['rr']:.2f} [{x['lo']:.2f}–{x['hi']:.2f}]"
+
+
+ref_c = int(apc_c.loc[apc_c["reference"], "cohort"].iloc[0])
+cmin, cmax = int(apc_c["cohort"].min()), int(apc_c["cohort"].max())
+lm = apc_l[apc_l["series"] == "Lung (C34), men"].set_index("age_group")["local_drift"]
+lw_peak = int(apc_c[apc_c["series"] == "Lung (C34), women"].set_index("cohort")["rr"].idxmax())
+r.md(f"""A death rate can change with **age** (biology), **period** (calendar year: diagnosis, treatment,
+coding, COVID-19) and **birth cohort** (exposures that a generation carries through life, such as
+smoking or infections). The age-period-cohort (APC) model separates them. The data form a Lexis table:
+{len(range(acfg['age_min'], acfg['age_max'] + 1, 5))} five-year age groups ({apc_s['ages'].iloc[0]}) × five five-year periods
+({apc_s['periods'].iloc[0]}), so {int(apc_s['n_cohorts'].iloc[0])} overlapping birth cohorts ({cmin}–{cmax}, labelled by the
+central year of birth); the model is Poisson with the log population as offset and over-dispersion
+(quasi-Poisson scale {apc_s['scale'].min():.1f}–{apc_s['scale'].max():.1f}).
+
+Because cohort = period − age, the three **linear** trends cannot be separated: only their sum and the
+curvatures (departures from a straight line) are identifiable. The estimable quantities are reported,
+as in the NCI APC Web Tool (Rosenberg et al. 2014):
+
+- **net drift**: the overall annual percent change of the rate within the age range;
+- **local drifts**: the annual percent change within each age group;
+- **cohort rate ratios**: the risk of each birth cohort relative to the {ref_c} cohort, adjusted for age
+  and period (curvature plus net drift).
+
+Cohort effects beyond the drift are significant (F test, APC vs age-period model, p < 0.05) in
+**{n_coh} of {ns}** series. The main findings:
+
+- **Lung, men** (net drift {apc_s.loc['Lung (C34), men', 'net_drift']:+.2f}%/yr): the risk falls cohort by
+  cohort since those born around 1930 (RR {coh('Lung (C34), men', 1930)} relative to {ref_c}; 95% CI in brackets), and the
+  cohorts born from 1975 have half the risk ({coh('Lung (C34), men', 1980)} for 1980). Local drifts are
+  most negative at {lm.idxmin()} years ({lm.min():+.1f}%/yr): the decline moves up the age range with
+  the generations that started smoking less (Brazil's tobacco control since the late 1980s).
+- **Lung, women** (net drift {apc_s.loc['Lung (C34), women', 'net_drift']:+.2f}%/yr): the cohort risk
+  **rose** up to the cohorts born around {lw_peak} and fell after (RR {coh('Lung (C34), women', 1930)} for
+  1930, {coh('Lung (C34), women', 1980)} for 1980), the signature of a smoking epidemic that started and
+  peaked a generation later than in men. That is why the female rate still rises at older ages.
+- **Colon, both sexes** (net drift {apc_s.loc['Colon (C18), both sexes', 'net_drift']:+.2f}%/yr): the risk rises
+  almost linearly across all cohorts, from {coh('Colon (C18), both sexes', cmin)} for {cmin} to
+  {coh('Colon (C18), both sexes', cmax)} for {cmax}: each generation carries more risk (diet, obesity,
+  inactivity), with no sign of levelling off.
+- **Cervix uteri** (net drift {apc_s.loc['Cervix uteri (C53), women', 'net_drift']:+.2f}%/yr): the risk fell
+  from the cohorts born in the 1930s to those born in the 1960s–70s (consistent with Pap smear screening), but **rises
+  again** in women born from 1975 (RR {coh('Cervix uteri (C53), women', cmax)} for {cmax}). The most recent
+  cohorts are seen only in the youngest age groups (the 1990 cohort only at 30–34 years), so this is a signal
+  worth following, consistent with the rise of the 20–39 rate above (HPV vaccination started in 2014 and
+  does not reach these cohorts yet).
+- **All cancers**: in men the cohorts born after {ref_c} have a clearly lower risk (largely lung and
+  stomach); in women the risk is flat for the older cohorts and rises for those born after 1975.
+
+The youngest cohorts are estimated from one or two age groups only and have wide intervals; the APC
+model also assumes that the effects add on the log scale.""")
+r.figure(sm.input.plot_apc_cohort, f"Birth cohort rate ratios (relative to the {ref_c} cohort, black point; log scale; "
+         f"95% CI band) from age-period-cohort models, ages {apc_s['ages'].iloc[0]}, periods {apc_s['periods'].iloc[0]}. "
+         "Values in `results/apc_cohort_rr.tsv`; period rate ratios in `results/apc_period_rr.tsv`.")
+r.figure(sm.input.plot_apc_local, "Local drifts: annual percent change of the death rate within each age group "
+         "(95% CI); dashed line: net drift. Values in `results/apc_local_drifts.tsv`.")
+t = apc_s.reset_index()
+t["Net drift (%/yr, 95% CI)"] = t.apply(lambda x: f"{x['net_drift']:+.2f} ({x['net_drift_lo']:+.2f} to {x['net_drift_hi']:+.2f})", axis=1)
+t["Deaths"] = t["deaths"].map("{:,}".format)
+t["Scale"] = t["scale"].round(2)
+t["p cohort"] = t["p_cohort_curvature"].map(lambda p: "<0.001" if p < 0.001 else f"{p:.3f}")
+t["p period"] = t["p_period_curvature"].map(lambda p: "<0.001" if p < 0.001 else f"{p:.3f}")
+r.table(t[["series", "Deaths", "Net drift (%/yr, 95% CI)", "Scale", "p cohort", "p period"]].rename(
+    columns={"series": "Series"}),
+    "Age-period-cohort models: net drift, over-dispersion scale and F tests of the cohort and period "
+    "curvatures (`results/apc_summary.tsv`).")
+
 r.appendix(
     outputs=[("results/deaths_by_year.tsv", "Cancer deaths per year"),
              ("results/deaths_by_year_site.tsv", "Cancer deaths per year and ICD-10 site (zeros included)"),
@@ -548,6 +720,21 @@ r.appendix(
              ("results/stl_ljungbox.tsv", "Ljung-Box tests of the STL remainder"),
              ("plots/stl_residual_acf.png", "Figure 11"),
              ("results/joinpoint_sensitivity.tsv", "Joinpoint results per series under each sensitivity scenario"),
-             ("plots/joinpoint_sensitivity.png", "Figure 8")],
+             ("plots/joinpoint_sensitivity.png", "Figure 8"),
+             ("data/deaths_year_sex_age_site.tsv", "Cancer deaths per year, sex, 5-year age group (90 = 90+) and ICD-10 site"),
+             ("results/age_at_death.tsv", "Mean, median and quartiles of the age at death per site, sex and year"),
+             ("results/deaths_by_age_excluded.tsv", "Deaths with unknown age or sex, per year"),
+             ("plots/age_at_death.png", "Figure 12"),
+             ("plots/death_pyramid.png", "Figure 13"),
+             ("results/age_specific_rates.tsv", "Deaths, population and rate per site, sex, age group and year"),
+             ("results/age_specific_trends.tsv", "Annual percent change (95% CI) of the age-specific rates"),
+             ("plots/age_specific_rates.png", "Figure 14"),
+             ("plots/age_specific_trends.png", "Figure 15"),
+             ("results/apc_summary.tsv", "Age-period-cohort models: net drift, deviance, scale, curvature tests"),
+             ("results/apc_local_drifts.tsv", "Local drifts per age group (95% CI)"),
+             ("results/apc_cohort_rr.tsv", "Cohort rate ratios (95% CI)"),
+             ("results/apc_period_rr.tsv", "Period rate ratios (95% CI)"),
+             ("plots/apc_cohort_rr.png", "Figure 16"),
+             ("plots/apc_local_drifts.png", "Figure 17")],
     env_files=list(sm.input.envs), config_files=[sm.input.config], session_file=sm.input.session)
 r.write(sm.output[0])
