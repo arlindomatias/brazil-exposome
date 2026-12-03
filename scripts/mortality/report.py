@@ -436,6 +436,7 @@ low = d[d["robust_weight"] < 0.5]
 feb_leap = low[(low["month"] == 2) & (low["year"] % 4 == 0) & (low["remainder_pct"] > 0)]
 covid = low[(low["year"].between(2020, 2022)) & (low["remainder_pct"] < 0)]
 high_p = pdy[pdy > 0].index
+alld = sbm.loc["all_deaths_per_day", "seasonal_pct_mean"]
 r.h2("Seasonality: STL decomposition")
 r.md(f"""**STL** (Seasonal-Trend decomposition using Loess) splits the monthly series into a smooth
 **trend**, a **seasonal** pattern that repeats every {sc['period']} months (and may change slowly over the
@@ -474,9 +475,24 @@ infections and other cold-season causes precipitate the death of frail patients)
 not something these data test. The wave is small, about {pdy.max() - pdy.min():.0f}% from the mean peak to the mean trough,
 and the pattern was stable: the mean effect of each month in the first and last decade of the series
 differs by at most {(sbm.loc['deaths_per_day', 'seasonal_pct_first_decade'] - sbm.loc['deaths_per_day', 'seasonal_pct_last_decade']).abs().max():.1f}
-points. Brazil spans very different climates, so the national wave may average out stronger regional ones.""")
+points. Brazil spans very different climates, so the national wave may average out stronger regional ones.
+
+As a reference, the same decomposition was fitted to **deaths of all causes per day** (same SIM files,
+records without a month left out). The figure compares the two series per day only: the count per month
+is not shown because most of its pattern is month length (see above). Deaths of all causes have a much
+stronger winter wave: on average from {alld.min():+.1f}% in {MON[alld.idxmin() - 1]} to {alld.max():+.1f}% in
+{MON[alld.idxmax() - 1]} ({alld.max() - alld.min():.1f} points, against {pdy.max() - pdy.min():.1f} for cancer;
+strength of seasonality {ssum.loc['all_deaths_per_day', 'strength_seasonal']:.2f}). Cancer deaths peak earlier
+({MON[pdy.idxmax() - 1]}) and with about {(alld.max() - alld.min()) / (pdy.max() - pdy.min()):.0f} times
+less amplitude. So cancer deaths follow the general winter excess only weakly: most of the seasonal
+mortality in Brazil comes from other causes (most likely respiratory and cardiovascular, which these
+data do not separate). The all-cause remainder is
+also much noisier (SD {ssum.loc['all_deaths_per_day', 'remainder_sd_pct']:.1f}% vs
+{ssum.loc['deaths_per_day', 'remainder_sd_pct']:.1f}%), with the largest departure in
+{ssum.loc['all_deaths_per_day', 'largest_remainder_month']} ({ssum.loc['all_deaths_per_day', 'largest_remainder_pct']:+.0f}%,
+the COVID-19 peak).""")
 r.figure(sm.input.plot_stl_month, f"Seasonal effect of each month (STL seasonal component, mean over {sf}–{sl}, "
-         "band = range across years), for deaths per month and deaths per day.")
+         "band = range across years) for cancer deaths per day and deaths of all causes per day.")
 lbt = pd.read_csv(sm.input.stl_ljungbox, sep="\t")
 acft = pd.read_csv(sm.input.stl_acf, sep="\t")
 lbd = lbt[lbt["series"] == "deaths_per_day"].set_index(["period", "lags"])
@@ -503,7 +519,8 @@ Ljung–Box test (null hypothesis: no autocorrelation up to the given lag), chec
 r.figure(sm.input.plot_stl_acf, "Autocorrelation (top) and partial autocorrelation (bottom) of the STL remainder "
          "of deaths per day, for the whole series and before 2020; grey band = 95% limits for white noise.")
 tt = sbm.reset_index()
-tt["series"] = tt["series"].map({"deaths": "Deaths per month", "deaths_per_day": "Deaths per day"})
+tt["series"] = tt["series"].map({"deaths": "Cancer deaths per month", "deaths_per_day": "Cancer deaths per day",
+                                 "all_deaths_per_day": "Deaths of all causes per day"})
 tt["month"] = tt["month"].map(lambda m_: MON[m_ - 1])
 r.table(tt.rename(columns={"series": "Series", "month": "Month", "seasonal_pct_mean": "Mean (%)",
                            "seasonal_pct_min": "Min (%)", "seasonal_pct_max": "Max (%)",
@@ -711,7 +728,7 @@ r.appendix(
              ("results/joinpoint_model_selection.tsv", "Best fit and BIC for each number of joinpoints"),
              ("plots/joinpoint_trends.png", "Figure 6"),
              ("plots/joinpoint_aapc.png", "Figure 7"),
-             ("results/stl_monthly.tsv", "STL components per month (deaths and deaths per day): trend, seasonal and remainder (%), robust weight"),
+             ("results/stl_monthly.tsv", "STL components per month (cancer deaths, cancer deaths per day, deaths of all causes per day): trend, seasonal and remainder (%), robust weight"),
              ("results/stl_seasonal_by_month.tsv", "Seasonal effect per calendar month: mean, range, first and last decade"),
              ("results/stl_summary.tsv", "Strength of trend and seasonality, remainder SD, down-weighted months"),
              ("plots/stl_decomposition.png", "Figure 9"),

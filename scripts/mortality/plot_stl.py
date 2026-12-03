@@ -1,5 +1,5 @@
 """STL decomposition plots (Snakemake script): the three components of the monthly death count, and the
-seasonal effect of each month for the count and for deaths per day.
+seasonal effect of each month for cancer deaths per day and deaths of all causes per day.
 Reads results/stl_monthly.tsv and results/stl_seasonal_by_month.tsv.
 """
 import sys
@@ -60,8 +60,8 @@ plt.close(fig)
 
 # <figure name="stl_seasonal_by_month">
 # Mean seasonal effect per month (line), min-max across years (band); colour = series
-SERIES = {"deaths": ("Deaths per month", ps.PALETTE[0]),
-          "deaths_per_day": ("Deaths per day (calendar removed)", ps.PALETTE[1])}
+SERIES = {"deaths_per_day": ("Cancer deaths per day", ps.PALETTE[0]),
+          "all_deaths_per_day": ("Deaths of all causes per day", ps.PALETTE[1])}
 fig, ax = plt.subplots(figsize=(10, 5))
 ax.axhline(0, color=ps.REFERENCE, linewidth=1)
 for series, (label, colour) in SERIES.items():
@@ -75,8 +75,9 @@ ax.tick_params(length=0)
 handles = [Line2D([], [], color=col, linewidth=2.2, marker="o", markersize=4, label=l) for l, col in SERIES.values()]
 handles.append(Patch(color=ps.TEXT2, alpha=0.2, label=f"Range across years ({first}–{last})"))
 ax.legend(handles=handles, frameon=False, loc="upper left", bbox_to_anchor=(1.01, 1), labelcolor=ps.TEXT)
-ps.title(ax, "Seasonal effect of each month on cancer deaths, Brazil",
-         "STL seasonal component · line: mean over years · above 0 = more deaths than the trend")
+ps.title(ax, "Seasonal effect of each month on deaths per day, Brazil",
+         "STL seasonal component · line: mean over years · above 0 = more deaths than the trend · "
+         "per day, so month length plays no role")
 fig.tight_layout()
 fig.savefig(sm.output.seasonal, dpi=200)
 plt.close(fig)

@@ -182,9 +182,11 @@ rule plot_joinpoint:
 
 
 rule stl_decomposition:
-    """STL decomposition (trend + season + remainder) of monthly deaths and of deaths per day."""
+    """STL decomposition (trend + season + remainder) of monthly cancer deaths, cancer deaths per day and
+    deaths of all causes per day."""
     input:
         monthly="results/deaths_by_month.tsv",
+        all_causes=ALL_CAUSES,
     output:
         components="results/stl_monthly.tsv",
         by_month="results/stl_seasonal_by_month.tsv",

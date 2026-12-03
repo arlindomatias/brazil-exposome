@@ -3,7 +3,9 @@
 Input: results/deaths_by_month.tsv (year, month, deaths). Two series are decomposed with statsmodels STL
 (period, windows and robustness from config `stl`), both on the log scale (multiplicative model):
 - "deaths": the monthly count;
-- "deaths_per_day": count / days in the month (leap years included), which removes the calendar effect.
+- "deaths_per_day": count / days in the month (leap years included), which removes the calendar effect;
+- "all_deaths_per_day": deaths of all causes per day (input `all_causes`: deaths per year x month x state;
+  records without a month are left out), the reference for the seasonality of cancer deaths.
 
 Components are returned on the log scale and as % effects: seasonal_pct = 100 (exp(seasonal) - 1), etc.
 Strength of trend and seasonality (Wang, Smith & Hyndman 2006):
@@ -30,13 +32,19 @@ cfg = sm.config["stl"]
 m = pd.read_csv(sm.input.monthly, sep="\t").sort_values(["year", "month"]).reset_index(drop=True)
 m["days"] = [calendar.monthrange(y, mo)[1] for y, mo in zip(m["year"], m["month"])]
 m["deaths_per_day"] = m["deaths"] / m["days"]
+allc = pd.read_csv(sm.input.all_causes, sep="\t").dropna(subset=["month"])
+allc = allc.groupby(["year", "month"], as_index=False)["deaths_all"].sum().astype(int)
+m = m.merge(allc, on=["year", "month"], how="left", validate="one_to_one")
+if m["deaths_all"].isna().any():
+    raise ValueError("Months without all-cause deaths")
+m["all_deaths_per_day"] = m["deaths_all"] / m["days"]
 idx = pd.PeriodIndex.from_fields(year=m["year"], month=m["month"], freq="M")
 if len(idx) != idx.max().ordinal - idx.min().ordinal + 1:
     raise ValueError("Monthly series has gaps")
 
 diag = cfg["diagnostics"]
 rows, summary, by_month, acf_rows, lb_rows = [], [], [], [], []
-for series in ["deaths", "deaths_per_day"]:
+for series in ["deaths", "deaths_per_day", "all_deaths_per_day"]:
     y = pd.Series(np.log(m[series].to_numpy(float)), index=idx.to_timestamp())
     res = STL(y, period=cfg["period"], seasonal=cfg["seasonal_window"], trend=cfg["trend_window"],
               robust=cfg["robust"]).fit()
