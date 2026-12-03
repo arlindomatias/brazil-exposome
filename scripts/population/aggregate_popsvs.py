@@ -4,43 +4,22 @@ Snakemake script. Each file has one row per municipality x sex x single age (0-7
 Writes data/population_uf_sex_age.tsv (year, uf, sex, age, population; uf = first 2 digits of the
 municipality code) and results/population_by_year.tsv (year, population).
 """
-import io
 import re
-import struct
 import sys
-import zipfile
 
 import numpy as np
 import pandas as pd
 
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
-
-
-def read_dbf(raw):
-    """Fixed-width dBase records -> DataFrame of stripped text columns."""
-    n_rows, header_len, record_len = struct.unpack("<IHH", raw[4:12])
-    fields, pos = [], 32
-    while raw[pos] != 0x0D:
-        fields.append((raw[pos:pos + 11].split(b"\0")[0].decode().upper(), raw[pos + 16]))
-        pos += 32
-    rec = np.frombuffer(raw, dtype=np.uint8, count=n_rows * record_len, offset=header_len)
-    rec = rec.reshape(n_rows, record_len)
-    rec = rec[rec[:, 0] != ord("*")]  # drop records flagged as deleted
-    out, start = {}, 1
-    for name, length in fields:
-        col = np.ascontiguousarray(rec[:, start:start + length]).view(f"S{length}").ravel()
-        out[name] = pd.Series(col).str.decode("latin-1").str.strip()
-        start += length
-    return pd.DataFrame(out)
+sys.path.insert(0, sm.scriptdir)
+from popsvs import read_popsvs_zip  # noqa: E402
 
 
 frames = []
 for path in sm.input.zips:
     year = 2000 + int(re.search(r"POPSBR(\d\d)\.zip$", path).group(1))
-    with zipfile.ZipFile(path) as zf:
-        [member] = [m for m in zf.namelist() if m.lower().endswith(".dbf")]
-        df = read_dbf(zf.read(member))
+    df = read_popsvs_zip(path)
     if set(df["ANO"].astype(int)) != {year}:
         raise ValueError(f"{path}: ANO {sorted(df['ANO'].unique())} does not match the file name ({year})")
     df = pd.DataFrame({

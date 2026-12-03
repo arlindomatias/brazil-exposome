@@ -85,3 +85,19 @@ stl:
     max_lag: 24
     ljungbox_lags: [12, 24]
     split_year: 2020
+
+map:
+  # Municipality maps of the age-standardised rate (both sexes, all cancers, standard of `asr`).
+  # Oldest and most recent years with complete data (population by municipality starts in 2000;
+  # POPSVS 2000 already uses the 5,570 current municipalities).
+  years: [2000, 2024]
+  mesh:
+    # IBGE mesh API (GeoJSON, current municipal boundaries); saved in cache/ (not versioned)
+    url: "https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo%2Bjson&qualidade={quality}&intrarregiao={level}"
+    quality: minima
+  # Empirical Bayes smoothing of the municipal rates towards the rate of their state (user decision
+  # 2026-12-03: the raw single-year rates of small municipalities are mostly noise). The map shows the
+  # smoothed rate; the raw rate stays in the table.
+  value: asr_eb
+  # Colour classes (upper edges, per 100,000); the same classes for every year
+  breaks: [40, 60, 80, 100, 120, 150]

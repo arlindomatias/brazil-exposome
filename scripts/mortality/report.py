@@ -69,7 +69,7 @@ r.figure(sm.input.plot_total, f"Cancer deaths per year (left axis, underlying ca
 r.table(total.astype({"year": str}).rename(columns={"year": "Year", "deaths": "Deaths"}),
         "Cancer deaths per year.", digits=0, collapsed=True)
 
-r.h2("Deaths per year by cancer site")
+r.h2("Cancer sites")
 site_tot = (by_site.groupby(["code", "site"], as_index=False)["deaths"].sum()
             .sort_values("deaths", ascending=False))
 site_tot["share"] = 100 * site_tot["deaths"] / n_all
@@ -79,11 +79,26 @@ site_tot["last"] = site_tot["code"].map(wide[last])
 site_tot["change_pct"] = 100 * (site_tot["last"] - site_tot["first"]) / site_tot["first"].where(site_tot["first"] > 0)
 top = site_tot.head(top_n)
 lead = top.iloc[0]
-r.md(f"""The figure shows the {top_n} sites with the most deaths over {first}–{last}; together they account
-for **{top['share'].sum():.0f}%** of all cancer deaths. {lead['site']} ({lead['code']}) leads with
-{int(lead['deaths']):,} deaths ({lead['share']:.1f}%). Each site keeps the same colour; the legend is
-ordered by the {last} count. Table 2 lists every site.""")
-r.figure(sm.input.plot_by_site, f"Cancer deaths per year for the {top_n} most frequent sites.")
+site_asr = pd.read_csv(sm.input.asr, sep="\t")
+site_asr = site_asr[(site_asr["area"] == "Brazil") & (site_asr["sex"] == "all") & site_asr["codes"].isin(top["code"])]
+sa = site_asr.pivot(index="codes", columns="year", values="asr")
+sf_, sl_ = int(sa.columns.min()), int(sa.columns.max())
+sch = (100 * (sa[sl_] / sa[sf_] - 1)).sort_values()
+short = dict(zip(site_asr["codes"], site_asr["site"].str.replace(r" \(.*\)$", "", regex=True).str.lower()))
+fmt_ch = lambda codes: ", ".join(f"{short[c]} ({sch[c]:+.0f}%)" for c in codes)
+r.md(f"""The {top_n} sites with the most deaths over {first}–{last} account for **{top['share'].sum():.0f}%** of all
+cancer deaths; {lead['site']} ({lead['code']}) leads with {int(lead['deaths']):,} deaths ({lead['share']:.1f}%).
+Table 2 lists the deaths of every site.
+
+The figure shows these {top_n} sites as **age-standardised rates** ({sf_}–{sl_}, both sexes, Segi–Doll world
+standard; the method is explained in *Age-standardised rates* below), so the lines show changes in risk and
+not the growth and ageing of the population, which raised the counts of every site. All {top_n} rates use
+the whole population, men and women, as denominator, including breast and prostate, so the lines are
+comparable with each other; the sex-specific rates are in the joinpoint figures. Between {sf_} and {sl_} the
+rate fell for {fmt_ch(sch.index[sch < 0])} and rose for {fmt_ch(sch.index[sch >= 0][::-1])}. Each site keeps
+the same colour, in the order of its total deaths; the legend is ordered by the {sl_} rate.""")
+r.figure(sm.input.plot_by_site, f"Age-standardised death rate per year ({sf_}–{sl_}, both sexes) of the {top_n} "
+         f"sites with most deaths over {first}–{last}.")
 cols = {"code": "ICD-10", "site": "Site", "deaths": f"Deaths {first}–{last}", "share": "Share (%)",
         "first": f"Deaths {first}", "last": f"Deaths {last}", "change_pct": f"Change {first}→{last} (%)"}
 shown = site_tot.assign(share=site_tot["share"].map("{:.1f}".format), change_pct=site_tot["change_pct"].round())
@@ -174,8 +189,6 @@ to {int(reg.query("area == 'Brazil' and year == @dip")['deaths_all'].iloc[0]):,}
 barely changed, so the share fell. In {rl} the share ranges from {pct.loc[lo_p, rl]:.1f}% ({lo_p}) to
 {pct.loc[hi_p, rl]:.1f}% ({hi_p}); the gap between regions narrowed from {gap_first:.1f} to
 {gap_last:.1f} percentage points since {rf}.""")
-r.figure(sm.input.plot_region_share, f"Share of all deaths caused by cancer (underlying cause C00–C97), "
-         f"Brazil (black) and regions, {rf}–{rl}.")
 r.md(f"""The crude cancer death rate in Brazil rose from {rate.loc['Brazil', qf]:.1f} to
 {rate.loc['Brazil', ql]:.1f} per 100,000 between {qf} and {ql}. In {ql} it ranges from
 {rate.loc[lo_r, ql]:.1f} ({lo_r}) to {rate.loc[hi_r, ql]:.1f} ({hi_r}). Unlike the share, the rate has only a
@@ -242,6 +255,65 @@ and Northeast is better registration: in the early 2000s more deaths there had n
 ill-defined cause, which hides cancer deaths.""")
 r.figure(sm.input.plot_asr_region, f"Age-standardised cancer death rate, both sexes, Brazil (black) and regions, "
          f"{af}–{al}.")
+
+# ---------------------------------------------------------------- municipality maps
+mu = pd.read_csv(sm.input.asr_mun, sep="\t", dtype={"mun": str, "uf": str})
+mex = pd.read_csv(sm.input.asr_mun_excluded, sep="\t")
+ufr = pd.read_csv(sm.input.ufs, sep="\t", dtype=str)[["uf", "region"]]
+mu = mu.merge(ufr, on="uf", how="left")
+my0, my1 = int(mu["year"].min()), int(mu["year"].max())
+g0, g1 = mu[mu["year"] == my0].set_index("mun"), mu[mu["year"] == my1].set_index("mun")
+small = lambda g, k: int((g["deaths"] < k).sum())
+big = g0["population"] >= 50000
+rho_all = g0["asr"].corr(g1["asr"], method="spearman")
+rho_big = g0.loc[big, "asr"].corr(g1.loc[big, "asr"], method="spearman")
+med = mu.groupby(["year", "region"])["asr"].median().unstack(0)
+med_eb = mu.groupby(["year", "region"])["asr_eb"].median().unstack(0)
+zero = mu.assign(z=mu["deaths"] == 0).groupby(["year", "region"])["z"].mean().unstack(0) * 100
+mex_t = mex.groupby("year")["deaths"].sum()
+wq = lambda g, m: g.loc[m, "eb_weight"].median()
+rng = lambda g, c: (g[c].quantile(0.05), g[c].quantile(0.95))
+r.h3("By municipality")
+r.md(f"""The same age-standardised rate (both sexes, all cancers) was computed for each of the {len(g0):,}
+municipalities, by municipality of residence, for the oldest and the most recent year with complete data:
+**{my0}** (the municipal population series starts in {my0}; it already uses today's {len(g0):,} municipalities)
+and **{my1}**. Municipality codes are matched on their first 6 digits (deaths use 7 digits until 2005 and 6
+after; the 7th is a check digit). {mex_t[my0]} deaths in {my0} and {mex_t[my1]} in {my1} have an unknown age or
+municipality and are left out. Boundaries are the current IBGE municipal mesh (downloaded from the IBGE API).
+
+**Read these maps with care: most municipalities are small.** In {my0}, {small(g0, 5):,} municipalities
+({100 * small(g0, 5) / len(g0):.0f}%) had fewer than 5 cancer deaths and {small(g0, 1):,} had none; in {my1},
+{small(g1, 5):,} ({100 * small(g1, 5) / len(g1):.0f}%) and {small(g1, 1):,}. With so few deaths one death more or less
+moves the rate by tens of points, so much of the municipality-to-municipality variation is chance. The rank
+correlation between the {my0} and {my1} rates of the same municipality is only {rho_all:.2f} over all municipalities,
+and {rho_big:.2f} for the {int(big.sum())} with at least 50,000 inhabitants in {my0}: the larger the municipality, the
+more the rate reflects a real, stable level.
+
+**Empirical Bayes smoothing.** The maps therefore show a smoothed rate (Marshall's empirical Bayes
+method, applied to the age-standardised rate). Each municipal rate is pulled towards the rate of its state,
+the more so the smaller its population: smoothed = W × own rate + (1 − W) × state rate. The weight W compares
+the real variation between the municipalities of the state (estimated from the data) with the chance
+variation expected from the municipality's population size and age structure. Large cities keep almost their
+own rate; very small municipalities get almost the state rate. Median W in {my1}: {wq(g1, g1['deaths'] >= 100):.2f} for
+municipalities with 100 or more deaths and {wq(g1, g1['deaths'] < 5):.2f} for those with fewer than 5. The raw rates
+stay in `results/asr_municipality.tsv` (columns `asr`, `asr_eb`, `eb_weight`). Smoothing narrows the range of
+the rates (5th–95th percentile in {my1}: raw {rng(g1, 'asr')[0]:.0f}–{rng(g1, 'asr')[1]:.0f}, smoothed
+{rng(g1, 'asr_eb')[0]:.0f}–{rng(g1, 'asr_eb')[1]:.0f}). Two side effects: state borders become more visible, because
+small municipalities take their state's level; and in {my0} the weights are higher (median {wq(g0, g0['deaths'] < 5):.2f}
+for municipalities with fewer than 5 deaths): the variation between municipalities within a state was larger
+then, probably because death registration was uneven inside the poorer states, and the method keeps more
+of a variation it judges to be real.
+
+The broad pattern is clear. In {my0} the North and Northeast are pale, with many municipalities without a
+single recorded cancer death ({zero.loc['North', my0]:.0f}% in the North and {zero.loc['Northeast', my0]:.0f}% in the
+Northeast, against {zero.loc['South', my0]:.0f}% in the South); median smoothed municipal rate
+{med_eb.loc['North', my0]:.0f} and {med_eb.loc['Northeast', my0]:.0f} against {med_eb.loc['South', my0]:.0f} in the South. In {my1}
+the map is much more even (medians {med_eb.loc['North', my1]:.0f}, {med_eb.loc['Northeast', my1]:.0f} and
+{med_eb.loc['South', my1]:.0f}). As discussed above, a large part of this change is better registration of deaths and
+their causes in the North and Northeast, not only a change in risk. The South keeps the highest rates in both
+years.""")
+r.figure(sm.input.plot_asr_map, f"Age-standardised cancer death rate by municipality of residence, {my0} (left) and "
+         f"{my1} (right), empirical Bayes smoothed towards the state rate; same colour classes in both maps.")
 
 # ---------------------------------------------------------------- joinpoint
 seg = pd.read_csv(sm.input.jp_segments, sep="\t")
@@ -451,14 +523,16 @@ r.appendix(
              ("results/monthly_share.tsv", "Mean, minimum and maximum share of each month across years"),
              ("results/deaths_by_month_excluded.tsv", "Records without a month (incomplete date), per year"),
              ("results/cancer_by_region_year.tsv", "Per year and area (Brazil, regions): cancer deaths, deaths of all causes, cancer share, population, rate per 100,000"),
-             ("plots/cancer_share_of_deaths.png", "Figure 3"),
              ("data/uf_regions.tsv", "IBGE state codes, abbreviations, names and regions"),
              ("data/icd10_cancer_sites.tsv", "Short English names of the ICD-10 categories C00–C97"),
              ("results/asr_by_year.tsv", "Crude and age-standardised rates (95% CI) per site, area, sex and year"),
              ("results/asr_excluded.tsv", "Deaths left out of the rates (unknown age) or kept only for both sexes (unknown sex)"),
              ("data/standard_population_segi.tsv", "Segi–Doll world standard population, 80+ merged"),
-             ("plots/asr_vs_crude.png", "Figure 4"),
-             ("plots/asr_by_region.png", "Figure 5"),
+             ("plots/asr_vs_crude.png", "Figure 3"),
+             ("plots/asr_by_region.png", "Figure 4"),
+             ("results/asr_municipality.tsv", "Raw and empirical Bayes smoothed age-standardised rate, shrinkage weight, deaths and population per municipality and map year"),
+             ("results/asr_municipality_excluded.tsv", "Deaths left out of the municipal rates (unknown age or municipality)"),
+             ("plots/asr_municipality_map.png", "Figure 5"),
              ("results/joinpoint_segments.tsv", "Joinpoint segments: years, APC with 95% CI, p-value"),
              ("results/joinpoint_aapc.tsv", "AAPC with 95% CI, number and years of joinpoints, per series"),
              ("results/joinpoint_fitted.tsv", "Observed and fitted rate per series and year"),

@@ -74,26 +74,33 @@ plt.close(fig)
 # </figure>
 
 # <figure name="deaths_by_year_site">
-# Sites ranked by deaths over the whole period; colour follows that fixed order
+# Sites ranked by deaths over the whole period (counts); the y axis is their age-standardised rate
+# (both sexes, Brazil, results/asr_by_year.tsv). Colour follows the fixed rank order.
+asr = pd.read_csv(sm.input.asr, sep="\t")
+asr = asr[(asr["area"] == "Brazil") & (asr["sex"] == "all")]
 rank = by_site.groupby(["code", "site"])["deaths"].sum().sort_values(ascending=False)
 top = rank.head(top_n).reset_index()
+missing = set(top["code"]) - set(asr["codes"])
+if missing:
+    raise ValueError(f"Top sites without age-standardised rates (add them to config asr.sites): {sorted(missing)}")
 fig, ax = plt.subplots(figsize=(10, 5.4))
 lines = {}
 for colour, (_, s) in zip(PALETTE, top.iterrows()):
-    d = by_site[by_site["code"] == s["code"]]
-    (lines[s["code"]],) = ax.plot(d["year"], d["deaths"], color=colour, linewidth=2,
+    d = asr[asr["codes"] == s["code"]].sort_values("year")
+    (lines[s["code"]],) = ax.plot(d["year"], d["asr"], color=colour, linewidth=2,
                                   label=f"{s['site']} ({s['code']})")
-# Legend in the order of the last-year values, so it reads top to bottom like the line ends
-order = (by_site[(by_site["year"] == last) & by_site["code"].isin(top["code"])]
-         .sort_values("deaths", ascending=False)["code"])
-ax.legend([lines[c] for c in order], [lines[c].get_label() for c in order], frameon=False,
-          loc="upper left", bbox_to_anchor=(1.01, 1), title=f"Ordered by {last} deaths",
+a_last = asr["year"].max()
+end = asr[(asr["year"] == a_last) & asr["codes"].isin(top["code"])].sort_values("asr", ascending=False)
+ax.legend([lines[c] for c in end["codes"]], [f"{lines[c].get_label()}  {v:.1f}" for c, v in zip(end["codes"], end["asr"])],
+          frameon=False, loc="upper left", bbox_to_anchor=(1.01, 1), title=f"Ordered by {a_last} rate",
           title_fontproperties={"size": 9}, labelcolor=TEXT, handlelength=1.8)
-style_years(ax, by_site["year"])
-ax.set_ylabel("Deaths")
-ax.set_title(f"Cancer deaths per year by site: the {top_n} most frequent, {first}–{last}", pad=22)
-ax.text(0, 1.01, "Site = first 3 characters of the underlying cause (ICD-10) · DATASUS SIM",
-        transform=ax.transAxes, fontsize=9, color=TEXT2, va="bottom")
+style_years(ax, asr["year"])
+ax.set_ylim(0, asr[asr["codes"].isin(top["code"])]["asr"].max() * 1.12)
+ax.set_ylabel("Age-standardised deaths per 100,000")
+ax.set_title(f"Age-standardised cancer death rate by site, the {top_n} sites with most deaths, "
+             f"{asr['year'].min()}–{a_last}", pad=22)
+ax.text(0, 1.01, "Both sexes (breast and prostate also per 100,000 of the whole population) · Segi–Doll world "
+        "standard · ICD-10 3-character site", transform=ax.transAxes, fontsize=9, color=TEXT2, va="bottom")
 fig.tight_layout()
 fig.savefig(sm.output.by_site, dpi=200)
 plt.close(fig)

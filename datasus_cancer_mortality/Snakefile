@@ -57,11 +57,13 @@ rule population:
 
 
 rule plot_deaths_by_year:
-    """Line charts: total deaths per year (with population on a right axis), and deaths per year by site."""
+    """Line charts: total deaths per year (with population on a right axis), and the age-standardised rate per
+    year of the most frequent sites."""
     input:
         total="results/deaths_by_year.tsv",
         population="results/population_by_year.tsv",
         by_site="results/deaths_by_year_site.tsv",
+        asr="results/asr_by_year.tsv",
         style=f"{S}/plot_style.py",
     output:
         total="plots/deaths_by_year.png",
@@ -105,21 +107,6 @@ rule cancer_by_region:
         "envs/report.yaml"
     script:
         f"{S}/aggregate_by_region.py"
-
-
-rule plot_cancer_by_region:
-    """Line chart by region and for Brazil: cancer share of all deaths."""
-    input:
-        table="results/cancer_by_region_year.tsv",
-        style=f"{S}/plot_style.py",
-    output:
-        share="plots/cancer_share_of_deaths.png",
-    log:
-        "logs/plot_cancer_by_region.log",
-    conda:
-        "envs/report.yaml"
-    script:
-        f"{S}/plot_cancer_by_region.py"
 
 
 rule age_standardised_rates:
@@ -231,6 +218,56 @@ rule plot_stl:
         f"{S}/plot_stl.py"
 
 
+rule download_municipality_mesh:
+    """IBGE municipality and state boundaries (GeoJSON) for the maps; downloaded once into cache/."""
+    output:
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+    log:
+        "logs/download_municipality_mesh.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/geo/download_ibge_mesh.py"
+
+
+rule municipality_asr:
+    """Age-standardised cancer death rate per municipality for the map years (both sexes)."""
+    input:
+        db=DATABASE,
+        zips=[DATA / POP["dataset"] / "POPSVS" / f"POPSBR{y % 100:02d}.zip" for y in config["map"]["years"]],
+        standard=config["asr"]["standard"],
+        reader="../scripts/population/popsvs.py",
+    output:
+        asr="results/asr_municipality.tsv",
+        excluded="results/asr_municipality_excluded.tsv",
+    params:
+        popdir="../scripts/population",
+    log:
+        "logs/municipality_asr.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        f"{S}/municipality_asr.py"
+
+
+rule plot_asr_map:
+    """Side-by-side choropleth maps of the municipal age-standardised rate in the first and last map year."""
+    input:
+        asr="results/asr_municipality.tsv",
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+        style=f"{S}/plot_style.py",
+    output:
+        "plots/asr_municipality_map.png",
+    log:
+        "logs/plot_asr_map.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        f"{S}/plot_asr_map.py"
+
+
 rule session_info:
     """Python and package versions of the analysis environment."""
     output:
@@ -255,12 +292,15 @@ rule report:
         share="results/monthly_share.tsv",
         excluded="results/deaths_by_month_excluded.tsv",
         region="results/cancer_by_region_year.tsv",
-        plot_region_share="plots/cancer_share_of_deaths.png",
         asr="results/asr_by_year.tsv",
         asr_excluded="results/asr_excluded.tsv",
         standard=config["asr"]["standard"],
         plot_asr="plots/asr_vs_crude.png",
         plot_asr_region="plots/asr_by_region.png",
+        asr_mun="results/asr_municipality.tsv",
+        asr_mun_excluded="results/asr_municipality_excluded.tsv",
+        plot_asr_map="plots/asr_municipality_map.png",
+        ufs="data/uf_regions.tsv",
         jp_segments="results/joinpoint_segments.tsv",
         jp_aapc="results/joinpoint_aapc.tsv",
         jp_selection="results/joinpoint_model_selection.tsv",
@@ -280,9 +320,9 @@ rule report:
         config="config.yaml",
         envs=["envs/report.yaml", "envs/timeseries.yaml"],
         scripts=[f"{S}/report.py", "../scripts/html_report.py"],
-        code=[f"{S}/plot_deaths_by_year.py", f"{S}/plot_cancer_by_region.py",
+        code=[f"{S}/plot_deaths_by_year.py",
               f"{S}/plot_asr.py", f"{S}/plot_joinpoint.py",
-              f"{S}/plot_stl.py"],
+              f"{S}/plot_stl.py", f"{S}/plot_asr_map.py"],
     output:
         "reports/report.html",
     log:
