@@ -1,0 +1,29 @@
+# Cancer mortality in Brazil (DATASUS SIM, 1996-2024): time-series analysis.
+# Dataset-specific values only; scripts in ../scripts/ stay dataset-agnostic.
+
+input:
+  # Relative to $DATA (read from the environment, never hard-coded)
+  dataset: datasus_sim
+  # SQLite database built from the SIM DOBR<year>.dbc files: cancer deaths only
+  # (CAUSABAS C00-C97), 20 selected columns + ANO, table `obitos`
+  database: sim_cancer.db
+  table: obitos
+  # Deaths of ALL causes per year x month x state (and cancer deaths, for cross-checking), counted
+  # from the raw DOBR<year>.dbc files outside Snakemake (sim_all_causes.py, 2026-12-03)
+  all_causes: deaths_all_causes_by_month_uf.tsv
+
+period:
+  first_year: 1996
+  last_year: 2024
+
+population:
+  # DATASUS POPSVS (Ministry of Health estimates based on IBGE), relative to $DATA.
+  # User decision 2026-12-03: rates only for 2000-2024 (one consistent series); 1996-1999 deaths
+  # are shown as counts only.
+  dataset: datasus_pop
+  first_year: 2000
+  last_year: 2024
+
+plots:
+  # Cancer sites drawn in the per-site line chart (most deaths over the period first; at most 8)
+  top_sites: 8

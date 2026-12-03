@@ -1,0 +1,183 @@
+# Cancer mortality in Brazil (DATASUS SIM, 1996-2024): time-series analysis.
+# Rules are added one analysis step at a time; scripts live in ../scripts/<role>/.
+
+import os
+from pathlib import Path
+
+configfile: "config.yaml"
+
+DATA = Path(os.environ["DATA"])
+DATABASE = DATA / config["input"]["dataset"] / config["input"]["database"]
+ALL_CAUSES = DATA / config["input"]["dataset"] / config["input"]["all_causes"]
+S = "../scripts/mortality"
+
+POP = config["population"]
+POP_ZIPS = [DATA / POP["dataset"] / "POPSVS" / f"POPSBR{y % 100:02d}.zip"
+            for y in range(POP["first_year"], POP["last_year"] + 1)]
+
+for f in (DATABASE, ALL_CAUSES):
+    if not f.exists():
+        raise FileNotFoundError(f"Input not found: {f}")
+
+
+rule all:
+    input:
+        "reports/report.html",
+
+
+rule deaths_by_year:
+    """Yearly cancer deaths, total and per ICD-10 site, from the SQLite database."""
+    input:
+        db=DATABASE,
+        sites="data/icd10_cancer_sites.tsv",
+    output:
+        total="results/deaths_by_year.tsv",
+        by_site="results/deaths_by_year_site.tsv",
+    log:
+        "logs/deaths_by_year.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        f"{S}/aggregate_by_year.py"
+
+
+rule population:
+    """Resident population per year x state x sex x single age (POPSVS), and the national total per year."""
+    input:
+        zips=POP_ZIPS,
+    output:
+        detail="data/population_uf_sex_age.tsv",
+        total="results/population_by_year.tsv",
+    log:
+        "logs/population.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "../scripts/population/aggregate_popsvs.py"
+
+
+rule plot_deaths_by_year:
+    """Line charts: total deaths per year (with population on a right axis), and deaths per year by site."""
+    input:
+        total="results/deaths_by_year.tsv",
+        population="results/population_by_year.tsv",
+        by_site="results/deaths_by_year_site.tsv",
+        style=f"{S}/plot_style.py",
+    output:
+        total="plots/deaths_by_year.png",
+        by_site="plots/deaths_by_year_site.png",
+    log:
+        "logs/plot_deaths_by_year.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        f"{S}/plot_deaths_by_year.py"
+
+
+rule deaths_by_month:
+    """Monthly cancer deaths and each month's share of its year, from the SQLite database."""
+    input:
+        db=DATABASE,
+    output:
+        monthly="results/deaths_by_month.tsv",
+        share="results/monthly_share.tsv",
+        excluded="results/deaths_by_month_excluded.tsv",
+    log:
+        "logs/deaths_by_month.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        f"{S}/aggregate_by_month.py"
+
+
+rule plot_deaths_by_month:
+    """Line chart of deaths per month, and radar chart of the monthly share of each year's deaths."""
+    input:
+        monthly="results/deaths_by_month.tsv",
+        share="results/monthly_share.tsv",
+        style=f"{S}/plot_style.py",
+    output:
+        line="plots/deaths_by_month.png",
+        radar="plots/monthly_share_radar.png",
+    log:
+        "logs/plot_deaths_by_month.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        f"{S}/plot_deaths_by_month.py"
+
+
+rule cancer_by_region:
+    """Cancer deaths per year for Brazil and each region: share of all deaths and rate per 100,000."""
+    input:
+        db=DATABASE,
+        all_causes=ALL_CAUSES,
+        population="data/population_uf_sex_age.tsv",
+        ufs="data/uf_regions.tsv",
+    output:
+        "results/cancer_by_region_year.tsv",
+    log:
+        "logs/cancer_by_region.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        f"{S}/aggregate_by_region.py"
+
+
+rule plot_cancer_by_region:
+    """Line charts by region and for Brazil: cancer share of all deaths, cancer deaths per 100,000."""
+    input:
+        table="results/cancer_by_region_year.tsv",
+        style=f"{S}/plot_style.py",
+    output:
+        share="plots/cancer_share_of_deaths.png",
+        rate="plots/cancer_rate_per_100k.png",
+    log:
+        "logs/plot_cancer_by_region.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        f"{S}/plot_cancer_by_region.py"
+
+
+rule session_info:
+    """Python and package versions of the analysis environment."""
+    output:
+        "reports/sessionInfo.txt",
+    log:
+        "logs/session_info.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        f"{S}/session_info.py"
+
+
+rule report:
+    """Self-contained HTML report (shared scripts/html_report.py) from results/ and plots/."""
+    input:
+        total="results/deaths_by_year.tsv",
+        by_site="results/deaths_by_year_site.tsv",
+        population="results/population_by_year.tsv",
+        plot_total="plots/deaths_by_year.png",
+        plot_by_site="plots/deaths_by_year_site.png",
+        monthly="results/deaths_by_month.tsv",
+        share="results/monthly_share.tsv",
+        excluded="results/deaths_by_month_excluded.tsv",
+        plot_month="plots/deaths_by_month.png",
+        plot_radar="plots/monthly_share_radar.png",
+        region="results/cancer_by_region_year.tsv",
+        plot_region_share="plots/cancer_share_of_deaths.png",
+        plot_region_rate="plots/cancer_rate_per_100k.png",
+        session="reports/sessionInfo.txt",
+        config="config.yaml",
+        envs=["envs/report.yaml"],
+        scripts=[f"{S}/report.py", "../scripts/html_report.py"],
+        code=[f"{S}/plot_deaths_by_year.py", f"{S}/plot_deaths_by_month.py", f"{S}/plot_cancer_by_region.py"],
+    output:
+        "reports/report.html",
+    log:
+        "logs/report.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        f"{S}/report.py"
