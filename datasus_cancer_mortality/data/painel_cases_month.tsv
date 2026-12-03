@@ -1,0 +1,3276 @@
+year	month	region	category	cases
+2013	1	Center-West	C44 and C73	11
+2013	1	Center-West	malignant	985
+2013	1	Center-West	uncertain behaviour	14
+2013	1	North	C44 and C73	14
+2013	1	North	malignant	618
+2013	1	North	uncertain behaviour	3
+2013	1	Northeast	C44 and C73	47
+2013	1	Northeast	malignant	3411
+2013	1	Northeast	uncertain behaviour	49
+2013	1	South	C44 and C73	74
+2013	1	South	malignant	3595
+2013	1	South	uncertain behaviour	70
+2013	1	Southeast	C44 and C73	107
+2013	1	Southeast	malignant	8156
+2013	1	Southeast	uncertain behaviour	138
+2013	2	Center-West	C44 and C73	6
+2013	2	Center-West	malignant	832
+2013	2	Center-West	uncertain behaviour	14
+2013	2	North	C44 and C73	17
+2013	2	North	malignant	519
+2013	2	North	uncertain behaviour	8
+2013	2	Northeast	C44 and C73	32
+2013	2	Northeast	malignant	2713
+2013	2	Northeast	uncertain behaviour	41
+2013	2	South	C44 and C73	51
+2013	2	South	malignant	2772
+2013	2	South	uncertain behaviour	40
+2013	2	Southeast	C44 and C73	92
+2013	2	Southeast	malignant	6431
+2013	2	Southeast	uncertain behaviour	102
+2013	3	Center-West	C44 and C73	21
+2013	3	Center-West	malignant	968
+2013	3	Center-West	uncertain behaviour	16
+2013	3	North	C44 and C73	8
+2013	3	North	malignant	499
+2013	3	North	uncertain behaviour	10
+2013	3	Northeast	C44 and C73	46
+2013	3	Northeast	malignant	3106
+2013	3	Northeast	uncertain behaviour	45
+2013	3	South	C44 and C73	85
+2013	3	South	malignant	3198
+2013	3	South	uncertain behaviour	64
+2013	3	Southeast	C44 and C73	106
+2013	3	Southeast	malignant	7352
+2013	3	Southeast	uncertain behaviour	110
+2013	4	Center-West	C44 and C73	14
+2013	4	Center-West	malignant	1042
+2013	4	Center-West	uncertain behaviour	10
+2013	4	North	C44 and C73	15
+2013	4	North	malignant	654
+2013	4	North	uncertain behaviour	5
+2013	4	Northeast	C44 and C73	59
+2013	4	Northeast	malignant	3411
+2013	4	Northeast	uncertain behaviour	48
+2013	4	South	C44 and C73	90
+2013	4	South	malignant	3384
+2013	4	South	uncertain behaviour	55
+2013	4	Southeast	C44 and C73	117
+2013	4	Southeast	malignant	7235
+2013	4	Southeast	uncertain behaviour	105
+2013	5	Center-West	C44 and C73	11
+2013	5	Center-West	malignant	947
+2013	5	Center-West	uncertain behaviour	17
+2013	5	North	C44 and C73	8
+2013	5	North	malignant	547
+2013	5	North	uncertain behaviour	10
+2013	5	Northeast	C44 and C73	47
+2013	5	Northeast	malignant	3145
+2013	5	Northeast	uncertain behaviour	42
+2013	5	South	C44 and C73	89
+2013	5	South	malignant	3010
+2013	5	South	uncertain behaviour	51
+2013	5	Southeast	C44 and C73	115
+2013	5	Southeast	malignant	6911
+2013	5	Southeast	uncertain behaviour	114
+2013	6	Center-West	C44 and C73	10
+2013	6	Center-West	malignant	957
+2013	6	Center-West	uncertain behaviour	14
+2013	6	North	C44 and C73	15
+2013	6	North	malignant	554
+2013	6	North	uncertain behaviour	4
+2013	6	Northeast	C44 and C73	64
+2013	6	Northeast	malignant	2846
+2013	6	Northeast	uncertain behaviour	34
+2013	6	South	C44 and C73	73
+2013	6	South	malignant	2878
+2013	6	South	uncertain behaviour	51
+2013	6	Southeast	C44 and C73	106
+2013	6	Southeast	malignant	6622
+2013	6	Southeast	uncertain behaviour	91
+2013	7	Center-West	C44 and C73	17
+2013	7	Center-West	malignant	973
+2013	7	Center-West	uncertain behaviour	12
+2013	7	North	C44 and C73	21
+2013	7	North	malignant	613
+2013	7	North	uncertain behaviour	7
+2013	7	Northeast	C44 and C73	78
+2013	7	Northeast	malignant	3298
+2013	7	Northeast	uncertain behaviour	43
+2013	7	South	C44 and C73	67
+2013	7	South	malignant	3233
+2013	7	South	uncertain behaviour	45
+2013	7	Southeast	C44 and C73	120
+2013	7	Southeast	malignant	6908
+2013	7	Southeast	uncertain behaviour	98
+2013	8	Center-West	C44 and C73	9
+2013	8	Center-West	malignant	952
+2013	8	Center-West	uncertain behaviour	22
+2013	8	North	C44 and C73	9
+2013	8	North	malignant	513
+2013	8	North	uncertain behaviour	8
+2013	8	Northeast	C44 and C73	56
+2013	8	Northeast	in situ	2
+2013	8	Northeast	malignant	3305
+2013	8	Northeast	uncertain behaviour	29
+2013	8	South	C44 and C73	73
+2013	8	South	malignant	3103
+2013	8	South	uncertain behaviour	41
+2013	8	Southeast	C44 and C73	130
+2013	8	Southeast	in situ	3
+2013	8	Southeast	malignant	7145
+2013	8	Southeast	uncertain behaviour	127
+2013	9	Center-West	C44 and C73	16
+2013	9	Center-West	malignant	951
+2013	9	Center-West	uncertain behaviour	9
+2013	9	North	C44 and C73	7
+2013	9	North	malignant	578
+2013	9	North	uncertain behaviour	7
+2013	9	Northeast	C44 and C73	68
+2013	9	Northeast	in situ	1
+2013	9	Northeast	malignant	3202
+2013	9	Northeast	uncertain behaviour	37
+2013	9	South	C44 and C73	59
+2013	9	South	in situ	2
+2013	9	South	malignant	2880
+2013	9	South	uncertain behaviour	39
+2013	9	Southeast	C44 and C73	113
+2013	9	Southeast	in situ	1
+2013	9	Southeast	malignant	6628
+2013	9	Southeast	uncertain behaviour	87
+2013	10	Center-West	C44 and C73	23
+2013	10	Center-West	malignant	1001
+2013	10	Center-West	uncertain behaviour	17
+2013	10	North	C44 and C73	12
+2013	10	North	malignant	605
+2013	10	North	uncertain behaviour	10
+2013	10	Northeast	C44 and C73	58
+2013	10	Northeast	in situ	11
+2013	10	Northeast	malignant	3461
+2013	10	Northeast	uncertain behaviour	56
+2013	10	South	C44 and C73	89
+2013	10	South	in situ	1
+2013	10	South	malignant	3321
+2013	10	South	uncertain behaviour	42
+2013	10	Southeast	C44 and C73	110
+2013	10	Southeast	in situ	5
+2013	10	Southeast	malignant	7138
+2013	10	Southeast	uncertain behaviour	130
+2013	11	Center-West	C44 and C73	16
+2013	11	Center-West	malignant	888
+2013	11	Center-West	uncertain behaviour	12
+2013	11	North	C44 and C73	4
+2013	11	North	malignant	499
+2013	11	North	uncertain behaviour	4
+2013	11	Northeast	C44 and C73	64
+2013	11	Northeast	in situ	13
+2013	11	Northeast	malignant	2937
+2013	11	Northeast	uncertain behaviour	34
+2013	11	South	C44 and C73	67
+2013	11	South	in situ	2
+2013	11	South	malignant	2858
+2013	11	South	uncertain behaviour	32
+2013	11	Southeast	C44 and C73	97
+2013	11	Southeast	in situ	5
+2013	11	Southeast	malignant	6156
+2013	11	Southeast	uncertain behaviour	104
+2013	12	Center-West	C44 and C73	13
+2013	12	Center-West	in situ	9
+2013	12	Center-West	malignant	872
+2013	12	Center-West	uncertain behaviour	14
+2013	12	North	C44 and C73	11
+2013	12	North	malignant	468
+2013	12	North	uncertain behaviour	3
+2013	12	Northeast	C44 and C73	59
+2013	12	Northeast	in situ	6
+2013	12	Northeast	malignant	2799
+2013	12	Northeast	uncertain behaviour	38
+2013	12	South	C44 and C73	64
+2013	12	South	in situ	2
+2013	12	South	malignant	2737
+2013	12	South	uncertain behaviour	32
+2013	12	Southeast	C44 and C73	87
+2013	12	Southeast	in situ	19
+2013	12	Southeast	malignant	5748
+2013	12	Southeast	uncertain behaviour	67
+2014	1	Center-West	C44 and C73	3
+2014	1	Center-West	in situ	17
+2014	1	Center-West	malignant	940
+2014	1	Center-West	uncertain behaviour	14
+2014	1	North	C44 and C73	8
+2014	1	North	in situ	4
+2014	1	North	malignant	541
+2014	1	North	uncertain behaviour	4
+2014	1	Northeast	C44 and C73	66
+2014	1	Northeast	in situ	11
+2014	1	Northeast	malignant	3252
+2014	1	Northeast	uncertain behaviour	44
+2014	1	South	C44 and C73	73
+2014	1	South	in situ	7
+2014	1	South	malignant	3129
+2014	1	South	uncertain behaviour	38
+2014	1	Southeast	C44 and C73	91
+2014	1	Southeast	in situ	12
+2014	1	Southeast	malignant	6910
+2014	1	Southeast	uncertain behaviour	98
+2014	2	Center-West	C44 and C73	6
+2014	2	Center-West	in situ	20
+2014	2	Center-West	malignant	874
+2014	2	Center-West	uncertain behaviour	14
+2014	2	North	C44 and C73	10
+2014	2	North	in situ	5
+2014	2	North	malignant	558
+2014	2	North	uncertain behaviour	10
+2014	2	Northeast	C44 and C73	48
+2014	2	Northeast	in situ	11
+2014	2	Northeast	malignant	3075
+2014	2	Northeast	uncertain behaviour	51
+2014	2	South	C44 and C73	67
+2014	2	South	in situ	3
+2014	2	South	malignant	2974
+2014	2	South	uncertain behaviour	41
+2014	2	Southeast	C44 and C73	92
+2014	2	Southeast	in situ	4
+2014	2	Southeast	malignant	6623
+2014	2	Southeast	uncertain behaviour	111
+2014	3	Center-West	C44 and C73	9
+2014	3	Center-West	in situ	13
+2014	3	Center-West	malignant	878
+2014	3	Center-West	uncertain behaviour	8
+2014	3	North	C44 and C73	12
+2014	3	North	in situ	12
+2014	3	North	malignant	510
+2014	3	North	uncertain behaviour	11
+2014	3	Northeast	C44 and C73	48
+2014	3	Northeast	in situ	16
+2014	3	Northeast	malignant	2714
+2014	3	Northeast	uncertain behaviour	47
+2014	3	South	C44 and C73	83
+2014	3	South	in situ	24
+2014	3	South	malignant	2832
+2014	3	South	uncertain behaviour	35
+2014	3	Southeast	C44 and C73	90
+2014	3	Southeast	in situ	45
+2014	3	Southeast	malignant	5976
+2014	3	Southeast	uncertain behaviour	85
+2014	4	Center-West	C44 and C73	5
+2014	4	Center-West	in situ	39
+2014	4	Center-West	malignant	918
+2014	4	Center-West	uncertain behaviour	19
+2014	4	North	C44 and C73	21
+2014	4	North	in situ	8
+2014	4	North	malignant	547
+2014	4	North	uncertain behaviour	5
+2014	4	Northeast	C44 and C73	65
+2014	4	Northeast	in situ	30
+2014	4	Northeast	malignant	3166
+2014	4	Northeast	uncertain behaviour	52
+2014	4	South	C44 and C73	74
+2014	4	South	in situ	47
+2014	4	South	malignant	3097
+2014	4	South	uncertain behaviour	46
+2014	4	Southeast	C44 and C73	105
+2014	4	Southeast	in situ	51
+2014	4	Southeast	malignant	6613
+2014	4	Southeast	uncertain behaviour	105
+2014	5	Center-West	C44 and C73	9
+2014	5	Center-West	in situ	28
+2014	5	Center-West	malignant	948
+2014	5	Center-West	uncertain behaviour	15
+2014	5	North	C44 and C73	11
+2014	5	North	in situ	13
+2014	5	North	malignant	534
+2014	5	North	uncertain behaviour	6
+2014	5	Northeast	C44 and C73	61
+2014	5	Northeast	in situ	54
+2014	5	Northeast	malignant	3300
+2014	5	Northeast	uncertain behaviour	39
+2014	5	South	C44 and C73	111
+2014	5	South	in situ	66
+2014	5	South	malignant	3016
+2014	5	South	uncertain behaviour	32
+2014	5	Southeast	C44 and C73	92
+2014	5	Southeast	in situ	75
+2014	5	Southeast	malignant	6787
+2014	5	Southeast	uncertain behaviour	116
+2014	6	Center-West	C44 and C73	18
+2014	6	Center-West	in situ	36
+2014	6	Center-West	malignant	830
+2014	6	Center-West	uncertain behaviour	12
+2014	6	North	C44 and C73	9
+2014	6	North	in situ	6
+2014	6	North	malignant	495
+2014	6	North	uncertain behaviour	5
+2014	6	Northeast	C44 and C73	53
+2014	6	Northeast	in situ	55
+2014	6	Northeast	malignant	2866
+2014	6	Northeast	uncertain behaviour	39
+2014	6	South	C44 and C73	84
+2014	6	South	in situ	86
+2014	6	South	malignant	2819
+2014	6	South	uncertain behaviour	28
+2014	6	Southeast	C44 and C73	87
+2014	6	Southeast	in situ	59
+2014	6	Southeast	malignant	6057
+2014	6	Southeast	uncertain behaviour	84
+2014	7	Center-West	C44 and C73	19
+2014	7	Center-West	in situ	37
+2014	7	Center-West	malignant	1009
+2014	7	Center-West	uncertain behaviour	6
+2014	7	North	C44 and C73	9
+2014	7	North	in situ	20
+2014	7	North	malignant	561
+2014	7	North	uncertain behaviour	4
+2014	7	Northeast	C44 and C73	48
+2014	7	Northeast	in situ	42
+2014	7	Northeast	malignant	3309
+2014	7	Northeast	uncertain behaviour	53
+2014	7	South	C44 and C73	70
+2014	7	South	in situ	85
+2014	7	South	malignant	3196
+2014	7	South	uncertain behaviour	55
+2014	7	Southeast	C44 and C73	91
+2014	7	Southeast	in situ	75
+2014	7	Southeast	malignant	6803
+2014	7	Southeast	uncertain behaviour	94
+2014	8	Center-West	C44 and C73	8
+2014	8	Center-West	in situ	20
+2014	8	Center-West	malignant	959
+2014	8	Center-West	uncertain behaviour	19
+2014	8	North	C44 and C73	9
+2014	8	North	in situ	12
+2014	8	North	malignant	540
+2014	8	North	uncertain behaviour	10
+2014	8	Northeast	C44 and C73	53
+2014	8	Northeast	in situ	35
+2014	8	Northeast	malignant	3190
+2014	8	Northeast	uncertain behaviour	47
+2014	8	South	C44 and C73	83
+2014	8	South	in situ	115
+2014	8	South	malignant	3122
+2014	8	South	uncertain behaviour	40
+2014	8	Southeast	C44 and C73	108
+2014	8	Southeast	in situ	73
+2014	8	Southeast	malignant	6709
+2014	8	Southeast	uncertain behaviour	109
+2014	9	Center-West	C44 and C73	18
+2014	9	Center-West	in situ	42
+2014	9	Center-West	malignant	1004
+2014	9	Center-West	uncertain behaviour	19
+2014	9	North	C44 and C73	9
+2014	9	North	in situ	3
+2014	9	North	malignant	540
+2014	9	North	uncertain behaviour	3
+2014	9	Northeast	C44 and C73	64
+2014	9	Northeast	in situ	73
+2014	9	Northeast	malignant	3804
+2014	9	Northeast	uncertain behaviour	54
+2014	9	South	C44 and C73	105
+2014	9	South	in situ	107
+2014	9	South	malignant	3229
+2014	9	South	uncertain behaviour	51
+2014	9	Southeast	C44 and C73	141
+2014	9	Southeast	in situ	55
+2014	9	Southeast	malignant	6990
+2014	9	Southeast	uncertain behaviour	114
+2014	10	Center-West	C44 and C73	15
+2014	10	Center-West	in situ	45
+2014	10	Center-West	malignant	1037
+2014	10	Center-West	uncertain behaviour	12
+2014	10	North	C44 and C73	14
+2014	10	North	in situ	16
+2014	10	North	malignant	577
+2014	10	North	uncertain behaviour	6
+2014	10	Northeast	C44 and C73	52
+2014	10	Northeast	in situ	78
+2014	10	Northeast	malignant	3802
+2014	10	Northeast	uncertain behaviour	51
+2014	10	South	C44 and C73	67
+2014	10	South	in situ	150
+2014	10	South	malignant	3344
+2014	10	South	uncertain behaviour	45
+2014	10	Southeast	C44 and C73	127
+2014	10	Southeast	in situ	109
+2014	10	Southeast	malignant	7221
+2014	10	Southeast	uncertain behaviour	119
+2014	11	Center-West	C44 and C73	12
+2014	11	Center-West	in situ	36
+2014	11	Center-West	malignant	905
+2014	11	Center-West	uncertain behaviour	10
+2014	11	North	C44 and C73	14
+2014	11	North	in situ	14
+2014	11	North	malignant	555
+2014	11	North	uncertain behaviour	4
+2014	11	Northeast	C44 and C73	51
+2014	11	Northeast	in situ	48
+2014	11	Northeast	malignant	2991
+2014	11	Northeast	uncertain behaviour	31
+2014	11	South	C44 and C73	74
+2014	11	South	in situ	147
+2014	11	South	malignant	3022
+2014	11	South	uncertain behaviour	38
+2014	11	Southeast	C44 and C73	94
+2014	11	Southeast	in situ	80
+2014	11	Southeast	malignant	6204
+2014	11	Southeast	uncertain behaviour	87
+2014	12	Center-West	C44 and C73	7
+2014	12	Center-West	in situ	49
+2014	12	Center-West	malignant	892
+2014	12	Center-West	uncertain behaviour	9
+2014	12	North	C44 and C73	15
+2014	12	North	in situ	4
+2014	12	North	malignant	490
+2014	12	North	uncertain behaviour	6
+2014	12	Northeast	C44 and C73	51
+2014	12	Northeast	in situ	56
+2014	12	Northeast	malignant	3224
+2014	12	Northeast	uncertain behaviour	49
+2014	12	South	C44 and C73	86
+2014	12	South	in situ	110
+2014	12	South	malignant	2919
+2014	12	South	uncertain behaviour	55
+2014	12	Southeast	C44 and C73	78
+2014	12	Southeast	in situ	116
+2014	12	Southeast	malignant	6197
+2014	12	Southeast	uncertain behaviour	101
+2015	1	Center-West	C44 and C73	13
+2015	1	Center-West	in situ	37
+2015	1	Center-West	malignant	927
+2015	1	Center-West	uncertain behaviour	19
+2015	1	North	C44 and C73	10
+2015	1	North	in situ	4
+2015	1	North	malignant	573
+2015	1	North	uncertain behaviour	2
+2015	1	Northeast	C44 and C73	57
+2015	1	Northeast	in situ	67
+2015	1	Northeast	malignant	3273
+2015	1	Northeast	uncertain behaviour	44
+2015	1	South	C44 and C73	67
+2015	1	South	in situ	91
+2015	1	South	malignant	3143
+2015	1	South	uncertain behaviour	66
+2015	1	Southeast	C44 and C73	92
+2015	1	Southeast	in situ	71
+2015	1	Southeast	malignant	6988
+2015	1	Southeast	uncertain behaviour	116
+2015	2	Center-West	C44 and C73	11
+2015	2	Center-West	in situ	56
+2015	2	Center-West	malignant	921
+2015	2	Center-West	uncertain behaviour	10
+2015	2	North	C44 and C73	10
+2015	2	North	in situ	5
+2015	2	North	malignant	516
+2015	2	North	uncertain behaviour	1
+2015	2	Northeast	C44 and C73	40
+2015	2	Northeast	in situ	38
+2015	2	Northeast	malignant	2831
+2015	2	Northeast	uncertain behaviour	34
+2015	2	South	C44 and C73	73
+2015	2	South	in situ	77
+2015	2	South	malignant	2666
+2015	2	South	uncertain behaviour	42
+2015	2	Southeast	C44 and C73	83
+2015	2	Southeast	in situ	63
+2015	2	Southeast	malignant	5840
+2015	2	Southeast	uncertain behaviour	74
+2015	3	Center-West	C44 and C73	18
+2015	3	Center-West	in situ	66
+2015	3	Center-West	malignant	1020
+2015	3	Center-West	uncertain behaviour	12
+2015	3	North	C44 and C73	17
+2015	3	North	in situ	22
+2015	3	North	malignant	624
+2015	3	North	uncertain behaviour	5
+2015	3	Northeast	C44 and C73	60
+2015	3	Northeast	in situ	53
+2015	3	Northeast	malignant	3621
+2015	3	Northeast	uncertain behaviour	54
+2015	3	South	C44 and C73	99
+2015	3	South	in situ	119
+2015	3	South	malignant	3524
+2015	3	South	uncertain behaviour	50
+2015	3	Southeast	C44 and C73	100
+2015	3	Southeast	in situ	87
+2015	3	Southeast	malignant	6975
+2015	3	Southeast	uncertain behaviour	100
+2015	4	Center-West	C44 and C73	13
+2015	4	Center-West	in situ	36
+2015	4	Center-West	malignant	934
+2015	4	Center-West	uncertain behaviour	18
+2015	4	North	C44 and C73	14
+2015	4	North	in situ	16
+2015	4	North	malignant	620
+2015	4	North	uncertain behaviour	9
+2015	4	Northeast	C44 and C73	56
+2015	4	Northeast	in situ	52
+2015	4	Northeast	malignant	3043
+2015	4	Northeast	uncertain behaviour	66
+2015	4	South	C44 and C73	94
+2015	4	South	in situ	124
+2015	4	South	malignant	3036
+2015	4	South	uncertain behaviour	33
+2015	4	Southeast	C44 and C73	91
+2015	4	Southeast	in situ	72
+2015	4	Southeast	malignant	6404
+2015	4	Southeast	uncertain behaviour	95
+2015	5	Center-West	C44 and C73	10
+2015	5	Center-West	in situ	45
+2015	5	Center-West	malignant	943
+2015	5	Center-West	uncertain behaviour	15
+2015	5	North	C44 and C73	16
+2015	5	North	in situ	6
+2015	5	North	malignant	569
+2015	5	North	uncertain behaviour	2
+2015	5	Northeast	C44 and C73	48
+2015	5	Northeast	in situ	74
+2015	5	Northeast	malignant	3480
+2015	5	Northeast	uncertain behaviour	45
+2015	5	South	C44 and C73	82
+2015	5	South	in situ	111
+2015	5	South	malignant	3200
+2015	5	South	uncertain behaviour	50
+2015	5	Southeast	C44 and C73	93
+2015	5	Southeast	in situ	93
+2015	5	Southeast	malignant	6685
+2015	5	Southeast	uncertain behaviour	100
+2015	6	Center-West	C44 and C73	11
+2015	6	Center-West	in situ	60
+2015	6	Center-West	malignant	932
+2015	6	Center-West	uncertain behaviour	15
+2015	6	North	C44 and C73	8
+2015	6	North	in situ	10
+2015	6	North	malignant	524
+2015	6	North	uncertain behaviour	7
+2015	6	Northeast	C44 and C73	66
+2015	6	Northeast	in situ	56
+2015	6	Northeast	malignant	3159
+2015	6	Northeast	uncertain behaviour	44
+2015	6	South	C44 and C73	82
+2015	6	South	in situ	128
+2015	6	South	malignant	3281
+2015	6	South	uncertain behaviour	36
+2015	6	Southeast	C44 and C73	96
+2015	6	Southeast	in situ	76
+2015	6	Southeast	malignant	6395
+2015	6	Southeast	uncertain behaviour	104
+2015	7	Center-West	C44 and C73	16
+2015	7	Center-West	in situ	46
+2015	7	Center-West	malignant	985
+2015	7	Center-West	uncertain behaviour	8
+2015	7	North	C44 and C73	15
+2015	7	North	in situ	13
+2015	7	North	malignant	637
+2015	7	North	uncertain behaviour	3
+2015	7	Northeast	C44 and C73	65
+2015	7	Northeast	in situ	63
+2015	7	Northeast	malignant	3393
+2015	7	Northeast	uncertain behaviour	52
+2015	7	South	C44 and C73	75
+2015	7	South	in situ	138
+2015	7	South	malignant	3292
+2015	7	South	uncertain behaviour	64
+2015	7	Southeast	C44 and C73	87
+2015	7	Southeast	in situ	116
+2015	7	Southeast	malignant	6958
+2015	7	Southeast	uncertain behaviour	95
+2015	8	Center-West	C44 and C73	8
+2015	8	Center-West	in situ	47
+2015	8	Center-West	malignant	1017
+2015	8	Center-West	uncertain behaviour	16
+2015	8	North	C44 and C73	8
+2015	8	North	in situ	24
+2015	8	North	malignant	575
+2015	8	North	uncertain behaviour	4
+2015	8	Northeast	C44 and C73	63
+2015	8	Northeast	in situ	51
+2015	8	Northeast	malignant	3297
+2015	8	Northeast	uncertain behaviour	55
+2015	8	South	C44 and C73	92
+2015	8	South	in situ	146
+2015	8	South	malignant	3135
+2015	8	South	uncertain behaviour	42
+2015	8	Southeast	C44 and C73	88
+2015	8	Southeast	in situ	116
+2015	8	Southeast	malignant	6780
+2015	8	Southeast	uncertain behaviour	113
+2015	9	Center-West	C44 and C73	19
+2015	9	Center-West	in situ	52
+2015	9	Center-West	malignant	976
+2015	9	Center-West	uncertain behaviour	18
+2015	9	North	C44 and C73	15
+2015	9	North	in situ	38
+2015	9	North	malignant	576
+2015	9	North	uncertain behaviour	10
+2015	9	Northeast	C44 and C73	42
+2015	9	Northeast	in situ	47
+2015	9	Northeast	malignant	3330
+2015	9	Northeast	uncertain behaviour	56
+2015	9	South	C44 and C73	87
+2015	9	South	in situ	145
+2015	9	South	malignant	3166
+2015	9	South	uncertain behaviour	70
+2015	9	Southeast	C44 and C73	88
+2015	9	Southeast	in situ	102
+2015	9	Southeast	malignant	6668
+2015	9	Southeast	uncertain behaviour	101
+2015	10	Center-West	C44 and C73	12
+2015	10	Center-West	in situ	48
+2015	10	Center-West	malignant	951
+2015	10	Center-West	uncertain behaviour	7
+2015	10	North	C44 and C73	16
+2015	10	North	in situ	18
+2015	10	North	malignant	560
+2015	10	North	uncertain behaviour	10
+2015	10	Northeast	C44 and C73	53
+2015	10	Northeast	in situ	48
+2015	10	Northeast	malignant	3254
+2015	10	Northeast	uncertain behaviour	51
+2015	10	South	C44 and C73	67
+2015	10	South	in situ	112
+2015	10	South	malignant	3253
+2015	10	South	uncertain behaviour	56
+2015	10	Southeast	C44 and C73	83
+2015	10	Southeast	in situ	90
+2015	10	Southeast	malignant	6795
+2015	10	Southeast	uncertain behaviour	103
+2015	11	Center-West	C44 and C73	16
+2015	11	Center-West	in situ	41
+2015	11	Center-West	malignant	931
+2015	11	Center-West	uncertain behaviour	14
+2015	11	North	C44 and C73	13
+2015	11	North	in situ	15
+2015	11	North	malignant	500
+2015	11	North	uncertain behaviour	1
+2015	11	Northeast	C44 and C73	67
+2015	11	Northeast	in situ	44
+2015	11	Northeast	malignant	3316
+2015	11	Northeast	uncertain behaviour	40
+2015	11	South	C44 and C73	52
+2015	11	South	in situ	114
+2015	11	South	malignant	3070
+2015	11	South	uncertain behaviour	54
+2015	11	Southeast	C44 and C73	94
+2015	11	Southeast	in situ	79
+2015	11	Southeast	malignant	6180
+2015	11	Southeast	uncertain behaviour	89
+2015	12	Center-West	C44 and C73	11
+2015	12	Center-West	in situ	52
+2015	12	Center-West	malignant	920
+2015	12	Center-West	uncertain behaviour	15
+2015	12	North	C44 and C73	13
+2015	12	North	in situ	10
+2015	12	North	malignant	532
+2015	12	North	uncertain behaviour	7
+2015	12	Northeast	C44 and C73	46
+2015	12	Northeast	in situ	53
+2015	12	Northeast	malignant	3132
+2015	12	Northeast	uncertain behaviour	42
+2015	12	South	C44 and C73	61
+2015	12	South	in situ	79
+2015	12	South	malignant	3078
+2015	12	South	uncertain behaviour	44
+2015	12	Southeast	C44 and C73	89
+2015	12	Southeast	in situ	72
+2015	12	Southeast	malignant	6086
+2015	12	Southeast	uncertain behaviour	94
+2016	1	Center-West	C44 and C73	18
+2016	1	Center-West	in situ	46
+2016	1	Center-West	malignant	932
+2016	1	Center-West	uncertain behaviour	7
+2016	1	North	C44 and C73	7
+2016	1	North	in situ	29
+2016	1	North	malignant	555
+2016	1	North	uncertain behaviour	2
+2016	1	Northeast	C44 and C73	56
+2016	1	Northeast	in situ	29
+2016	1	Northeast	malignant	3019
+2016	1	Northeast	uncertain behaviour	56
+2016	1	South	C44 and C73	69
+2016	1	South	in situ	91
+2016	1	South	malignant	3117
+2016	1	South	uncertain behaviour	38
+2016	1	Southeast	C44 and C73	96
+2016	1	Southeast	in situ	106
+2016	1	Southeast	malignant	6585
+2016	1	Southeast	uncertain behaviour	103
+2016	2	Center-West	C44 and C73	13
+2016	2	Center-West	in situ	40
+2016	2	Center-West	malignant	917
+2016	2	Center-West	uncertain behaviour	4
+2016	2	North	C44 and C73	16
+2016	2	North	in situ	12
+2016	2	North	malignant	555
+2016	2	North	uncertain behaviour	7
+2016	2	Northeast	C44 and C73	41
+2016	2	Northeast	in situ	40
+2016	2	Northeast	malignant	2965
+2016	2	Northeast	uncertain behaviour	35
+2016	2	South	C44 and C73	69
+2016	2	South	in situ	119
+2016	2	South	malignant	3070
+2016	2	South	uncertain behaviour	34
+2016	2	Southeast	C44 and C73	94
+2016	2	Southeast	in situ	74
+2016	2	Southeast	malignant	6136
+2016	2	Southeast	uncertain behaviour	84
+2016	3	Center-West	C44 and C73	7
+2016	3	Center-West	in situ	46
+2016	3	Center-West	malignant	1125
+2016	3	Center-West	uncertain behaviour	15
+2016	3	North	C44 and C73	17
+2016	3	North	in situ	56
+2016	3	North	malignant	769
+2016	3	North	uncertain behaviour	9
+2016	3	Northeast	C44 and C73	48
+2016	3	Northeast	in situ	26
+2016	3	Northeast	malignant	3494
+2016	3	Northeast	uncertain behaviour	42
+2016	3	South	C44 and C73	85
+2016	3	South	in situ	126
+2016	3	South	malignant	3485
+2016	3	South	uncertain behaviour	43
+2016	3	Southeast	C44 and C73	94
+2016	3	Southeast	in situ	89
+2016	3	Southeast	malignant	7036
+2016	3	Southeast	uncertain behaviour	103
+2016	4	Center-West	C44 and C73	14
+2016	4	Center-West	in situ	35
+2016	4	Center-West	malignant	969
+2016	4	Center-West	uncertain behaviour	9
+2016	4	North	C44 and C73	13
+2016	4	North	in situ	29
+2016	4	North	malignant	602
+2016	4	North	uncertain behaviour	7
+2016	4	Northeast	C44 and C73	50
+2016	4	Northeast	in situ	47
+2016	4	Northeast	malignant	3102
+2016	4	Northeast	uncertain behaviour	49
+2016	4	South	C44 and C73	86
+2016	4	South	in situ	122
+2016	4	South	malignant	3158
+2016	4	South	uncertain behaviour	64
+2016	4	Southeast	C44 and C73	77
+2016	4	Southeast	in situ	82
+2016	4	Southeast	malignant	6440
+2016	4	Southeast	uncertain behaviour	94
+2016	5	Center-West	C44 and C73	16
+2016	5	Center-West	in situ	58
+2016	5	Center-West	malignant	985
+2016	5	Center-West	uncertain behaviour	13
+2016	5	North	C44 and C73	11
+2016	5	North	in situ	31
+2016	5	North	malignant	688
+2016	5	North	uncertain behaviour	5
+2016	5	Northeast	C44 and C73	72
+2016	5	Northeast	in situ	66
+2016	5	Northeast	malignant	3502
+2016	5	Northeast	uncertain behaviour	61
+2016	5	South	C44 and C73	76
+2016	5	South	in situ	148
+2016	5	South	malignant	3117
+2016	5	South	uncertain behaviour	68
+2016	5	Southeast	C44 and C73	96
+2016	5	Southeast	in situ	118
+2016	5	Southeast	malignant	6595
+2016	5	Southeast	uncertain behaviour	104
+2016	6	Center-West	C44 and C73	14
+2016	6	Center-West	in situ	55
+2016	6	Center-West	malignant	1094
+2016	6	Center-West	uncertain behaviour	12
+2016	6	North	C44 and C73	10
+2016	6	North	in situ	38
+2016	6	North	malignant	729
+2016	6	North	uncertain behaviour	10
+2016	6	Northeast	C44 and C73	67
+2016	6	Northeast	in situ	55
+2016	6	Northeast	malignant	3675
+2016	6	Northeast	uncertain behaviour	39
+2016	6	South	C44 and C73	73
+2016	6	South	in situ	151
+2016	6	South	malignant	3490
+2016	6	South	uncertain behaviour	68
+2016	6	Southeast	C44 and C73	119
+2016	6	Southeast	in situ	126
+2016	6	Southeast	malignant	7205
+2016	6	Southeast	uncertain behaviour	121
+2016	7	Center-West	C44 and C73	11
+2016	7	Center-West	in situ	52
+2016	7	Center-West	malignant	955
+2016	7	Center-West	uncertain behaviour	20
+2016	7	North	C44 and C73	14
+2016	7	North	in situ	21
+2016	7	North	malignant	656
+2016	7	North	uncertain behaviour	12
+2016	7	Northeast	C44 and C73	63
+2016	7	Northeast	in situ	65
+2016	7	Northeast	malignant	3383
+2016	7	Northeast	uncertain behaviour	38
+2016	7	South	C44 and C73	88
+2016	7	South	in situ	156
+2016	7	South	malignant	3235
+2016	7	South	uncertain behaviour	57
+2016	7	Southeast	C44 and C73	100
+2016	7	Southeast	in situ	117
+2016	7	Southeast	malignant	6379
+2016	7	Southeast	uncertain behaviour	105
+2016	8	Center-West	C44 and C73	22
+2016	8	Center-West	in situ	73
+2016	8	Center-West	malignant	1099
+2016	8	Center-West	uncertain behaviour	13
+2016	8	North	C44 and C73	11
+2016	8	North	in situ	31
+2016	8	North	malignant	685
+2016	8	North	uncertain behaviour	9
+2016	8	Northeast	C44 and C73	62
+2016	8	Northeast	in situ	51
+2016	8	Northeast	malignant	3793
+2016	8	Northeast	uncertain behaviour	72
+2016	8	South	C44 and C73	96
+2016	8	South	in situ	160
+2016	8	South	malignant	3560
+2016	8	South	uncertain behaviour	52
+2016	8	Southeast	C44 and C73	76
+2016	8	Southeast	in situ	134
+2016	8	Southeast	malignant	6877
+2016	8	Southeast	uncertain behaviour	123
+2016	9	Center-West	C44 and C73	11
+2016	9	Center-West	in situ	39
+2016	9	Center-West	malignant	1012
+2016	9	Center-West	uncertain behaviour	11
+2016	9	North	C44 and C73	6
+2016	9	North	in situ	23
+2016	9	North	malignant	584
+2016	9	North	uncertain behaviour	3
+2016	9	Northeast	C44 and C73	50
+2016	9	Northeast	in situ	79
+2016	9	Northeast	malignant	3323
+2016	9	Northeast	uncertain behaviour	47
+2016	9	South	C44 and C73	69
+2016	9	South	in situ	142
+2016	9	South	malignant	3196
+2016	9	South	uncertain behaviour	45
+2016	9	Southeast	C44 and C73	82
+2016	9	Southeast	in situ	151
+2016	9	Southeast	malignant	6591
+2016	9	Southeast	uncertain behaviour	123
+2016	10	Center-West	C44 and C73	15
+2016	10	Center-West	in situ	67
+2016	10	Center-West	malignant	1005
+2016	10	Center-West	uncertain behaviour	8
+2016	10	North	C44 and C73	8
+2016	10	North	in situ	21
+2016	10	North	malignant	656
+2016	10	North	uncertain behaviour	6
+2016	10	Northeast	C44 and C73	54
+2016	10	Northeast	in situ	74
+2016	10	Northeast	malignant	3262
+2016	10	Northeast	uncertain behaviour	37
+2016	10	South	C44 and C73	86
+2016	10	South	in situ	102
+2016	10	South	malignant	3242
+2016	10	South	uncertain behaviour	45
+2016	10	Southeast	C44 and C73	69
+2016	10	Southeast	in situ	167
+2016	10	Southeast	malignant	6413
+2016	10	Southeast	uncertain behaviour	115
+2016	11	Center-West	C44 and C73	13
+2016	11	Center-West	in situ	27
+2016	11	Center-West	malignant	972
+2016	11	Center-West	uncertain behaviour	10
+2016	11	North	C44 and C73	6
+2016	11	North	in situ	27
+2016	11	North	malignant	651
+2016	11	North	uncertain behaviour	3
+2016	11	Northeast	C44 and C73	50
+2016	11	Northeast	in situ	81
+2016	11	Northeast	malignant	3451
+2016	11	Northeast	uncertain behaviour	56
+2016	11	South	C44 and C73	58
+2016	11	South	in situ	140
+2016	11	South	malignant	3319
+2016	11	South	uncertain behaviour	53
+2016	11	Southeast	C44 and C73	79
+2016	11	Southeast	in situ	124
+2016	11	Southeast	malignant	6442
+2016	11	Southeast	uncertain behaviour	100
+2016	12	Center-West	C44 and C73	10
+2016	12	Center-West	in situ	50
+2016	12	Center-West	malignant	950
+2016	12	Center-West	uncertain behaviour	10
+2016	12	North	C44 and C73	9
+2016	12	North	in situ	34
+2016	12	North	malignant	594
+2016	12	North	uncertain behaviour	12
+2016	12	Northeast	C44 and C73	51
+2016	12	Northeast	in situ	91
+2016	12	Northeast	malignant	3459
+2016	12	Northeast	uncertain behaviour	52
+2016	12	South	C44 and C73	76
+2016	12	South	in situ	136
+2016	12	South	malignant	3198
+2016	12	South	uncertain behaviour	40
+2016	12	Southeast	C44 and C73	77
+2016	12	Southeast	in situ	142
+2016	12	Southeast	malignant	6653
+2016	12	Southeast	uncertain behaviour	105
+2017	1	Center-West	C44 and C73	16
+2017	1	Center-West	in situ	39
+2017	1	Center-West	malignant	994
+2017	1	Center-West	uncertain behaviour	12
+2017	1	North	C44 and C73	5
+2017	1	North	in situ	25
+2017	1	North	malignant	706
+2017	1	North	uncertain behaviour	5
+2017	1	Northeast	C44 and C73	56
+2017	1	Northeast	in situ	88
+2017	1	Northeast	malignant	3409
+2017	1	Northeast	uncertain behaviour	55
+2017	1	South	C44 and C73	67
+2017	1	South	in situ	143
+2017	1	South	malignant	3420
+2017	1	South	uncertain behaviour	45
+2017	1	Southeast	C44 and C73	81
+2017	1	Southeast	in situ	109
+2017	1	Southeast	malignant	6947
+2017	1	Southeast	uncertain behaviour	112
+2017	2	Center-West	C44 and C73	13
+2017	2	Center-West	in situ	38
+2017	2	Center-West	malignant	974
+2017	2	Center-West	uncertain behaviour	11
+2017	2	North	C44 and C73	7
+2017	2	North	in situ	25
+2017	2	North	malignant	616
+2017	2	North	uncertain behaviour	3
+2017	2	Northeast	C44 and C73	44
+2017	2	Northeast	in situ	68
+2017	2	Northeast	malignant	3089
+2017	2	Northeast	uncertain behaviour	36
+2017	2	South	C44 and C73	67
+2017	2	South	in situ	126
+2017	2	South	malignant	3058
+2017	2	South	uncertain behaviour	37
+2017	2	Southeast	C44 and C73	81
+2017	2	Southeast	in situ	122
+2017	2	Southeast	malignant	6055
+2017	2	Southeast	uncertain behaviour	105
+2017	3	Center-West	C44 and C73	14
+2017	3	Center-West	in situ	54
+2017	3	Center-West	malignant	1165
+2017	3	Center-West	uncertain behaviour	11
+2017	3	North	C44 and C73	13
+2017	3	North	in situ	34
+2017	3	North	malignant	774
+2017	3	North	uncertain behaviour	9
+2017	3	Northeast	C44 and C73	70
+2017	3	Northeast	in situ	102
+2017	3	Northeast	malignant	3555
+2017	3	Northeast	uncertain behaviour	52
+2017	3	South	C44 and C73	92
+2017	3	South	in situ	137
+2017	3	South	malignant	3655
+2017	3	South	uncertain behaviour	47
+2017	3	Southeast	C44 and C73	102
+2017	3	Southeast	in situ	142
+2017	3	Southeast	malignant	7297
+2017	3	Southeast	uncertain behaviour	100
+2017	4	Center-West	C44 and C73	15
+2017	4	Center-West	in situ	36
+2017	4	Center-West	malignant	998
+2017	4	Center-West	uncertain behaviour	20
+2017	4	North	C44 and C73	11
+2017	4	North	in situ	19
+2017	4	North	malignant	586
+2017	4	North	uncertain behaviour	8
+2017	4	Northeast	C44 and C73	51
+2017	4	Northeast	in situ	106
+2017	4	Northeast	malignant	3086
+2017	4	Northeast	uncertain behaviour	41
+2017	4	South	C44 and C73	70
+2017	4	South	in situ	129
+2017	4	South	malignant	3091
+2017	4	South	uncertain behaviour	42
+2017	4	Southeast	C44 and C73	81
+2017	4	Southeast	in situ	142
+2017	4	Southeast	malignant	6010
+2017	4	Southeast	uncertain behaviour	98
+2017	5	Center-West	C44 and C73	11
+2017	5	Center-West	in situ	38
+2017	5	Center-West	malignant	1103
+2017	5	Center-West	uncertain behaviour	12
+2017	5	North	C44 and C73	10
+2017	5	North	in situ	23
+2017	5	North	malignant	700
+2017	5	North	uncertain behaviour	6
+2017	5	Northeast	C44 and C73	54
+2017	5	Northeast	in situ	154
+2017	5	Northeast	malignant	3732
+2017	5	Northeast	uncertain behaviour	52
+2017	5	South	C44 and C73	90
+2017	5	South	in situ	112
+2017	5	South	malignant	3610
+2017	5	South	uncertain behaviour	65
+2017	5	Southeast	C44 and C73	104
+2017	5	Southeast	in situ	179
+2017	5	Southeast	malignant	7389
+2017	5	Southeast	uncertain behaviour	118
+2017	6	Center-West	C44 and C73	8
+2017	6	Center-West	in situ	47
+2017	6	Center-West	malignant	1019
+2017	6	Center-West	uncertain behaviour	15
+2017	6	North	C44 and C73	13
+2017	6	North	in situ	23
+2017	6	North	malignant	699
+2017	6	North	uncertain behaviour	7
+2017	6	Northeast	C44 and C73	54
+2017	6	Northeast	in situ	117
+2017	6	Northeast	malignant	3680
+2017	6	Northeast	uncertain behaviour	48
+2017	6	South	C44 and C73	72
+2017	6	South	in situ	136
+2017	6	South	malignant	3258
+2017	6	South	uncertain behaviour	47
+2017	6	Southeast	C44 and C73	104
+2017	6	Southeast	in situ	177
+2017	6	Southeast	malignant	6917
+2017	6	Southeast	uncertain behaviour	118
+2017	7	Center-West	C44 and C73	17
+2017	7	Center-West	in situ	26
+2017	7	Center-West	malignant	946
+2017	7	Center-West	uncertain behaviour	15
+2017	7	North	C44 and C73	11
+2017	7	North	in situ	21
+2017	7	North	malignant	720
+2017	7	North	uncertain behaviour	6
+2017	7	Northeast	C44 and C73	62
+2017	7	Northeast	in situ	127
+2017	7	Northeast	malignant	3450
+2017	7	Northeast	uncertain behaviour	40
+2017	7	South	C44 and C73	66
+2017	7	South	in situ	129
+2017	7	South	malignant	3528
+2017	7	South	uncertain behaviour	44
+2017	7	Southeast	C44 and C73	100
+2017	7	Southeast	in situ	151
+2017	7	Southeast	malignant	6966
+2017	7	Southeast	uncertain behaviour	118
+2017	8	Center-West	C44 and C73	10
+2017	8	Center-West	in situ	47
+2017	8	Center-West	malignant	1077
+2017	8	Center-West	uncertain behaviour	19
+2017	8	North	C44 and C73	14
+2017	8	North	in situ	40
+2017	8	North	malignant	766
+2017	8	North	uncertain behaviour	7
+2017	8	Northeast	C44 and C73	65
+2017	8	Northeast	in situ	172
+2017	8	Northeast	malignant	3852
+2017	8	Northeast	uncertain behaviour	66
+2017	8	South	C44 and C73	73
+2017	8	South	in situ	128
+2017	8	South	malignant	3813
+2017	8	South	uncertain behaviour	66
+2017	8	Southeast	C44 and C73	97
+2017	8	Southeast	in situ	156
+2017	8	Southeast	malignant	7480
+2017	8	Southeast	uncertain behaviour	137
+2017	9	Center-West	C44 and C73	8
+2017	9	Center-West	in situ	34
+2017	9	Center-West	malignant	932
+2017	9	Center-West	uncertain behaviour	10
+2017	9	North	C44 and C73	11
+2017	9	North	in situ	19
+2017	9	North	malignant	672
+2017	9	North	uncertain behaviour	3
+2017	9	Northeast	C44 and C73	46
+2017	9	Northeast	in situ	124
+2017	9	Northeast	malignant	3371
+2017	9	Northeast	uncertain behaviour	46
+2017	9	South	C44 and C73	81
+2017	9	South	in situ	110
+2017	9	South	malignant	3169
+2017	9	South	uncertain behaviour	59
+2017	9	Southeast	C44 and C73	78
+2017	9	Southeast	in situ	163
+2017	9	Southeast	malignant	6438
+2017	9	Southeast	uncertain behaviour	109
+2017	10	Center-West	C44 and C73	11
+2017	10	Center-West	in situ	45
+2017	10	Center-West	malignant	1016
+2017	10	Center-West	uncertain behaviour	12
+2017	10	North	C44 and C73	7
+2017	10	North	in situ	47
+2017	10	North	malignant	700
+2017	10	North	uncertain behaviour	4
+2017	10	Northeast	C44 and C73	49
+2017	10	Northeast	in situ	125
+2017	10	Northeast	malignant	3684
+2017	10	Northeast	uncertain behaviour	51
+2017	10	South	C44 and C73	72
+2017	10	South	in situ	137
+2017	10	South	malignant	3388
+2017	10	South	uncertain behaviour	55
+2017	10	Southeast	C44 and C73	77
+2017	10	Southeast	in situ	208
+2017	10	Southeast	malignant	7011
+2017	10	Southeast	uncertain behaviour	105
+2017	11	Center-West	C44 and C73	13
+2017	11	Center-West	in situ	28
+2017	11	Center-West	malignant	1002
+2017	11	Center-West	uncertain behaviour	12
+2017	11	North	C44 and C73	8
+2017	11	North	in situ	21
+2017	11	North	malignant	772
+2017	11	North	uncertain behaviour	10
+2017	11	Northeast	C44 and C73	51
+2017	11	Northeast	in situ	136
+2017	11	Northeast	malignant	3514
+2017	11	Northeast	uncertain behaviour	63
+2017	11	South	C44 and C73	68
+2017	11	South	in situ	140
+2017	11	South	malignant	3358
+2017	11	South	uncertain behaviour	53
+2017	11	Southeast	C44 and C73	85
+2017	11	Southeast	in situ	129
+2017	11	Southeast	malignant	6617
+2017	11	Southeast	uncertain behaviour	106
+2017	12	Center-West	C44 and C73	14
+2017	12	Center-West	in situ	37
+2017	12	Center-West	malignant	993
+2017	12	Center-West	uncertain behaviour	16
+2017	12	North	C44 and C73	10
+2017	12	North	in situ	9
+2017	12	North	malignant	636
+2017	12	North	uncertain behaviour	7
+2017	12	Northeast	C44 and C73	50
+2017	12	Northeast	in situ	106
+2017	12	Northeast	malignant	3452
+2017	12	Northeast	uncertain behaviour	39
+2017	12	South	C44 and C73	64
+2017	12	South	in situ	104
+2017	12	South	malignant	3334
+2017	12	South	uncertain behaviour	36
+2017	12	Southeast	C44 and C73	85
+2017	12	Southeast	in situ	178
+2017	12	Southeast	malignant	6625
+2017	12	Southeast	uncertain behaviour	113
+2018	1	Center-West	C44 and C73	16
+2018	1	Center-West	in situ	24
+2018	1	Center-West	malignant	1074
+2018	1	Center-West	uncertain behaviour	13
+2018	1	North	C44 and C73	15
+2018	1	North	in situ	20
+2018	1	North	malignant	771
+2018	1	North	uncertain behaviour	9
+2018	1	Northeast	C44 and C73	58
+2018	1	Northeast	in situ	106
+2018	1	Northeast	malignant	3870
+2018	1	Northeast	uncertain behaviour	49
+2018	1	South	C44 and C73	62
+2018	1	South	in situ	112
+2018	1	South	malignant	3683
+2018	1	South	uncertain behaviour	49
+2018	1	Southeast	C44 and C73	91
+2018	1	Southeast	in situ	123
+2018	1	Southeast	malignant	7191
+2018	1	Southeast	uncertain behaviour	110
+2018	2	Center-West	C44 and C73	11
+2018	2	Center-West	in situ	29
+2018	2	Center-West	malignant	1008
+2018	2	Center-West	uncertain behaviour	13
+2018	2	North	C44 and C73	8
+2018	2	North	in situ	35
+2018	2	North	malignant	728
+2018	2	North	uncertain behaviour	5
+2018	2	Northeast	C44 and C73	57
+2018	2	Northeast	in situ	91
+2018	2	Northeast	malignant	3171
+2018	2	Northeast	uncertain behaviour	46
+2018	2	South	C44 and C73	63
+2018	2	South	in situ	111
+2018	2	South	malignant	3174
+2018	2	South	uncertain behaviour	44
+2018	2	Southeast	C44 and C73	79
+2018	2	Southeast	in situ	149
+2018	2	Southeast	malignant	6394
+2018	2	Southeast	uncertain behaviour	100
+2018	3	Center-West	C44 and C73	22
+2018	3	Center-West	in situ	33
+2018	3	Center-West	malignant	1093
+2018	3	Center-West	uncertain behaviour	11
+2018	3	North	C44 and C73	13
+2018	3	North	in situ	26
+2018	3	North	malignant	761
+2018	3	North	uncertain behaviour	8
+2018	3	Northeast	C44 and C73	66
+2018	3	Northeast	in situ	117
+2018	3	Northeast	malignant	3966
+2018	3	Northeast	uncertain behaviour	54
+2018	3	South	C44 and C73	84
+2018	3	South	in situ	131
+2018	3	South	malignant	3415
+2018	3	South	uncertain behaviour	35
+2018	3	Southeast	C44 and C73	98
+2018	3	Southeast	in situ	134
+2018	3	Southeast	malignant	7307
+2018	3	Southeast	uncertain behaviour	114
+2018	4	Center-West	C44 and C73	14
+2018	4	Center-West	in situ	23
+2018	4	Center-West	malignant	1170
+2018	4	Center-West	uncertain behaviour	12
+2018	4	North	C44 and C73	8
+2018	4	North	in situ	10
+2018	4	North	malignant	719
+2018	4	North	uncertain behaviour	12
+2018	4	Northeast	C44 and C73	66
+2018	4	Northeast	in situ	116
+2018	4	Northeast	malignant	3771
+2018	4	Northeast	uncertain behaviour	59
+2018	4	South	C44 and C73	81
+2018	4	South	in situ	155
+2018	4	South	malignant	3498
+2018	4	South	uncertain behaviour	62
+2018	4	Southeast	C44 and C73	96
+2018	4	Southeast	in situ	144
+2018	4	Southeast	malignant	7242
+2018	4	Southeast	uncertain behaviour	132
+2018	5	Center-West	C44 and C73	305
+2018	5	Center-West	in situ	127
+2018	5	Center-West	malignant	1632
+2018	5	Center-West	uncertain behaviour	95
+2018	5	North	C44 and C73	49
+2018	5	North	in situ	38
+2018	5	North	malignant	1013
+2018	5	North	uncertain behaviour	58
+2018	5	Northeast	C44 and C73	904
+2018	5	Northeast	in situ	421
+2018	5	Northeast	malignant	6927
+2018	5	Northeast	uncertain behaviour	1444
+2018	5	South	C44 and C73	1418
+2018	5	South	in situ	357
+2018	5	South	malignant	6115
+2018	5	South	uncertain behaviour	504
+2018	5	Southeast	C44 and C73	1567
+2018	5	Southeast	in situ	823
+2018	5	Southeast	malignant	11671
+2018	5	Southeast	uncertain behaviour	1445
+2018	6	Center-West	C44 and C73	357
+2018	6	Center-West	in situ	94
+2018	6	Center-West	malignant	1562
+2018	6	Center-West	uncertain behaviour	116
+2018	6	North	C44 and C73	80
+2018	6	North	in situ	30
+2018	6	North	malignant	1045
+2018	6	North	uncertain behaviour	66
+2018	6	Northeast	C44 and C73	805
+2018	6	Northeast	in situ	385
+2018	6	Northeast	malignant	6085
+2018	6	Northeast	uncertain behaviour	1410
+2018	6	South	C44 and C73	1339
+2018	6	South	in situ	428
+2018	6	South	malignant	5702
+2018	6	South	uncertain behaviour	522
+2018	6	Southeast	C44 and C73	1677
+2018	6	Southeast	in situ	847
+2018	6	Southeast	malignant	11373
+2018	6	Southeast	uncertain behaviour	1494
+2018	7	Center-West	C44 and C73	336
+2018	7	Center-West	in situ	106
+2018	7	Center-West	malignant	1608
+2018	7	Center-West	uncertain behaviour	99
+2018	7	North	C44 and C73	73
+2018	7	North	in situ	35
+2018	7	North	malignant	936
+2018	7	North	uncertain behaviour	66
+2018	7	Northeast	C44 and C73	872
+2018	7	Northeast	in situ	328
+2018	7	Northeast	malignant	6446
+2018	7	Northeast	uncertain behaviour	1441
+2018	7	South	C44 and C73	1371
+2018	7	South	in situ	323
+2018	7	South	malignant	5943
+2018	7	South	uncertain behaviour	605
+2018	7	Southeast	C44 and C73	1621
+2018	7	Southeast	in situ	864
+2018	7	Southeast	malignant	11630
+2018	7	Southeast	uncertain behaviour	1614
+2018	8	Center-West	C44 and C73	301
+2018	8	Center-West	in situ	131
+2018	8	Center-West	malignant	1764
+2018	8	Center-West	uncertain behaviour	113
+2018	8	North	C44 and C73	96
+2018	8	North	in situ	16
+2018	8	North	malignant	1008
+2018	8	North	uncertain behaviour	69
+2018	8	Northeast	C44 and C73	859
+2018	8	Northeast	in situ	337
+2018	8	Northeast	malignant	7211
+2018	8	Northeast	uncertain behaviour	1192
+2018	8	South	C44 and C73	1395
+2018	8	South	in situ	458
+2018	8	South	malignant	6525
+2018	8	South	uncertain behaviour	585
+2018	8	Southeast	C44 and C73	1887
+2018	8	Southeast	in situ	996
+2018	8	Southeast	malignant	12557
+2018	8	Southeast	uncertain behaviour	1699
+2018	9	Center-West	C44 and C73	237
+2018	9	Center-West	in situ	120
+2018	9	Center-West	malignant	1546
+2018	9	Center-West	uncertain behaviour	118
+2018	9	North	C44 and C73	56
+2018	9	North	in situ	41
+2018	9	North	malignant	816
+2018	9	North	uncertain behaviour	59
+2018	9	Northeast	C44 and C73	742
+2018	9	Northeast	in situ	345
+2018	9	Northeast	malignant	6154
+2018	9	Northeast	uncertain behaviour	1223
+2018	9	South	C44 and C73	1114
+2018	9	South	in situ	380
+2018	9	South	malignant	5566
+2018	9	South	uncertain behaviour	546
+2018	9	Southeast	C44 and C73	1436
+2018	9	Southeast	in situ	862
+2018	9	Southeast	malignant	10769
+2018	9	Southeast	uncertain behaviour	1458
+2018	10	Center-West	C44 and C73	277
+2018	10	Center-West	in situ	96
+2018	10	Center-West	malignant	1803
+2018	10	Center-West	uncertain behaviour	110
+2018	10	North	C44 and C73	37
+2018	10	North	in situ	47
+2018	10	North	malignant	1039
+2018	10	North	uncertain behaviour	64
+2018	10	Northeast	C44 and C73	807
+2018	10	Northeast	in situ	325
+2018	10	Northeast	malignant	6803
+2018	10	Northeast	uncertain behaviour	1481
+2018	10	South	C44 and C73	1368
+2018	10	South	in situ	358
+2018	10	South	malignant	6435
+2018	10	South	uncertain behaviour	543
+2018	10	Southeast	C44 and C73	1705
+2018	10	Southeast	in situ	965
+2018	10	Southeast	malignant	12084
+2018	10	Southeast	uncertain behaviour	1524
+2018	11	Center-West	C44 and C73	237
+2018	11	Center-West	in situ	96
+2018	11	Center-West	malignant	1600
+2018	11	Center-West	uncertain behaviour	104
+2018	11	North	C44 and C73	38
+2018	11	North	in situ	43
+2018	11	North	malignant	944
+2018	11	North	uncertain behaviour	67
+2018	11	Northeast	C44 and C73	766
+2018	11	Northeast	in situ	305
+2018	11	Northeast	malignant	6455
+2018	11	Northeast	uncertain behaviour	1331
+2018	11	South	C44 and C73	1138
+2018	11	South	in situ	342
+2018	11	South	malignant	5978
+2018	11	South	uncertain behaviour	494
+2018	11	Southeast	C44 and C73	1428
+2018	11	Southeast	in situ	899
+2018	11	Southeast	malignant	10686
+2018	11	Southeast	uncertain behaviour	1253
+2018	12	Center-West	C44 and C73	314
+2018	12	Center-West	in situ	92
+2018	12	Center-West	malignant	1505
+2018	12	Center-West	uncertain behaviour	85
+2018	12	North	C44 and C73	72
+2018	12	North	in situ	44
+2018	12	North	malignant	881
+2018	12	North	uncertain behaviour	45
+2018	12	Northeast	C44 and C73	701
+2018	12	Northeast	in situ	311
+2018	12	Northeast	malignant	5710
+2018	12	Northeast	uncertain behaviour	1143
+2018	12	South	C44 and C73	930
+2018	12	South	in situ	323
+2018	12	South	malignant	5210
+2018	12	South	uncertain behaviour	478
+2018	12	Southeast	C44 and C73	1360
+2018	12	Southeast	in situ	721
+2018	12	Southeast	malignant	9687
+2018	12	Southeast	uncertain behaviour	1201
+2019	1	Center-West	C44 and C73	268
+2019	1	Center-West	in situ	93
+2019	1	Center-West	malignant	1746
+2019	1	Center-West	uncertain behaviour	94
+2019	1	North	C44 and C73	68
+2019	1	North	in situ	34
+2019	1	North	malignant	977
+2019	1	North	uncertain behaviour	66
+2019	1	Northeast	C44 and C73	833
+2019	1	Northeast	in situ	334
+2019	1	Northeast	malignant	6789
+2019	1	Northeast	uncertain behaviour	1401
+2019	1	South	C44 and C73	1106
+2019	1	South	in situ	261
+2019	1	South	malignant	6792
+2019	1	South	uncertain behaviour	545
+2019	1	Southeast	C44 and C73	1581
+2019	1	Southeast	in situ	696
+2019	1	Southeast	malignant	11484
+2019	1	Southeast	uncertain behaviour	1377
+2019	2	Center-West	C44 and C73	230
+2019	2	Center-West	in situ	116
+2019	2	Center-West	malignant	1630
+2019	2	Center-West	uncertain behaviour	86
+2019	2	North	C44 and C73	105
+2019	2	North	in situ	40
+2019	2	North	malignant	973
+2019	2	North	uncertain behaviour	68
+2019	2	Northeast	C44 and C73	834
+2019	2	Northeast	in situ	338
+2019	2	Northeast	malignant	6587
+2019	2	Northeast	uncertain behaviour	1410
+2019	2	South	C44 and C73	1156
+2019	2	South	in situ	324
+2019	2	South	malignant	5713
+2019	2	South	uncertain behaviour	505
+2019	2	Southeast	C44 and C73	1665
+2019	2	Southeast	in situ	769
+2019	2	Southeast	malignant	11469
+2019	2	Southeast	uncertain behaviour	1375
+2019	3	Center-West	C44 and C73	311
+2019	3	Center-West	in situ	82
+2019	3	Center-West	malignant	1560
+2019	3	Center-West	uncertain behaviour	95
+2019	3	North	C44 and C73	115
+2019	3	North	in situ	56
+2019	3	North	malignant	949
+2019	3	North	uncertain behaviour	65
+2019	3	Northeast	C44 and C73	668
+2019	3	Northeast	in situ	332
+2019	3	Northeast	malignant	6159
+2019	3	Northeast	uncertain behaviour	1213
+2019	3	South	C44 and C73	1419
+2019	3	South	in situ	310
+2019	3	South	malignant	5612
+2019	3	South	uncertain behaviour	563
+2019	3	Southeast	C44 and C73	1531
+2019	3	Southeast	in situ	704
+2019	3	Southeast	malignant	10340
+2019	3	Southeast	uncertain behaviour	1321
+2019	4	Center-West	C44 and C73	354
+2019	4	Center-West	in situ	141
+2019	4	Center-West	malignant	1714
+2019	4	Center-West	uncertain behaviour	104
+2019	4	North	C44 and C73	103
+2019	4	North	in situ	606
+2019	4	North	malignant	963
+2019	4	North	uncertain behaviour	47
+2019	4	Northeast	C44 and C73	884
+2019	4	Northeast	in situ	343
+2019	4	Northeast	malignant	7265
+2019	4	Northeast	uncertain behaviour	1300
+2019	4	South	C44 and C73	1682
+2019	4	South	in situ	476
+2019	4	South	malignant	6986
+2019	4	South	uncertain behaviour	756
+2019	4	Southeast	C44 and C73	1796
+2019	4	Southeast	in situ	793
+2019	4	Southeast	malignant	12155
+2019	4	Southeast	uncertain behaviour	1595
+2019	5	Center-West	C44 and C73	510
+2019	5	Center-West	in situ	219
+2019	5	Center-West	malignant	3716
+2019	5	Center-West	uncertain behaviour	203
+2019	5	North	C44 and C73	95
+2019	5	North	in situ	49
+2019	5	North	malignant	1087
+2019	5	North	uncertain behaviour	71
+2019	5	Northeast	C44 and C73	872
+2019	5	Northeast	in situ	525
+2019	5	Northeast	malignant	8709
+2019	5	Northeast	uncertain behaviour	1793
+2019	5	South	C44 and C73	2483
+2019	5	South	in situ	942
+2019	5	South	malignant	8218
+2019	5	South	uncertain behaviour	1674
+2019	5	Southeast	C44 and C73	2843
+2019	5	Southeast	in situ	1122
+2019	5	Southeast	malignant	13934
+2019	5	Southeast	uncertain behaviour	2456
+2019	6	Center-West	C44 and C73	537
+2019	6	Center-West	in situ	241
+2019	6	Center-West	malignant	2906
+2019	6	Center-West	uncertain behaviour	240
+2019	6	North	C44 and C73	123
+2019	6	North	in situ	240
+2019	6	North	malignant	1212
+2019	6	North	uncertain behaviour	221
+2019	6	Northeast	C44 and C73	888
+2019	6	Northeast	in situ	424
+2019	6	Northeast	malignant	7771
+2019	6	Northeast	uncertain behaviour	2002
+2019	6	South	C44 and C73	2093
+2019	6	South	in situ	1081
+2019	6	South	malignant	7016
+2019	6	South	uncertain behaviour	1400
+2019	6	Southeast	C44 and C73	2587
+2019	6	Southeast	in situ	1055
+2019	6	Southeast	malignant	13719
+2019	6	Southeast	uncertain behaviour	2390
+2019	7	Center-West	C44 and C73	483
+2019	7	Center-West	in situ	264
+2019	7	Center-West	malignant	2378
+2019	7	Center-West	uncertain behaviour	332
+2019	7	North	C44 and C73	127
+2019	7	North	in situ	112
+2019	7	North	malignant	1259
+2019	7	North	uncertain behaviour	319
+2019	7	Northeast	C44 and C73	988
+2019	7	Northeast	in situ	498
+2019	7	Northeast	malignant	9209
+2019	7	Northeast	uncertain behaviour	1937
+2019	7	South	C44 and C73	2446
+2019	7	South	in situ	1258
+2019	7	South	malignant	8551
+2019	7	South	uncertain behaviour	1710
+2019	7	Southeast	C44 and C73	2916
+2019	7	Southeast	in situ	1329
+2019	7	Southeast	malignant	15999
+2019	7	Southeast	uncertain behaviour	3124
+2019	8	Center-West	C44 and C73	443
+2019	8	Center-West	in situ	459
+2019	8	Center-West	malignant	2325
+2019	8	Center-West	uncertain behaviour	248
+2019	8	North	C44 and C73	171
+2019	8	North	in situ	65
+2019	8	North	malignant	1286
+2019	8	North	uncertain behaviour	357
+2019	8	Northeast	C44 and C73	1012
+2019	8	Northeast	in situ	440
+2019	8	Northeast	malignant	9209
+2019	8	Northeast	uncertain behaviour	2303
+2019	8	South	C44 and C73	2282
+2019	8	South	in situ	1195
+2019	8	South	malignant	7949
+2019	8	South	uncertain behaviour	1714
+2019	8	Southeast	C44 and C73	2878
+2019	8	Southeast	in situ	1272
+2019	8	Southeast	malignant	15815
+2019	8	Southeast	uncertain behaviour	3405
+2019	9	Center-West	C44 and C73	417
+2019	9	Center-West	in situ	382
+2019	9	Center-West	malignant	2146
+2019	9	Center-West	uncertain behaviour	216
+2019	9	North	C44 and C73	205
+2019	9	North	in situ	107
+2019	9	North	malignant	1254
+2019	9	North	uncertain behaviour	314
+2019	9	Northeast	C44 and C73	996
+2019	9	Northeast	in situ	514
+2019	9	Northeast	malignant	8655
+2019	9	Northeast	uncertain behaviour	2355
+2019	9	South	C44 and C73	2080
+2019	9	South	in situ	1135
+2019	9	South	malignant	7689
+2019	9	South	uncertain behaviour	1684
+2019	9	Southeast	C44 and C73	3054
+2019	9	Southeast	in situ	1367
+2019	9	Southeast	malignant	16120
+2019	9	Southeast	uncertain behaviour	3052
+2019	10	Center-West	C44 and C73	398
+2019	10	Center-West	in situ	300
+2019	10	Center-West	malignant	2249
+2019	10	Center-West	uncertain behaviour	253
+2019	10	North	C44 and C73	211
+2019	10	North	in situ	102
+2019	10	North	malignant	1311
+2019	10	North	uncertain behaviour	419
+2019	10	Northeast	C44 and C73	993
+2019	10	Northeast	in situ	471
+2019	10	Northeast	malignant	10346
+2019	10	Northeast	uncertain behaviour	2642
+2019	10	South	C44 and C73	2481
+2019	10	South	in situ	1214
+2019	10	South	malignant	8787
+2019	10	South	uncertain behaviour	1793
+2019	10	Southeast	C44 and C73	3128
+2019	10	Southeast	in situ	1234
+2019	10	Southeast	malignant	16560
+2019	10	Southeast	uncertain behaviour	3675
+2019	11	Center-West	C44 and C73	452
+2019	11	Center-West	in situ	220
+2019	11	Center-West	malignant	2151
+2019	11	Center-West	uncertain behaviour	249
+2019	11	North	C44 and C73	217
+2019	11	North	in situ	106
+2019	11	North	malignant	1088
+2019	11	North	uncertain behaviour	408
+2019	11	Northeast	C44 and C73	883
+2019	11	Northeast	in situ	334
+2019	11	Northeast	malignant	8573
+2019	11	Northeast	uncertain behaviour	2143
+2019	11	South	C44 and C73	2178
+2019	11	South	in situ	1111
+2019	11	South	malignant	7786
+2019	11	South	uncertain behaviour	1504
+2019	11	Southeast	C44 and C73	2974
+2019	11	Southeast	in situ	1168
+2019	11	Southeast	malignant	14773
+2019	11	Southeast	uncertain behaviour	3029
+2019	12	Center-West	C44 and C73	423
+2019	12	Center-West	in situ	251
+2019	12	Center-West	malignant	1916
+2019	12	Center-West	uncertain behaviour	211
+2019	12	North	C44 and C73	191
+2019	12	North	in situ	110
+2019	12	North	malignant	1120
+2019	12	North	uncertain behaviour	250
+2019	12	Northeast	C44 and C73	956
+2019	12	Northeast	in situ	378
+2019	12	Northeast	malignant	7543
+2019	12	Northeast	uncertain behaviour	1921
+2019	12	South	C44 and C73	1852
+2019	12	South	in situ	915
+2019	12	South	malignant	6881
+2019	12	South	uncertain behaviour	1295
+2019	12	Southeast	C44 and C73	2475
+2019	12	Southeast	in situ	1059
+2019	12	Southeast	malignant	13550
+2019	12	Southeast	uncertain behaviour	2557
+2020	1	Center-West	C44 and C73	357
+2020	1	Center-West	in situ	245
+2020	1	Center-West	malignant	2267
+2020	1	Center-West	uncertain behaviour	233
+2020	1	North	C44 and C73	149
+2020	1	North	in situ	143
+2020	1	North	malignant	1240
+2020	1	North	uncertain behaviour	539
+2020	1	Northeast	C44 and C73	924
+2020	1	Northeast	in situ	384
+2020	1	Northeast	malignant	8185
+2020	1	Northeast	uncertain behaviour	2046
+2020	1	South	C44 and C73	1833
+2020	1	South	in situ	964
+2020	1	South	malignant	8189
+2020	1	South	uncertain behaviour	1437
+2020	1	Southeast	C44 and C73	2728
+2020	1	Southeast	in situ	1023
+2020	1	Southeast	malignant	14314
+2020	1	Southeast	uncertain behaviour	2658
+2020	2	Center-West	C44 and C73	350
+2020	2	Center-West	in situ	227
+2020	2	Center-West	malignant	2036
+2020	2	Center-West	uncertain behaviour	250
+2020	2	North	C44 and C73	213
+2020	2	North	in situ	110
+2020	2	North	malignant	1299
+2020	2	North	uncertain behaviour	538
+2020	2	Northeast	C44 and C73	816
+2020	2	Northeast	in situ	248
+2020	2	Northeast	malignant	7465
+2020	2	Northeast	uncertain behaviour	1917
+2020	2	South	C44 and C73	1941
+2020	2	South	in situ	1004
+2020	2	South	malignant	7026
+2020	2	South	uncertain behaviour	1461
+2020	2	Southeast	C44 and C73	2664
+2020	2	Southeast	in situ	1013
+2020	2	Southeast	malignant	13616
+2020	2	Southeast	uncertain behaviour	2691
+2020	3	Center-West	C44 and C73	313
+2020	3	Center-West	in situ	233
+2020	3	Center-West	malignant	2092
+2020	3	Center-West	uncertain behaviour	245
+2020	3	North	C44 and C73	259
+2020	3	North	in situ	99
+2020	3	North	malignant	1314
+2020	3	North	uncertain behaviour	480
+2020	3	Northeast	C44 and C73	856
+2020	3	Northeast	in situ	221
+2020	3	Northeast	malignant	7373
+2020	3	Northeast	uncertain behaviour	2086
+2020	3	South	C44 and C73	1739
+2020	3	South	in situ	874
+2020	3	South	malignant	7371
+2020	3	South	uncertain behaviour	1323
+2020	3	Southeast	C44 and C73	2460
+2020	3	Southeast	in situ	1105
+2020	3	Southeast	malignant	13526
+2020	3	Southeast	uncertain behaviour	2988
+2020	4	Center-West	C44 and C73	148
+2020	4	Center-West	in situ	156
+2020	4	Center-West	malignant	1594
+2020	4	Center-West	uncertain behaviour	148
+2020	4	North	C44 and C73	105
+2020	4	North	in situ	42
+2020	4	North	malignant	891
+2020	4	North	uncertain behaviour	393
+2020	4	Northeast	C44 and C73	336
+2020	4	Northeast	in situ	179
+2020	4	Northeast	malignant	5197
+2020	4	Northeast	uncertain behaviour	712
+2020	4	South	C44 and C73	845
+2020	4	South	in situ	455
+2020	4	South	malignant	5629
+2020	4	South	uncertain behaviour	928
+2020	4	Southeast	C44 and C73	934
+2020	4	Southeast	in situ	538
+2020	4	Southeast	malignant	9674
+2020	4	Southeast	uncertain behaviour	1567
+2020	5	Center-West	C44 and C73	203
+2020	5	Center-West	in situ	143
+2020	5	Center-West	malignant	1748
+2020	5	Center-West	uncertain behaviour	169
+2020	5	North	C44 and C73	109
+2020	5	North	in situ	92
+2020	5	North	malignant	869
+2020	5	North	uncertain behaviour	207
+2020	5	Northeast	C44 and C73	232
+2020	5	Northeast	in situ	173
+2020	5	Northeast	malignant	4453
+2020	5	Northeast	uncertain behaviour	632
+2020	5	South	C44 and C73	1179
+2020	5	South	in situ	634
+2020	5	South	malignant	6545
+2020	5	South	uncertain behaviour	1082
+2020	5	Southeast	C44 and C73	1223
+2020	5	Southeast	in situ	553
+2020	5	Southeast	malignant	10704
+2020	5	Southeast	uncertain behaviour	1754
+2020	6	Center-West	C44 and C73	212
+2020	6	Center-West	in situ	136
+2020	6	Center-West	malignant	1770
+2020	6	Center-West	uncertain behaviour	175
+2020	6	North	C44 and C73	101
+2020	6	North	in situ	49
+2020	6	North	malignant	1073
+2020	6	North	uncertain behaviour	200
+2020	6	Northeast	C44 and C73	365
+2020	6	Northeast	in situ	270
+2020	6	Northeast	malignant	5652
+2020	6	Northeast	uncertain behaviour	713
+2020	6	South	C44 and C73	1359
+2020	6	South	in situ	788
+2020	6	South	malignant	6708
+2020	6	South	uncertain behaviour	1373
+2020	6	Southeast	C44 and C73	1445
+2020	6	Southeast	in situ	754
+2020	6	Southeast	malignant	11059
+2020	6	Southeast	uncertain behaviour	1818
+2020	7	Center-West	C44 and C73	178
+2020	7	Center-West	in situ	157
+2020	7	Center-West	malignant	1834
+2020	7	Center-West	uncertain behaviour	179
+2020	7	North	C44 and C73	208
+2020	7	North	in situ	68
+2020	7	North	malignant	1342
+2020	7	North	uncertain behaviour	175
+2020	7	Northeast	C44 and C73	542
+2020	7	Northeast	in situ	302
+2020	7	Northeast	malignant	7007
+2020	7	Northeast	uncertain behaviour	1097
+2020	7	South	C44 and C73	1231
+2020	7	South	in situ	823
+2020	7	South	malignant	6984
+2020	7	South	uncertain behaviour	1335
+2020	7	Southeast	C44 and C73	1714
+2020	7	Southeast	in situ	782
+2020	7	Southeast	malignant	12299
+2020	7	Southeast	uncertain behaviour	2262
+2020	8	Center-West	C44 and C73	251
+2020	8	Center-West	in situ	144
+2020	8	Center-West	malignant	1871
+2020	8	Center-West	uncertain behaviour	198
+2020	8	North	C44 and C73	189
+2020	8	North	in situ	82
+2020	8	North	malignant	1366
+2020	8	North	uncertain behaviour	202
+2020	8	Northeast	C44 and C73	679
+2020	8	Northeast	in situ	293
+2020	8	Northeast	malignant	7531
+2020	8	Northeast	uncertain behaviour	1403
+2020	8	South	C44 and C73	1134
+2020	8	South	in situ	782
+2020	8	South	malignant	6511
+2020	8	South	uncertain behaviour	1366
+2020	8	Southeast	C44 and C73	1919
+2020	8	Southeast	in situ	958
+2020	8	Southeast	malignant	13101
+2020	8	Southeast	uncertain behaviour	2539
+2020	9	Center-West	C44 and C73	278
+2020	9	Center-West	in situ	175
+2020	9	Center-West	malignant	1847
+2020	9	Center-West	uncertain behaviour	214
+2020	9	North	C44 and C73	235
+2020	9	North	in situ	46
+2020	9	North	malignant	1348
+2020	9	North	uncertain behaviour	188
+2020	9	Northeast	C44 and C73	737
+2020	9	Northeast	in situ	380
+2020	9	Northeast	malignant	7348
+2020	9	Northeast	uncertain behaviour	1675
+2020	9	South	C44 and C73	1403
+2020	9	South	in situ	994
+2020	9	South	malignant	7253
+2020	9	South	uncertain behaviour	1555
+2020	9	Southeast	C44 and C73	2045
+2020	9	Southeast	in situ	994
+2020	9	Southeast	malignant	13663
+2020	9	Southeast	uncertain behaviour	2681
+2020	10	Center-West	C44 and C73	279
+2020	10	Center-West	in situ	177
+2020	10	Center-West	malignant	2058
+2020	10	Center-West	uncertain behaviour	240
+2020	10	North	C44 and C73	160
+2020	10	North	in situ	45
+2020	10	North	malignant	1287
+2020	10	North	uncertain behaviour	230
+2020	10	Northeast	C44 and C73	806
+2020	10	Northeast	in situ	341
+2020	10	Northeast	malignant	8086
+2020	10	Northeast	uncertain behaviour	1968
+2020	10	South	C44 and C73	1442
+2020	10	South	in situ	1082
+2020	10	South	malignant	7597
+2020	10	South	uncertain behaviour	1785
+2020	10	Southeast	C44 and C73	2089
+2020	10	Southeast	in situ	1063
+2020	10	Southeast	malignant	13936
+2020	10	Southeast	uncertain behaviour	2832
+2020	11	Center-West	C44 and C73	271
+2020	11	Center-West	in situ	214
+2020	11	Center-West	malignant	2171
+2020	11	Center-West	uncertain behaviour	246
+2020	11	North	C44 and C73	191
+2020	11	North	in situ	70
+2020	11	North	malignant	1406
+2020	11	North	uncertain behaviour	158
+2020	11	Northeast	C44 and C73	819
+2020	11	Northeast	in situ	500
+2020	11	Northeast	malignant	7393
+2020	11	Northeast	uncertain behaviour	1981
+2020	11	South	C44 and C73	1479
+2020	11	South	in situ	1001
+2020	11	South	malignant	7261
+2020	11	South	uncertain behaviour	1906
+2020	11	Southeast	C44 and C73	2170
+2020	11	Southeast	in situ	1065
+2020	11	Southeast	malignant	13543
+2020	11	Southeast	uncertain behaviour	2869
+2020	12	Center-West	C44 and C73	265
+2020	12	Center-West	in situ	250
+2020	12	Center-West	malignant	2000
+2020	12	Center-West	uncertain behaviour	238
+2020	12	North	C44 and C73	118
+2020	12	North	in situ	52
+2020	12	North	malignant	1221
+2020	12	North	uncertain behaviour	169
+2020	12	Northeast	C44 and C73	714
+2020	12	Northeast	in situ	450
+2020	12	Northeast	malignant	7312
+2020	12	Northeast	uncertain behaviour	2019
+2020	12	South	C44 and C73	1394
+2020	12	South	in situ	803
+2020	12	South	malignant	6915
+2020	12	South	uncertain behaviour	1765
+2020	12	Southeast	C44 and C73	2039
+2020	12	Southeast	in situ	882
+2020	12	Southeast	malignant	13492
+2020	12	Southeast	uncertain behaviour	2831
+2021	1	Center-West	C44 and C73	261
+2021	1	Center-West	in situ	236
+2021	1	Center-West	malignant	2068
+2021	1	Center-West	uncertain behaviour	268
+2021	1	North	C44 and C73	79
+2021	1	North	in situ	79
+2021	1	North	malignant	1200
+2021	1	North	uncertain behaviour	300
+2021	1	Northeast	C44 and C73	681
+2021	1	Northeast	in situ	368
+2021	1	Northeast	malignant	7957
+2021	1	Northeast	uncertain behaviour	1615
+2021	1	South	C44 and C73	1271
+2021	1	South	in situ	942
+2021	1	South	malignant	7240
+2021	1	South	uncertain behaviour	1394
+2021	1	Southeast	C44 and C73	1864
+2021	1	Southeast	in situ	948
+2021	1	Southeast	malignant	13057
+2021	1	Southeast	uncertain behaviour	2634
+2021	2	Center-West	C44 and C73	222
+2021	2	Center-West	in situ	161
+2021	2	Center-West	malignant	1866
+2021	2	Center-West	uncertain behaviour	221
+2021	2	North	C44 and C73	83
+2021	2	North	in situ	67
+2021	2	North	malignant	1103
+2021	2	North	uncertain behaviour	273
+2021	2	Northeast	C44 and C73	710
+2021	2	Northeast	in situ	356
+2021	2	Northeast	malignant	7218
+2021	2	Northeast	uncertain behaviour	1674
+2021	2	South	C44 and C73	1430
+2021	2	South	in situ	848
+2021	2	South	malignant	6516
+2021	2	South	uncertain behaviour	1707
+2021	2	Southeast	C44 and C73	1967
+2021	2	Southeast	in situ	1087
+2021	2	Southeast	malignant	13279
+2021	2	Southeast	uncertain behaviour	2855
+2021	3	Center-West	C44 and C73	315
+2021	3	Center-West	in situ	222
+2021	3	Center-West	malignant	2182
+2021	3	Center-West	uncertain behaviour	257
+2021	3	North	C44 and C73	118
+2021	3	North	in situ	103
+2021	3	North	malignant	1452
+2021	3	North	uncertain behaviour	326
+2021	3	Northeast	C44 and C73	796
+2021	3	Northeast	in situ	481
+2021	3	Northeast	malignant	7717
+2021	3	Northeast	uncertain behaviour	2046
+2021	3	South	C44 and C73	1368
+2021	3	South	in situ	996
+2021	3	South	malignant	6761
+2021	3	South	uncertain behaviour	1598
+2021	3	Southeast	C44 and C73	2221
+2021	3	Southeast	in situ	1295
+2021	3	Southeast	malignant	14868
+2021	3	Southeast	uncertain behaviour	3134
+2021	4	Center-West	C44 and C73	236
+2021	4	Center-West	in situ	204
+2021	4	Center-West	malignant	2010
+2021	4	Center-West	uncertain behaviour	189
+2021	4	North	C44 and C73	135
+2021	4	North	in situ	99
+2021	4	North	malignant	1248
+2021	4	North	uncertain behaviour	282
+2021	4	Northeast	C44 and C73	707
+2021	4	Northeast	in situ	371
+2021	4	Northeast	malignant	6698
+2021	4	Northeast	uncertain behaviour	1547
+2021	4	South	C44 and C73	1279
+2021	4	South	in situ	981
+2021	4	South	malignant	6798
+2021	4	South	uncertain behaviour	1467
+2021	4	Southeast	C44 and C73	1667
+2021	4	Southeast	in situ	948
+2021	4	Southeast	malignant	12076
+2021	4	Southeast	uncertain behaviour	2278
+2021	5	Center-West	C44 and C73	277
+2021	5	Center-West	in situ	198
+2021	5	Center-West	malignant	1863
+2021	5	Center-West	uncertain behaviour	180
+2021	5	North	C44 and C73	129
+2021	5	North	in situ	64
+2021	5	North	malignant	1266
+2021	5	North	uncertain behaviour	366
+2021	5	Northeast	C44 and C73	841
+2021	5	Northeast	in situ	398
+2021	5	Northeast	malignant	7607
+2021	5	Northeast	uncertain behaviour	2019
+2021	5	South	C44 and C73	1511
+2021	5	South	in situ	1024
+2021	5	South	malignant	7150
+2021	5	South	uncertain behaviour	1675
+2021	5	Southeast	C44 and C73	1944
+2021	5	Southeast	in situ	1196
+2021	5	Southeast	malignant	13949
+2021	5	Southeast	uncertain behaviour	2868
+2021	6	Center-West	C44 and C73	272
+2021	6	Center-West	in situ	260
+2021	6	Center-West	malignant	2096
+2021	6	Center-West	uncertain behaviour	232
+2021	6	North	C44 and C73	193
+2021	6	North	in situ	89
+2021	6	North	malignant	1408
+2021	6	North	uncertain behaviour	382
+2021	6	Northeast	C44 and C73	907
+2021	6	Northeast	in situ	582
+2021	6	Northeast	malignant	7632
+2021	6	Northeast	uncertain behaviour	1892
+2021	6	South	C44 and C73	1731
+2021	6	South	in situ	939
+2021	6	South	malignant	7132
+2021	6	South	uncertain behaviour	1638
+2021	6	Southeast	C44 and C73	2240
+2021	6	Southeast	in situ	1116
+2021	6	Southeast	malignant	13842
+2021	6	Southeast	uncertain behaviour	2919
+2021	7	Center-West	C44 and C73	283
+2021	7	Center-West	in situ	266
+2021	7	Center-West	malignant	2118
+2021	7	Center-West	uncertain behaviour	237
+2021	7	North	C44 and C73	226
+2021	7	North	in situ	112
+2021	7	North	malignant	1394
+2021	7	North	uncertain behaviour	296
+2021	7	Northeast	C44 and C73	954
+2021	7	Northeast	in situ	618
+2021	7	Northeast	malignant	7816
+2021	7	Northeast	uncertain behaviour	2138
+2021	7	South	C44 and C73	1708
+2021	7	South	in situ	1162
+2021	7	South	malignant	7618
+2021	7	South	uncertain behaviour	1747
+2021	7	Southeast	C44 and C73	2356
+2021	7	Southeast	in situ	1091
+2021	7	Southeast	malignant	14258
+2021	7	Southeast	uncertain behaviour	3242
+2021	8	Center-West	C44 and C73	318
+2021	8	Center-West	in situ	259
+2021	8	Center-West	malignant	2122
+2021	8	Center-West	uncertain behaviour	284
+2021	8	North	C44 and C73	196
+2021	8	North	in situ	150
+2021	8	North	malignant	1633
+2021	8	North	uncertain behaviour	448
+2021	8	Northeast	C44 and C73	1030
+2021	8	Northeast	in situ	731
+2021	8	Northeast	malignant	8994
+2021	8	Northeast	uncertain behaviour	2456
+2021	8	South	C44 and C73	1602
+2021	8	South	in situ	1154
+2021	8	South	malignant	8023
+2021	8	South	uncertain behaviour	1919
+2021	8	Southeast	C44 and C73	2483
+2021	8	Southeast	in situ	1397
+2021	8	Southeast	malignant	15489
+2021	8	Southeast	uncertain behaviour	3294
+2021	9	Center-West	C44 and C73	360
+2021	9	Center-West	in situ	220
+2021	9	Center-West	malignant	2040
+2021	9	Center-West	uncertain behaviour	241
+2021	9	North	C44 and C73	162
+2021	9	North	in situ	121
+2021	9	North	malignant	1473
+2021	9	North	uncertain behaviour	371
+2021	9	Northeast	C44 and C73	994
+2021	9	Northeast	in situ	565
+2021	9	Northeast	malignant	8434
+2021	9	Northeast	uncertain behaviour	2500
+2021	9	South	C44 and C73	1520
+2021	9	South	in situ	1026
+2021	9	South	malignant	7536
+2021	9	South	uncertain behaviour	1855
+2021	9	Southeast	C44 and C73	2432
+2021	9	Southeast	in situ	1419
+2021	9	Southeast	malignant	14587
+2021	9	Southeast	uncertain behaviour	2959
+2021	10	Center-West	C44 and C73	315
+2021	10	Center-West	in situ	180
+2021	10	Center-West	malignant	1982
+2021	10	Center-West	uncertain behaviour	217
+2021	10	North	C44 and C73	211
+2021	10	North	in situ	105
+2021	10	North	malignant	1171
+2021	10	North	uncertain behaviour	426
+2021	10	Northeast	C44 and C73	955
+2021	10	Northeast	in situ	524
+2021	10	Northeast	malignant	8374
+2021	10	Northeast	uncertain behaviour	2444
+2021	10	South	C44 and C73	1541
+2021	10	South	in situ	1105
+2021	10	South	malignant	7685
+2021	10	South	uncertain behaviour	1731
+2021	10	Southeast	C44 and C73	2393
+2021	10	Southeast	in situ	1304
+2021	10	Southeast	malignant	13893
+2021	10	Southeast	uncertain behaviour	3115
+2021	11	Center-West	C44 and C73	351
+2021	11	Center-West	in situ	182
+2021	11	Center-West	malignant	1988
+2021	11	Center-West	uncertain behaviour	172
+2021	11	North	C44 and C73	210
+2021	11	North	in situ	137
+2021	11	North	malignant	1344
+2021	11	North	uncertain behaviour	376
+2021	11	Northeast	C44 and C73	1045
+2021	11	Northeast	in situ	378
+2021	11	Northeast	malignant	7643
+2021	11	Northeast	uncertain behaviour	2442
+2021	11	South	C44 and C73	1603
+2021	11	South	in situ	1148
+2021	11	South	malignant	8092
+2021	11	South	uncertain behaviour	1938
+2021	11	Southeast	C44 and C73	2275
+2021	11	Southeast	in situ	1280
+2021	11	Southeast	malignant	14215
+2021	11	Southeast	uncertain behaviour	3297
+2021	12	Center-West	C44 and C73	281
+2021	12	Center-West	in situ	214
+2021	12	Center-West	malignant	2005
+2021	12	Center-West	uncertain behaviour	213
+2021	12	North	C44 and C73	137
+2021	12	North	in situ	141
+2021	12	North	malignant	1323
+2021	12	North	uncertain behaviour	320
+2021	12	Northeast	C44 and C73	1103
+2021	12	Northeast	in situ	658
+2021	12	Northeast	malignant	7905
+2021	12	Northeast	uncertain behaviour	2097
+2021	12	South	C44 and C73	1324
+2021	12	South	in situ	1077
+2021	12	South	malignant	7682
+2021	12	South	uncertain behaviour	1676
+2021	12	Southeast	C44 and C73	2237
+2021	12	Southeast	in situ	1451
+2021	12	Southeast	malignant	13707
+2021	12	Southeast	uncertain behaviour	3296
+2022	1	Center-West	C44 and C73	313
+2022	1	Center-West	in situ	152
+2022	1	Center-West	malignant	1907
+2022	1	Center-West	uncertain behaviour	225
+2022	1	North	C44 and C73	136
+2022	1	North	in situ	116
+2022	1	North	malignant	1183
+2022	1	North	uncertain behaviour	242
+2022	1	Northeast	C44 and C73	818
+2022	1	Northeast	in situ	584
+2022	1	Northeast	malignant	7489
+2022	1	Northeast	uncertain behaviour	1730
+2022	1	South	C44 and C73	1317
+2022	1	South	in situ	857
+2022	1	South	malignant	7396
+2022	1	South	uncertain behaviour	1764
+2022	1	Southeast	C44 and C73	1903
+2022	1	Southeast	in situ	1137
+2022	1	Southeast	malignant	13399
+2022	1	Southeast	uncertain behaviour	3036
+2022	2	Center-West	C44 and C73	298
+2022	2	Center-West	in situ	167
+2022	2	Center-West	malignant	1928
+2022	2	Center-West	uncertain behaviour	187
+2022	2	North	C44 and C73	148
+2022	2	North	in situ	136
+2022	2	North	malignant	1302
+2022	2	North	uncertain behaviour	323
+2022	2	Northeast	C44 and C73	973
+2022	2	Northeast	in situ	570
+2022	2	Northeast	malignant	7244
+2022	2	Northeast	uncertain behaviour	1861
+2022	2	South	C44 and C73	1492
+2022	2	South	in situ	968
+2022	2	South	malignant	7410
+2022	2	South	uncertain behaviour	1602
+2022	2	Southeast	C44 and C73	2206
+2022	2	Southeast	in situ	1297
+2022	2	Southeast	malignant	13877
+2022	2	Southeast	uncertain behaviour	3072
+2022	3	Center-West	C44 and C73	394
+2022	3	Center-West	in situ	207
+2022	3	Center-West	malignant	2233
+2022	3	Center-West	uncertain behaviour	276
+2022	3	North	C44 and C73	189
+2022	3	North	in situ	164
+2022	3	North	malignant	1308
+2022	3	North	uncertain behaviour	542
+2022	3	Northeast	C44 and C73	1225
+2022	3	Northeast	in situ	665
+2022	3	Northeast	malignant	8892
+2022	3	Northeast	uncertain behaviour	2531
+2022	3	South	C44 and C73	1859
+2022	3	South	in situ	1104
+2022	3	South	malignant	8772
+2022	3	South	uncertain behaviour	1952
+2022	3	Southeast	C44 and C73	2511
+2022	3	Southeast	in situ	1497
+2022	3	Southeast	malignant	16078
+2022	3	Southeast	uncertain behaviour	3505
+2022	4	Center-West	C44 and C73	302
+2022	4	Center-West	in situ	230
+2022	4	Center-West	malignant	1964
+2022	4	Center-West	uncertain behaviour	293
+2022	4	North	C44 and C73	141
+2022	4	North	in situ	144
+2022	4	North	malignant	1149
+2022	4	North	uncertain behaviour	324
+2022	4	Northeast	C44 and C73	1028
+2022	4	Northeast	in situ	391
+2022	4	Northeast	malignant	7809
+2022	4	Northeast	uncertain behaviour	2246
+2022	4	South	C44 and C73	1574
+2022	4	South	in situ	1105
+2022	4	South	malignant	7660
+2022	4	South	uncertain behaviour	1730
+2022	4	Southeast	C44 and C73	2315
+2022	4	Southeast	in situ	1488
+2022	4	Southeast	malignant	14770
+2022	4	Southeast	uncertain behaviour	3154
+2022	5	Center-West	C44 and C73	347
+2022	5	Center-West	in situ	202
+2022	5	Center-West	malignant	2246
+2022	5	Center-West	uncertain behaviour	280
+2022	5	North	C44 and C73	145
+2022	5	North	in situ	180
+2022	5	North	malignant	1403
+2022	5	North	uncertain behaviour	414
+2022	5	Northeast	C44 and C73	1117
+2022	5	Northeast	in situ	704
+2022	5	Northeast	malignant	9043
+2022	5	Northeast	uncertain behaviour	2976
+2022	5	South	C44 and C73	1906
+2022	5	South	in situ	1283
+2022	5	South	malignant	8722
+2022	5	South	uncertain behaviour	1711
+2022	5	Southeast	C44 and C73	2903
+2022	5	Southeast	in situ	1641
+2022	5	Southeast	malignant	16150
+2022	5	Southeast	uncertain behaviour	3800
+2022	6	Center-West	C44 and C73	316
+2022	6	Center-West	in situ	195
+2022	6	Center-West	malignant	2170
+2022	6	Center-West	uncertain behaviour	264
+2022	6	North	C44 and C73	127
+2022	6	North	in situ	202
+2022	6	North	malignant	1363
+2022	6	North	uncertain behaviour	330
+2022	6	Northeast	C44 and C73	1025
+2022	6	Northeast	in situ	710
+2022	6	Northeast	malignant	8400
+2022	6	Northeast	uncertain behaviour	2464
+2022	6	South	C44 and C73	1818
+2022	6	South	in situ	1163
+2022	6	South	malignant	8093
+2022	6	South	uncertain behaviour	1738
+2022	6	Southeast	C44 and C73	2704
+2022	6	Southeast	in situ	1489
+2022	6	Southeast	malignant	14651
+2022	6	Southeast	uncertain behaviour	3608
+2022	7	Center-West	C44 and C73	307
+2022	7	Center-West	in situ	175
+2022	7	Center-West	malignant	2074
+2022	7	Center-West	uncertain behaviour	287
+2022	7	North	C44 and C73	131
+2022	7	North	in situ	205
+2022	7	North	malignant	1422
+2022	7	North	uncertain behaviour	354
+2022	7	Northeast	C44 and C73	1080
+2022	7	Northeast	in situ	688
+2022	7	Northeast	malignant	8687
+2022	7	Northeast	uncertain behaviour	2630
+2022	7	South	C44 and C73	1793
+2022	7	South	in situ	1182
+2022	7	South	malignant	7883
+2022	7	South	uncertain behaviour	1660
+2022	7	Southeast	C44 and C73	3025
+2022	7	Southeast	in situ	1495
+2022	7	Southeast	malignant	14340
+2022	7	Southeast	uncertain behaviour	3572
+2022	8	Center-West	C44 and C73	311
+2022	8	Center-West	in situ	225
+2022	8	Center-West	malignant	2295
+2022	8	Center-West	uncertain behaviour	488
+2022	8	North	C44 and C73	187
+2022	8	North	in situ	163
+2022	8	North	malignant	1503
+2022	8	North	uncertain behaviour	611
+2022	8	Northeast	C44 and C73	1251
+2022	8	Northeast	in situ	463
+2022	8	Northeast	malignant	9207
+2022	8	Northeast	uncertain behaviour	3424
+2022	8	South	C44 and C73	1936
+2022	8	South	in situ	1348
+2022	8	South	malignant	9047
+2022	8	South	uncertain behaviour	1796
+2022	8	Southeast	C44 and C73	2945
+2022	8	Southeast	in situ	1865
+2022	8	Southeast	malignant	16197
+2022	8	Southeast	uncertain behaviour	4626
+2022	9	Center-West	C44 and C73	348
+2022	9	Center-West	in situ	232
+2022	9	Center-West	malignant	2205
+2022	9	Center-West	uncertain behaviour	492
+2022	9	North	C44 and C73	130
+2022	9	North	in situ	288
+2022	9	North	malignant	1403
+2022	9	North	uncertain behaviour	590
+2022	9	Northeast	C44 and C73	1040
+2022	9	Northeast	in situ	685
+2022	9	Northeast	malignant	8964
+2022	9	Northeast	uncertain behaviour	2710
+2022	9	South	C44 and C73	1711
+2022	9	South	in situ	1165
+2022	9	South	malignant	8101
+2022	9	South	uncertain behaviour	1706
+2022	9	Southeast	C44 and C73	3586
+2022	9	Southeast	in situ	1748
+2022	9	Southeast	malignant	15616
+2022	9	Southeast	uncertain behaviour	4656
+2022	10	Center-West	C44 and C73	306
+2022	10	Center-West	in situ	201
+2022	10	Center-West	malignant	2453
+2022	10	Center-West	uncertain behaviour	424
+2022	10	North	C44 and C73	139
+2022	10	North	in situ	244
+2022	10	North	malignant	1255
+2022	10	North	uncertain behaviour	482
+2022	10	Northeast	C44 and C73	1002
+2022	10	Northeast	in situ	651
+2022	10	Northeast	malignant	8412
+2022	10	Northeast	uncertain behaviour	2535
+2022	10	South	C44 and C73	1724
+2022	10	South	in situ	1206
+2022	10	South	malignant	8143
+2022	10	South	uncertain behaviour	1716
+2022	10	Southeast	C44 and C73	3098
+2022	10	Southeast	in situ	1918
+2022	10	Southeast	malignant	14383
+2022	10	Southeast	uncertain behaviour	4037
+2022	11	Center-West	C44 and C73	410
+2022	11	Center-West	in situ	192
+2022	11	Center-West	malignant	2084
+2022	11	Center-West	uncertain behaviour	406
+2022	11	North	C44 and C73	159
+2022	11	North	in situ	175
+2022	11	North	malignant	1391
+2022	11	North	uncertain behaviour	403
+2022	11	Northeast	C44 and C73	889
+2022	11	Northeast	in situ	594
+2022	11	Northeast	malignant	8217
+2022	11	Northeast	uncertain behaviour	2392
+2022	11	South	C44 and C73	1765
+2022	11	South	in situ	1182
+2022	11	South	malignant	8159
+2022	11	South	uncertain behaviour	1780
+2022	11	Southeast	C44 and C73	2833
+2022	11	Southeast	in situ	1459
+2022	11	Southeast	malignant	13722
+2022	11	Southeast	uncertain behaviour	4038
+2022	12	Center-West	C44 and C73	292
+2022	12	Center-West	in situ	167
+2022	12	Center-West	malignant	2124
+2022	12	Center-West	uncertain behaviour	422
+2022	12	North	C44 and C73	204
+2022	12	North	in situ	176
+2022	12	North	malignant	1287
+2022	12	North	uncertain behaviour	339
+2022	12	Northeast	C44 and C73	800
+2022	12	Northeast	in situ	555
+2022	12	Northeast	malignant	7948
+2022	12	Northeast	uncertain behaviour	2359
+2022	12	South	C44 and C73	1641
+2022	12	South	in situ	1054
+2022	12	South	malignant	7732
+2022	12	South	uncertain behaviour	1758
+2022	12	Southeast	C44 and C73	2576
+2022	12	Southeast	in situ	1383
+2022	12	Southeast	malignant	13937
+2022	12	Southeast	uncertain behaviour	3726
+2023	1	Center-West	C44 and C73	284
+2023	1	Center-West	in situ	226
+2023	1	Center-West	malignant	2332
+2023	1	Center-West	uncertain behaviour	386
+2023	1	North	C44 and C73	173
+2023	1	North	in situ	255
+2023	1	North	malignant	1438
+2023	1	North	uncertain behaviour	279
+2023	1	Northeast	C44 and C73	852
+2023	1	Northeast	in situ	671
+2023	1	Northeast	malignant	7964
+2023	1	Northeast	uncertain behaviour	2177
+2023	1	South	C44 and C73	1725
+2023	1	South	in situ	1064
+2023	1	South	malignant	8677
+2023	1	South	uncertain behaviour	1812
+2023	1	Southeast	C44 and C73	2279
+2023	1	Southeast	in situ	1712
+2023	1	Southeast	malignant	14811
+2023	1	Southeast	uncertain behaviour	4140
+2023	2	Center-West	C44 and C73	303
+2023	2	Center-West	in situ	211
+2023	2	Center-West	malignant	2068
+2023	2	Center-West	uncertain behaviour	400
+2023	2	North	C44 and C73	160
+2023	2	North	in situ	231
+2023	2	North	malignant	1306
+2023	2	North	uncertain behaviour	263
+2023	2	Northeast	C44 and C73	789
+2023	2	Northeast	in situ	583
+2023	2	Northeast	malignant	7815
+2023	2	Northeast	uncertain behaviour	1783
+2023	2	South	C44 and C73	1639
+2023	2	South	in situ	1059
+2023	2	South	malignant	7557
+2023	2	South	uncertain behaviour	1494
+2023	2	Southeast	C44 and C73	2414
+2023	2	Southeast	in situ	1722
+2023	2	Southeast	malignant	13671
+2023	2	Southeast	uncertain behaviour	4370
+2023	3	Center-West	C44 and C73	355
+2023	3	Center-West	in situ	287
+2023	3	Center-West	malignant	2661
+2023	3	Center-West	uncertain behaviour	552
+2023	3	North	C44 and C73	240
+2023	3	North	in situ	379
+2023	3	North	malignant	1623
+2023	3	North	uncertain behaviour	347
+2023	3	Northeast	C44 and C73	1009
+2023	3	Northeast	in situ	841
+2023	3	Northeast	malignant	9901
+2023	3	Northeast	uncertain behaviour	2543
+2023	3	South	C44 and C73	2181
+2023	3	South	in situ	1457
+2023	3	South	malignant	9356
+2023	3	South	uncertain behaviour	2107
+2023	3	Southeast	C44 and C73	2948
+2023	3	Southeast	in situ	2077
+2023	3	Southeast	malignant	16646
+2023	3	Southeast	uncertain behaviour	4801
+2023	4	Center-West	C44 and C73	307
+2023	4	Center-West	in situ	218
+2023	4	Center-West	malignant	2165
+2023	4	Center-West	uncertain behaviour	431
+2023	4	North	C44 and C73	220
+2023	4	North	in situ	236
+2023	4	North	malignant	1402
+2023	4	North	uncertain behaviour	324
+2023	4	Northeast	C44 and C73	843
+2023	4	Northeast	in situ	730
+2023	4	Northeast	malignant	7594
+2023	4	Northeast	uncertain behaviour	2262
+2023	4	South	C44 and C73	1822
+2023	4	South	in situ	1361
+2023	4	South	malignant	7892
+2023	4	South	uncertain behaviour	1882
+2023	4	Southeast	C44 and C73	2542
+2023	4	Southeast	in situ	1608
+2023	4	Southeast	malignant	13957
+2023	4	Southeast	uncertain behaviour	4100
+2023	5	Center-West	C44 and C73	391
+2023	5	Center-West	in situ	314
+2023	5	Center-West	malignant	2741
+2023	5	Center-West	uncertain behaviour	481
+2023	5	North	C44 and C73	238
+2023	5	North	in situ	330
+2023	5	North	malignant	1600
+2023	5	North	uncertain behaviour	307
+2023	5	Northeast	C44 and C73	1117
+2023	5	Northeast	in situ	726
+2023	5	Northeast	malignant	9247
+2023	5	Northeast	uncertain behaviour	3048
+2023	5	South	C44 and C73	2423
+2023	5	South	in situ	1467
+2023	5	South	malignant	9165
+2023	5	South	uncertain behaviour	2207
+2023	5	Southeast	C44 and C73	3487
+2023	5	Southeast	in situ	2113
+2023	5	Southeast	malignant	16447
+2023	5	Southeast	uncertain behaviour	5418
+2023	6	Center-West	C44 and C73	382
+2023	6	Center-West	in situ	201
+2023	6	Center-West	malignant	2418
+2023	6	Center-West	uncertain behaviour	424
+2023	6	North	C44 and C73	280
+2023	6	North	in situ	362
+2023	6	North	malignant	1502
+2023	6	North	uncertain behaviour	268
+2023	6	Northeast	C44 and C73	1024
+2023	6	Northeast	in situ	808
+2023	6	Northeast	malignant	8530
+2023	6	Northeast	uncertain behaviour	2396
+2023	6	South	C44 and C73	2089
+2023	6	South	in situ	1313
+2023	6	South	malignant	8247
+2023	6	South	uncertain behaviour	1865
+2023	6	Southeast	C44 and C73	3087
+2023	6	Southeast	in situ	1813
+2023	6	Southeast	malignant	15215
+2023	6	Southeast	uncertain behaviour	4561
+2023	7	Center-West	C44 and C73	405
+2023	7	Center-West	in situ	255
+2023	7	Center-West	malignant	2523
+2023	7	Center-West	uncertain behaviour	437
+2023	7	North	C44 and C73	266
+2023	7	North	in situ	269
+2023	7	North	malignant	1380
+2023	7	North	uncertain behaviour	138
+2023	7	Northeast	C44 and C73	1006
+2023	7	Northeast	in situ	787
+2023	7	Northeast	malignant	8493
+2023	7	Northeast	uncertain behaviour	2213
+2023	7	South	C44 and C73	2223
+2023	7	South	in situ	1313
+2023	7	South	malignant	8201
+2023	7	South	uncertain behaviour	1993
+2023	7	Southeast	C44 and C73	3206
+2023	7	Southeast	in situ	1837
+2023	7	Southeast	malignant	15392
+2023	7	Southeast	uncertain behaviour	4870
+2023	8	Center-West	C44 and C73	472
+2023	8	Center-West	in situ	328
+2023	8	Center-West	malignant	2784
+2023	8	Center-West	uncertain behaviour	465
+2023	8	North	C44 and C73	327
+2023	8	North	in situ	318
+2023	8	North	malignant	1683
+2023	8	North	uncertain behaviour	201
+2023	8	Northeast	C44 and C73	1208
+2023	8	Northeast	in situ	870
+2023	8	Northeast	malignant	9329
+2023	8	Northeast	uncertain behaviour	3020
+2023	8	South	C44 and C73	2374
+2023	8	South	in situ	1452
+2023	8	South	malignant	9028
+2023	8	South	uncertain behaviour	2086
+2023	8	Southeast	C44 and C73	3380
+2023	8	Southeast	in situ	2265
+2023	8	Southeast	malignant	17137
+2023	8	Southeast	uncertain behaviour	4683
+2023	9	Center-West	C44 and C73	453
+2023	9	Center-West	in situ	272
+2023	9	Center-West	malignant	2215
+2023	9	Center-West	uncertain behaviour	406
+2023	9	North	C44 and C73	249
+2023	9	North	in situ	287
+2023	9	North	malignant	1376
+2023	9	North	uncertain behaviour	374
+2023	9	Northeast	C44 and C73	920
+2023	9	Northeast	in situ	757
+2023	9	Northeast	malignant	8107
+2023	9	Northeast	uncertain behaviour	2574
+2023	9	South	C44 and C73	2226
+2023	9	South	in situ	1153
+2023	9	South	malignant	8036
+2023	9	South	uncertain behaviour	2055
+2023	9	Southeast	C44 and C73	2955
+2023	9	Southeast	in situ	1679
+2023	9	Southeast	malignant	14795
+2023	9	Southeast	uncertain behaviour	4258
+2023	10	Center-West	C44 and C73	369
+2023	10	Center-West	in situ	284
+2023	10	Center-West	malignant	2543
+2023	10	Center-West	uncertain behaviour	397
+2023	10	North	C44 and C73	245
+2023	10	North	in situ	281
+2023	10	North	malignant	1409
+2023	10	North	uncertain behaviour	377
+2023	10	Northeast	C44 and C73	1149
+2023	10	Northeast	in situ	817
+2023	10	Northeast	malignant	8771
+2023	10	Northeast	uncertain behaviour	2454
+2023	10	South	C44 and C73	2346
+2023	10	South	in situ	1220
+2023	10	South	malignant	8591
+2023	10	South	uncertain behaviour	1983
+2023	10	Southeast	C44 and C73	3255
+2023	10	Southeast	in situ	1627
+2023	10	Southeast	malignant	15303
+2023	10	Southeast	uncertain behaviour	4405
+2023	11	Center-West	C44 and C73	444
+2023	11	Center-West	in situ	253
+2023	11	Center-West	malignant	2201
+2023	11	Center-West	uncertain behaviour	385
+2023	11	North	C44 and C73	321
+2023	11	North	in situ	368
+2023	11	North	malignant	1572
+2023	11	North	uncertain behaviour	425
+2023	11	Northeast	C44 and C73	1074
+2023	11	Northeast	in situ	654
+2023	11	Northeast	malignant	8498
+2023	11	Northeast	uncertain behaviour	2482
+2023	11	South	C44 and C73	2175
+2023	11	South	in situ	1151
+2023	11	South	malignant	8544
+2023	11	South	uncertain behaviour	1800
+2023	11	Southeast	C44 and C73	2850
+2023	11	Southeast	in situ	1474
+2023	11	Southeast	malignant	14807
+2023	11	Southeast	uncertain behaviour	4102
+2023	12	Center-West	C44 and C73	440
+2023	12	Center-West	in situ	250
+2023	12	Center-West	malignant	2209
+2023	12	Center-West	uncertain behaviour	362
+2023	12	North	C44 and C73	339
+2023	12	North	in situ	273
+2023	12	North	malignant	1373
+2023	12	North	uncertain behaviour	515
+2023	12	Northeast	C44 and C73	989
+2023	12	Northeast	in situ	719
+2023	12	Northeast	malignant	7516
+2023	12	Northeast	uncertain behaviour	2226
+2023	12	South	C44 and C73	2117
+2023	12	South	in situ	1125
+2023	12	South	malignant	7740
+2023	12	South	uncertain behaviour	1998
+2023	12	Southeast	C44 and C73	3077
+2023	12	Southeast	in situ	1438
+2023	12	Southeast	malignant	14387
+2023	12	Southeast	uncertain behaviour	4275
+2024	1	Center-West	C44 and C73	353
+2024	1	Center-West	in situ	238
+2024	1	Center-West	malignant	2308
+2024	1	Center-West	uncertain behaviour	379
+2024	1	North	C44 and C73	330
+2024	1	North	in situ	284
+2024	1	North	malignant	1410
+2024	1	North	uncertain behaviour	403
+2024	1	Northeast	C44 and C73	1052
+2024	1	Northeast	in situ	571
+2024	1	Northeast	malignant	8058
+2024	1	Northeast	uncertain behaviour	2209
+2024	1	South	C44 and C73	2074
+2024	1	South	in situ	1195
+2024	1	South	malignant	8978
+2024	1	South	uncertain behaviour	2019
+2024	1	Southeast	C44 and C73	2794
+2024	1	Southeast	in situ	1405
+2024	1	Southeast	malignant	15759
+2024	1	Southeast	uncertain behaviour	4483
+2024	2	Center-West	C44 and C73	428
+2024	2	Center-West	in situ	234
+2024	2	Center-West	malignant	2302
+2024	2	Center-West	uncertain behaviour	431
+2024	2	North	C44 and C73	262
+2024	2	North	in situ	283
+2024	2	North	malignant	1369
+2024	2	North	uncertain behaviour	487
+2024	2	Northeast	C44 and C73	1121
+2024	2	Northeast	in situ	644
+2024	2	Northeast	malignant	7657
+2024	2	Northeast	uncertain behaviour	2079
+2024	2	South	C44 and C73	2189
+2024	2	South	in situ	1283
+2024	2	South	malignant	7966
+2024	2	South	uncertain behaviour	2480
+2024	2	Southeast	C44 and C73	2731
+2024	2	Southeast	in situ	1357
+2024	2	Southeast	malignant	14381
+2024	2	Southeast	uncertain behaviour	4123
+2024	3	Center-West	C44 and C73	460
+2024	3	Center-West	in situ	228
+2024	3	Center-West	malignant	2351
+2024	3	Center-West	uncertain behaviour	490
+2024	3	North	C44 and C73	341
+2024	3	North	in situ	311
+2024	3	North	malignant	1518
+2024	3	North	uncertain behaviour	520
+2024	3	Northeast	C44 and C73	1096
+2024	3	Northeast	in situ	812
+2024	3	Northeast	malignant	7776
+2024	3	Northeast	uncertain behaviour	2422
+2024	3	South	C44 and C73	2190
+2024	3	South	in situ	1198
+2024	3	South	malignant	7813
+2024	3	South	uncertain behaviour	2529
+2024	3	Southeast	C44 and C73	2875
+2024	3	Southeast	in situ	1488
+2024	3	Southeast	malignant	14687
+2024	3	Southeast	uncertain behaviour	4468
+2024	4	Center-West	C44 and C73	449
+2024	4	Center-West	in situ	259
+2024	4	Center-West	malignant	2700
+2024	4	Center-West	uncertain behaviour	448
+2024	4	North	C44 and C73	309
+2024	4	North	in situ	371
+2024	4	North	malignant	1608
+2024	4	North	uncertain behaviour	442
+2024	4	Northeast	C44 and C73	1220
+2024	4	Northeast	in situ	840
+2024	4	Northeast	malignant	8947
+2024	4	Northeast	uncertain behaviour	2710
+2024	4	South	C44 and C73	2249
+2024	4	South	in situ	1181
+2024	4	South	malignant	8291
+2024	4	South	uncertain behaviour	2606
+2024	4	Southeast	C44 and C73	3161
+2024	4	Southeast	in situ	1712
+2024	4	Southeast	malignant	15647
+2024	4	Southeast	uncertain behaviour	4532
+2024	5	Center-West	C44 and C73	369
+2024	5	Center-West	in situ	237
+2024	5	Center-West	malignant	2331
+2024	5	Center-West	uncertain behaviour	421
+2024	5	North	C44 and C73	322
+2024	5	North	in situ	336
+2024	5	North	malignant	1753
+2024	5	North	uncertain behaviour	457
+2024	5	Northeast	C44 and C73	987
+2024	5	Northeast	in situ	780
+2024	5	Northeast	malignant	7900
+2024	5	Northeast	uncertain behaviour	2233
+2024	5	South	C44 and C73	1861
+2024	5	South	in situ	1110
+2024	5	South	malignant	7686
+2024	5	South	uncertain behaviour	2040
+2024	5	Southeast	C44 and C73	3013
+2024	5	Southeast	in situ	1850
+2024	5	Southeast	malignant	14189
+2024	5	Southeast	uncertain behaviour	4528
+2024	6	Center-West	C44 and C73	354
+2024	6	Center-West	in situ	268
+2024	6	Center-West	malignant	2350
+2024	6	Center-West	uncertain behaviour	488
+2024	6	North	C44 and C73	307
+2024	6	North	in situ	229
+2024	6	North	malignant	1868
+2024	6	North	uncertain behaviour	378
+2024	6	Northeast	C44 and C73	912
+2024	6	Northeast	in situ	703
+2024	6	Northeast	malignant	7589
+2024	6	Northeast	uncertain behaviour	2431
+2024	6	South	C44 and C73	1798
+2024	6	South	in situ	1112
+2024	6	South	malignant	7163
+2024	6	South	uncertain behaviour	2549
+2024	6	Southeast	C44 and C73	2551
+2024	6	Southeast	in situ	1666
+2024	6	Southeast	malignant	13832
+2024	6	Southeast	uncertain behaviour	4687
+2024	7	Center-West	C44 and C73	417
+2024	7	Center-West	in situ	339
+2024	7	Center-West	malignant	2652
+2024	7	Center-West	uncertain behaviour	531
+2024	7	North	C44 and C73	322
+2024	7	North	in situ	145
+2024	7	North	malignant	1758
+2024	7	North	uncertain behaviour	444
+2024	7	Northeast	C44 and C73	972
+2024	7	Northeast	in situ	834
+2024	7	Northeast	malignant	8050
+2024	7	Northeast	uncertain behaviour	2296
+2024	7	South	C44 and C73	2043
+2024	7	South	in situ	1096
+2024	7	South	malignant	7997
+2024	7	South	uncertain behaviour	2601
+2024	7	Southeast	C44 and C73	2600
+2024	7	Southeast	in situ	1471
+2024	7	Southeast	malignant	14330
+2024	7	Southeast	uncertain behaviour	4990
+2024	8	Center-West	C44 and C73	388
+2024	8	Center-West	in situ	379
+2024	8	Center-West	malignant	2436
+2024	8	Center-West	uncertain behaviour	468
+2024	8	North	C44 and C73	335
+2024	8	North	in situ	166
+2024	8	North	malignant	1827
+2024	8	North	uncertain behaviour	440
+2024	8	Northeast	C44 and C73	957
+2024	8	Northeast	in situ	902
+2024	8	Northeast	malignant	7839
+2024	8	Northeast	uncertain behaviour	3036
+2024	8	South	C44 and C73	2177
+2024	8	South	in situ	1094
+2024	8	South	malignant	7674
+2024	8	South	uncertain behaviour	2404
+2024	8	Southeast	C44 and C73	2777
+2024	8	Southeast	in situ	1526
+2024	8	Southeast	malignant	14054
+2024	8	Southeast	uncertain behaviour	4925
+2024	9	Center-West	C44 and C73	346
+2024	9	Center-West	in situ	325
+2024	9	Center-West	malignant	2053
+2024	9	Center-West	uncertain behaviour	457
+2024	9	North	C44 and C73	320
+2024	9	North	in situ	156
+2024	9	North	malignant	1716
+2024	9	North	uncertain behaviour	443
+2024	9	Northeast	C44 and C73	865
+2024	9	Northeast	in situ	822
+2024	9	Northeast	malignant	7354
+2024	9	Northeast	uncertain behaviour	3016
+2024	9	South	C44 and C73	1952
+2024	9	South	in situ	1011
+2024	9	South	malignant	6855
+2024	9	South	uncertain behaviour	2157
+2024	9	Southeast	C44 and C73	2762
+2024	9	Southeast	in situ	1598
+2024	9	Southeast	malignant	13585
+2024	9	Southeast	uncertain behaviour	5483
+2024	10	Center-West	C44 and C73	423
+2024	10	Center-West	in situ	350
+2024	10	Center-West	malignant	2179
+2024	10	Center-West	uncertain behaviour	495
+2024	10	North	C44 and C73	357
+2024	10	North	in situ	127
+2024	10	North	malignant	1835
+2024	10	North	uncertain behaviour	575
+2024	10	Northeast	C44 and C73	1013
+2024	10	Northeast	in situ	762
+2024	10	Northeast	malignant	7884
+2024	10	Northeast	uncertain behaviour	2798
+2024	10	South	C44 and C73	1757
+2024	10	South	in situ	1141
+2024	10	South	malignant	8008
+2024	10	South	uncertain behaviour	2489
+2024	10	Southeast	C44 and C73	2948
+2024	10	Southeast	in situ	1672
+2024	10	Southeast	malignant	14388
+2024	10	Southeast	uncertain behaviour	5568
+2024	11	Center-West	C44 and C73	375
+2024	11	Center-West	in situ	323
+2024	11	Center-West	malignant	1879
+2024	11	Center-West	uncertain behaviour	424
+2024	11	North	C44 and C73	319
+2024	11	North	in situ	235
+2024	11	North	malignant	1563
+2024	11	North	uncertain behaviour	496
+2024	11	Northeast	C44 and C73	798
+2024	11	Northeast	in situ	682
+2024	11	Northeast	malignant	6364
+2024	11	Northeast	uncertain behaviour	2343
+2024	11	South	C44 and C73	1562
+2024	11	South	in situ	922
+2024	11	South	malignant	5799
+2024	11	South	uncertain behaviour	2084
+2024	11	Southeast	C44 and C73	1785
+2024	11	Southeast	in situ	1360
+2024	11	Southeast	malignant	11938
+2024	11	Southeast	uncertain behaviour	4264
+2024	12	Center-West	C44 and C73	410
+2024	12	Center-West	in situ	312
+2024	12	Center-West	malignant	1909
+2024	12	Center-West	uncertain behaviour	459
+2024	12	North	C44 and C73	284
+2024	12	North	in situ	153
+2024	12	North	malignant	1445
+2024	12	North	uncertain behaviour	495
+2024	12	Northeast	C44 and C73	758
+2024	12	Northeast	in situ	623
+2024	12	Northeast	malignant	6448
+2024	12	Northeast	uncertain behaviour	2366
+2024	12	South	C44 and C73	1383
+2024	12	South	in situ	898
+2024	12	South	malignant	5625
+2024	12	South	uncertain behaviour	1894
+2024	12	Southeast	C44 and C73	1669
+2024	12	Southeast	in situ	1601
+2024	12	Southeast	malignant	11194
+2024	12	Southeast	uncertain behaviour	4329
+2025	1	Center-West	C44 and C73	311
+2025	1	Center-West	in situ	283
+2025	1	Center-West	malignant	1895
+2025	1	Center-West	uncertain behaviour	467
+2025	1	North	C44 and C73	242
+2025	1	North	in situ	177
+2025	1	North	malignant	1525
+2025	1	North	uncertain behaviour	484
+2025	1	Northeast	C44 and C73	751
+2025	1	Northeast	in situ	691
+2025	1	Northeast	malignant	6875
+2025	1	Northeast	uncertain behaviour	2239
+2025	1	South	C44 and C73	1428
+2025	1	South	in situ	729
+2025	1	South	malignant	6699
+2025	1	South	uncertain behaviour	2152
+2025	1	Southeast	C44 and C73	1915
+2025	1	Southeast	in situ	1638
+2025	1	Southeast	malignant	11887
+2025	1	Southeast	uncertain behaviour	4721
+2025	2	Center-West	C44 and C73	332
+2025	2	Center-West	in situ	254
+2025	2	Center-West	malignant	1857
+2025	2	Center-West	uncertain behaviour	412
+2025	2	North	C44 and C73	277
+2025	2	North	in situ	205
+2025	2	North	malignant	1631
+2025	2	North	uncertain behaviour	465
+2025	2	Northeast	C44 and C73	883
+2025	2	Northeast	in situ	659
+2025	2	Northeast	malignant	7017
+2025	2	Northeast	uncertain behaviour	2322
+2025	2	South	C44 and C73	1539
+2025	2	South	in situ	917
+2025	2	South	malignant	5995
+2025	2	South	uncertain behaviour	2105
+2025	2	Southeast	C44 and C73	1946
+2025	2	Southeast	in situ	1393
+2025	2	Southeast	malignant	12202
+2025	2	Southeast	uncertain behaviour	4368
+2025	3	Center-West	C44 and C73	273
+2025	3	Center-West	in situ	273
+2025	3	Center-West	malignant	1883
+2025	3	Center-West	uncertain behaviour	277
+2025	3	North	C44 and C73	244
+2025	3	North	in situ	215
+2025	3	North	malignant	1341
+2025	3	North	uncertain behaviour	290
+2025	3	Northeast	C44 and C73	745
+2025	3	Northeast	in situ	692
+2025	3	Northeast	malignant	6283
+2025	3	Northeast	uncertain behaviour	2070
+2025	3	South	C44 and C73	1580
+2025	3	South	in situ	841
+2025	3	South	malignant	5782
+2025	3	South	uncertain behaviour	1876
+2025	3	Southeast	C44 and C73	1593
+2025	3	Southeast	in situ	1322
+2025	3	Southeast	malignant	10997
+2025	3	Southeast	uncertain behaviour	3878
+2025	4	Center-West	C44 and C73	413
+2025	4	Center-West	in situ	231
+2025	4	Center-West	malignant	1894
+2025	4	Center-West	uncertain behaviour	270
+2025	4	North	C44 and C73	254
+2025	4	North	in situ	186
+2025	4	North	malignant	1550
+2025	4	North	uncertain behaviour	397
+2025	4	Northeast	C44 and C73	902
+2025	4	Northeast	in situ	729
+2025	4	Northeast	malignant	6960
+2025	4	Northeast	uncertain behaviour	2620
+2025	4	South	C44 and C73	1622
+2025	4	South	in situ	795
+2025	4	South	malignant	5996
+2025	4	South	uncertain behaviour	1990
+2025	4	Southeast	C44 and C73	1892
+2025	4	Southeast	in situ	1510
+2025	4	Southeast	malignant	11908
+2025	4	Southeast	uncertain behaviour	3272
+2025	5	Center-West	C44 and C73	369
+2025	5	Center-West	in situ	352
+2025	5	Center-West	malignant	2045
+2025	5	Center-West	uncertain behaviour	201
+2025	5	North	C44 and C73	301
+2025	5	North	in situ	174
+2025	5	North	malignant	1382
+2025	5	North	uncertain behaviour	496
+2025	5	Northeast	C44 and C73	1013
+2025	5	Northeast	in situ	853
+2025	5	Northeast	malignant	7228
+2025	5	Northeast	uncertain behaviour	2867
+2025	5	South	C44 and C73	1547
+2025	5	South	in situ	904
+2025	5	South	malignant	6242
+2025	5	South	uncertain behaviour	2190
+2025	5	Southeast	C44 and C73	1996
+2025	5	Southeast	in situ	1494
+2025	5	Southeast	malignant	12331
+2025	5	Southeast	uncertain behaviour	3651
+2025	6	Center-West	C44 and C73	355
+2025	6	Center-West	in situ	275
+2025	6	Center-West	malignant	1872
+2025	6	Center-West	uncertain behaviour	248
+2025	6	North	C44 and C73	265
+2025	6	North	in situ	180
+2025	6	North	malignant	1194
+2025	6	North	uncertain behaviour	396
+2025	6	Northeast	C44 and C73	933
+2025	6	Northeast	in situ	772
+2025	6	Northeast	malignant	6475
+2025	6	Northeast	uncertain behaviour	2447
+2025	6	South	C44 and C73	1513
+2025	6	South	in situ	882
+2025	6	South	malignant	5882
+2025	6	South	uncertain behaviour	1976
+2025	6	Southeast	C44 and C73	1872
+2025	6	Southeast	in situ	1345
+2025	6	Southeast	malignant	11673
+2025	6	Southeast	uncertain behaviour	3408
+2025	7	Center-West	C44 and C73	464
+2025	7	Center-West	in situ	252
+2025	7	Center-West	malignant	2098
+2025	7	Center-West	uncertain behaviour	228
+2025	7	North	C44 and C73	284
+2025	7	North	in situ	135
+2025	7	North	malignant	1335
+2025	7	North	uncertain behaviour	612
+2025	7	Northeast	C44 and C73	968
+2025	7	Northeast	in situ	863
+2025	7	Northeast	malignant	7029
+2025	7	Northeast	uncertain behaviour	2749
+2025	7	South	C44 and C73	1651
+2025	7	South	in situ	969
+2025	7	South	malignant	6479
+2025	7	South	uncertain behaviour	2242
+2025	7	Southeast	C44 and C73	2173
+2025	7	Southeast	in situ	1486
+2025	7	Southeast	malignant	12839
+2025	7	Southeast	uncertain behaviour	3649
+2025	8	Center-West	C44 and C73	406
+2025	8	Center-West	in situ	239
+2025	8	Center-West	malignant	2000
+2025	8	Center-West	uncertain behaviour	263
+2025	8	North	C44 and C73	315
+2025	8	North	in situ	337
+2025	8	North	malignant	1343
+2025	8	North	uncertain behaviour	401
+2025	8	Northeast	C44 and C73	999
+2025	8	Northeast	in situ	916
+2025	8	Northeast	malignant	6753
+2025	8	Northeast	uncertain behaviour	2586
+2025	8	South	C44 and C73	1360
+2025	8	South	in situ	985
+2025	8	South	malignant	6102
+2025	8	South	uncertain behaviour	2203
+2025	8	Southeast	C44 and C73	1995
+2025	8	Southeast	in situ	1659
+2025	8	Southeast	malignant	12103
+2025	8	Southeast	uncertain behaviour	3958
+2025	9	Center-West	C44 and C73	443
+2025	9	Center-West	in situ	205
+2025	9	Center-West	malignant	1839
+2025	9	Center-West	uncertain behaviour	236
+2025	9	North	C44 and C73	246
+2025	9	North	in situ	583
+2025	9	North	malignant	1312
+2025	9	North	uncertain behaviour	471
+2025	9	Northeast	C44 and C73	936
+2025	9	Northeast	in situ	829
+2025	9	Northeast	malignant	6085
+2025	9	Northeast	uncertain behaviour	2982
+2025	9	South	C44 and C73	1375
+2025	9	South	in situ	1048
+2025	9	South	malignant	5856
+2025	9	South	uncertain behaviour	2102
+2025	9	Southeast	C44 and C73	2086
+2025	9	Southeast	in situ	1910
+2025	9	Southeast	malignant	12649
+2025	9	Southeast	uncertain behaviour	4902
+2025	10	Center-West	C44 and C73	413
+2025	10	Center-West	in situ	270
+2025	10	Center-West	malignant	2173
+2025	10	Center-West	uncertain behaviour	241
+2025	10	North	C44 and C73	277
+2025	10	North	in situ	620
+2025	10	North	malignant	1239
+2025	10	North	uncertain behaviour	398
+2025	10	Northeast	C44 and C73	906
+2025	10	Northeast	in situ	777
+2025	10	Northeast	malignant	6468
+2025	10	Northeast	uncertain behaviour	2818
+2025	10	South	C44 and C73	1606
+2025	10	South	in situ	993
+2025	10	South	malignant	6137
+2025	10	South	uncertain behaviour	2227
+2025	10	Southeast	C44 and C73	2227
+2025	10	Southeast	in situ	1763
+2025	10	Southeast	malignant	12269
+2025	10	Southeast	uncertain behaviour	3739
+2025	11	Center-West	C44 and C73	349
+2025	11	Center-West	in situ	246
+2025	11	Center-West	malignant	1778
+2025	11	Center-West	uncertain behaviour	242
+2025	11	North	C44 and C73	228
+2025	11	North	in situ	261
+2025	11	North	malignant	1079
+2025	11	North	uncertain behaviour	300
+2025	11	Northeast	C44 and C73	815
+2025	11	Northeast	in situ	633
+2025	11	Northeast	malignant	5589
+2025	11	Northeast	uncertain behaviour	2788
+2025	11	South	C44 and C73	1149
+2025	11	South	in situ	905
+2025	11	South	malignant	5233
+2025	11	South	uncertain behaviour	2034
+2025	11	Southeast	C44 and C73	1671
+2025	11	Southeast	in situ	1297
+2025	11	Southeast	malignant	10156
+2025	11	Southeast	uncertain behaviour	2815
+2025	12	Center-West	C44 and C73	435
+2025	12	Center-West	in situ	277
+2025	12	Center-West	malignant	1904
+2025	12	Center-West	uncertain behaviour	217
+2025	12	North	C44 and C73	418
+2025	12	North	in situ	454
+2025	12	North	malignant	1172
+2025	12	North	uncertain behaviour	485
+2025	12	Northeast	C44 and C73	772
+2025	12	Northeast	in situ	546
+2025	12	Northeast	malignant	5799
+2025	12	Northeast	uncertain behaviour	2271
+2025	12	South	C44 and C73	1279
+2025	12	South	in situ	896
+2025	12	South	malignant	4995
+2025	12	South	uncertain behaviour	1804
+2025	12	Southeast	C44 and C73	1770
+2025	12	Southeast	in situ	1416
+2025	12	Southeast	malignant	10422
+2025	12	Southeast	uncertain behaviour	3133
+2026	1	Center-West	C44 and C73	379
+2026	1	Center-West	in situ	222
+2026	1	Center-West	malignant	1736
+2026	1	Center-West	uncertain behaviour	225
+2026	1	North	C44 and C73	229
+2026	1	North	in situ	327
+2026	1	North	malignant	1080
+2026	1	North	uncertain behaviour	649
+2026	1	Northeast	C44 and C73	744
+2026	1	Northeast	in situ	624
+2026	1	Northeast	malignant	4960
+2026	1	Northeast	uncertain behaviour	2431
+2026	1	South	C44 and C73	1043
+2026	1	South	in situ	781
+2026	1	South	malignant	5446
+2026	1	South	uncertain behaviour	1944
+2026	1	Southeast	C44 and C73	1735
+2026	1	Southeast	in situ	1180
+2026	1	Southeast	malignant	9535
+2026	1	Southeast	uncertain behaviour	3085
+2026	2	Center-West	C44 and C73	311
+2026	2	Center-West	in situ	207
+2026	2	Center-West	malignant	1337
+2026	2	Center-West	uncertain behaviour	141
+2026	2	North	C44 and C73	213
+2026	2	North	in situ	246
+2026	2	North	malignant	888
+2026	2	North	uncertain behaviour	358
+2026	2	Northeast	C44 and C73	767
+2026	2	Northeast	in situ	597
+2026	2	Northeast	malignant	4509
+2026	2	Northeast	uncertain behaviour	2410
+2026	2	South	C44 and C73	1042
+2026	2	South	in situ	865
+2026	2	South	malignant	4659
+2026	2	South	uncertain behaviour	2039
+2026	2	Southeast	C44 and C73	1494
+2026	2	Southeast	in situ	1156
+2026	2	Southeast	malignant	8908
+2026	2	Southeast	uncertain behaviour	3093
+2026	3	Center-West	C44 and C73	455
+2026	3	Center-West	in situ	266
+2026	3	Center-West	malignant	1727
+2026	3	Center-West	uncertain behaviour	204
+2026	3	North	C44 and C73	253
+2026	3	North	in situ	223
+2026	3	North	malignant	1135
+2026	3	North	uncertain behaviour	468
+2026	3	Northeast	C44 and C73	955
+2026	3	Northeast	in situ	629
+2026	3	Northeast	malignant	5487
+2026	3	Northeast	uncertain behaviour	3055
+2026	3	South	C44 and C73	1380
+2026	3	South	in situ	1047
+2026	3	South	malignant	5412
+2026	3	South	uncertain behaviour	2349
+2026	3	Southeast	C44 and C73	2006
+2026	3	Southeast	in situ	1503
+2026	3	Southeast	malignant	10357
+2026	3	Southeast	uncertain behaviour	4186
+2026	4	Center-West	C44 and C73	369
+2026	4	Center-West	in situ	271
+2026	4	Center-West	malignant	1618
+2026	4	Center-West	uncertain behaviour	194
+2026	4	North	C44 and C73	189
+2026	4	North	in situ	266
+2026	4	North	malignant	988
+2026	4	North	uncertain behaviour	271
+2026	4	Northeast	C44 and C73	805
+2026	4	Northeast	in situ	754
+2026	4	Northeast	malignant	5067
+2026	4	Northeast	uncertain behaviour	2676
+2026	4	South	C44 and C73	1282
+2026	4	South	in situ	824
+2026	4	South	malignant	4676
+2026	4	South	uncertain behaviour	2029
+2026	4	Southeast	C44 and C73	1559
+2026	4	Southeast	in situ	1311
+2026	4	Southeast	malignant	8726
+2026	4	Southeast	uncertain behaviour	3427
+2026	5	Center-West	C44 and C73	383
+2026	5	Center-West	in situ	223
+2026	5	Center-West	malignant	1405
+2026	5	Center-West	uncertain behaviour	183
+2026	5	North	C44 and C73	335
+2026	5	North	in situ	272
+2026	5	North	malignant	882
+2026	5	North	uncertain behaviour	536
+2026	5	Northeast	C44 and C73	841
+2026	5	Northeast	in situ	698
+2026	5	Northeast	malignant	3977
+2026	5	Northeast	uncertain behaviour	2897
+2026	5	South	C44 and C73	1097
+2026	5	South	in situ	812
+2026	5	South	malignant	4035
+2026	5	South	uncertain behaviour	2175
+2026	5	Southeast	C44 and C73	1561
+2026	5	Southeast	in situ	1438
+2026	5	Southeast	malignant	8395
+2026	5	Southeast	uncertain behaviour	3682
+2026	6	Center-West	C44 and C73	283
+2026	6	Center-West	in situ	175
+2026	6	Center-West	malignant	1113
+2026	6	Center-West	uncertain behaviour	142
+2026	6	North	C44 and C73	172
+2026	6	North	in situ	292
+2026	6	North	malignant	757
+2026	6	North	uncertain behaviour	479
+2026	6	Northeast	C44 and C73	583
+2026	6	Northeast	in situ	404
+2026	6	Northeast	malignant	3181
+2026	6	Northeast	uncertain behaviour	2234
+2026	6	South	C44 and C73	835
+2026	6	South	in situ	545
+2026	6	South	malignant	3324
+2026	6	South	uncertain behaviour	1778
+2026	6	Southeast	C44 and C73	1315
+2026	6	Southeast	in situ	864
+2026	6	Southeast	malignant	6580
+2026	6	Southeast	uncertain behaviour	2064
+2026	7	Center-West	C44 and C73	60
+2026	7	Center-West	in situ	164
+2026	7	Center-West	malignant	485
+2026	7	Center-West	uncertain behaviour	40
+2026	7	North	C44 and C73	69
+2026	7	North	in situ	133
+2026	7	North	malignant	463
+2026	7	North	uncertain behaviour	65
+2026	7	Northeast	C44 and C73	285
+2026	7	Northeast	in situ	209
+2026	7	Northeast	malignant	1575
+2026	7	Northeast	uncertain behaviour	1425
+2026	7	South	C44 and C73	235
+2026	7	South	in situ	222
+2026	7	South	malignant	1909
+2026	7	South	uncertain behaviour	576
+2026	7	Southeast	C44 and C73	264
+2026	7	Southeast	in situ	363
+2026	7	Southeast	malignant	2371
+2026	7	Southeast	uncertain behaviour	427
+2026	8	Center-West	C44 and C73	69
+2026	8	Center-West	in situ	104
+2026	8	Center-West	malignant	211
+2026	8	Center-West	uncertain behaviour	45
+2026	8	North	C44 and C73	34
+2026	8	North	in situ	153
+2026	8	North	malignant	262
+2026	8	North	uncertain behaviour	40
+2026	8	Northeast	C44 and C73	155
+2026	8	Northeast	in situ	180
+2026	8	Northeast	malignant	1021
+2026	8	Northeast	uncertain behaviour	742
+2026	8	South	C44 and C73	150
+2026	8	South	in situ	223
+2026	8	South	malignant	1135
+2026	8	South	uncertain behaviour	108
+2026	8	Southeast	C44 and C73	225
+2026	8	Southeast	in situ	239
+2026	8	Southeast	malignant	1493
+2026	8	Southeast	uncertain behaviour	560
+2026	9	Center-West	C44 and C73	26
+2026	9	Center-West	in situ	145
+2026	9	Center-West	malignant	242
+2026	9	Center-West	uncertain behaviour	30
+2026	9	North	C44 and C73	17
+2026	9	North	in situ	51
+2026	9	North	malignant	119
+2026	9	North	uncertain behaviour	7
+2026	9	Northeast	C44 and C73	117
+2026	9	Northeast	in situ	164
+2026	9	Northeast	malignant	599
+2026	9	Northeast	uncertain behaviour	857
+2026	9	South	C44 and C73	123
+2026	9	South	in situ	224
+2026	9	South	malignant	564
+2026	9	South	uncertain behaviour	46
+2026	9	Southeast	C44 and C73	192
+2026	9	Southeast	in situ	368
+2026	9	Southeast	malignant	1329
+2026	9	Southeast	uncertain behaviour	543
+2026	10	Center-West	in situ	51
+2026	10	Center-West	malignant	77
+2026	10	North	in situ	19
+2026	10	North	malignant	68
+2026	10	Northeast	in situ	142
+2026	10	Northeast	malignant	353
+2026	10	South	in situ	141
+2026	10	South	malignant	235
+2026	10	Southeast	in situ	186
+2026	10	Southeast	malignant	343
+2026	11	Center-West	in situ	37
+2026	11	Center-West	malignant	55
+2026	11	North	in situ	46
+2026	11	North	malignant	106
+2026	11	Northeast	in situ	86
+2026	11	Northeast	malignant	282
+2026	11	South	in situ	52
+2026	11	South	malignant	80
+2026	11	Southeast	in situ	112
+2026	11	Southeast	malignant	268

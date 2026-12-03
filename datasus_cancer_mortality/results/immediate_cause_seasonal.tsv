@@ -1,0 +1,109 @@
+group	month	seasonal_pct_mean	seasonal_pct_min	seasonal_pct_max
+All cancer deaths	1	-0.6368	-1.0053	-0.2676
+All cancer deaths	2	0.7582	-0.0199	1.4367
+All cancer deaths	3	1.4973	1.1740	2.1567
+All cancer deaths	4	1.0433	0.6677	1.5306
+All cancer deaths	5	2.7363	1.9282	3.4282
+All cancer deaths	6	1.6491	0.9068	2.6235
+All cancer deaths	7	0.3570	-0.0967	0.7022
+All cancer deaths	8	-1.0608	-1.4139	-0.7947
+All cancer deaths	9	-1.1864	-1.3822	-0.9045
+All cancer deaths	10	-1.6143	-2.4102	-1.2091
+All cancer deaths	11	-1.6451	-2.2667	-0.8343
+All cancer deaths	12	-1.7331	-2.6879	-1.3539
+Cancer itself (C00–D48)	1	0.9430	-0.4421	1.9149
+Cancer itself (C00–D48)	2	0.7951	-2.4385	2.5041
+Cancer itself (C00–D48)	3	-0.1707	-1.7203	0.4308
+Cancer itself (C00–D48)	4	-0.7321	-1.5942	0.5315
+Cancer itself (C00–D48)	5	0.9561	0.0093	2.9682
+Cancer itself (C00–D48)	6	1.6678	0.5910	3.3363
+Cancer itself (C00–D48)	7	0.3230	-0.1845	0.9118
+Cancer itself (C00–D48)	8	-1.1292	-1.7010	-0.3945
+Cancer itself (C00–D48)	9	-1.6567	-3.3702	-0.6931
+Cancer itself (C00–D48)	10	-0.4970	-1.7283	0.3643
+Cancer itself (C00–D48)	11	-0.1349	-0.8788	0.8316
+Cancer itself (C00–D48)	12	-0.3090	-1.7575	1.7628
+Respiratory failure (J96, R09)	1	-1.9023	-2.4541	-1.3088
+Respiratory failure (J96, R09)	2	-0.3754	-0.6994	0.3540
+Respiratory failure (J96, R09)	3	2.8859	2.5270	3.3220
+Respiratory failure (J96, R09)	4	1.8523	0.6047	3.0005
+Respiratory failure (J96, R09)	5	3.7548	2.8088	5.0643
+Respiratory failure (J96, R09)	6	1.9703	1.2315	2.7199
+Respiratory failure (J96, R09)	7	0.5643	0.3611	1.3808
+Respiratory failure (J96, R09)	8	-0.4324	-1.6009	0.8926
+Respiratory failure (J96, R09)	9	-1.8103	-3.1862	-0.4803
+Respiratory failure (J96, R09)	10	-1.7895	-3.5266	-0.7693
+Respiratory failure (J96, R09)	11	-2.3788	-3.5178	-0.3533
+Respiratory failure (J96, R09)	12	-2.0446	-2.8077	-1.2337
+Sepsis (A40–A41)	1	1.3435	0.3814	2.0395
+Sepsis (A40–A41)	2	2.7639	-1.1691	6.0719
+Sepsis (A40–A41)	3	5.5107	2.9018	11.2267
+Sepsis (A40–A41)	4	4.1346	2.5251	7.9331
+Sepsis (A40–A41)	5	3.7449	2.5587	5.5836
+Sepsis (A40–A41)	6	-0.2404	-3.5222	2.2520
+Sepsis (A40–A41)	7	-1.6310	-3.6554	-0.1708
+Sepsis (A40–A41)	8	-4.5443	-5.6044	-2.6691
+Sepsis (A40–A41)	9	-3.1228	-6.7481	-0.3670
+Sepsis (A40–A41)	10	-3.0442	-3.8836	-1.5539
+Sepsis (A40–A41)	11	-1.9548	-4.8621	-0.8949
+Sepsis (A40–A41)	12	-1.7586	-5.0623	0.4681
+Shock (R57)	1	-0.5288	-3.2476	4.7969
+Shock (R57)	2	0.2096	-1.7093	3.8175
+Shock (R57)	3	2.6753	1.7401	4.7119
+Shock (R57)	4	1.7094	-0.2643	5.0654
+Shock (R57)	5	3.9132	2.0925	5.3072
+Shock (R57)	6	2.4103	-1.1376	8.2749
+Shock (R57)	7	-0.5534	-0.9950	-0.0724
+Shock (R57)	8	-2.5737	-3.3752	-1.8931
+Shock (R57)	9	-0.7459	-3.7318	1.4342
+Shock (R57)	10	-1.4902	-4.8430	1.3068
+Shock (R57)	11	-0.9337	-6.1758	1.3870
+Shock (R57)	12	-3.0451	-8.8352	-0.8035
+Other ill-defined (R00–R99)	1	-0.8685	-1.3895	-0.0319
+Other ill-defined (R00–R99)	2	-0.2693	-2.8788	1.0435
+Other ill-defined (R00–R99)	3	0.7735	-0.9824	1.6647
+Other ill-defined (R00–R99)	4	1.3773	-1.6060	3.3314
+Other ill-defined (R00–R99)	5	2.5664	2.2576	3.0307
+Other ill-defined (R00–R99)	6	1.0375	-0.0589	2.7714
+Other ill-defined (R00–R99)	7	1.4001	-1.3414	4.5128
+Other ill-defined (R00–R99)	8	-0.6825	-2.1234	1.7779
+Other ill-defined (R00–R99)	9	-0.6178	-1.9589	0.3177
+Other ill-defined (R00–R99)	10	-2.5941	-4.1876	-1.4692
+Other ill-defined (R00–R99)	11	-1.2356	-2.1716	-0.0267
+Other ill-defined (R00–R99)	12	-0.6178	-1.5650	1.4072
+Pneumonia and other respiratory (J)	1	-4.0797	-5.2762	-3.6487
+Pneumonia and other respiratory (J)	2	-1.5772	-4.9044	3.2371
+Pneumonia and other respiratory (J)	3	1.3495	-2.7236	3.7215
+Pneumonia and other respiratory (J)	4	2.5352	1.2894	4.6434
+Pneumonia and other respiratory (J)	5	5.7210	4.1834	8.1946
+Pneumonia and other respiratory (J)	6	9.2250	7.5203	10.6027
+Pneumonia and other respiratory (J)	7	1.8200	-1.0440	2.8306
+Pneumonia and other respiratory (J)	8	0.3765	-2.8637	4.5575
+Pneumonia and other respiratory (J)	9	-0.0337	-1.1222	0.7730
+Pneumonia and other respiratory (J)	10	-5.0378	-14.0296	-1.2249
+Pneumonia and other respiratory (J)	11	-4.7745	-6.7017	-2.0694
+Pneumonia and other respiratory (J)	12	-4.0637	-6.1381	-0.4597
+Cardiovascular (I00–I99)	1	-2.6357	-3.8134	-0.0525
+Cardiovascular (I00–I99)	2	-1.2003	-2.0221	-0.1020
+Cardiovascular (I00–I99)	3	-1.3784	-6.8774	0.6672
+Cardiovascular (I00–I99)	4	1.8464	-0.7240	3.6502
+Cardiovascular (I00–I99)	5	4.8237	1.6087	9.9883
+Cardiovascular (I00–I99)	6	5.9859	3.8685	12.9066
+Cardiovascular (I00–I99)	7	3.9503	2.2838	4.7264
+Cardiovascular (I00–I99)	8	-0.9831	-4.6640	1.1148
+Cardiovascular (I00–I99)	9	-1.2717	-2.2693	1.1776
+Cardiovascular (I00–I99)	10	-3.2123	-5.8593	-1.7175
+Cardiovascular (I00–I99)	11	-2.9694	-8.1410	-0.3689
+Cardiovascular (I00–I99)	12	-2.2458	-5.5875	-1.4931
+Other causes	1	-0.6090	-2.4281	-0.0294
+Other causes	2	3.2599	2.5828	4.1867
+Other causes	3	2.3305	0.9370	5.4884
+Other causes	4	1.0017	-0.6338	4.5089
+Other causes	5	-0.3095	-1.3074	1.4311
+Other causes	6	-0.5144	-1.8291	0.3105
+Other causes	7	-0.0787	-0.4282	0.5081
+Other causes	8	1.2381	0.1544	2.9112
+Other causes	9	0.2845	-0.5603	2.1281
+Other causes	10	-1.8026	-5.2176	0.3475
+Other causes	11	-2.4031	-5.8802	-0.5734
+Other causes	12	-2.1223	-4.6969	-0.3537

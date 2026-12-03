@@ -123,3 +123,36 @@ apc:
     - {site: "Lung (C34)", sex: female}
     - {site: "Colon (C18)", sex: all}
     - {site: "Cervix uteri (C53)", sex: female}
+
+climate:
+  # INMET climatological normals 1991-2020 (Normais Climatológicas do Brasil): monthly means per station.
+  # Downloaded into cache/ (not versioned). Aggregated per region: mean of stations per state, states
+  # weighted by population.
+  normals:
+    url: "https://portal.inmet.gov.br/uploads/normais/Normal-Climatologica-{code}.xlsx"
+    variables:
+      temperature: {code: TMEDSECA, label: "Mean temperature", unit: "°C"}
+      humidity: {code: UR, label: "Relative humidity", unit: "%"}
+
+immediate_cause:
+  # Immediate cause of death = first ICD-10 code of line A of the certificate (LINHAA). Line A is poorly
+  # filled before 2006. Groups are ordered (first match wins; at most 7 groups + "Other causes", one
+  # colour each); prefixes of 1-3 characters.
+  first_year: 2006
+  groups:
+    "Cancer itself (C00–D48)": [C, D0, D1, D2, D3, D4]
+    "Respiratory failure (J96, R09)": [J96, R09]
+    "Sepsis (A40–A41)": [A40, A41]
+    "Shock (R57)": [R57]
+    "Other ill-defined (R00–R99)": [R]
+    "Pneumonia and other respiratory (J)": [J]
+    "Cardiovascular (I00–I99)": [I]
+
+painel:
+  # DATASUS Painel-Oncologia (SUS cases diagnosed by pathology and/or treated, Law 12.732/2012), files
+  # POBR<year>.dbc in $DATA/<dataset>/Dados/ (downloaded by hand 2026-12-03; the files are revised monthly).
+  dataset: datasus_painel_oncologia
+  # Complete years: diagnosis of all cancers is recorded from May 2018 (before: breast and cervix, and
+  # treated cases only); the last years are still being filled (reporting lag).
+  first_year: 2019
+  last_year: 2023

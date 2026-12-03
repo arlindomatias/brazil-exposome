@@ -9,6 +9,8 @@ configfile: "config.yaml"
 DATA = Path(os.environ["DATA"])
 DATABASE = DATA / config["input"]["dataset"] / config["input"]["database"]
 ALL_CAUSES = DATA / config["input"]["dataset"] / config["input"]["all_causes"]
+PAINEL_DIR = DATA / config["painel"]["dataset"] / "Dados"
+PAINEL_FILES = sorted(PAINEL_DIR.glob("POBR*.dbc"))
 S = "../scripts/mortality"
 
 POP = config["population"]
@@ -347,6 +349,166 @@ rule plot_age:
         f"{S}/plot_age.py"
 
 
+rule download_climate_normals:
+    """INMET climatological normals 1991-2020 (temperature, relative humidity); downloaded once into cache/."""
+    output:
+        [f"cache/inmet_normals_{v}.xlsx" for v in config["climate"]["normals"]["variables"]],
+    log:
+        "logs/download_climate_normals.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/climate/download_inmet_normals.py"
+
+
+rule climate_by_region:
+    """Monthly climate normals per region and Brazil (state means, population-weighted)."""
+    input:
+        normals=[f"cache/inmet_normals_{v}.xlsx" for v in config["climate"]["normals"]["variables"]],
+        ufs="data/uf_regions.tsv",
+        population="data/population_uf_sex_age.tsv",
+    output:
+        region="results/climate_normals_region_month.tsv",
+        stations="results/climate_normals_stations.tsv",
+    log:
+        "logs/climate_by_region.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/climate/climate_by_region.py"
+
+
+rule stl_by_region:
+    """STL seasonal effect of cancer deaths per day, Brazil and regions."""
+    input:
+        all_causes=ALL_CAUSES,
+        ufs="data/uf_regions.tsv",
+    output:
+        by_region="results/stl_seasonal_by_region.tsv",
+        summary="results/stl_region_summary.tsv",
+    log:
+        "logs/stl_by_region.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        f"{S}/stl_by_region.py"
+
+
+rule plot_season_climate:
+    """Stacked panels: seasonal effect of cancer deaths per day, temperature and humidity, by region."""
+    input:
+        season="results/stl_seasonal_by_region.tsv",
+        summary="results/stl_region_summary.tsv",
+        climate="results/climate_normals_region_month.tsv",
+        style=f"{S}/plot_style.py",
+    output:
+        "plots/season_climate_by_region.png",
+    log:
+        "logs/plot_season_climate.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        f"{S}/plot_season_climate.py"
+
+
+rule immediate_cause:
+    """Cancer deaths per month by immediate cause of death (line A), and STL seasonal effect per group."""
+    input:
+        db=DATABASE,
+    output:
+        monthly="results/immediate_cause_by_month.tsv",
+        seasonal="results/immediate_cause_seasonal.tsv",
+        summary="results/immediate_cause_summary.tsv",
+    log:
+        "logs/immediate_cause.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        f"{S}/immediate_cause.py"
+
+
+rule plot_immediate_cause:
+    """Small multiples: seasonal effect of cancer deaths per day by immediate cause."""
+    input:
+        seasonal="results/immediate_cause_seasonal.tsv",
+        summary="results/immediate_cause_summary.tsv",
+        style=f"{S}/plot_style.py",
+    output:
+        "plots/immediate_cause_seasonal.png",
+    log:
+        "logs/plot_immediate_cause.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        f"{S}/plot_immediate_cause.py"
+
+
+rule painel_aggregate:
+    """Painel-Oncologia .dbc files -> aggregated counts (cases by year, state, sex, age, site; by month;
+    first treatment, stage and time to treatment); individual records never leave $DATA."""
+    input:
+        dbc=PAINEL_FILES,
+        ufs="data/uf_regions.tsv",
+    output:
+        cases="data/painel_cases.tsv",
+        month="data/painel_cases_month.tsv",
+        treatment="results/painel_first_treatment.tsv",
+        delay="results/painel_time_to_treatment.tsv",
+        qc="results/painel_qc.tsv",
+    params:
+        dir=str(PAINEL_DIR),
+        tmp=str(DATA / config["painel"]["dataset"]),
+    log:
+        "logs/painel_aggregate.log",
+    conda:
+        "envs/dbc.yaml"
+    script:
+        "../scripts/painel/aggregate_painel.py"
+
+
+rule painel_analysis:
+    """SUS case ASR vs death ASR (mortality-to-case ratio), time to first treatment and stage."""
+    input:
+        cases="data/painel_cases.tsv",
+        delay="results/painel_time_to_treatment.tsv",
+        treatment="results/painel_first_treatment.tsv",
+        population="data/population_uf_sex_age.tsv",
+        ufs="data/uf_regions.tsv",
+        standard=config["asr"]["standard"],
+        asr="results/asr_by_year.tsv",
+    output:
+        asr="results/painel_asr.tsv",
+        delay_summary="results/painel_time_to_treatment_summary.tsv",
+        stage="results/painel_stage.tsv",
+    log:
+        "logs/painel_analysis.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/painel/painel_analysis.py"
+
+
+rule plot_painel:
+    """Figures of the Painel-Oncologia analysis."""
+    input:
+        month="data/painel_cases_month.tsv",
+        asr="results/painel_asr.tsv",
+        delay="results/painel_time_to_treatment.tsv",
+        delay_summary="results/painel_time_to_treatment_summary.tsv",
+        stage="results/painel_stage.tsv",
+    output:
+        month="plots/painel_cases_by_month.png",
+        ratio="plots/painel_mortality_case_ratio.png",
+        delay="plots/painel_time_to_treatment.png",
+        stage="plots/painel_stage.png",
+    log:
+        "logs/plot_painel.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/painel/plot_painel.py"
+
+
 rule session_info:
     """Python and package versions of the analysis environment."""
     output:
@@ -395,6 +557,13 @@ rule report:
         plot_stl_acf="plots/stl_residual_acf.png",
         plot_stl="plots/stl_decomposition.png",
         plot_stl_month="plots/stl_seasonal_by_month.png",
+        season_region="results/stl_seasonal_by_region.tsv",
+        season_region_summary="results/stl_region_summary.tsv",
+        climate="results/climate_normals_region_month.tsv",
+        climate_stations="results/climate_normals_stations.tsv",
+        plot_season_climate="plots/season_climate_by_region.png",
+        ic_summary="results/immediate_cause_summary.tsv",
+        plot_immediate_cause="plots/immediate_cause_seasonal.png",
         age_table="data/deaths_year_sex_age_site.tsv",
         age_at_death="results/age_at_death.tsv",
         age_excluded="results/deaths_by_age_excluded.tsv",
@@ -411,14 +580,27 @@ rule report:
         plot_age_trends="plots/age_specific_trends.png",
         plot_apc_cohort="plots/apc_cohort_rr.png",
         plot_apc_local="plots/apc_local_drifts.png",
+        painel_qc="results/painel_qc.tsv",
+        painel_month="data/painel_cases_month.tsv",
+        painel_asr="results/painel_asr.tsv",
+        painel_delay="results/painel_time_to_treatment_summary.tsv",
+        painel_stage="results/painel_stage.tsv",
+        painel_cases="data/painel_cases.tsv",
+        painel_first_treatment="results/painel_first_treatment.tsv",
+        painel_time_to_treatment="results/painel_time_to_treatment.tsv",
+        plot_painel_month="plots/painel_cases_by_month.png",
+        plot_painel_ratio="plots/painel_mortality_case_ratio.png",
+        plot_painel_delay="plots/painel_time_to_treatment.png",
+        plot_painel_stage="plots/painel_stage.png",
         session="reports/sessionInfo.txt",
         config="config.yaml",
-        envs=["envs/report.yaml", "envs/timeseries.yaml"],
+        envs=["envs/report.yaml", "envs/timeseries.yaml", "envs/dbc.yaml"],
         scripts=[f"{S}/report.py", "../scripts/html_report.py"],
         code=[f"{S}/plot_deaths_by_year.py",
               f"{S}/plot_asr.py", f"{S}/plot_joinpoint.py",
               f"{S}/plot_stl.py", f"{S}/plot_asr_map.py",
-              f"{S}/plot_age.py"],
+              f"{S}/plot_age.py", f"{S}/plot_season_climate.py",
+              f"{S}/plot_immediate_cause.py", "../scripts/painel/plot_painel.py"],
     output:
         "reports/report.html",
     log:

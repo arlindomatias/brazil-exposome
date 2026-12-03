@@ -6,7 +6,7 @@ not on differential omics.
 
 | Folder | Dataset | Input | What it does |
 |---|---|---|---|
-| [`datasus_cancer_mortality/`](datasus_cancer_mortality) | [DATASUS SIM](https://datasus.saude.gov.br/) (Brazilian Mortality Information System), 1996–2024 | SQLite database of cancer deaths (ICD-10 C00–C97 as underlying cause), one record per death | Aggregates the deaths into time series and analyses them over time. Done: yearly counts (total and by cancer site, with population); cancer share of all deaths by region (table); age-standardised rates (Brazil, regions, sex, site); joinpoint trend regression (APC/AAPC) with a sensitivity analysis; STL decomposition of the monthly series with residual diagnostics; municipal maps of the age-standardised rate (2000 vs 2024, empirical Bayes smoothed); age at death, age–sex pyramid, age-specific rate trends and age-period-cohort models. Planned: COVID-19 counterfactual (SARIMA), seasonality by region |
+| [`datasus_cancer_mortality/`](datasus_cancer_mortality) | [DATASUS SIM](https://datasus.saude.gov.br/) (Brazilian Mortality Information System), 1996–2024 | SQLite database of cancer deaths (ICD-10 C00–C97 as underlying cause), one record per death | Aggregates the deaths into time series and analyses them over time. Done: yearly counts (total and by cancer site, with population); cancer share of all deaths by region (table); age-standardised rates (Brazil, regions, sex, site); joinpoint trend regression (APC/AAPC) with a sensitivity analysis; STL decomposition of the monthly series with residual diagnostics, by region, next to the climate (INMET normals) and by immediate cause of death; municipal maps of the age-standardised rate (2000 vs 2024, empirical Bayes smoothed); age at death, age–sex pyramid, age-specific rate trends and age-period-cohort models. Planned: COVID-19 counterfactual (SARIMA), seasonality by region |
 
 ## Data
 
@@ -94,6 +94,22 @@ POPSVS starts in 2000, so **rates cover 2000–2024 only**; 1996–1999 deaths a
 DATASUS/IBGE estimates for the 1990s use a different method and are not joined to this series, to avoid
 an artificial break in 2000.
 
+### SUS cancer cases: Painel-Oncologia
+
+The DATASUS **Painel-Oncologia** (monitoring of Law 12.732/2012, start of treatment within 60 days) has one
+record per case (national health card + ICD-10 code) diagnosed by pathology and/or treated in the SUS, with
+the dates of diagnosis and first treatment, first treatment type, stage (at chemotherapy or radiotherapy),
+age, sex and municipality of residence. The files `POBR2013.dbc` … `POBR2026.dbc` (~250 MB), the data
+dictionary, the technical note and the TabWin support files were downloaded on 2026-12-03 from
+`ftp://ftp.datasus.gov.br/dissemin/publicos/PAINEL_ONCOLOGIA/` into `$DATA/datasus_painel_oncologia/`
+(`Dados/` and `docs/`; sizes checked against the FTP listing saved in `docs/`). The files are revised
+monthly. The public files have the health-card field empty; they still hold birth dates, so only aggregated
+counts (region × sex × age group × site) leave `$DATA`.
+
+These are **SUS cases, not population incidence**: private care is missing, pathology of every site is
+recorded only from May 2018, and treatment is linked months after diagnosis. The analysis uses the complete
+years 2019–2023 (`painel` in `config.yaml`).
+
 ## Analyses (`datasus_cancer_mortality`)
 
 | Rule | Output | Content |
@@ -110,12 +126,25 @@ an artificial break in 2000.
 | `age_specific_rates` | `results/age_specific_rates.tsv`, `results/age_specific_trends.tsv` | Age-specific death rates (7 age groups set in `config.yaml`) per site and sex, 2000–2024, and their annual percent change (quasi-Poisson regression on year) |
 | `apc_model` | `results/apc_*.tsv` | Age-period-cohort models (ages 30–79, five 5-year periods 2000–2024) for 6 series: net and local drifts, cohort and period rate ratios, tests of cohort and period effects |
 | `plot_age` | `plots/age_at_death.png`, `plots/death_pyramid.png`, `plots/age_specific_rates.png`, `plots/age_specific_trends.png`, `plots/apc_cohort_rr.png`, `plots/apc_local_drifts.png` | Figures of the age analyses |
+| `stl_by_region`, `download_climate_normals`, `climate_by_region`, `plot_season_climate` | `results/stl_seasonal_by_region.tsv`, `results/stl_region_summary.tsv`, `results/climate_normals_*.tsv`, `cache/inmet_normals_*.xlsx` (not versioned), `plots/season_climate_by_region.png` | Seasonal effect (STL) of cancer deaths per day for Brazil and each region, next to the mean temperature and relative humidity per month (INMET climatological normals 1991–2020, station means per state, states weighted by population); three stacked panels |
+| `immediate_cause`, `plot_immediate_cause` | `results/immediate_cause_*.tsv`, `plots/immediate_cause_seasonal.png` | Cancer deaths per month by immediate cause of death (first code of line A of the certificate, 2006–2024, grouped in `config.yaml`) and the STL seasonal effect of each group (small multiples) |
+| `painel_aggregate` | `data/painel_cases*.tsv`, `results/painel_{qc,first_treatment,time_to_treatment}.tsv` | Painel-Oncologia `.dbc` files (env `dbc`) → SUS cancer cases per year, region, sex, age group and site; per month and category; first treatment, stage and time to treatment |
+| `painel_analysis`, `plot_painel` | `results/painel_{asr,time_to_treatment_summary,stage}.tsv`, `plots/painel_*.png` | Age-standardised SUS case rates vs death rates (mortality-to-case ratio) by site and region, 2019–2023; share treated within 60 days by year, region and site; stage at first chemotherapy/radiotherapy |
 | `report` | `reports/report.html` | Report that explains every step, with the figures and numbers computed from the tables |
 
 Small reference tables written by hand: `data/icd10_cancer_sites.tsv` (short English names of ICD-10
 C00–C97), `data/uf_regions.tsv` (IBGE state codes, names and regions) and
 `data/standard_population_segi.tsv` (Segi–Doll world standard population, 85+ merged into 80+ because
 POPSVS stops at 80+).
+
+### Climate
+
+Monthly **climatological normals 1991–2020** of INMET (Instituto Nacional de Meteorologia,
+[Normais Climatológicas do Brasil](https://portal.inmet.gov.br/normais)): mean compensated temperature
+(`TMEDSECA`) and relative humidity (`UR`) per station and month, downloaded by the rule
+`download_climate_normals` into `cache/` (not versioned) and read without an Excel package. Stations are
+averaged per state and states per region, weighted by population. Rondônia has no station in either file and
+Mato Grosso do Sul none for temperature; they are left out of their region's mean.
 
 ### Methods
 
@@ -172,7 +201,7 @@ snakemake --use-conda --cores 2
 ```
 
 `$DATA` must point to the folder that holds `datasus_sim/` (with `sim_cancer.db` and
-`deaths_all_causes_by_month_uf.tsv`) and `datasus_pop/POPSVS/`.
+`deaths_all_causes_by_month_uf.tsv`), `datasus_pop/POPSVS/` and `datasus_painel_oncologia/Dados/`.
 
 ## License
 

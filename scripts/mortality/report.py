@@ -4,6 +4,7 @@ Reads results/ and plots/ and writes reports/report.html with the shared scripts
 Every number in the text is computed from the result tables.
 """
 import os
+import re
 import sys
 
 import numpy as np
@@ -493,6 +494,7 @@ also much noisier (SD {ssum.loc['all_deaths_per_day', 'remainder_sd_pct']:.1f}% 
 the COVID-19 peak).""")
 r.figure(sm.input.plot_stl_month, f"Seasonal effect of each month (STL seasonal component, mean over {sf}–{sl}, "
          "band = range across years) for cancer deaths per day and deaths of all causes per day.")
+
 lbt = pd.read_csv(sm.input.stl_ljungbox, sep="\t")
 acft = pd.read_csv(sm.input.stl_acf, sep="\t")
 lbd = lbt[lbt["series"] == "deaths_per_day"].set_index(["period", "lags"])
@@ -528,6 +530,137 @@ r.table(tt.rename(columns={"series": "Series", "month": "Month", "seasonal_pct_m
                            "seasonal_pct_last_decade": f"{sl - 9}–{sl} (%)"}),
         "Seasonal effect per month (`results/stl_seasonal_by_month.tsv`); every month's components are in "
         "`results/stl_monthly.tsv`.", digits=2, collapsed=True)
+
+r.h3("By region, with climate")
+sr = pd.read_csv(sm.input.season_region, sep="\t")
+srs = pd.read_csv(sm.input.season_region_summary, sep="\t").set_index("area")
+cl = pd.read_csv(sm.input.climate, sep="\t")
+cst = pd.read_csv(sm.input.climate_stations, sep="\t").dropna(subset=["value"])
+ufs_all = set(pd.read_csv(sm.input.ufs, sep="\t")["abbreviation"])
+ccfg = cfg["climate"]["normals"]["variables"]
+nst = {v: cst[cst["variable"] == v]["station"].nunique() for v in ccfg}
+nost = {v: sorted(ufs_all - set(cst[cst["variable"] == v]["abbreviation"])) for v in ccfg}
+REG = ["North", "Northeast", "Southeast", "South", "Center-West"]
+corr = {}
+for a_ in ["Brazil"] + REG:
+    x = sr[sr["area"] == a_].set_index("month")["seasonal_pct_mean"]
+    corr[a_] = {v: x.corr(cl[(cl["area"] == a_) & (cl["variable"] == v)].set_index("month")["value"]) for v in ccfg}
+tclim = cl[cl["variable"] == "temperature"].groupby("area")["value"].agg(lambda v: v.max() - v.min())
+early = [a_ for a_ in REG if srs.loc[a_, "peak_month"] <= 4]
+_pm = sorted({int(m_) for m_ in srs.loc[early, "peak_month"]})
+pk_early = MON[_pm[0] - 1] if len(_pm) == 1 else f"{MON[_pm[0] - 1]}–{MON[_pm[-1] - 1]}"
+r.md(f"""The same STL (deaths per day, same settings) was fitted to the cancer deaths of each region of
+residence (deaths per state and month from the all-causes table; {sum(srs.loc[REG, 'deaths']):,} deaths with a
+valid month). Climate comes from the **INMET climatological normals 1991–2020** (mean temperature and
+relative humidity per station and month; {nst['temperature']} stations for temperature, {nst['humidity']} for
+humidity): stations were averaged per state and states averaged per region **weighted by population**, so
+the curve describes the climate where people live rather than the area of the region. States without a
+station: {", ".join(nost['temperature']) or "none"} (temperature), {", ".join(nost['humidity']) or "none"} (humidity);
+they are left out of their region's mean. Normals are long-term means, so this compares the *average*
+seasonal shape of deaths with the *average* climate, not year-to-year weather.
+
+The seasonal wave of cancer deaths is similar in size everywhere ({srs.loc[REG, 'mean_range_pct'].min():.1f}–{srs.loc[REG, 'mean_range_pct'].max():.1f}
+points from peak to trough) but **not in timing**:
+
+- **South**: peak in {MON[int(srs.loc['South', 'peak_month']) - 1]}–July ({srs.loc['South', 'peak_pct']:+.1f}%), the
+  coldest months; the South has the largest temperature cycle ({tclim['South']:.1f} °C between the warmest and
+  coldest month).
+- **Southeast**: peak in {MON[int(srs.loc['Southeast', 'peak_month']) - 1]}, as for Brazil, with a moderate
+  temperature cycle ({tclim['Southeast']:.1f} °C).
+- **{", ".join(early)}**: peak earlier, in {pk_early}.
+  In the North and Northeast temperature barely changes over the year ({tclim['North']:.1f} and
+  {tclim['Northeast']:.1f} °C), so cold cannot drive their wave; their peak falls in the rainy season
+  (in the North, the most humid months). In the
+  Center-West, whose dry season (lowest humidity in August–September) is the strongest of the
+  regions, the wave is the weakest (strength of seasonality {srs.loc['Center-West', 'strength_seasonal']:.2f},
+  against {srs.loc['South', 'strength_seasonal']:.2f} in the South).
+- Everywhere the lowest months are at the end of the year (trough in
+  {", ".join(sorted({MON[int(m_) - 1] for m_ in srs.loc[REG, 'trough_month']}, key=MON.index))}).
+
+Across the 12 monthly means, the seasonal effect of deaths goes with **humidity** in every region
+(correlation {min(corr[a_]['humidity'] for a_ in REG):+.2f} to {max(corr[a_]['humidity'] for a_ in REG):+.2f}), more
+consistently than with temperature ({min(corr[a_]['temperature'] for a_ in REG):+.2f} to
+{max(corr[a_]['temperature'] for a_ in REG):+.2f}; close to zero in the Northeast and Center-West). This does not mean
+that humidity itself matters: in each region the humid months are also the months of a given season,
+and anything else seasonal (infections, holidays, health-service activity) moves with them.
+
+So the national peak in {MON[int(srs.loc['Brazil', 'peak_month']) - 1]} averages two different patterns: a cold-season
+peak in the South and Southeast and an earlier, rainy-season peak in the North, Northeast and Center-West.
+The same split is known for respiratory infections in Brazil (influenza and RSV peak in the
+rainy season in the North and Northeast and in winter in the South), a plausible link because
+infections often precipitate the death of frail cancer patients; these data do not test it. Correlations
+over 12 monthly means are descriptive only (strongly autocorrelated curves, no inference).""")
+r.figure(sm.input.plot_season_climate, f"Top: STL seasonal effect of cancer deaths per day (mean over "
+         f"{int(srs['first_year'].min())}–{int(srs['last_year'].max())}), Brazil and regions. Middle and bottom: mean "
+         "temperature and relative humidity per month (INMET normals 1991–2020; station means per state, states "
+         "weighted by population). Values in `results/stl_seasonal_by_region.tsv` and "
+         "`results/climate_normals_region_month.tsv`.")
+ct = pd.DataFrame({a_: {"Peak": MON[int(srs.loc[a_, 'peak_month']) - 1], "Trough": MON[int(srs.loc[a_, 'trough_month']) - 1],
+                        "Range (points)": round(srs.loc[a_, 'mean_range_pct'], 1),
+                        "Strength of seasonality": round(srs.loc[a_, 'strength_seasonal'], 2),
+                        "r with temperature": round(corr[a_]['temperature'], 2),
+                        "r with humidity": round(corr[a_]['humidity'], 2)} for a_ in ["Brazil"] + REG}).T
+r.table(ct.reset_index().rename(columns={"index": "Area"}),
+        "Seasonal wave of cancer deaths per day by area, and its correlation (Pearson, 12 monthly means) with "
+        "the climate normals (`results/stl_region_summary.tsv`).", digits=2)
+
+r.h3("By immediate cause of death")
+ics = pd.read_csv(sm.input.ic_summary, sep="\t").set_index("group")
+icg = [g for g in ics.index if g not in ("All cancer deaths",)]
+icf, icl = int(ics["first_year"].iloc[0]), int(ics["last_year"].iloc[0])
+icfg = cfg["immediate_cause"]["groups"]
+short = {g: re.sub(r" \(.*\)$", "", g) for g in icg}
+
+
+def icd(g):
+    x = ics.loc[g]
+    return (f"peak {MON[int(x['peak_month']) - 1]} {x['peak_pct']:+.1f}%, trough "
+            f"{MON[int(x['trough_month']) - 1]} {x['trough_pct']:+.1f}%")
+
+
+big = ics.loc[icg].sort_values("mean_range_pct", ascending=False)
+resp, seps, card, canc = (next(g for g in icg if g.startswith(k)) for k in ("Pneumonia", "Sepsis", "Cardiovascular", "Cancer itself"))
+r.md(f"""Every death in this analysis has cancer as the underlying cause, but the death certificate also
+records the **immediate cause**: the condition that directly led to death (first code of line A,
+`LINHAA`). Line A is poorly filled before {icf}, so this view covers {icf}–{icl}; {int(ics['blank_line_a'].iloc[0]):,}
+deaths with an empty line A are left out. The codes were grouped as set in `config.yaml`; each group was
+decomposed like the national series (STL of deaths per day).
+
+The seasonal wave differs strongly by immediate cause:
+
+- **{short[resp]}** ({ics.loc[resp, 'share_pct']:.1f}% of deaths) has the largest wave, {ics.loc[resp, 'mean_range_pct']:.1f}
+  points ({icd(resp)}), the winter pattern of respiratory infections; **{short[card]}**
+  ({ics.loc[card, 'share_pct']:.1f}%) follows the same shape ({icd(card)}). These are the causes that drive the
+  winter peak of deaths of all causes.
+- **{short[seps]}** ({ics.loc[seps, 'share_pct']:.1f}%) peaks much earlier ({icd(seps)}), in late summer and autumn,
+  and is lowest in winter, as known for bacterial bloodstream infections, which are more frequent in hot
+  months. It pulls the cancer curve towards March–May.
+- **{short[canc]}** as the immediate cause ({ics.loc[canc, 'share_pct']:.1f}%), i.e. death from the progression
+  of the tumour, is almost flat ({ics.loc[canc, 'mean_range_pct']:.1f} points).
+- Respiratory failure, shock and ill-defined causes have intermediate waves that peak in March–May.
+
+So the seasonality of cancer deaths is mostly the seasonality of the **complications** that end the
+lives of cancer patients: small groups with strong but opposite waves (respiratory and cardiovascular in
+winter, sepsis in late summer) on top of a large, almost non-seasonal core. This explains both why the
+cancer wave is smaller than the all-cause one and why its peak comes earlier.
+
+Certification changed over the period: the share of deaths with an ill-defined immediate cause fell from
+{ics.loc['Other ill-defined (R00–R99)', 'share_first_year_pct']:.0f}% in {icf} to {ics.loc['Other ill-defined (R00–R99)', 'share_last_year_pct']:.0f}%
+in {icl}, while sepsis rose from {ics.loc[seps, 'share_first_year_pct']:.0f}% to {ics.loc[seps, 'share_last_year_pct']:.0f}%.
+Shares therefore compare badly across years; the seasonal effects are relative to each group's own
+trend and are less affected.""")
+r.figure(sm.input.plot_immediate_cause, f"Seasonal effect of cancer deaths per day by immediate cause of death "
+         f"(STL, mean over {icf}–{icl}; band = range across years; dashed grey = all cancer deaths). Monthly counts "
+         "in `results/immediate_cause_by_month.tsv`, seasonal effects in `results/immediate_cause_seasonal.tsv`.")
+ict = ics.reset_index()
+ict["Peak"] = ict["peak_month"].map(lambda m_: MON[int(m_) - 1])
+ict["Trough"] = ict["trough_month"].map(lambda m_: MON[int(m_) - 1])
+r.table(ict[["group", "deaths", "share_pct", "share_first_year_pct", "share_last_year_pct", "Peak", "Trough",
+             "mean_range_pct", "strength_seasonal"]].rename(columns={
+    "group": "Immediate cause", "deaths": "Deaths", "share_pct": "Share (%)",
+    "share_first_year_pct": f"Share {icf} (%)", "share_last_year_pct": f"Share {icl} (%)",
+    "mean_range_pct": "Range (points)", "strength_seasonal": "Strength of seasonality"}),
+    f"Cancer deaths by immediate cause, {icf}–{icl} (`results/immediate_cause_summary.tsv`).", digits=2)
 
 # ---------------------------------------------------------------------------------------------------------
 r.h2("Age at death and age-specific trends")
@@ -701,6 +834,117 @@ r.table(t[["series", "Deaths", "Net drift (%/yr, 95% CI)", "Scale", "p cohort", 
     "Age-period-cohort models: net drift, over-dispersion scale and F tests of the cohort and period "
     "curvatures (`results/apc_summary.tsv`).")
 
+r.h2("Cancer cases treated in the SUS: Painel-Oncologia")
+pq = pd.read_csv(sm.input.painel_qc, sep="\t")
+pm = pd.read_csv(sm.input.painel_month, sep="\t")
+pa = pd.read_csv(sm.input.painel_asr, sep="\t")
+pt = pd.read_csv(sm.input.painel_delay, sep="\t")
+ps_ = pd.read_csv(sm.input.painel_stage, sep="\t")
+pf, pl = cfg["painel"]["first_year"], cfg["painel"]["last_year"]
+pper = f"{pf}–{pl}"
+mal = pq[pq["category"] == "malignant"].set_index("year")["records"]
+yr_files = (int(pq["year"].min()), int(pq["year"].max()))
+mm = pm[pm["category"] == "malignant"].groupby(["year", "month"])["cases"].sum()
+covid_apr = 100 * (mm.loc[(2020, 4)] / mm.loc[(2019, 4)] - 1)
+covid_year = 100 * (mal.loc[2020] / mal.loc[2019] - 1)
+pa_p = pa[pa["period"] == pper]
+br_ = pa_p[pa_p["area"] == "Brazil"].set_index("site")
+ratio = br_["mortality_case_ratio"].sort_values()
+over1 = [s_ for s_ in ratio.index if ratio[s_] > 1]
+allr = pa_p[pa_p["site"] == "All cancers"].set_index("area")["mortality_case_ratio"]
+reg_r = allr.drop("Brazil")
+n_top = int((pa_p[pa_p["area"] != "Brazil"].sort_values("mortality_case_ratio").groupby("site").tail(1)["area"]
+             == reg_r.idxmax()).sum())
+d_all = pt[(pt["site"] == "All cancers")].set_index(["area", "period"])
+db = d_all.loc[("Brazil", pper)]
+d_reg = d_all.xs(pper, level="period").drop("Brazil")["pct_within_60"]
+d_site = pt[(pt["period"] == pper) & (pt["area"] == "Brazil")].set_index("site")["pct_within_60"].drop("All cancers")
+d_years = d_all.xs("Brazil", level="area").drop(pper)["pct_within_60"]
+st_br = ps_[ps_["area"] == "Brazil"].set_index("site")
+st_all = st_br.loc["All cancers"]
+
+
+def site_short(x):
+    return x.split(" (")[0].lower()
+
+
+r.md(f"""The SIM counts deaths. To look at **cases**, the project uses the DATASUS **Painel-Oncologia**
+(files `POBR{yr_files[0]}`–`POBR{yr_files[1]}` in `$DATA/{cfg['painel']['dataset']}/`), built to monitor
+Law 12.732/2012 (treatment must start within 60 days of the pathology report). One record is one **case**:
+a national health card (CNS) plus an ICD-10 code, diagnosed by a pathology exam and/or treated (surgery,
+chemotherapy, radiotherapy) **in the SUS**, with the dates of diagnosis and of first treatment, the
+stage recorded at chemotherapy or radiotherapy, age, sex and municipality of residence. Only counts leave
+`$DATA`: the files are read, aggregated by year, region, sex, age group and site, and discarded.
+
+This is **not population incidence**, for three reasons:
+
+- **SUS only.** People diagnosed and treated privately are missing, while the SIM counts every death.
+  The share of private care is largest in the Southeast and South.
+- **Recording changed.** Until May 2018 the Painel recorded pathology only for breast and cervix (SISCAN);
+  other cancers entered only when a treatment carried a diagnosis. Malignant cases went from
+  {mal.loc[2017]:,} in 2017 to {mal.loc[2019]:,} in 2019, a jump that is recording, not disease.
+- **Recent years are incomplete.** Treatments are linked to diagnoses months later, and the files are
+  revised every month. The analysis keeps **{pper}**: complete recording and complete follow-up.
+
+Within those limits the Painel shows the COVID-19 shock directly: malignant diagnoses in April 2020 were
+{abs(covid_apr):.0f}% below April 2019, and the whole of 2020 was {abs(covid_year):.0f}% below 2019.""")
+r.figure(sm.input.plot_painel_month, f"SUS cancer cases per month by date of diagnosis, Brazil, by category "
+         f"(Painel-Oncologia, {yr_files[0]}–{yr_files[1] - 1}; the last file year is partial and not shown). "
+         "Shaded: the analysis period. The fall after 2023 is the reporting lag, not fewer cancers.")
+
+r.h3("Deaths relative to SUS cases")
+r.md(f"""For each site the case rate is age-standardised exactly like the death rate (Segi–Doll standard,
+same population). The **ratio of the death ASR to the case ASR** over {pper} then compares the two
+sources. In a population registry this mortality-to-incidence ratio approximates 1 − survival; here it
+also measures **how many people who die of a cancer never appear as a SUS case**.
+
+- For **{", ".join(site_short(x) for x in over1)}**, there are *more deaths than SUS cases*
+  (ratio up to {ratio.max():.1f} for {site_short(ratio.idxmax())}). These cancers kill fast and are often
+  diagnosed by imaging or at death, without pathology or oncological treatment, so they never reach the
+  Painel.
+- For **{", ".join(site_short(x) for x in ratio.index[:3])}**, the ratio is about
+  {ratio.iloc[0]:.2f}–{ratio.iloc[2]:.2f}: cancers with good survival and pathology-based screening.
+- For all cancers the ratio is {allr['Brazil']:.2f} in Brazil, {reg_r.max():.2f} in the {reg_r.idxmax()} and
+  {reg_r.min():.2f} in the {reg_r.idxmin()}. The {reg_r.idxmax()} has the highest ratio for {n_top} of the
+  {len(ratio)} sites: more deaths per recorded case, consistent with later diagnosis and fewer people
+  reaching treatment. Private care cannot explain it, since it would push the ratio up in the Southeast
+  and South instead.""")
+r.figure(sm.input.plot_painel_ratio, f"Death ASR (SIM) divided by SUS case ASR (Painel-Oncologia), mean of "
+         f"{pper}, per site: Brazil (black bar, value) and regions (dots), log scale. All cancers: cases are "
+         "C00–C97 except C44 (non-melanoma skin).")
+
+r.h3("Time to first treatment and stage")
+r.md(f"""Of the {int(db['cases']):,} malignant cases diagnosed in {pper}, **{db['pct_no_treatment']:.0f}%** have
+no SUS treatment recorded (treated elsewhere, not treated, died first, or a record that was not linked).
+Among those treated, **{db['pct_within_60']:.0f}%** started within the 60 days set by law
+({db['pct_within_30']:.0f}% within 30) and {db['pct_over_180']:.0f}% waited more than 180 days. The share
+did not improve over the period ({d_years.iloc[0]:.0f}% in {pf}, {d_years.iloc[-1]:.0f}% in {pl}). By region
+it went from {d_reg.min():.0f}% in the {d_reg.idxmin()} to {d_reg.max():.0f}% in the {d_reg.idxmax()}.
+
+By site, the fast cancers are treated soonest ({site_short(d_site.idxmax())} {d_site.max():.0f}%) and
+**{site_short(d_site.idxmin())}** ({d_site.min():.0f}%) and breast ({d_site['Breast (C50)']:.0f}%) the
+slowest. For prostate part of the wait is deliberate (active surveillance of low-risk tumours); for
+breast it is a delay that the law was meant to prevent.
+
+At the first chemotherapy or radiotherapy, **{st_all['pct_stage_III_IV']:.0f}%** of staged cases are
+stage III–IV. This is not the stage distribution of all cases: surgery, the usual first treatment of
+early cancers, carries no stage and is left out, so late stages are over-represented.""")
+r.figure(sm.input.plot_painel_delay, f"Left: share of treated malignant cases that started treatment within 60 "
+         f"days of the pathology report, per year of diagnosis and region. Right: time from diagnosis to first "
+         f"treatment per site, Brazil, {pper}.")
+r.figure(sm.input.plot_painel_stage, f"Stage recorded at the first chemotherapy or radiotherapy, Brazil, "
+         f"{pper} (sites with at least 500 staged cases).")
+tab = pa_p[pa_p["area"] == "Brazil"][["site", "cases", "deaths", "case_asr", "death_asr", "mortality_case_ratio"]]
+tab = tab.merge(pt[(pt["period"] == pper) & (pt["area"] == "Brazil")][["site", "pct_no_treatment", "pct_within_60"]],
+                on="site").merge(st_br[["pct_stage_III_IV"]].reset_index(), on="site", how="left")
+r.table(tab.rename(columns={"site": "Site", "cases": "SUS cases", "deaths": "Deaths", "case_asr": "Case ASR",
+                            "death_asr": "Death ASR", "mortality_case_ratio": "Deaths / cases",
+                            "pct_no_treatment": "No treatment (%)", "pct_within_60": "Treated ≤ 60 days (%)",
+                            "pct_stage_III_IV": "Stage III–IV (%)"}),
+        f"SUS cases (Painel-Oncologia) and deaths (SIM), Brazil, {pper}: totals, mean age-standardised rates "
+        "per 100,000, their ratio, treatment and stage (`results/painel_asr.tsv`, "
+        "`results/painel_time_to_treatment_summary.tsv`, `results/painel_stage.tsv`).", digits=2)
+
 r.appendix(
     outputs=[("results/deaths_by_year.tsv", "Cancer deaths per year"),
              ("results/deaths_by_year_site.tsv", "Cancer deaths per year and ICD-10 site (zeros included)"),
@@ -736,22 +980,43 @@ r.appendix(
              ("results/stl_residual_acf.tsv", "ACF and PACF of the STL remainder per lag, series and period"),
              ("results/stl_ljungbox.tsv", "Ljung-Box tests of the STL remainder"),
              ("plots/stl_residual_acf.png", "Figure 11"),
+             ("results/stl_seasonal_by_region.tsv", "STL seasonal effect of cancer deaths per day per area and month (mean, min, max)"),
+             ("results/stl_region_summary.tsv", "Seasonal peak, trough, range and strength per area"),
+             ("results/climate_normals_region_month.tsv", "INMET normals 1991-2020: mean temperature and relative humidity per area and month (population-weighted)"),
+             ("results/climate_normals_stations.tsv", "INMET normals per station and month (long format)"),
+             ("plots/season_climate_by_region.png", "Figure 12"),
+             ("results/immediate_cause_by_month.tsv", "Cancer deaths per year, month and immediate-cause group (line A)"),
+             ("results/immediate_cause_seasonal.tsv", "STL seasonal effect per immediate-cause group and month (mean, min, max)"),
+             ("results/immediate_cause_summary.tsv", "Deaths, share, peak, trough, range and strength of seasonality per immediate-cause group"),
+             ("plots/immediate_cause_seasonal.png", "Figure 13"),
              ("results/joinpoint_sensitivity.tsv", "Joinpoint results per series under each sensitivity scenario"),
              ("plots/joinpoint_sensitivity.png", "Figure 8"),
              ("data/deaths_year_sex_age_site.tsv", "Cancer deaths per year, sex, 5-year age group (90 = 90+) and ICD-10 site"),
              ("results/age_at_death.tsv", "Mean, median and quartiles of the age at death per site, sex and year"),
              ("results/deaths_by_age_excluded.tsv", "Deaths with unknown age or sex, per year"),
-             ("plots/age_at_death.png", "Figure 12"),
-             ("plots/death_pyramid.png", "Figure 13"),
+             ("plots/age_at_death.png", "Figure 14"),
+             ("plots/death_pyramid.png", "Figure 15"),
              ("results/age_specific_rates.tsv", "Deaths, population and rate per site, sex, age group and year"),
              ("results/age_specific_trends.tsv", "Annual percent change (95% CI) of the age-specific rates"),
-             ("plots/age_specific_rates.png", "Figure 14"),
-             ("plots/age_specific_trends.png", "Figure 15"),
+             ("plots/age_specific_rates.png", "Figure 16"),
+             ("plots/age_specific_trends.png", "Figure 17"),
              ("results/apc_summary.tsv", "Age-period-cohort models: net drift, deviance, scale, curvature tests"),
              ("results/apc_local_drifts.tsv", "Local drifts per age group (95% CI)"),
              ("results/apc_cohort_rr.tsv", "Cohort rate ratios (95% CI)"),
              ("results/apc_period_rr.tsv", "Period rate ratios (95% CI)"),
-             ("plots/apc_cohort_rr.png", "Figure 16"),
-             ("plots/apc_local_drifts.png", "Figure 17")],
+             ("plots/apc_cohort_rr.png", "Figure 18"),
+             ("plots/apc_local_drifts.png", "Figure 19"),
+             ("data/painel_cases.tsv", "Painel-Oncologia: SUS cancer cases per year of diagnosis, region, sex, 5-year age group (80 = 80+) and ICD-10 C code"),
+             ("data/painel_cases_month.tsv", "Painel-Oncologia: cases per year, month, region and category"),
+             ("results/painel_qc.tsv", "Painel-Oncologia records per year and category, with unknown age or sex and no treatment"),
+             ("results/painel_first_treatment.tsv", "Malignant cases per year, region, site, first treatment and stage"),
+             ("results/painel_time_to_treatment.tsv", "Malignant cases per year, region, site and time to first treatment"),
+             ("plots/painel_cases_by_month.png", "Figure 20"),
+             ("results/painel_asr.tsv", "SUS case ASR, death ASR and their ratio per site, area and year (and the period mean)"),
+             ("plots/painel_mortality_case_ratio.png", "Figure 21"),
+             ("results/painel_time_to_treatment_summary.tsv", "Share untreated, treated within 30/60 days and after 180 days per year, area and site"),
+             ("results/painel_stage.tsv", "Stage at first chemotherapy or radiotherapy per site and area"),
+             ("plots/painel_time_to_treatment.png", "Figure 22"),
+             ("plots/painel_stage.png", "Figure 23")],
     env_files=list(sm.input.envs), config_files=[sm.input.config], session_file=sm.input.session)
 r.write(sm.output[0])
