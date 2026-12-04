@@ -1,0 +1,2 @@
+site	n	n_all	min_expected	knots	iterations	kept	runtime_min	sd_y	sigsq_eps
+Oesophagus (C15)	2815	5564	5	100	10000	1000	114.029802910487	0.636379283227257	0.206023786360126

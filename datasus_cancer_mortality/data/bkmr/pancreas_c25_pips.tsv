@@ -1,0 +1,16 @@
+site	variable	group	groupPIP	condPIP	domain
+Pancreas (C25)	income_per_capita	1	1	0	Socioeconomic
+Pancreas (C25)	gini	1	1	0	Socioeconomic
+Pancreas (C25)	poverty	1	1	0	Socioeconomic
+Pancreas (C25)	illiteracy	1	1	1	Socioeconomic
+Pancreas (C25)	primary_education	1	1	0	Socioeconomic
+Pancreas (C25)	higher_education	1	1	0	Socioeconomic
+Pancreas (C25)	formal_work	1	1	0	Socioeconomic
+Pancreas (C25)	urban_population	2	1	0	Urbanisation
+Pancreas (C25)	population_density	2	1	1	Urbanisation
+Pancreas (C25)	inadequate_water_sewage	3	1	0	Housing
+Pancreas (C25)	crowding	3	1	0	Housing
+Pancreas (C25)	garbage_collection	3	1	1	Housing
+Pancreas (C25)	agriculture_work	4	0.818	0.859413202933985	Occupation
+Pancreas (C25)	manufacturing_work	4	0.818	0.119804400977995	Occupation
+Pancreas (C25)	mining_work	4	0.818	0.0207823960880196	Occupation

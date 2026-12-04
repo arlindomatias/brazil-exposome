@@ -1,0 +1,2 @@
+site	n	n_all	min_expected	knots	iterations	kept	runtime_min	sd_y	sigsq_eps
+All cancers	5564	5564	5	100	10000	1000	347.568097889423	0.283167209625861	0.0298918334522686

@@ -5,6 +5,9 @@ Joins, per municipality (first 6 digits of the IBGE code, 5,570 current municipa
   years `exposome.years`; a `ratio` entry is numerator / denominator x 100);
 - population density = population (POPSVS, data/municipality_deaths_pop_age.tsv, closest available year to
   each census year) / area (data/municipality_coordinates.tsv, from the IBGE mesh), inhabitants per km2;
+- satellite PM2.5 (data/municipality_pm25.tsv; mean of the grid years within 2 years of each census year) and
+  MapBiomas land cover shares (data/municipality_land_cover.tsv; census years), domains "Air pollution" and
+  "Land use" (added 2026-12-04);
 - recent climate per municipality (results/climate_municipality.tsv: INMET automatic stations interpolated to
   the centroid; the same values are used for both census years: climate changes little);
 - death-certificate indicators (data/municipality_certificate_indicators.tsv: % hospital deaths, % unspecified
@@ -67,6 +70,29 @@ for y in years:
     rows.append(pd.DataFrame({"mun": dens.index, "year": y, "variable": "population_density", "value": dens.values}))
 meta.append(dict(variable="population_density", domain="Urbanisation", label="Population density (per km²)",
                  source=f"POPSVS population / IBGE mesh area (population year closest to the census)", year=myear))
+
+# air pollution: satellite PM2.5 (data/municipality_pm25.tsv), mean of the grid years within +-2 of each census
+# year (a census year without grid years gets no value)
+pm = pd.read_csv(sm.input.pm25, sep="\t", dtype={"mun": str})
+pcfg = sm.config["pm25"]
+for y in years:
+    sel = pm[(pm["year"] - y).abs() <= 2]
+    if sel.empty:
+        continue
+    v = sel.groupby("mun")["pm25"].mean()
+    rows.append(pd.DataFrame({"mun": v.index, "year": y, "variable": "pm25", "value": v.values}))
+pmy = [y for y in pcfg["years"] if abs(y - myear) <= 2]
+meta.append(dict(variable="pm25", domain="Air pollution", label="PM2.5, satellite (µg/m³)",
+                 source=f"ACAG SatPM V6.GL.03, mean {min(pmy)}-{max(pmy)}", year=myear))
+
+# land use: MapBiomas share of the municipality's area (data/municipality_land_cover.tsv), census years only
+lc = pd.read_csv(sm.input.land_cover, sep="\t", dtype={"mun": str})
+for var, spec in sm.config["land_cover"]["groups"].items():
+    for y in years:
+        c = lc[(lc["variable"] == var) & (lc["year"] == y)]
+        rows.append(pd.DataFrame({"mun": c["mun"], "year": y, "variable": var, "value": c["value"]}))
+    meta.append(dict(variable=var, domain="Land use", label=spec["label"], source="MapBiomas Collection 11",
+                     year=myear))
 
 # climate (recent) and certificate indicators: the same value for every census year
 clim = pd.read_csv(sm.input.climate, sep="\t", dtype={"mun": str})

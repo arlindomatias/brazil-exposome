@@ -355,13 +355,15 @@ rule certificate_indicators:
 
 
 rule exposome_matrix:
-    """Municipal exposome matrix: Atlas DH, density, climate and certificate indicators; variable summaries."""
+    """Municipal exposome matrix: Atlas DH, density, PM2.5, land use, climate, certificate indicators; summaries."""
     input:
         atlas=expand("cache/atlas/{code}.json", code=ATLAS_CODES),
         coordinates="data/municipality_coordinates.tsv",
         population="data/municipality_deaths_pop_age.tsv",
         climate="results/climate_municipality.tsv",
         certificate="data/municipality_certificate_indicators.tsv",
+        pm25="data/municipality_pm25.tsv",
+        land_cover="data/municipality_land_cover.tsv",
     output:
         long="data/exposome_long.tsv",
         matrix="results/exposome_matrix.tsv",

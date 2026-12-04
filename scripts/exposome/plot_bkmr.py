@@ -41,6 +41,14 @@ mix = [v for v in var["variable"] if v in set(pips["variable"])]
 COL = dict(zip(sites, ps.PALETTE))
 years = sm.config["exwas"]["years"]
 n_top = 3
+TICKS = [0.25, 0.33, 0.5, 0.67, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 2, 3, 4]
+
+
+def log_ticks(axis, lo, hi):
+    """Readable ticks on a log axis: the values of TICKS inside [lo, hi] (at least 1)."""
+    t = [v for v in TICKS if lo * 0.98 <= v <= hi * 1.02] or [1]
+    axis.set_ticks(t, [f"{v:g}" for v in t])
+    axis.set_minor_locator(plt.NullLocator())
 
 # <figure name="bkmr_overall_pip">
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 8.5), gridspec_kw={"width_ratios": [1, 1.25], "wspace": 0.35})
@@ -102,7 +110,7 @@ for ax, s in zip(axes, sites):
         ax.plot(np.exp(g["est"]), yy + off, mk, color=COL[s], markersize=4.5, label=lb,
                 markerfacecolor="white" if qf != 0.5 else COL[s])
     ax.set_xscale("log")
-    ax.minorticks_off()
+    log_ticks(ax.xaxis, *ax.get_xlim())
     ax.set_title(s, fontsize=10, color=ps.TEXT, loc="left")
     ax.set_xlabel("Ratio of SMRs, P25 → P75", color=ps.TEXT2, fontsize=8.5)
     ax.tick_params(axis="x", labelsize=8)
@@ -130,16 +138,20 @@ for r_, s in enumerate(sites):
                         color=COL[s], alpha=0.2, linewidth=0)
         ax.plot(u["z"], np.exp(u["est"]), color=COL[s], linewidth=2)
         ax.set_yscale("log")
-        ax.minorticks_off()
         ax.set_title(f"{name(v)} (PIP {pip:.2f})", fontsize=9, color=ps.TEXT, loc="left")
         if c_ == 0:
             ax.set_ylabel(f"{s}\nratio of SMRs", color=ps.TEXT2, fontsize=9)
         if r_ == len(sites) - 1:
             ax.set_xlabel("Exposure, SD towards deprivation", color=ps.TEXT2, fontsize=9)
         ax.tick_params(labelsize=8)
+for row in axes:
+    lo = min(a.get_ylim()[0] for a in row); hi = max(a.get_ylim()[1] for a in row)
+    for a in row:
+        a.set_ylim(lo, hi)
+        log_ticks(a.yaxis, lo, hi)
 fig.suptitle(f"BKMR: exposure-response curves of the {n_top} exposures with the highest inclusion probability",
-             x=0.02, ha="left", fontsize=14, fontweight="bold", color=ps.TEXT)
-fig.text(0.02, 0.965, "Other exposures at their median · 95% credible band · ratio of SMRs relative to the "
+             x=0.02, y=0.995, ha="left", fontsize=14, fontweight="bold", color=ps.TEXT)
+fig.text(0.02, 0.968, "Other exposures at their median · 95% credible band · ratio of SMRs relative to the "
          "exposure's own mean (h centred)", fontsize=9.5, color=ps.TEXT2)
 fig.subplots_adjust(left=0.1, right=0.98, top=0.93, bottom=0.05, hspace=0.55, wspace=0.12)
 fig.savefig(sm.output.univariate, dpi=ps.DPI)

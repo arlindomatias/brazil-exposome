@@ -222,7 +222,8 @@ exwas:
   # Adjustment variables (not tested): registration quality and access to care
   adjust: [hospital_deaths, unspecified_site]
   # log(1 + x) before the z-score (|skewness| > 2 in results/exposome_variables.tsv)
-  log_variables: [higher_education, population_density, manufacturing_work, mining_work]
+  log_variables: [higher_education, population_density, manufacturing_work, mining_work, agriculture, soybean,
+                  sugar_cane, urban_area, mining_area]
   # Mark (asterisk) only associations with q < exposome.alpha AND RR >= mark_min_rr or RR <= 1 / mark_min_rr
   # (user request 2026-12-04; 1.2 = lower limit of a "weak" effect in Monson's scale; 1 / 1.2 = 0.83)
   mark_min_rr: 1.2

@@ -1,0 +1,2 @@
+site	n	n_all	min_expected	knots	iterations	kept	runtime_min	sd_y	sigsq_eps
+Pancreas (C25)	3452	5564	5	100	10000	1000	156.380230200291	0.591320710540883	0.185212451948135

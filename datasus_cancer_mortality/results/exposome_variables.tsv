@@ -14,6 +14,14 @@ garbage_collection	Housing	Urban garbage collection (%)	Atlas DH (ADH_T_LIXO)	20
 agriculture_work	Occupation	Employed in agriculture (%)	Atlas DH (ADH_P_AGRO)	2000	5564	6	42.48	20.48	5.173	44.09	73.98	-0.1961
 manufacturing_work	Occupation	Employed in manufacturing (%)	Atlas DH (ADH_P_TRANSF)	2000	5564	6	9.379	8.545	1.472	6.69	26.59	2.197
 mining_work	Occupation	Employed in mining (%)	Atlas DH (ADH_P_EXTR)	2000	5564	6	0.5514	1.801	0	0.075	2.568	8.269
+pm25	Air pollution	PM2.5, satellite (µg/m³)	ACAG SatPM V6.GL.03, mean 1998-2002	2000	5570	0	8.885	3.148	5.54	8.405	14.69	1.992
+agriculture	Land use	Agriculture (% of area)	MapBiomas Collection 11	2000	5569	1	10.85	19.17	0	0.7312	58.73	2.098
+soybean	Land use	Soybean (% of area)	MapBiomas Collection 11	2000	5569	1	3.861	11.72	0	0	30.37	3.871
+sugar_cane	Land use	Sugar cane (% of area)	MapBiomas Collection 11	2000	5569	1	2.531	9.861	0	0	18.2	5.054
+pasture	Land use	Pasture (% of area)	MapBiomas Collection 11	2000	5569	1	34.87	26.92	0.4967	29.48	80.71	0.3819
+natural_forest	Land use	Natural forest and savanna (% of area)	MapBiomas Collection 11	2000	5569	1	40.28	28.65	4.079	33.11	92.17	0.4881
+urban_area	Land use	Urban area (% of area)	MapBiomas Collection 11	2000	5569	1	1.487	5.782	0.0405	0.3123	4.881	9.129
+mining_area	Land use	Mining area (% of area)	MapBiomas Collection 11	2000	5569	1	0.03342	0.2571	0	0	0.07558	16.96
 temperature	Climate	Mean temperature (°C)	INMET automatic stations 2023-2025, interpolated	2000	5570	0	23.55	3.033	18.27	23.9	27.7	-0.3426
 humidity	Climate	Relative humidity (%)	INMET automatic stations 2023-2025, interpolated	2000	5570	0	72.27	6.911	60.76	73.06	82.57	-0.23
 radiation	Climate	Global solar radiation (MJ/m² per day)	INMET automatic stations 2023-2025, interpolated	2000	5570	0	18.1	1.846	15	18.08	21.12	0.009166
