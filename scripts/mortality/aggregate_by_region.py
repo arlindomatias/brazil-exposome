@@ -1,11 +1,11 @@
-"""Cancer deaths by region and year: share of all deaths and rate per 100,000 inhabitants.
+"""Cancer deaths by region and year, and their share of all deaths.
 
 Snakemake script. Cancer deaths come from the SIM SQLite database (state = first 2 digits of CODMUNRES);
 deaths of all causes from the aggregated table built outside Snakemake from the raw SIM files (it also
-carries its own cancer count, which must match the database for every year x state); population from
-data/population_uf_sex_age.tsv (2000 on). Writes results/cancer_by_region_year.tsv with one row per
-year x area (Brazil and the five regions): deaths_cancer, deaths_all, pct_of_deaths, population,
-rate_per_100k (empty before the first population year).
+carries its own cancer count, which must match the database for every year x state). Writes
+results/cancer_by_region_year.tsv with one row per year x area (Brazil and the five regions):
+deaths_cancer, deaths_all, pct_of_deaths. Rates per 100,000 (crude and age-standardised) are in
+results/asr_by_year.tsv.
 """
 import sqlite3
 import sys
@@ -42,24 +42,16 @@ if unknown:
     raise ValueError(f"States not in {sm.input.ufs}: {sorted(unknown)}")
 
 deaths = cancer.merge(allc[["year", "uf", "deaths_all"]], on=["year", "uf"]).merge(ufs[["uf", "region"]], on="uf")
-pop = pd.read_csv(sm.input.population, sep="\t", dtype={"uf": str}).groupby(["year", "uf"], as_index=False)[
-    "population"].sum().merge(ufs[["uf", "region"]], on="uf")
 
 region = deaths.groupby(["year", "region"], as_index=False)[["deaths_cancer", "deaths_all"]].sum()
-region_pop = pop.groupby(["year", "region"], as_index=False)["population"].sum()
 brazil = deaths.groupby("year", as_index=False)[["deaths_cancer", "deaths_all"]].sum().assign(region="Brazil")
-brazil_pop = pop.groupby("year", as_index=False)["population"].sum().assign(region="Brazil")
 
-out = (pd.concat([brazil, region], ignore_index=True)
-       .merge(pd.concat([brazil_pop, region_pop], ignore_index=True), on=["year", "region"], how="left")
-       .rename(columns={"region": "area"}))
+out = pd.concat([brazil, region], ignore_index=True).rename(columns={"region": "area"})
 out["pct_of_deaths"] = 100 * out["deaths_cancer"] / out["deaths_all"]
-out["rate_per_100k"] = 1e5 * out["deaths_cancer"] / out["population"]
-out["population"] = out["population"].astype("Int64")
 order = ["Brazil", "North", "Northeast", "Southeast", "South", "Center-West"]
 out["area"] = pd.Categorical(out["area"], order, ordered=True)
 out = out.sort_values(["area", "year"])[
-    ["year", "area", "deaths_cancer", "deaths_all", "pct_of_deaths", "population", "rate_per_100k"]]
+    ["year", "area", "deaths_cancer", "deaths_all", "pct_of_deaths"]]
 out.to_csv(sm.output[0], sep="\t", index=False, float_format="%.4f")
 print(f"{out['year'].nunique()} years x {out['area'].nunique()} areas; cancer counts match in "
       f"{len(check)} year x state cells", file=sys.stderr)

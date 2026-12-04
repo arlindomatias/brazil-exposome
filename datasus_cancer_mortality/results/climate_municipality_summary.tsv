@@ -1,0 +1,5 @@
+variable	label	unit	years	stations	stations_excluded	stations_states	brazil	population_year	municipal_min	municipal_max	nearest_station_km_median	nearest_station_km_max
+temperature	Mean temperature	°C	2023-2025	337	0	26	23.2954	2024	13.1131	28.6788	50.1170	695.7073
+humidity	Relative humidity	%	2023-2025	281	0	26	74.1216	2024	50.6194	89.9747	55.7208	695.7073
+radiation	Global solar radiation	MJ/m² per day	2023-2025	228	10	26	17.5351	2024	12.7496	24.0307	60.5325	967.7248
+rainfall	Rainfall	mm per day	2023-2025	190	0	25	4.0432	2024	0.8523	8.6464	68.7429	967.7248

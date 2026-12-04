@@ -6,7 +6,7 @@ not on differential omics.
 
 | Folder | Dataset | Input | What it does |
 |---|---|---|---|
-| [`datasus_cancer_mortality/`](datasus_cancer_mortality) | [DATASUS SIM](https://datasus.saude.gov.br/) (Brazilian Mortality Information System), 1996–2024 | SQLite database of cancer deaths (ICD-10 C00–C97 as underlying cause), one record per death | Aggregates the deaths into time series and analyses them over time. Done: yearly counts (total and by cancer site, with population); cancer share of all deaths by region (table); age-standardised rates (Brazil, regions, sex, site); joinpoint trend regression (APC/AAPC) with a sensitivity analysis; STL decomposition of the monthly series with residual diagnostics, by region, next to the climate (INMET normals) and by immediate cause of death; municipal maps of the age-standardised rate (2000 vs 2024, empirical Bayes smoothed); age at death, age–sex pyramid, age-specific rate trends and age-period-cohort models. Planned: COVID-19 counterfactual (SARIMA), seasonality by region |
+| [`datasus_cancer_mortality/`](datasus_cancer_mortality) | [DATASUS SIM](https://datasus.saude.gov.br/) (Brazilian Mortality Information System), 1996–2024 | SQLite database of cancer deaths (ICD-10 C00–C97 as underlying cause), one record per death | Aggregates the deaths into time series and analyses them over time. Done: yearly counts (total and by cancer site, with population); cancer share of all deaths by region (table); age-standardised rates (Brazil, regions, sex, site); joinpoint trend regression (APC/AAPC) with a sensitivity analysis; STL decomposition of the monthly series with residual diagnostics, by region, next to the climate (INMET normals) and by immediate cause of death; municipal maps of the age-standardised rate (2000 vs 2024, empirical Bayes smoothed) and the rate by municipal income fifth; age at death, age–sex pyramid, age-specific rate trends and age-period-cohort models. Planned: COVID-19 counterfactual (SARIMA), seasonality by region |
 
 ## Data
 
@@ -19,9 +19,11 @@ causes written on the certificate, demographics and place of residence and death
 The Snakemake workflow **starts from a local SQLite database** (`$DATA/datasus_sim/sim_cancer.db`), not from
 the DATASUS download. The original data are large (2.3 GB compressed; 1.5 million deaths of all causes
 in 2024 alone) and split into one file per year, so downloading and converting them was done once, by
-hand, on 2026-12-03, with standalone Python scripts that are not part of this repository. They ran in a
-conda environment named `datasus` (Python 3.12, pandas 2.3, NumPy 2.3 and, from PyPI,
-`pyreaddbc` 1.2.0):
+hand, on 2026-12-03, with two standalone Python scripts that are not Snakemake rules and are kept, as they were
+run, in [`scripts/sim/`](scripts/sim): `sim_to_sqlite.py` (the database) and `sim_all_causes.py` (deaths of all
+causes, below). They ran in the conda environment `datasus`
+([`datasus_cancer_mortality/envs/datasus.yaml`](datasus_cancer_mortality/envs/datasus.yaml): Python 3.12,
+pandas 2.3, NumPy 2.3 and, from PyPI, `pyreaddbc` 1.2.0):
 
 1. **Download.** The 29 national files `DOBR1996.dbc` … `DOBR2024.dbc` (consolidated years) were downloaded
    from `ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DORES/` into `$DATA/datasus_sim/DORES/`
@@ -65,8 +67,8 @@ from 1996–2000 have an incomplete date of death.
 ### Deaths of all causes (done once, outside Snakemake)
 
 The cancer share of all deaths needs the number of deaths of **all causes**, which the cancer database does
-not hold. They were counted once from the same 29 raw files (same decompression and reading as above,
-`datasus` environment, 2026-12-03), keeping only three fields: `DTOBITO` (month of death), `CODMUNRES`
+not hold. They were counted once from the same 29 raw files (`scripts/sim/sim_all_causes.py`, same decompression and
+reading as above, `datasus` environment, 2026-12-03), keeping only three fields: `DTOBITO` (month of death), `CODMUNRES`
 (state of residence = its first two digits) and `CAUSABAS` (to count cancer deaths with the same rule
 as the database). The result is a small aggregated table,
 `$DATA/datasus_sim/deaths_all_causes_by_month_uf.tsv` (year × month × state; columns `year`, `month`
@@ -110,26 +112,48 @@ These are **SUS cases, not population incidence**: private care is missing, path
 recorded only from May 2018, and treatment is linked months after diagnosis. The analysis uses the complete
 years 2019–2023 (`painel` in `config.yaml`).
 
+### Municipal income
+
+Mean monthly household income per capita by municipality, downloaded by the rule `download_income` into
+`cache/` (not versioned; the parsed table `data/income_municipality.tsv` is versioned):
+
+| Year | Source | Unit |
+|---|---|---|
+| 2000 | Atlas do Desenvolvimento Humano (PNUD/IPEA/FJP, census 2000 microdata), Ipeadata API series `ADH_RDPC` | R$ at 2010 prices |
+| 2022 | Census 2022, IBGE SIDRA table 10295 (variables 13431 mean, 13534 median), preliminary sample results (October 2025) | nominal R$ |
+
+The IBGE SIDRA has no municipal mean income per capita for the 2000 census, hence the Atlas. The levels of
+the two sources are not compared; the analysis ranks municipalities within each year.
+
 ## Analyses (`datasus_cancer_mortality`)
 
 | Rule | Output | Content |
 |---|---|---|
 | `deaths_by_year`, `plot_deaths_by_year` | `results/deaths_by_year*.tsv`, `plots/deaths_by_year.png`, `plots/deaths_by_year_site.png` | Cancer deaths per year (with the population on a right axis); age-standardised death rate per year (2000–2024, both sexes) of the 8 sites with most deaths (3-character ICD-10 code) |
 | `population` | `data/population_uf_sex_age.tsv`, `results/population_by_year.tsv` | Resident population per year × state × sex × age |
-| `deaths_by_month` | `results/deaths_by_month.tsv`, `results/monthly_share.tsv` | Cancer deaths per month (348 months), and each month's share of its year's deaths |
-| `cancer_by_region` | `results/cancer_by_region_year.tsv` | For Brazil and its five regions: share of all deaths caused by cancer (1996–2024) and crude cancer deaths per 100,000 inhabitants (2000–2024), as a table |
+| `deaths_by_month` | `results/deaths_by_month.tsv` | Cancer deaths per month (348 months) |
+| `cancer_by_region` | `results/cancer_by_region_year.tsv` | For Brazil and its five regions: share of all deaths caused by cancer (1996–2024), as a table (rates per 100,000 are in `results/asr_by_year.tsv`) |
 | `age_standardised_rates`, `plot_asr` | `results/asr_by_year.tsv`, `results/asr_excluded.tsv`, `plots/asr_vs_crude.png`, `plots/asr_by_region.png` | Direct age-standardised death rates (Segi–Doll world standard, 5-year groups to 80+, Poisson 95% CI), 2000–2024, per year × area (Brazil, regions) × sex × site (all cancers and 10 sites set in `config.yaml`) |
 | `joinpoint`, `plot_joinpoint` | `results/joinpoint_*.tsv`, `plots/joinpoint_trends.png`, `plots/joinpoint_aapc.png`, `plots/joinpoint_sensitivity.png` | Joinpoint regression of the yearly age-standardised rates (Brazil, 20 site × sex series): annual percent change per segment and average annual percent change; refitted before COVID-19 only, without 2020–2021 and with at most 2 joinpoints to check robustness |
-| `download_municipality_mesh`, `municipality_asr`, `plot_asr_map` | `cache/ibge_*.geojson` (not versioned), `results/asr_municipality*.tsv`, `plots/asr_municipality_map.png` | Age-standardised rate (both sexes) of each of the 5,570 municipalities in 2000 and 2024, raw and empirical Bayes smoothed towards the state rate; side-by-side choropleth maps on the current IBGE municipal boundaries |
-| `stl_decomposition`, `plot_stl` | `results/stl_*.tsv`, `plots/stl_decomposition.png`, `plots/stl_seasonal_by_month.png`, `plots/stl_residual_acf.png` | STL decomposition (multiplicative, robust) of monthly cancer deaths, cancer deaths per day (calendar removed) and deaths of all causes per day (reference); autocorrelation, partial autocorrelation and Ljung–Box tests of the remainder |
+| `download_municipality_mesh`, `municipality_asr`, `plot_asr_map` | `cache/ibge_*.geojson` (not versioned), `results/asr_municipality*.tsv`, `plots/asr_municipality_map.png` | Age-standardised rate (both sexes) of each of the 5,570 municipalities in 2000 and 2024, raw and empirical Bayes smoothed towards the state rate (table); side-by-side choropleth maps of the raw rates on the current IBGE municipal boundaries |
+| `download_income`, `income_municipality`, `asr_by_income`, `plot_asr_income` | `data/income_municipality.tsv`, `data/municipality_deaths_pop_age.tsv`, `results/asr_by_income_group.tsv`, `results/asr_income_{summary,municipality}.tsv`, `plots/income_municipality_map.png`, `plots/asr_by_income.png` | Municipal income per capita (2000 Atlas DH, 2022 Census); age-standardised rate of each population-weighted income fifth of municipalities, rate ratio richest / poorest, Brazil and within regions |
+| `download_life_expectancy`, `life_expectancy_municipality`, `plot_life_expectancy_map` | `data/life_expectancy_municipality.tsv`, `results/life_expectancy_summary.tsv`, `plots/life_expectancy_municipality_map.png` | Life expectancy at birth per municipality, 2000 vs 2010 (Atlas do Desenvolvimento Humano via Ipeadata `ADH_ESPVIDA`; no municipal Census 2022 update yet), fixed classes |
+| `municipality_centroids` | `data/municipality_coordinates.tsv` | Mean latitude/longitude of each municipality (area-weighted centroid of the IBGE boundary polygon; 6-digit code as in `CODMUNRES`) |
+| `stl_decomposition`, `plot_stl` | `results/stl_*.tsv`, `plots/stl_decomposition.png`, `plots/stl_seasonal_by_month.png` | STL decomposition (multiplicative, robust) of cancer deaths per day (monthly count ÷ days in the month, calendar removed) and deaths of all causes per day (reference); Ljung–Box tests of the remainder |
 | `deaths_by_age` | `data/deaths_year_sex_age_site.tsv`, `results/age_at_death.tsv`, `results/deaths_by_age_excluded.tsv` | Cancer deaths per year × sex × 5-year age group × site; mean, median and quartiles of the age at death per site, sex and year (1996–2024) |
-| `age_specific_rates` | `results/age_specific_rates.tsv`, `results/age_specific_trends.tsv` | Age-specific death rates (7 age groups set in `config.yaml`) per site and sex, 2000–2024, and their annual percent change (quasi-Poisson regression on year) |
-| `apc_model` | `results/apc_*.tsv` | Age-period-cohort models (ages 30–79, five 5-year periods 2000–2024) for 6 series: net and local drifts, cohort and period rate ratios, tests of cohort and period effects |
-| `plot_age` | `plots/age_at_death.png`, `plots/death_pyramid.png`, `plots/age_specific_rates.png`, `plots/age_specific_trends.png`, `plots/apc_cohort_rr.png`, `plots/apc_local_drifts.png` | Figures of the age analyses |
-| `stl_by_region`, `download_climate_normals`, `climate_by_region`, `plot_season_climate` | `results/stl_seasonal_by_region.tsv`, `results/stl_region_summary.tsv`, `results/climate_normals_*.tsv`, `cache/inmet_normals_*.xlsx` (not versioned), `plots/season_climate_by_region.png` | Seasonal effect (STL) of cancer deaths per day for Brazil and each region, next to the mean temperature and relative humidity per month (INMET climatological normals 1991–2020, station means per state, states weighted by population); three stacked panels |
+| `age_specific_rates` | `results/age_specific_rates.tsv`, `results/age_specific_trends.tsv` | Age-specific death rates (7 age groups set in `config.yaml`) per site and sex (both sexes, men, women; sex-specific sites for one sex), 2000–2024, and their annual percent change (quasi-Poisson regression on year) |
+| `apc_model` | `results/apc_*.tsv` | Age-period-cohort models (ages 30–79, five 5-year periods 2000–2024) for every site of the age heatmaps, men and women (19 series): net and local drifts, cohort and period rate ratios, tests of cohort and period effects |
+| `plot_age` | `plots/age_at_death.png`, `plots/death_pyramid.png`, `plots/age_specific_rates.png`, `plots/age_specific_trends_{both_sexes,men,women}.png`, `plots/apc_cohort_rr.png`, `plots/apc_local_drifts.png` | Figures of the age analyses |
+| `stl_by_region`, `download_climate_normals`, `climate_by_region`, `plot_season_climate` | `results/stl_seasonal_by_region.tsv`, `results/stl_region_summary.tsv`, `results/climate_normals_*.tsv`, `cache/inmet_normals_*.xlsx` (not versioned), `plots/season_climate_by_region.png` | Seasonal effect (STL) of cancer deaths per day for Brazil and each region, next to the mean temperature, relative humidity, sunshine hours per day and rainfall per day per month (INMET climatological normals 1991–2020, station means per state, states weighted by population); deaths in a large left panel, climate in a 2 × 2 grid on the right |
+| `download_inmet_stations`, `climate_stations_recent`, `climate_by_municipality`, `plot_climate_map` | `results/climate_stations_recent.tsv`, `results/climate_stations_qc.tsv`, `results/climate_municipality*.tsv`, `plots/climate_map_by_municipality.png` | Recent climate (mean 2023–2025) per INMET automatic station, spatial quality control, inverse-distance interpolation to the municipality centroids; 2 × 2 municipal maps (temperature, humidity, solar radiation, rainfall) with a diverging scale centred on Brazil's population-weighted mean |
 | `immediate_cause`, `plot_immediate_cause` | `results/immediate_cause_*.tsv`, `plots/immediate_cause_seasonal.png` | Cancer deaths per month by immediate cause of death (first code of line A of the certificate, 2006–2024, grouped in `config.yaml`) and the STL seasonal effect of each group (small multiples) |
+| `sex_site_immediate_cause`, `plot_sankey` | `results/sex_site_immediate_cause*.tsv`, `plots/sankey_sex_site_cause.png` | Sankey diagram of cancer deaths 2006–2024: sex → cancer site (top 8 + other) → immediate cause group (line A); drawn with matplotlib |
+| `download_atlas_series`, `certificate_indicators`, `exposome_matrix`, `plot_exposome` | `results/exposome_{matrix,variables,correlation}.tsv`, `data/exposome_long.tsv`, `plots/exposome_correlation.png` | Municipal exposome matrix: 21 variables in 6 domains (Atlas DH census 2000/2010: income, inequality, education, urbanisation, housing, occupation; population density; recent INMET climate; % cancer deaths in hospital and with unspecified site), Spearman correlation national and within states, Dutilleul's test (effective sample size for spatial autocorrelation) |
+| `municipality_site_expected`, `exwas`, `plot_exwas` | `data/municipality_site_observed_expected.tsv`, `results/exwas*.tsv`, `plots/exwas_heatmap.png` | Exposome-wide association study: per cancer site and exposure, negative binomial model of municipal deaths 2015–2024 with expected deaths (indirect age-sex standardisation) as offset, adjusted for state fixed effects + certificate indicators, state-clustered SEs, BH FDR, Moran's I of residuals |
+| `mixture_qgcomp`, `plot_mixture` | `results/mixture_{qgcomp,weights}.tsv`, `plots/mixture_qgcomp.png` | Mixture model: quantile g-computation (non-bootstrap qgcomp, own Python implementation) of 15 deprivation-oriented exposures in quartiles, per cancer site, same NB model/offset/adjustment as the ExWAS plus climate covariates; joint RR per quartile, Q1→Q4, weights |
 | `painel_aggregate` | `data/painel_cases*.tsv`, `results/painel_{qc,first_treatment,time_to_treatment}.tsv` | Painel-Oncologia `.dbc` files (env `dbc`) → SUS cancer cases per year, region, sex, age group and site; per month and category; first treatment, stage and time to treatment |
 | `painel_analysis`, `plot_painel` | `results/painel_{asr,time_to_treatment_summary,stage}.tsv`, `plots/painel_*.png` | Age-standardised SUS case rates vs death rates (mortality-to-case ratio) by site and region, 2019–2023; share treated within 60 days by year, region and site; stage at first chemotherapy/radiotherapy |
+| `painel_stl` | `results/painel_stl_{monthly,summary}.tsv`, `plots/painel_stl_decomposition_*.png` | STL decomposition of SUS malignant cases per day (monthly cases ÷ days in the month), 2019–2023 and 2013–2017 (before the May 2018 recording change), seasonal pattern held constant across years; working days per month (weekends, national holidays, Carnival) to measure the calendar part of the seasonality |
 | `report` | `reports/report.html` | Report that explains every step, with the figures and numbers computed from the tables |
 
 Small reference tables written by hand: `data/icd10_cancer_sites.tsv` (short English names of ICD-10
@@ -141,10 +165,21 @@ POPSVS stops at 80+).
 
 Monthly **climatological normals 1991–2020** of INMET (Instituto Nacional de Meteorologia,
 [Normais Climatológicas do Brasil](https://portal.inmet.gov.br/normais)): mean compensated temperature
-(`TMEDSECA`) and relative humidity (`UR`) per station and month, downloaded by the rule
+(`TMEDSECA`), relative humidity (`UR`) and total sunshine hours (`INSO`) and accumulated rainfall (`PREC`), both shown per
+day (total ÷ days in the month), per station and month, downloaded by the rule
 `download_climate_normals` into `cache/` (not versioned) and read without an Excel package. Stations are
-averaged per state and states per region, weighted by population. Rondônia has no station in either file and
-Mato Grosso do Sul none for temperature; they are left out of their region's mean.
+averaged per state and states per region, weighted by population. Rondônia has no station in any of the files,
+Mato Grosso do Sul none for temperature and Roraima none for sunshine (Rondônia has no rainfall station either); they are left out of their region's mean.
+
+For the **municipal maps**, the hourly records of INMET's **automatic stations** ([dados
+históricos](https://portal.inmet.gov.br/dadoshistoricos), one zip per year, station coordinates in each file) for
+2023–2025 are downloaded by `download_inmet_stations` into `$DATA/inmet_automatic/` (~300 MB). Per station:
+daily values (mean temperature and humidity, total rainfall and global solar radiation, which replaces sunshine
+hours because automatic stations do not record them), months with ≥ 15 valid days, years with 12 valid months,
+stations with ≥ 2 valid years. Radiation stations that disagree with their neighbours (leave-one-out
+inverse-distance value, |robust z| > 4) are excluded as faulty sensors. Station values are interpolated to the
+municipality centroids (`data/municipality_coordinates.tsv`) by inverse-distance weighting of the 6 nearest
+stations; no altitude correction, and Amazon municipalities can be several hundred km from a station.
 
 ### Methods
 
@@ -159,12 +194,17 @@ Mato Grosso do Sul none for temperature; they are left out of their region's mea
   the model choice; the AAPC is not.
 - **Municipal rates.** Municipality of residence, codes matched on their first 6 digits (deaths use 7 digits
   until 2005 and 6 after). Most municipalities have few deaths in one year (54% had fewer than 5 in 2000),
-  so the maps show rates smoothed by empirical Bayes (Marshall's method of moments, applied to the
-  age-standardised rate): each rate is shrunk towards its state's rate with a weight that grows with the
-  municipality's population. The raw rates are kept in the table.
-- **STL decomposition.** statsmodels STL on the log of the monthly counts (multiplicative), robust fit,
-  seasonal window 13 years, trend window 25 months. Fitted to deaths per day as well, to separate the
-  calendar (28–31 days, leap years) from seasonality.
+  so the raw rates are noisy; the maps show them unsmoothed (grey = no cancer death). An empirical Bayes rate
+  (Marshall's method of moments, applied to the age-standardised rate; each rate shrunk towards its state's
+  rate with a weight that grows with the municipality's population) is also computed and kept in the table.
+- **Rates by municipal income.** Municipalities ranked by mean household income per capita (2000 for the 2000
+  deaths, Census 2022 for the 2024 deaths) and cut into five population-weighted groups (national cut
+  points for Brazil, within-region cut points for each region). The rate of a group is directly
+  standardised from its deaths and population pooled by age group; rate ratio richest / poorest fifth with
+  a log-normal 95% CI. Ecological comparison of places, strongly affected by death registration in 2000.
+- **STL decomposition.** statsmodels STL on the log of deaths per day (monthly count ÷ days in the month,
+  so the calendar, 28–31 days and leap years, does not look like seasonality; multiplicative), robust fit,
+  seasonal window 13 years, trend window 25 months.
 - **Age-specific trends.** Poisson regression of the yearly deaths of each site × sex × age group on calendar
   year, log population as offset, over-dispersion estimated (quasi-Poisson); APC = 100 (e^slope − 1). Cells
   with fewer than 100 deaths over the period get no estimate.
@@ -201,7 +241,8 @@ snakemake --use-conda --cores 2
 ```
 
 `$DATA` must point to the folder that holds `datasus_sim/` (with `sim_cancer.db` and
-`deaths_all_causes_by_month_uf.tsv`), `datasus_pop/POPSVS/` and `datasus_painel_oncologia/Dados/`.
+`deaths_all_causes_by_month_uf.tsv`), `datasus_pop/POPSVS/`, `datasus_painel_oncologia/Dados/` and
+`inmet_automatic/` (created by `download_inmet_stations`).
 
 ## License
 

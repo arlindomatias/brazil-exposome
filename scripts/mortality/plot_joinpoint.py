@@ -59,7 +59,7 @@ fig.suptitle(f"Joinpoint trends of age-standardised cancer death rates, Brazil, 
 fig.text(0.01, 0.935, "Segi–Doll world standard · own y scale per panel (not from zero) · ticks mark joinpoints",
          fontsize=10, color=ps.TEXT2)
 fig.tight_layout(rect=(0, 0, 1, 0.925))
-fig.savefig(sm.output.trends, dpi=200)
+fig.savefig(sm.output.trends, dpi=ps.DPI)
 plt.close(fig)
 # </figure>
 
@@ -84,7 +84,7 @@ ax.tick_params(length=0)
 ps.title(ax, "Average annual change in age-standardised cancer death rates, Brazil",
          "Joinpoint regression on yearly rates · colour = sex (black: both sexes) · negative = falling")
 fig.tight_layout()
-fig.savefig(sm.output.aapc, dpi=200)
+fig.savefig(sm.output.aapc, dpi=ps.DPI)
 plt.close(fig)
 # </figure>
 
@@ -116,6 +116,6 @@ ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(1.01, 1), labelcolor=
 ps.title(ax, f"Joinpoint sensitivity: AAPC {win} under four model choices",
          "Same window in every scenario · age-standardised rates, Brazil")
 fig.tight_layout()
-fig.savefig(sm.output.sensitivity, dpi=200)
+fig.savefig(sm.output.sensitivity, dpi=ps.DPI)
 plt.close(fig)
 # </figure>

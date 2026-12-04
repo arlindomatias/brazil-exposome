@@ -69,7 +69,7 @@ ax.text(0, 1.01, f"Underlying cause ICD-10 C00–C97 · DATASUS SIM · populatio
         f"({population['year'].min()}–{population['year'].max()})", transform=ax.transAxes,
         fontsize=9, color=TEXT2, va="bottom")
 fig.tight_layout()
-fig.savefig(sm.output.total, dpi=200)
+fig.savefig(sm.output.total, dpi=ps.DPI)
 plt.close(fig)
 # </figure>
 
@@ -102,6 +102,6 @@ ax.set_title(f"Age-standardised cancer death rate by site, the {top_n} sites wit
 ax.text(0, 1.01, "Both sexes (breast and prostate also per 100,000 of the whole population) · Segi–Doll world "
         "standard · ICD-10 3-character site", transform=ax.transAxes, fontsize=9, color=TEXT2, va="bottom")
 fig.tight_layout()
-fig.savefig(sm.output.by_site, dpi=200)
+fig.savefig(sm.output.by_site, dpi=ps.DPI)
 plt.close(fig)
 # </figure>

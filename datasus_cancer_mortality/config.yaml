@@ -80,11 +80,15 @@ stl:
   # The same decomposition of deaths per day (count / days in month) separates the calendar effect
   # (28-31 days) from seasonality proper.
   diagnostics:
-    # ACF/PACF and Ljung-Box tests of the remainder, for the whole series and for the months before
-    # split_year (COVID-19 years excluded)
-    max_lag: 24
+    # Ljung-Box tests of the remainder, for the whole series and for the months before split_year
+    # (COVID-19 years excluded)
     ljungbox_lags: [12, 24]
     split_year: 2020
+
+geo:
+  # Municipality mesh (IBGE, current boundaries): number of municipalities expected; the centroid table
+  # (data/municipality_coordinates.tsv) fails if the mesh has another number.
+  municipalities: 5570
 
 map:
   # Municipality maps of the age-standardised rate (both sexes, all cancers, standard of `asr`).
@@ -95,12 +99,110 @@ map:
     # IBGE mesh API (GeoJSON, current municipal boundaries); saved in cache/ (not versioned)
     url: "https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo%2Bjson&qualidade={quality}&intrarregiao={level}"
     quality: minima
-  # Empirical Bayes smoothing of the municipal rates towards the rate of their state (user decision
-  # 2026-12-03: the raw single-year rates of small municipalities are mostly noise). The map shows the
-  # smoothed rate; the raw rate stays in the table.
-  value: asr_eb
+  # Rate drawn on the map: asr = raw rate (user decision 2026-12-04, grey = no cancer death), asr_eb =
+  # empirical Bayes rate smoothed towards the state rate (used 2026-12-03 to 2026-12-04; still computed and
+  # kept in results/asr_municipality.tsv).
+  value: asr
   # Colour classes (upper edges, per 100,000); the same classes for every year
   breaks: [40, 60, 80, 100, 120, 150]
+
+income:
+  # Mean monthly household income per capita by municipality, crossed with the municipal ASR of the map
+  # years (user request 2026-12-04). Two sources, because the IBGE SIDRA has no municipal mean income per
+  # capita for the 2000 census:
+  # - 2000: Atlas do Desenvolvimento Humano (PNUD/IPEA/FJP; census microdata), series ADH_RDPC on the
+  #   Ipeadata API, R$ at 2010 prices;
+  # - 2022: Census 2022 (IBGE, SIDRA table 10295, variable 13431; preliminary sample results released
+  #   October 2025), nominal R$ of 2022.
+  # The levels are not comparable between sources; the analysis uses population-weighted quintiles
+  # within each income year.
+  sources:
+    2000:
+      url: "http://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='ADH_RDPC')"
+      label: "Atlas do Desenvolvimento Humano (census 2000), R$ at 2010 prices"
+    2022:
+      url: "https://servicodados.ibge.gov.br/api/v3/agregados/10295/periodos/2022/variaveis/13431%7C13534?localidades=N6%5Ball%5D&classificacao=2%5B6794%5D%7C86%5B95251%5D%7C58%5B95253%5D"
+      label: "Census 2022 (IBGE SIDRA 10295, preliminary), nominal R$"
+  # Map year of the ASR -> census year of the income it is crossed with
+  pairs: {2000: 2000, 2024: 2022}
+  # Number of population-weighted income groups (5 = quintiles); Brazil uses national cut points, each
+  # region its own (so the within-region gradient is not the North/South divide)
+  groups: 5
+
+life_expectancy:
+  # Life expectancy at birth per municipality (user request 2026-12-04: same map as income, 2000 vs 2022).
+  # Only the census-based Atlas do Desenvolvimento Humano (PNUD/IPEA/FJP) has municipal values, for 1991,
+  # 2000 and 2010; the Census 2022 municipal update was not published yet (IBGE life tables: Brazil and
+  # states only). So 2000 vs 2010, same method.
+  series: ADH_ESPVIDA
+  url: "http://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='ADH_ESPVIDA')"
+  years: [2000, 2010]
+  # Fixed classes (years), the same for both maps so that the change shows
+  breaks: [64, 67, 70, 73, 76]
+
+exposome:
+  # Municipal exposome matrix (user request 2026-12-04): one row per municipality, exposures from several
+  # domains. Atlas do Desenvolvimento Humano (census 2000 and 2010, Ipeadata API, one series per code; a
+  # `ratio` series is numerator / denominator x 100). The matrix uses `matrix_year` (2000: about 20 years
+  # before the recent deaths, a latency suited to cancer); both years stay in the long table.
+  url: "http://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='{code}')"
+  years: [2000, 2010]
+  matrix_year: 2000
+  atlas:
+    income_per_capita: {code: ADH_RDPC, domain: Socioeconomic, label: "Income per capita (R$ of 2010)"}
+    gini: {code: ADH_GINI, domain: Socioeconomic, label: "Gini index of income"}
+    poverty: {code: ADH_PMPOB, domain: Socioeconomic, label: "Poor population (%)"}
+    illiteracy: {code: ADH_T_ANALF15M, domain: Socioeconomic, label: "Illiteracy, 15+ years (%)"}
+    primary_education: {code: ADH_T_FUND25M, domain: Socioeconomic, label: "Primary education completed, 25+ (%)"}
+    higher_education: {code: ADH_T_SUPER25M, domain: Socioeconomic, label: "Higher education completed, 25+ (%)"}
+    formal_work: {code: ADH_P_FORMAL, domain: Socioeconomic, label: "Formal work, employed (%)"}
+    urban_population: {ratio: [ADH_PESOURB, ADH_PESOTOT], domain: Urbanisation, label: "Urban population (%)"}
+    inadequate_water_sewage: {code: ADH_T_AGUA_ESGOTO, domain: Housing, label: "Inadequate water and sewage (%)"}
+    crowding: {code: ADH_T_DENS, domain: Housing, label: "Crowded homes, > 2 per bedroom (%)"}
+    garbage_collection: {code: ADH_T_LIXO, domain: Housing, label: "Urban garbage collection (%)"}
+    agriculture_work: {code: ADH_P_AGRO, domain: Occupation, label: "Employed in agriculture (%)"}
+    manufacturing_work: {code: ADH_P_TRANSF, domain: Occupation, label: "Employed in manufacturing (%)"}
+    mining_work: {code: ADH_P_EXTR, domain: Occupation, label: "Employed in mining (%)"}
+  # Death-certificate indicators per municipality (cancer deaths, SQLite), pooled over these years:
+  # registration quality and access to care
+  certificate_years: [2015, 2024]
+  # Significance of the pairwise Spearman correlations: Benjamini-Hochberg q value below alpha (asterisk in the figure)
+  alpha: 0.05
+  # The figure marks only pairs that are significant AND have |r| above this value (user request 2026-12-04:
+  # with ~5,500 municipalities almost every pair is significant)
+  mark_min_abs_r: 0.3
+  correlation:
+    # Dutilleul's modified t test: Moran's I of each variable in this many distance classes (equal numbers of
+    # municipality pairs) gives the effective sample size (user request 2026-12-04)
+    distance_classes: 20
+
+exwas:
+  # Exposome-wide association study (user request 2026-12-04): municipal deaths per site (asr.sites) pooled over
+  # these years, offset = expected deaths (indirect age-sex standardisation), one negative binomial model per
+  # site x exposure (exposome matrix, census exposome.matrix_year). R-INLA (BYM2) is not on conda-forge: state
+  # fixed effects + state-clustered standard errors instead, and Moran's I of the residuals as a check.
+  years: [2015, 2024]
+  # Adjustment variables (not tested): registration quality and access to care
+  adjust: [hospital_deaths, unspecified_site]
+  # log(1 + x) before the z-score (|skewness| > 2 in results/exposome_variables.tsv)
+  log_variables: [higher_education, population_density, manufacturing_work, mining_work]
+  # Mark (asterisk) only associations with q < exposome.alpha AND RR >= mark_min_rr or RR <= 1 / mark_min_rr
+  # (user request 2026-12-04; 1.2 = lower limit of a "weak" effect in Monson's scale; 1 / 1.2 = 0.83)
+  mark_min_rr: 1.2
+  moran_k: 6
+  moran_permutations: 199
+  seed: 20261204
+
+mixture:
+  # Quantile g-computation (user request 2026-12-04, after the ExWAS): joint effect of the deprivation-related
+  # exposures, same outcome, offset, adjustment and state fixed effects as the ExWAS
+  quantiles: 4
+  domains: [Socioeconomic, Urbanisation, Housing, Occupation]
+  # Reversed so that a higher quantile always means more deprivation (or less development)
+  reverse: [income_per_capita, primary_education, higher_education, formal_work, urban_population,
+            population_density, garbage_collection, manufacturing_work]
+  # Adjustment covariates besides exwas.adjust (z-scores, not part of the mixture): climate has no direction
+  covariates: [temperature, humidity, radiation, rainfall]
 
 age:
   # Age-specific rates: lower bounds of the age groups (the last group is open: 80+, as in POPSVS)
@@ -116,16 +218,13 @@ apc:
   age_min: 30
   age_max: 75
   first_year: 2000
-  series:
-    - {site: "All cancers", sex: male}
-    - {site: "All cancers", sex: female}
-    - {site: "Lung (C34)", sex: male}
-    - {site: "Lung (C34)", sex: female}
-    - {site: "Colon (C18)", sex: all}
-    - {site: "Cervix uteri (C53)", sex: female}
+  # Series: every site of `asr.sites` (the sites of the age heatmaps), once per sex listed here; the
+  # sex-specific sites of `asr.sex_only` only for their sex (user request 2026-12-04)
+  sexes: [male, female]
 
 climate:
-  # INMET climatological normals 1991-2020 (Normais Climatológicas do Brasil): monthly means per station.
+  # INMET climatological normals 1991-2020 (Normais Climatológicas do Brasil): monthly means (sunshine,
+  # rainfall: monthly totals) per station.
   # Downloaded into cache/ (not versioned). Aggregated per region: mean of stations per state, states
   # weighted by population.
   normals:
@@ -133,6 +232,38 @@ climate:
     variables:
       temperature: {code: TMEDSECA, label: "Mean temperature", unit: "°C"}
       humidity: {code: UR, label: "Relative humidity", unit: "%"}
+      # Total sunshine hours per month (insolação total), divided by the days in the month (February 28.25)
+      # so that month length does not shape the curve (deaths are also per day)
+      sunshine: {code: INSO, label: "Sunshine", unit: "hours per day", per_day: true}
+      # Accumulated precipitation per month, also divided by the days in the month
+      rainfall: {code: PREC, label: "Rainfall", unit: "mm per day", per_day: true}
+
+  # Recent climate per municipality: INMET automatic stations (hourly records), mean of the last complete
+  # years, interpolated to the municipality centroids (data/municipality_coordinates.tsv). The yearly zips
+  # are heavy and go to $DATA/<dataset>/.
+  stations:
+    dataset: inmet_automatic
+    url: "https://portal.inmet.gov.br/uploads/dadoshistoricos/{year}.zip"
+    years: [2023, 2024, 2025]
+    # Column names start with these strings (INMET headers). Automatic stations do not measure sunshine
+    # hours: global solar radiation is used instead (kJ/m² per hour -> MJ/m² per day).
+    variables:
+      temperature: {column: "TEMPERATURA DO AR - BULBO SECO", stat: mean, label: "Mean temperature", unit: "°C"}
+      humidity: {column: "UMIDADE RELATIVA DO AR, HORARIA", stat: mean, label: "Relative humidity", unit: "%"}
+      radiation: {column: "RADIACAO GLOBAL", stat: sum, scale: 0.001, label: "Global solar radiation",
+                  unit: "MJ/m² per day"}
+      rainfall: {column: "PRECIPITA", stat: sum, full_day: true, label: "Rainfall", unit: "mm per day"}
+    quality:
+      min_hours_mean: 18        # valid hours for a daily mean
+      min_hours_radiation: 8    # valid (daylight) hours for a daily radiation total
+      min_days_month: 15        # valid days for a monthly value
+      min_years: 2              # valid years (all 12 months) for a station value
+    # Spatial quality control: a station whose value differs from its neighbours' IDW value by more than
+    # max_z robust SDs is excluded. Only for smooth fields (faulty radiation sensors); not for temperature
+    # (altitude) or rainfall (orographic rain), where large local differences are real.
+    qc: {variables: [radiation], max_z: 4}
+    # Inverse-distance weighting from the stations to the municipality centroids (great-circle distance)
+    idw: {neighbours: 6, power: 2}
 
 immediate_cause:
   # Immediate cause of death = first ICD-10 code of line A of the certificate (LINHAA). Line A is poorly
@@ -156,3 +287,12 @@ painel:
   # treated cases only); the last years are still being filled (reporting lag).
   first_year: 2019
   last_year: 2023
+  # STL of malignant cases per day over each period (5 years each): period, trend window and
+  # robustness from `stl`; the seasonal pattern is held constant across years (degree-0 loess with a window
+  # longer than the series = robust mean of each calendar month), because 5 years cannot show a changing
+  # pattern and the default degree-1 smoother would fit a straight line through each month's 5 values.
+  # periods: the analysis period and the 5 complete years before the May 2018 recording change.
+  stl:
+    seasonal_window: 61
+    seasonal_deg: 0
+    periods: [[2019, 2023], [2013, 2017]]

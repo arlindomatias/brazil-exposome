@@ -1,13 +1,18 @@
 """Figures of the Painel-Oncologia analysis (Snakemake script).
 
-- painel_cases_by_month: SUS cancer cases per month by date of diagnosis, Brazil, by category;
+- painel_cases_by_month_malignant / _other: SUS cases by month of diagnosis, Brazil: malignant cases per day
+  (monthly count / days in the month), and the other categories per month (C44 and C73, uncertain behaviour,
+  in situ);
+- painel_stl_decomposition_<first>_<last>: STL decomposition of malignant cases per day, one figure per period of
+  config `painel.stl.periods`;
 - painel_mortality_case_ratio: death ASR / SUS case ASR per site, Brazil and regions (analysis period);
 - painel_time_to_treatment: share treated within 60 days per year and region, and the distribution of the
   time to first treatment per site (Brazil, analysis period);
 - painel_stage: stage at first chemotherapy or radiotherapy per site (Brazil, analysis period).
 Reads data/painel_cases_month.tsv, results/painel_asr.tsv, results/painel_time_to_treatment.tsv,
-results/painel_time_to_treatment_summary.tsv and results/painel_stage.tsv.
+results/painel_time_to_treatment_summary.tsv, results/painel_stage.tsv and results/painel_stl_monthly.tsv.
 """
+import calendar
 import os
 import sys
 
@@ -25,39 +30,97 @@ ps.apply()
 first, last = sm.config["painel"]["first_year"], sm.config["painel"]["last_year"]
 period = f"{first}–{last}"
 REGIONS = ["North", "Northeast", "Southeast", "South", "Center-West"]
-REGION_COLOUR = dict(zip(REGIONS, ps.PALETTE))
+REGION_COLOUR = ps.REGION_COLOURS
 SEQ = ["#cfe2f8", "#8dbbee", "#4f93e3", "#1f63b5", "#123d70"]   # one hue, light -> dark (ordered classes)
 
-# <figure name="painel_cases_by_month">
-# Monthly cases by category, Brazil; the last calendar year in the files is partial and left out
+# <figure name="painel_cases_by_month_malignant">
+# Monthly cases by category, Brazil; the last calendar year in the files is partial and left out.
+# Two figures: malignant cases alone, and the other categories (much smaller counts) on their own scale.
 m = pd.read_csv(sm.input.month, sep="\t")
 m = m[m["year"] < m["year"].max()]
 m = m.groupby(["year", "month", "category"], as_index=False)["cases"].sum()
 m["date"] = pd.to_datetime(dict(year=m["year"], month=m["month"], day=15))
-cats = [("malignant", "Malignant (law 12.732; C00–C97 except C44, C73)", ps.TEXT),
-        ("C44 and C73", "Non-melanoma skin (C44) and thyroid (C73)", ps.PALETTE[0]),
-        ("uncertain behaviour", "Uncertain behaviour (D37–D48)", ps.PALETTE[1]),
-        ("in situ", "In situ (D00–D09)", ps.PALETTE[2])]
-fig, ax = plt.subplots(figsize=(11, 4.8))
-ax.axvspan(pd.Timestamp(first, 1, 1), pd.Timestamp(last, 12, 31), color="#f2f2f2", zorder=0)
-ax.text(pd.Timestamp(first, 1, 15), 1.0, f"analysis period {period}", transform=ax.get_xaxis_transform(),
-        fontsize=8.5, color=ps.TEXT2, va="top")
-for cat, lab, colour in cats:
-    s = m[m["category"] == cat].sort_values("date")
-    ax.plot(s["date"], s["cases"], color=colour, linewidth=2 if cat == "malignant" else 1.6, label=lab)
-ax.axvline(pd.Timestamp(2018, 5, 17), color=ps.REFERENCE, linewidth=1, linestyle=(0, (3, 2)))
-ax.annotate("May 2018: pathology of every\nsite enters the Painel", xy=(pd.Timestamp(2018, 5, 17), 0.62),
-            xycoords=("data", "axes fraction"), xytext=(-8, 0), textcoords="offset points", ha="right",
-            fontsize=8.5, color=ps.TEXT2)
-ax.yaxis.set_major_formatter(ps.THOUSANDS)
-ax.set_ylim(bottom=0)
-ax.set_ylabel("Cases per month")
-ax.legend(frameon=False, fontsize=8.5, loc="upper left", bbox_to_anchor=(0, -0.1), ncol=2)
-ps.title(ax, "SUS cancer cases per month by date of diagnosis, Brazil",
-         "Painel-Oncologia: one case = SUS card + ICD-10 code, diagnosed by pathology and/or treated in the SUS")
-fig.tight_layout()
-fig.savefig(sm.output.month, dpi=200)
-plt.close(fig)
+m["days"] = [calendar.monthrange(y, mo)[1] for y, mo in zip(m["year"], m["month"])]
+SUBTITLE = "Painel-Oncologia: one case = SUS card + ICD-10 code, diagnosed by pathology and/or treated in the SUS"
+
+
+def monthly_cases(cats, title, subtitle, output, legend, per_day=False):
+    """Line per category, analysis period shaded, May 2018 recording change marked; per_day: count / days."""
+    fig, ax = plt.subplots(figsize=(11, 4.8))
+    ax.axvspan(pd.Timestamp(first, 1, 1), pd.Timestamp(last, 12, 31), color="#f2f2f2", zorder=0)
+    ax.text(pd.Timestamp(first, 1, 15), 0.98, f"analysis period {period}", transform=ax.get_xaxis_transform(),
+            fontsize=8.5, color=ps.TEXT2, va="top")
+    for cat, lab, colour in cats:
+        s = m[m["category"] == cat].sort_values("date")
+        ax.plot(s["date"], s["cases"] / s["days"] if per_day else s["cases"], color=colour, linewidth=1.8, label=lab)
+    ax.axvline(pd.Timestamp(2018, 5, 17), color=ps.REFERENCE, linewidth=1, linestyle=(0, (3, 2)))
+    ax.annotate("May 2018: pathology of every\nsite enters the Painel", xy=(pd.Timestamp(2018, 5, 17), 0.62),
+                xycoords=("data", "axes fraction"), xytext=(-8, 0), textcoords="offset points", ha="right",
+                fontsize=8.5, color=ps.TEXT2)
+    ax.yaxis.set_major_formatter(ps.THOUSANDS)
+    ax.set_ylim(bottom=0)
+    ax.set_ylabel("Cases per day" if per_day else "Cases per month")
+    if legend:
+        ax.legend(frameon=False, fontsize=8.5, loc="upper left", bbox_to_anchor=(0, -0.1), ncol=3)
+    ps.title(ax, title, subtitle)
+    fig.tight_layout()
+    fig.savefig(output, dpi=ps.DPI)
+    plt.close(fig)
+
+
+monthly_cases([("malignant", "Malignant", ps.TEXT)],
+              "SUS malignant cancer cases per day by month of diagnosis, Brazil",
+              "Monthly cases ÷ days in the month · malignant (law 12.732): C00–C97 except C44 and C73 · "
+              "Painel-Oncologia, SUS",
+              sm.output.month_malignant, legend=False, per_day=True)
+# </figure>
+
+# <figure name="painel_stl_decomposition">
+# Three stacked panels sharing the time axis: data + trend, seasonal effect (%), remainder (%); one figure per period
+call = pd.read_csv(sm.input.stl, sep="\t")
+for (pf_, pl_), out_png in zip(sm.config["painel"]["stl"]["periods"], sm.output.stl):
+    c = call[call["period"] == f"{pf_}-{pl_}"].copy()
+    c["date"] = pd.to_datetime(dict(year=c["year"], month=c["month"], day=15))
+    fig, axes = plt.subplots(3, 1, figsize=(11, 8.2), sharex=True, gridspec_kw={"height_ratios": [2.2, 1, 1]})
+    ax = axes[0]
+    ax.plot(c["date"], c["observed"], color=ps.PALETTE[0], linewidth=1.4, alpha=0.7, marker="o", markersize=3,
+            label="Cases per day")
+    ax.plot(c["date"], c["trend"], color=ps.TEXT, linewidth=2.2, label="Trend")
+    ax.set_ylim(0, c["observed"].max() * 1.1)
+    ax.yaxis.set_major_formatter(ps.THOUSANDS)
+    ax.set_ylabel("Cases per day")
+    ax.legend(frameon=False, loc="lower right", labelcolor=ps.TEXT)
+    note = ("breast and cervix by pathology, other sites via treatment" if pl_ < 2018
+            else "seasonal and remainder as % of the trend")
+    ps.title(ax, f"STL decomposition of SUS malignant cancer cases per day, Brazil, {pf_}–{pl_}",
+             "Painel-Oncologia, month of diagnosis · cases ÷ days in the month · STL on the log, robust · " + note)
+    ax = axes[1]
+    ax.axhline(0, color=ps.REFERENCE, linewidth=0.8)
+    ax.plot(c["date"], c["seasonal_pct"], color=ps.PALETTE[0], linewidth=1.4, marker="o", markersize=3)
+    ax.set_ylabel("Season (%)")
+    ax = axes[2]
+    ax.axhline(0, color=ps.REFERENCE, linewidth=0.8)
+    ax.vlines(c["date"], 0, c["remainder_pct"], color=ps.TEXT2, linewidth=2)
+    low = c[c["robust_weight"] < 0.5]
+    ax.scatter(low["date"], low["remainder_pct"], s=16, color=ps.PALETTE[7], zorder=3,
+               label="Down-weighted by the robust fit (weight < 0.5)")
+    ax.set_ylabel("Remainder (%)")
+    ax.legend(frameon=False, loc="lower right", labelcolor=ps.TEXT, fontsize=9)
+    ax.set_xlabel("Month of diagnosis")
+    for a in axes:
+        a.set_xlim(pd.Timestamp(pf_, 1, 1), pd.Timestamp(pl_, 12, 31))
+        a.tick_params(length=0)
+    fig.tight_layout()
+    fig.savefig(out_png, dpi=ps.DPI)
+    plt.close(fig)
+# </figure>
+
+# <figure name="painel_cases_by_month_other">
+monthly_cases([("C44 and C73", "Non-melanoma skin (C44) and thyroid (C73)", ps.PALETTE[0]),
+               ("uncertain behaviour", "Uncertain behaviour (D37–D48)", ps.PALETTE[1]),
+               ("in situ", "In situ (D00–D09)", ps.PALETTE[2])],
+              "SUS cases per month by date of diagnosis, other categories, Brazil",
+              SUBTITLE, sm.output.month_other, legend=True)
 # </figure>
 
 # <figure name="painel_mortality_case_ratio">
@@ -93,7 +156,7 @@ ax.legend(frameon=False, fontsize=8.5, loc="upper left", bbox_to_anchor=(1.0, 1.
 ps.title(ax, f"Cancer deaths relative to SUS-diagnosed cases, {period}",
          "Age-standardised rates (Segi–Doll); deaths: SIM (all deaths); cases: Painel-Oncologia (SUS only)")
 fig.tight_layout()
-fig.savefig(sm.output.ratio, dpi=200)
+fig.savefig(sm.output.ratio, dpi=ps.DPI)
 plt.close(fig)
 # </figure>
 
@@ -146,7 +209,7 @@ ax2.legend(frameon=False, fontsize=8.5, loc="upper left", bbox_to_anchor=(0, -0.
 ps.title(ax2, f"Time from diagnosis to first treatment, Brazil, {period}",
          "Label: % treated within 60 days (law 12.732)")
 fig.tight_layout()
-fig.savefig(sm.output.delay, dpi=200)
+fig.savefig(sm.output.delay, dpi=ps.DPI)
 plt.close(fig)
 # </figure>
 
@@ -176,6 +239,6 @@ ax.legend(frameon=False, fontsize=8.5, loc="upper left", bbox_to_anchor=(0, -0.1
 ps.title(ax, f"Stage at first chemotherapy or radiotherapy, Brazil, {period}",
          "Painel-Oncologia; surgery carries no stage and is left out")
 fig.tight_layout()
-fig.savefig(sm.output.stage, dpi=200, bbox_inches="tight")
+fig.savefig(sm.output.stage, dpi=ps.DPI, bbox_inches="tight")
 plt.close(fig)
 # </figure>

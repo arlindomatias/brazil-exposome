@@ -108,7 +108,6 @@ r.table(shown[list(cols)].rename(columns=cols), "Cancer deaths by site over the 
 
 r.h2("Deaths per month")
 monthly = pd.read_csv(sm.input.monthly, sep="\t")
-share = pd.read_csv(sm.input.share, sep="\t").set_index("month")
 excluded = pd.read_csv(sm.input.excluded, sep="\t")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
           "October", "November", "December"]
@@ -124,42 +123,10 @@ Monthly deaths go from {int(low['deaths']):,} ({MONTHS[int(low['month']) - 1]} {
 series has a saw-tooth pattern within each year. The monthly series is drawn and decomposed into trend,
 season and remainder in the section *Seasonality: STL decomposition*.""")
 
-# Seasonality: share of each year's deaths by month, raw and corrected for the number of days
-days = monthly.apply(lambda x: pd.Period(year=int(x["year"]), month=int(x["month"]), freq="M").days_in_month, axis=1)
-per_day = monthly.assign(per_day=monthly["deaths"] / days)
-per_day["index"] = 100 * per_day["per_day"] / per_day.groupby("year")["per_day"].transform("mean")
-day_index = per_day.groupby("month")["index"].mean()
-hi, lo = share["mean_share_pct"].idxmax(), share["mean_share_pct"].idxmin()
-hi_d, lo_d = day_index.idxmax(), day_index.idxmin()
-y2020 = [MONTHS[m - 1] for m in share.index[share["max_year"] == 2020]]
-r.md(f"""A simple first look at seasonality is each month's **share of its year's deaths** (equal share =
-100/12 = 8.33%), averaged over {monthly['year'].nunique()} years: the mean share goes from
-{share.loc[lo, 'mean_share_pct']:.2f}% ({MONTHS[lo - 1]}) to {share.loc[hi, 'mean_share_pct']:.2f}%
-({MONTHS[hi - 1]}).
-
-Most of this pattern is the **calendar**: months have 28 to 31 days. Per day, the lowest month is
-{MONTHS[lo_d - 1]} ({day_index[lo_d]:.1f}% of the yearly daily mean) and the highest is {MONTHS[hi_d - 1]}
-({day_index[hi_d]:.1f}%), so the seasonal signal left after the day-count correction is about
-{day_index.max() - day_index.min():.0f} percentage points. This simple index compares each month with the mean
-of its own year, so the rise in deaths during the year pushes the early months down and the late months
-up; the STL decomposition below removes the trend first and is the better estimate of the seasonal
-pattern.{(' ' + ', '.join(y2020) + ' reached their highest share in 2020, because the rest of that year had fewer deaths (the yearly total fell in 2020).') if y2020 else ''}""")
-tab = share.reset_index()
-tab["month"] = tab["month"].map(lambda m: MONTHS[m - 1])
-tab["per_day_index"] = day_index.values
-tab = tab.rename(columns={"month": "Month", "mean_share_pct": "Mean share (%)", "min_share_pct": "Min (%)",
-                          "min_year": "Min year", "max_share_pct": "Max (%)", "max_year": "Max year",
-                          "per_day_index": "Deaths per day (% of yearly mean)"})
-tab[["Min year", "Max year"]] = tab[["Min year", "Max year"]].astype(str)
-r.table(tab, "Share of each year's cancer deaths by month, across years, and the same corrected for the "
-        "number of days in the month.", digits=4, collapsed=True)
-
 r.h2("Cancer deaths by region")
 reg = pd.read_csv(sm.input.region, sep="\t")
 rf, rl = int(reg["year"].min()), int(reg["year"].max())
 pct = reg.pivot(index="area", columns="year", values="pct_of_deaths")
-rate = reg.dropna(subset=["rate_per_100k"]).pivot(index="area", columns="year", values="rate_per_100k")
-qf, ql = int(rate.columns.min()), int(rate.columns.max())
 regions = [a for a in pct.index if a != "Brazil"]
 hi_p, lo_p = pct.loc[regions, rl].idxmax(), pct.loc[regions, rl].idxmin()
 # The dip: the year with the largest fall in the Brazilian share against two years before
@@ -168,16 +135,11 @@ dip = int((br - br.shift(2)).idxmin())
 pre = dip - 2
 gap_first = pct.loc[regions, rf].max() - pct.loc[regions, rf].min()
 gap_last = pct.loc[regions, rl].max() - pct.loc[regions, rl].min()
-hi_r, lo_r = rate.loc[regions, ql].idxmax(), rate.loc[regions, ql].idxmin()
-rb = rate.loc["Brazil"].astype(float)
-rdip = int(rb.diff().idxmin())  # year of the largest one-year fall in the Brazilian rate
-r.md(f"""Two measures, for Brazil and its five regions (region of residence of the deceased):
-
-- **Share of all deaths caused by cancer**: cancer deaths ÷ deaths of all causes, {rf}–{rl}. It measures
-  how much of the region's mortality is cancer, so it also moves when other causes rise or fall.
-- **Cancer deaths per 100,000 inhabitants**: cancer deaths ÷ resident population, {qf}–{ql} (the
-  population series starts in {qf}). It measures the risk in the population. It is a crude rate: regions
-  with older populations have higher rates, which age standardisation will correct.
+r.md(f"""For Brazil and its five regions (region of residence of the deceased), the **share of all deaths
+caused by cancer** is cancer deaths ÷ deaths of all causes, {rf}–{rl}. It measures how much of the region's
+mortality is cancer, so it also moves when other causes rise or fall. The risk in the population (deaths
+per 100,000 inhabitants) is shown by region in the section *Age-standardised rates*: crude regional rates
+would mix risk with age structure (older populations in the South and Southeast).
 
 Deaths of all causes come from an aggregated table (year × month × state) counted once from the raw SIM
 files (`DOBR<year>.dbc`, all causes), outside the workflow; its cancer counts match the cancer database
@@ -190,21 +152,17 @@ to {int(reg.query("area == 'Brazil' and year == @dip")['deaths_all'].iloc[0]):,}
 barely changed, so the share fell. In {rl} the share ranges from {pct.loc[lo_p, rl]:.1f}% ({lo_p}) to
 {pct.loc[hi_p, rl]:.1f}% ({hi_p}); the gap between regions narrowed from {gap_first:.1f} to
 {gap_last:.1f} percentage points since {rf}.""")
-r.md(f"""The crude cancer death rate in Brazil rose from {rate.loc['Brazil', qf]:.1f} to
-{rate.loc['Brazil', ql]:.1f} per 100,000 between {qf} and {ql}. In {ql} it ranges from
-{rate.loc[lo_r, ql]:.1f} ({lo_r}) to {rate.loc[hi_r, ql]:.1f} ({hi_r}). Unlike the share, the rate has only a
-small dip, in {rdip} ({rb[rdip]:.1f}, against {rb[rdip - 1]:.1f} in {rdip - 1}), and is back above that level
-by {int(rb[(rb.index > rdip) & (rb > rb[rdip - 1])].index.min())}: the risk of dying of cancer changed little; the
-share fell because other deaths rose. The crude regional rates also reflect age structure (older
-populations in the South and Southeast); the age-standardised rates by region are in the section
-*Age-standardised rates*.""")
-tab = reg[reg["year"].isin([rf, qf, ql])].copy()
+_asr_br = pd.read_csv(sm.input.asr, sep="\t").query("site == 'All cancers' and area == 'Brazil' and sex == 'all'").set_index("year")["asr"]
+r.md(f"""The fall of the share in {dip} does not mean that the risk of dying of cancer fell as much: between {pre}
+and {dip} the share fell by {100 * (1 - br[dip] / br[pre]):.0f}%, the age-standardised cancer death rate by
+{100 * (1 - _asr_br[dip] / _asr_br[pre]):.0f}% ({_asr_br[pre]:.1f} to {_asr_br[dip]:.1f} per 100,000; section *Age-standardised
+rates*). Most of the fall of the share comes from the rise of other deaths.""")
+tab = reg[reg["year"].isin([rf, pre, dip, rl])].copy()
 tab["year"] = tab["year"].astype(str)
 tab = tab.rename(columns={"year": "Year", "area": "Area", "deaths_cancer": "Cancer deaths",
-                          "deaths_all": "Deaths, all causes", "pct_of_deaths": "Cancer share (%)",
-                          "population": "Population", "rate_per_100k": "Per 100,000"})
-r.table(tab, f"Cancer deaths, deaths of all causes and population by area ({rf}, {qf} and {ql}); every year "
-        "is in `results/cancer_by_region_year.tsv`.", digits=4, collapsed=True)
+                          "deaths_all": "Deaths, all causes", "pct_of_deaths": "Cancer share (%)"})
+r.table(tab, f"Cancer deaths, deaths of all causes and cancer share by area ({rf}, {pre}, {dip} and {rl}); every "
+        "year is in `results/cancer_by_region_year.tsv`.", digits=4, collapsed=True)
 
 # ---------------------------------------------------------------- age-standardised rates
 asr = pd.read_csv(sm.input.asr, sep="\t")
@@ -269,7 +227,6 @@ big = g0["population"] >= 50000
 rho_all = g0["asr"].corr(g1["asr"], method="spearman")
 rho_big = g0.loc[big, "asr"].corr(g1.loc[big, "asr"], method="spearman")
 med = mu.groupby(["year", "region"])["asr"].median().unstack(0)
-med_eb = mu.groupby(["year", "region"])["asr_eb"].median().unstack(0)
 zero = mu.assign(z=mu["deaths"] == 0).groupby(["year", "region"])["z"].mean().unstack(0) * 100
 mex_t = mex.groupby("year")["deaths"].sum()
 wq = lambda g, m: g.loc[m, "eb_weight"].median()
@@ -290,31 +247,121 @@ correlation between the {my0} and {my1} rates of the same municipality is only {
 and {rho_big:.2f} for the {int(big.sum())} with at least 50,000 inhabitants in {my0}: the larger the municipality, the
 more the rate reflects a real, stable level.
 
-**Empirical Bayes smoothing.** The maps therefore show a smoothed rate (Marshall's empirical Bayes
-method, applied to the age-standardised rate). Each municipal rate is pulled towards the rate of its state,
+**The maps show the raw rates**, so small municipalities look patchy and those without any cancer death
+in the year are grey. As a reference, a smoothed rate was also computed (Marshall's empirical Bayes
+method, applied to the age-standardised rate; not mapped). Each municipal rate is pulled towards the rate of its state,
 the more so the smaller its population: smoothed = W × own rate + (1 − W) × state rate. The weight W compares
 the real variation between the municipalities of the state (estimated from the data) with the chance
 variation expected from the municipality's population size and age structure. Large cities keep almost their
 own rate; very small municipalities get almost the state rate. Median W in {my1}: {wq(g1, g1['deaths'] >= 100):.2f} for
-municipalities with 100 or more deaths and {wq(g1, g1['deaths'] < 5):.2f} for those with fewer than 5. The raw rates
-stay in `results/asr_municipality.tsv` (columns `asr`, `asr_eb`, `eb_weight`). Smoothing narrows the range of
+municipalities with 100 or more deaths and {wq(g1, g1['deaths'] < 5):.2f} for those with fewer than 5. Both rates
+are in `results/asr_municipality.tsv` (columns `asr`, `asr_eb`, `eb_weight`). Smoothing narrows the range of
 the rates (5th–95th percentile in {my1}: raw {rng(g1, 'asr')[0]:.0f}–{rng(g1, 'asr')[1]:.0f}, smoothed
-{rng(g1, 'asr_eb')[0]:.0f}–{rng(g1, 'asr_eb')[1]:.0f}). Two side effects: state borders become more visible, because
-small municipalities take their state's level; and in {my0} the weights are higher (median {wq(g0, g0['deaths'] < 5):.2f}
+{rng(g1, 'asr_eb')[0]:.0f}–{rng(g1, 'asr_eb')[1]:.0f}). Smoothing has two side effects: state borders
+become visible, because small municipalities take their state's level; and in {my0} the weights are higher (median {wq(g0, g0['deaths'] < 5):.2f}
 for municipalities with fewer than 5 deaths): the variation between municipalities within a state was larger
 then, probably because death registration was uneven inside the poorer states, and the method keeps more
 of a variation it judges to be real.
 
 The broad pattern is clear. In {my0} the North and Northeast are pale, with many municipalities without a
 single recorded cancer death ({zero.loc['North', my0]:.0f}% in the North and {zero.loc['Northeast', my0]:.0f}% in the
-Northeast, against {zero.loc['South', my0]:.0f}% in the South); median smoothed municipal rate
-{med_eb.loc['North', my0]:.0f} and {med_eb.loc['Northeast', my0]:.0f} against {med_eb.loc['South', my0]:.0f} in the South. In {my1}
-the map is much more even (medians {med_eb.loc['North', my1]:.0f}, {med_eb.loc['Northeast', my1]:.0f} and
-{med_eb.loc['South', my1]:.0f}). As discussed above, a large part of this change is better registration of deaths and
+Northeast, against {zero.loc['South', my0]:.0f}% in the South); median raw municipal rate
+{med.loc['North', my0]:.0f} and {med.loc['Northeast', my0]:.0f} against {med.loc['South', my0]:.0f} in the South. In {my1}
+the map is much more even (medians {med.loc['North', my1]:.0f}, {med.loc['Northeast', my1]:.0f} and
+{med.loc['South', my1]:.0f}; {zero.loc['North', my1]:.0f}% and {zero.loc['Northeast', my1]:.0f}% of municipalities without a cancer death). As discussed above, a large part of this change is better registration of deaths and
 their causes in the North and Northeast, not only a change in risk. The South keeps the highest rates in both
 years.""")
 r.figure(sm.input.plot_asr_map, f"Age-standardised cancer death rate by municipality of residence, {my0} (left) and "
-         f"{my1} (right), empirical Bayes smoothed towards the state rate; same colour classes in both maps.")
+         f"{my1} (right), raw rates (not smoothed); grey = no cancer death in the year; same colour classes in both maps.")
+
+# ---------------------------------------------------------------- income
+icfg = cfg["income"]
+ipairs = {int(k): int(v) for k, v in icfg["pairs"].items()}
+iy0, iy1 = list(ipairs)
+ig = pd.read_csv(sm.input.income_groups, sep="\t")
+isum = pd.read_csv(sm.input.income_summary, sep="\t").set_index(["year", "area"])
+itab = pd.read_csv(sm.input.income_table, sep="\t")
+K = int(icfg["groups"])
+gb = ig[ig["area"] == "Brazil"].set_index(["year", "group"])
+rr = lambda y, a: isum.loc[(y, a)]
+rrs = lambda y, a: f"{rr(y, a)['rate_ratio_top_bottom']:.2f} (95% CI {rr(y, a)['rr_lo']:.2f}–{rr(y, a)['rr_hi']:.2f})"
+regions_ = [a for a in ig["area"].drop_duplicates() if a != "Brazil"]
+reg_rr = lambda y: ", ".join(f"{a} {rr(y, a)['rate_ratio_top_bottom']:.2f}" for a in regions_)
+mid = gb.loc[iy1].loc[2:K, "asr"]
+no_inc = int(isum.loc[(iy0, "Brazil"), "municipalities_without_income"])
+r.h3("By municipality and income")
+r.md(f"""Each municipal rate was then crossed with the **mean monthly household income per capita** of the
+municipality. The IBGE publishes it for census years only, and the SIDRA has no municipal value for the 2000
+census, so two sources are used: for {iy0}, the *Atlas do Desenvolvimento Humano* (PNUD/IPEA/FJP, computed from
+the census {ipairs[iy0]} microdata, R$ at 2010 prices; Ipeadata series `ADH_RDPC`); for {ipairs[iy1]}, the **Census
+{ipairs[iy1]}** (IBGE SIDRA table 10295, preliminary sample results released in October 2025, nominal R$), the
+closest census to the last map year. {no_inc} municipalities created after 2000 have no {ipairs[iy0]} income and are left
+out of {iy0} (they had no deaths of their own in that year). The two sources differ in units and details,
+so income levels are never compared between years: municipalities are ranked within each year and cut into
+**five population-weighted groups** (fifths), each holding about a fifth of the population. The rate of each
+fifth is standardised by pooling: deaths and population of all its municipalities are summed by age group
+before the direct method, so small municipalities add their few deaths instead of their noisy rates.
+
+**In {iy0} the cancer death rate rose steeply with income**: {gb.loc[(iy0, 1), 'asr']:.1f} per 100,000 in the poorest
+fifth of municipalities and {gb.loc[(iy0, K), 'asr']:.1f} in the richest, a rate ratio of {rrs(iy0, 'Brazil')}.
+**In {iy1} the gradient had almost gone**: {gb.loc[(iy1, 1), 'asr']:.1f} in the poorest fifth, {mid.min():.0f}–{mid.max():.0f} in the
+other four, rate ratio {rrs(iy1, 'Brazil')}. Within each region (fifths computed inside the region), the
+ratio in {iy0} was largest where registration was weakest (richest / poorest: {reg_rr(iy0)}); in {iy1}:
+{reg_rr(iy1)}. The rank correlation between municipal income and the raw municipal rate fell from
+{rr(iy0, 'Brazil')['spearman_asr']:.2f} to {rr(iy1, 'Brazil')['spearman_asr']:.2f} (municipalities with at least 50,000 inhabitants:
+{rr(iy0, 'Brazil')['spearman_asr_50k']:.2f} to {rr(iy1, 'Brazil')['spearman_asr_50k']:.2f}). The smoothed rates are not used for the
+correlation: they borrow the state rate, and states differ in income, so their correlation is inflated.
+
+**How to read this.** This is an ecological comparison of municipalities, not of people: it says that poorer
+places recorded fewer cancer deaths, not that poorer people die less of cancer. The steep gradient of {iy0}
+matches the registration pattern seen above: in poor municipalities many deaths were not registered, were
+certified without a doctor, or were given an ill-defined cause, so cancer deaths went missing. As
+registration improved, mostly in the North and Northeast, the gradient flattened; in the South and Southeast,
+where registration was already good, it is now close to 1. The small remaining gradient in the North and
+Northeast may still be partly registration and access to diagnosis (a cancer that is never diagnosed is not
+written on the certificate), and partly real differences in risk factors such as smoking and urban
+lifestyles; these data cannot separate the two. Age is not a factor: the rates are age-standardised.
+Income values per municipality are in `data/income_municipality.tsv`; rates by group in
+`results/asr_by_income_group.tsv`.""")
+r.figure(sm.input.plot_income_map, f"Municipalities by population-weighted fifth of mean household income per capita, "
+         f"{ipairs[iy0]} (left, Atlas do Desenvolvimento Humano) and {ipairs[iy1]} (right, Census {ipairs[iy1]}, preliminary).")
+r.figure(sm.input.plot_asr_income, f"Left: age-standardised cancer death rate of each income fifth of municipalities, "
+         f"Brazil, deaths of {iy0} (income {ipairs[iy0]}) and {iy1} (income {ipairs[iy1]}). Right: rate ratio of the richest to "
+         "the poorest fifth, Brazil and within each region (fifths computed inside the region), with 95% CI.")
+
+lec = cfg["life_expectancy"]
+les = pd.read_csv(sm.input.life_summary, sep="\t").set_index("year")
+ly0, ly1 = [int(y) for y in lec["years"]]
+lb = [float(b) for b in lec["breaks"]]
+
+
+def _below(y, b):
+    """Municipalities with life expectancy below break b in year y (from the class counts)."""
+    cols = [c for c in les.columns if c.startswith("n_")]
+    keep = [c for c in cols if c == f"n_< {lb[0]:g}" or (("–" in c) and float(c[2:].split("–")[1]) <= b)]
+    return int(les.loc[y, keep].sum())
+
+
+r.h3("Life expectancy by municipality")
+r.md(f"""For context, the map below shows **life expectancy at birth** per municipality. Municipal values exist only
+for census years, estimated by the *Atlas do Desenvolvimento Humano* (PNUD/IPEA/FJP; Ipeadata series
+`{lec['series']}`) with indirect demographic methods; the Atlas has not yet published a municipal update from the
+Census 2022 (IBGE life tables for 2022 cover Brazil and the states only). The comparison is therefore
+**{ly0} vs {ly1}**, the latest municipal values, with the same method and the same fixed classes in both maps.
+
+Brazil went from {les.loc[ly0, 'brazil']:.1f} to {les.loc[ly1, 'brazil']:.1f} years (+{les.loc[ly1, 'brazil'] - les.loc[ly0, 'brazil']:.1f}),
+and the municipal median from {les.loc[ly0, 'median']:.1f} to {les.loc[ly1, 'median']:.1f}. The gap closed: the 5th–95th
+percentile range of municipalities shrank from {les.loc[ly0, 'p95'] - les.loc[ly0, 'p5']:.1f} to
+{les.loc[ly1, 'p95'] - les.loc[ly1, 'p5']:.1f} years, and the municipalities below {lb[2]:g} years fell from
+{_below(ly0, lb[2]):,} to {_below(ly1, lb[2]):,} (of {int(les.loc[ly1, 'municipalities']):,}). The lowest values are in the
+Northeast and the North, the highest in the South, Southeast and Center-West; states ranged from
+{les.loc[ly0, 'states_min']:.1f} to {les.loc[ly0, 'states_max']:.1f} in {ly0} and {les.loc[ly1, 'states_min']:.1f} to
+{les.loc[ly1, 'states_max']:.1f} in {ly1}. Longer lives mean more people reach the ages at which cancer is common,
+which is part of why cancer deaths rise; the age-standardised rates in this report remove that effect. Like the
+income map, this is a description of places, not an explanation of the cancer rates.""")
+r.figure(sm.input.plot_life_map, f"Life expectancy at birth by municipality, census {ly0} (left) and {ly1} (right), "
+         "Atlas do Desenvolvimento Humano; fixed classes, grey = municipality created after the census. Values in "
+         "`data/life_expectancy_municipality.tsv`.")
 
 # ---------------------------------------------------------------- joinpoint
 seg = pd.read_csv(sm.input.jp_segments, sep="\t")
@@ -429,46 +476,42 @@ ssum = pd.read_csv(sm.input.stl_summary, sep="\t").set_index("series")
 sc = cfg["stl"]
 MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
        "November", "December"]
-cnt, pdy = sbm.loc["deaths", "seasonal_pct_mean"], sbm.loc["deaths_per_day", "seasonal_pct_mean"]
+pdy = sbm.loc["deaths_per_day", "seasonal_pct_mean"]
 sf, sl = int(stl["year"].min()), int(stl["year"].max())
-d = stl[stl["series"] == "deaths"]
+d = stl[stl["series"] == "deaths_per_day"]
 tr = d.set_index(["year", "month"])["trend"]
 low = d[d["robust_weight"] < 0.5]
-feb_leap = low[(low["month"] == 2) & (low["year"] % 4 == 0) & (low["remainder_pct"] > 0)]
 covid = low[(low["year"].between(2020, 2022)) & (low["remainder_pct"] < 0)]
+other_low = low.drop(covid.index)
 high_p = pdy[pdy > 0].index
 alld = sbm.loc["all_deaths_per_day", "seasonal_pct_mean"]
 r.h2("Seasonality: STL decomposition")
-r.md(f"""**STL** (Seasonal-Trend decomposition using Loess) splits the monthly series into a smooth
+r.md(f"""**STL** (Seasonal-Trend decomposition using Loess) splits a monthly series into a smooth
 **trend**, a **seasonal** pattern that repeats every {sc['period']} months (and may change slowly over the
-years), and a **remainder**. It is fitted to the logarithm of the counts, so the decomposition is
+years), and a **remainder**. It is fitted to the logarithm of the series, so the decomposition is
 multiplicative: the seasonal and remainder components are read as percentages of the trend, and the
 seasonal swing can grow with the number of deaths. Settings (`config.yaml`): seasonal window
 {sc['seasonal_window']} years, trend window {sc['trend_window']} months, robust fitting
 {'on' if sc['robust'] else 'off'} (outlying months get a low weight and do not distort trend and season).
 
-Part of any monthly pattern in counts is only the **calendar**: February has 28 or 29 days, other months
-30 or 31 (up to {100 * (31 / 28 - 1):.0f}% more). The same decomposition is therefore also fitted to
-**deaths per day** (count ÷ days in the month), which removes that effect.
+The series is **cancer deaths per day**: the monthly count divided by the days in the month. Counts per
+month would mix in the **calendar** (February has 28 or 29 days, other months 30 or 31, up to
+{100 * (31 / 28 - 1):.0f}% more days), which would look like seasonality.
 
-The trend rises from {tr.iloc[0]:,.0f} deaths per month in {sf} to {tr.iloc[-1]:,.0f} in {sl}, with
-a flat stretch in 2020–2021. It dominates the series (strength of trend
-{ssum.loc['deaths', 'strength_trend']:.3f} on a 0–1 scale). The seasonal component of the counts spans
-{ssum.loc['deaths', 'seasonal_range_pct']:.1f} percentage points, from {cnt.min():+.1f}% in {MON[cnt.idxmin() - 1]}
-to {cnt.max():+.1f}% in {MON[cnt.idxmax() - 1]}; the remainder has a standard deviation of
-{ssum.loc['deaths', 'remainder_sd_pct']:.1f}%. The robust fit down-weights {len(low)} of {len(d)} months: the
-largest are the pandemic months ({len(covid)} months in 2020–2022 below the expected level, down to
-{covid['remainder_pct'].min():.1f}% in {int(covid.loc[covid['remainder_pct'].idxmin(), 'year'])}-{int(covid.loc[covid['remainder_pct'].idxmin(), 'month']):02d})
-and **{len(feb_leap)} leap-year Februaries** ({", ".join(str(int(y)) for y in feb_leap['year'])}; one extra day
-= +3.6%), another calendar effect.""")
-r.figure(sm.input.plot_stl, f"STL decomposition of monthly cancer deaths, Brazil, {sf}–{sl}: data and trend "
+The trend rises from {tr.iloc[0]:,.0f} deaths per day in {sf} to {tr.iloc[-1]:,.0f} in {sl}, with a flat
+stretch in 2020–2021. It dominates the series (strength of trend
+{ssum.loc['deaths_per_day', 'strength_trend']:.3f} on a 0–1 scale). The remainder has a standard deviation of
+{ssum.loc['deaths_per_day', 'remainder_sd_pct']:.1f}%. The robust fit down-weights {len(low)} of {len(d)} months:
+{len(covid)} are pandemic months in 2020–2022 below the expected level (down to
+{covid['remainder_pct'].min():.1f}% in {int(covid.loc[covid['remainder_pct'].idxmin(), 'year'])}-{int(covid.loc[covid['remainder_pct'].idxmin(), 'month']):02d}){
+f"; the other {len(other_low)} are isolated months scattered over the period, mostly within ±3% of the expected "
+f"level (largest {other_low['remainder_pct'].abs().max():.1f}%), with no calendar pattern" if len(other_low) else ""}.""")
+r.figure(sm.input.plot_stl, f"STL decomposition of cancer deaths per day, Brazil, {sf}–{sl}: data and trend "
          "(top), seasonal component (middle) and remainder (bottom), as % of the trend; red points = months "
          "down-weighted by the robust fit.")
-r.md(f"""Without the calendar the seasonal pattern is much smaller and simpler: over all years, the seasonal
-component of deaths per day spans
-{ssum.loc['deaths_per_day', 'seasonal_range_pct']:.1f} points instead of
-{ssum.loc['deaths', 'seasonal_range_pct']:.1f} (strength of seasonality {ssum.loc['deaths_per_day', 'strength_seasonal']:.2f}
-instead of {ssum.loc['deaths', 'strength_seasonal']:.2f}). Per day, deaths are above the trend from
+r.md(f"""The seasonal pattern is small and simple: over all years, the seasonal component spans
+{ssum.loc['deaths_per_day', 'seasonal_range_pct']:.1f} percentage points (strength of seasonality
+{ssum.loc['deaths_per_day', 'strength_seasonal']:.2f}). Deaths are above the trend from
 {MON[high_p.min() - 1]} to {MON[high_p.max() - 1]} (peak {MON[pdy.idxmax() - 1]}, {pdy.max():+.1f}%) and below it
 in the rest of the year (lowest {MON[pdy.idxmin() - 1]}, {pdy.min():+.1f}%): a single wave, higher in the
 Brazilian autumn and winter. This is a common pattern for deaths of people with chronic disease (respiratory
@@ -479,8 +522,7 @@ differs by at most {(sbm.loc['deaths_per_day', 'seasonal_pct_first_decade'] - sb
 points. Brazil spans very different climates, so the national wave may average out stronger regional ones.
 
 As a reference, the same decomposition was fitted to **deaths of all causes per day** (same SIM files,
-records without a month left out). The figure compares the two series per day only: the count per month
-is not shown because most of its pattern is month length (see above). Deaths of all causes have a much
+records without a month left out). Deaths of all causes have a much
 stronger winter wave: on average from {alld.min():+.1f}% in {MON[alld.idxmin() - 1]} to {alld.max():+.1f}% in
 {MON[alld.idxmax() - 1]} ({alld.max() - alld.min():.1f} points, against {pdy.max() - pdy.min():.1f} for cancer;
 strength of seasonality {ssum.loc['all_deaths_per_day', 'strength_seasonal']:.2f}). Cancer deaths peak earlier
@@ -492,36 +534,20 @@ also much noisier (SD {ssum.loc['all_deaths_per_day', 'remainder_sd_pct']:.1f}% 
 {ssum.loc['deaths_per_day', 'remainder_sd_pct']:.1f}%), with the largest departure in
 {ssum.loc['all_deaths_per_day', 'largest_remainder_month']} ({ssum.loc['all_deaths_per_day', 'largest_remainder_pct']:+.0f}%,
 the COVID-19 peak).""")
-r.figure(sm.input.plot_stl_month, f"Seasonal effect of each month (STL seasonal component, mean over {sf}–{sl}, "
-         "band = range across years) for cancer deaths per day and deaths of all causes per day.")
+r.figure(sm.input.plot_stl_month, f"Seasonal effect of each month (STL seasonal component, mean over the years, "
+         f"band = range across years) for cancer-related deaths per day (underlying cause cancer, {sf}–{sl}), deaths "
+         f"with cancer itself as the immediate cause per day ({cfg['immediate_cause']['first_year']}–{sl}; see *By immediate "
+         f"cause of death*) and deaths of all causes per day ({sf}–{sl}).")
 
-lbt = pd.read_csv(sm.input.stl_ljungbox, sep="\t")
-acft = pd.read_csv(sm.input.stl_acf, sep="\t")
-lbd = lbt[lbt["series"] == "deaths_per_day"].set_index(["period", "lags"])
-ad = acft[acft["series"] == "deaths_per_day"]
-per_all, per_pre = list(dict.fromkeys(ad["period"]))
-a_all = ad[ad["period"] == per_all].set_index("lag")
-a_pre = ad[ad["period"] == per_pre].set_index("lag")
-out_pre = a_pre[a_pre["acf"].abs() > a_pre["bound"]].index.tolist()
+lbd = pd.read_csv(sm.input.stl_ljungbox, sep="\t").query("series == 'deaths_per_day'").set_index(["period", "lags"])
+per_pre = [p_ for p_ in lbd.index.get_level_values(0).unique() if not p_.endswith(str(sl))][0]
 fp = lambda x: "<0.001" if x < 0.001 else f"{x:.2f}"
-r.md(f"""**Residual diagnostics.** If the decomposition has captured the structure of the series, the
-remainder should be white noise: no correlation between a month and the months before it. The
-autocorrelation (ACF) and partial autocorrelation (PACF) of the remainder of deaths per day, and the
-Ljung–Box test (null hypothesis: no autocorrelation up to the given lag), check this.
-
-- **{per_pre.replace('-', '–')}** ({int(a_pre['n_months'].iloc[0])} months): lag-1 autocorrelation {a_pre.loc[1, 'acf']:+.2f}
-  (95% white-noise limits ±{a_pre['bound'].iloc[0]:.2f}); Ljung–Box p = {fp(lbd.loc[(per_pre, 12), 'p_value'])} at 12 lags
-  and {fp(lbd.loc[(per_pre, 24), 'p_value'])} at 24. The remainder is compatible with white noise: no hidden
-  cycle, leftover seasonality or month-to-month dependence. {"Only lag " + ", ".join(map(str, out_pre)) + " falls outside the limits (" + f"{a_pre.loc[out_pre[0], 'acf']:+.2f}" + "), a negative correlation at a multiple of the period that is typical of the seasonal smoothing of STL itself." if out_pre else ""}
-- **{per_all.replace('-', '–')}** ({int(a_all['n_months'].iloc[0])} months): lag-1 autocorrelation rises to
-  **{a_all.loc[1, 'acf']:+.2f}** and Ljung–Box p = {fp(lbd.loc[(per_all, 12), 'p_value'])}. The pandemic months fall
-  below the expected level **in a row**, so their remainders are correlated: COVID-19 was a sustained shock,
-  not isolated noisy months. This supports treating 2020–2022 as an intervention in the counterfactual
-  analysis rather than as noise.""")
-r.figure(sm.input.plot_stl_acf, "Autocorrelation (top) and partial autocorrelation (bottom) of the STL remainder "
-         "of deaths per day, for the whole series and before 2020; grey band = 95% limits for white noise.")
+r.md(f"""Before 2020 the remainder of cancer deaths per day is compatible with white noise (Ljung–Box test of
+no autocorrelation, {per_pre.replace('-', '–')}: p = {fp(lbd.loc[(per_pre, 12), 'p_value'])} at 12 lags and
+{fp(lbd.loc[(per_pre, 24), 'p_value'])} at 24; `results/stl_ljungbox.tsv`): trend and season capture the structure of
+the series, and what is left is month-to-month chance.""")
 tt = sbm.reset_index()
-tt["series"] = tt["series"].map({"deaths": "Cancer deaths per month", "deaths_per_day": "Cancer deaths per day",
+tt["series"] = tt["series"].map({"deaths_per_day": "Cancer deaths per day",
                                  "all_deaths_per_day": "Deaths of all causes per day"})
 tt["month"] = tt["month"].map(lambda m_: MON[m_ - 1])
 r.table(tt.rename(columns={"series": "Series", "month": "Month", "seasonal_pct_mean": "Mean (%)",
@@ -551,11 +577,14 @@ _pm = sorted({int(m_) for m_ in srs.loc[early, "peak_month"]})
 pk_early = MON[_pm[0] - 1] if len(_pm) == 1 else f"{MON[_pm[0] - 1]}–{MON[_pm[-1] - 1]}"
 r.md(f"""The same STL (deaths per day, same settings) was fitted to the cancer deaths of each region of
 residence (deaths per state and month from the all-causes table; {sum(srs.loc[REG, 'deaths']):,} deaths with a
-valid month). Climate comes from the **INMET climatological normals 1991–2020** (mean temperature and
-relative humidity per station and month; {nst['temperature']} stations for temperature, {nst['humidity']} for
-humidity): stations were averaged per state and states averaged per region **weighted by population**, so
+valid month). Climate comes from the **INMET climatological normals 1991–2020** (mean temperature,
+relative humidity, total sunshine hours and accumulated rainfall per station and month; {nst['temperature']}
+stations for temperature, {nst['humidity']} for humidity, {nst['sunshine']} for sunshine, {nst['rainfall']} for rainfall).
+Sunshine and rainfall are published as monthly totals and are shown **per day** (total ÷ days in the month),
+so that month length does not shape them. Stations were averaged per state and states averaged per region **weighted by population**, so
 the curve describes the climate where people live rather than the area of the region. States without a
-station: {", ".join(nost['temperature']) or "none"} (temperature), {", ".join(nost['humidity']) or "none"} (humidity);
+station: {", ".join(nost['temperature']) or "none"} (temperature), {", ".join(nost['humidity']) or "none"} (humidity),
+{", ".join(nost['sunshine']) or "none"} (sunshine), {", ".join(nost['rainfall']) or "none"} (rainfall);
 they are left out of their region's mean. Normals are long-term means, so this compares the *average*
 seasonal shape of deaths with the *average* climate, not year-to-year weather.
 
@@ -580,9 +609,20 @@ points from peak to trough) but **not in timing**:
 Across the 12 monthly means, the seasonal effect of deaths goes with **humidity** in every region
 (correlation {min(corr[a_]['humidity'] for a_ in REG):+.2f} to {max(corr[a_]['humidity'] for a_ in REG):+.2f}), more
 consistently than with temperature ({min(corr[a_]['temperature'] for a_ in REG):+.2f} to
-{max(corr[a_]['temperature'] for a_ in REG):+.2f}; close to zero in the Northeast and Center-West). This does not mean
-that humidity itself matters: in each region the humid months are also the months of a given season,
-and anything else seasonal (infections, holidays, health-service activity) moves with them.
+{max(corr[a_]['temperature'] for a_ in REG):+.2f}; close to zero in the Northeast and Center-West). **Sunshine** adds
+no separate signal: deaths are higher in the months with fewer hours of sun in the North, Northeast and
+South (r {corr['North']['sunshine']:+.2f}, {corr['Northeast']['sunshine']:+.2f}, {corr['South']['sunshine']:+.2f}), but the reason differs:
+cloudy rainy-season months in the North and Northeast, short winter days in the South. In the Southeast and
+Center-West, where the sunniest months are the dry winter, the correlation is weak and positive
+({corr['Southeast']['sunshine']:+.2f}, {corr['Center-West']['sunshine']:+.2f}). Sunshine therefore mirrors humidity or season and
+cannot be told apart from them. **Rainfall** supports the rainy-season reading where it applies: the death
+wave follows the rain closely in the North and Northeast (r {corr['North']['rainfall']:+.2f} and
+{corr['Northeast']['rainfall']:+.2f}), while in the South, where rain is spread over the year and the peak is in winter,
+the correlation is negative ({corr['South']['rainfall']:+.2f}); in the Southeast and Center-West, whose rains fall in the
+summer, it is close to zero or negative ({corr['Southeast']['rainfall']:+.2f}, {corr['Center-West']['rainfall']:+.2f}). None of this
+means that humidity, sunshine or rain itself matters: in each region
+these months are also the months of a given season, and anything else seasonal (infections, holidays,
+health-service activity) moves with them.
 
 So the national peak in {MON[int(srs.loc['Brazil', 'peak_month']) - 1]} averages two different patterns: a cold-season
 peak in the South and Southeast and an earlier, rainy-season peak in the North, Northeast and Center-West.
@@ -590,19 +630,62 @@ The same split is known for respiratory infections in Brazil (influenza and RSV 
 rainy season in the North and Northeast and in winter in the South), a plausible link because
 infections often precipitate the death of frail cancer patients; these data do not test it. Correlations
 over 12 monthly means are descriptive only (strongly autocorrelated curves, no inference).""")
-r.figure(sm.input.plot_season_climate, f"Top: STL seasonal effect of cancer deaths per day (mean over "
-         f"{int(srs['first_year'].min())}–{int(srs['last_year'].max())}), Brazil and regions. Middle and bottom: mean "
-         "temperature and relative humidity per month (INMET normals 1991–2020; station means per state, states "
+r.figure(sm.input.plot_season_climate, f"STL seasonal effect of cancer deaths per day (mean over "
+         f"{int(srs['first_year'].min())}–{int(srs['last_year'].max())}), Brazil and regions (left). Right: mean "
+         "temperature, relative humidity, sunshine hours per day and rainfall per day for each month (INMET normals 1991–2020; station means per state, states "
          "weighted by population). Values in `results/stl_seasonal_by_region.tsv` and "
          "`results/climate_normals_region_month.tsv`.")
 ct = pd.DataFrame({a_: {"Peak": MON[int(srs.loc[a_, 'peak_month']) - 1], "Trough": MON[int(srs.loc[a_, 'trough_month']) - 1],
                         "Range (points)": round(srs.loc[a_, 'mean_range_pct'], 1),
                         "Strength of seasonality": round(srs.loc[a_, 'strength_seasonal'], 2),
                         "r with temperature": round(corr[a_]['temperature'], 2),
-                        "r with humidity": round(corr[a_]['humidity'], 2)} for a_ in ["Brazil"] + REG}).T
+                        "r with humidity": round(corr[a_]['humidity'], 2),
+                        "r with sunshine": round(corr[a_]['sunshine'], 2),
+                        "r with rainfall": round(corr[a_]['rainfall'], 2)} for a_ in ["Brazil"] + REG}).T
 r.table(ct.reset_index().rename(columns={"index": "Area"}),
         "Seasonal wave of cancer deaths per day by area, and its correlation (Pearson, 12 monthly means) with "
         "the climate normals (`results/stl_region_summary.tsv`).", digits=2)
+
+cms = pd.read_csv(sm.input.climate_mun_summary, sep="\t").set_index("variable")
+cqc = pd.read_csv(sm.input.climate_qc, sep="\t", dtype={"station": str})
+cst = pd.read_csv(sm.input.climate_stations_recent, sep="\t", dtype={"station": str})
+scfg = cfg["climate"]["stations"]
+cyr = f"{min(scfg['years'])}–{max(scfg['years'])}"
+cx = cqc[cqc["excluded"]]
+
+
+def _rng(var, unit=""):
+    x = cms.loc[var]
+    return f"{x['municipal_min']:.1f} to {x['municipal_max']:.1f}{unit} (Brazil {x['brazil']:.1f}{unit})"
+
+
+r.md(f"""The normals above are per weather station and come without station coordinates, so they cannot be mapped
+by municipality. For a **municipal map** the recent records of INMET's **automatic stations** were used instead
+(hourly data, {cst['station'].nunique()} stations with a valid value for at least one variable; mean of
+{cyr}, the last complete years). Automatic stations do not record sunshine hours, so the third variable is
+**global solar radiation** (energy reaching the ground, MJ/m² per day), a direct measure of how much sun a
+place gets. Quality rules: a day needs most of its hourly records (all 24 for rainfall), a month at least
+{scfg['quality']['min_days_month']} valid days, a year all 12 months, and a station at least
+{scfg['quality']['min_years']} valid years; {", ".join(f"{int(cms.loc[v, 'stations'])} stations for {scfg['variables'][v]['label'].lower()}" for v in cms.index)}
+remain. Radiation varies smoothly in space, so a station far from the value of its neighbours points to a faulty
+sensor: {len(cx)} radiation stations more than {scfg['qc']['max_z']} robust standard deviations away were excluded
+(`results/climate_stations_qc.tsv`). The station values were then interpolated to each municipality's centroid
+(inverse-distance weighting of the {scfg['idw']['neighbours']} nearest stations). Half of the municipalities have
+a station within {cms['nearest_station_km_median'].min():.0f}–{cms['nearest_station_km_median'].max():.0f} km, but in the
+Amazon the nearest one can be up to {cms['nearest_station_km_max'].max():.0f} km away, so the map is smooth there by
+construction. Mountain stations are not corrected for altitude and leave local spots.
+
+Municipal values: mean temperature {_rng('temperature', ' °C')}, relative humidity {_rng('humidity', '%')}, solar
+radiation {_rng('radiation')} MJ/m² per day and rainfall {_rng('rainfall')} mm per day (Brazil = mean of municipalities
+weighted by population). The colour scale is centred on Brazil: white = Brazil, blue = below, red = above, each
+side scaled to its most extreme municipality. The maps show the contrasts behind the regional curves: a hot,
+humid and rainy but cloudy North; a dry, sunny semi-arid interior of the Northeast; a cool, cloudy South. Three
+years are a short period (2023–2024 included a strong El Niño and an Amazon drought), so the values describe
+recent conditions, not long-term normals.""")
+r.figure(sm.input.plot_climate_map, f"Climate by municipality, mean of {cyr}: mean temperature, relative humidity, "
+         "global solar radiation and rainfall per day (INMET automatic stations interpolated to the municipality "
+         "centroids; dots = stations). Diverging scale centred on Brazil's population-weighted mean. Values in "
+         "`results/climate_municipality.tsv`.")
 
 r.h3("By immediate cause of death")
 ics = pd.read_csv(sm.input.ic_summary, sep="\t").set_index("group")
@@ -661,6 +744,42 @@ r.table(ict[["group", "deaths", "share_pct", "share_first_year_pct", "share_last
     "share_first_year_pct": f"Share {icf} (%)", "share_last_year_pct": f"Share {icl} (%)",
     "mean_range_pct": "Range (points)", "strength_seasonal": "Strength of seasonality"}),
     f"Cancer deaths by immediate cause, {icf}–{icl} (`results/immediate_cause_summary.tsv`).", digits=2)
+
+sk = pd.read_csv(sm.input.sankey_table, sep="\t")
+skx = pd.read_csv(sm.input.sankey_excluded, sep="\t").set_index("reason")["deaths"]
+sk_tot = sk["deaths"].sum()
+by_site = sk.pivot_table(index="site", columns="immediate_cause", values="deaths", aggfunc="sum", fill_value=0)
+by_site = 100 * by_site.div(by_site.sum(axis=1), axis=0)
+by_sex = sk.pivot_table(index="sex", columns="immediate_cause", values="deaths", aggfunc="sum", fill_value=0)
+by_sex = 100 * by_sex.div(by_sex.sum(axis=1), axis=0)
+sex_gap = (by_sex.loc["male"] - by_sex.loc["female"]).abs().max()
+_g = lambda prefix: [c for c in by_site.columns if c.startswith(prefix)][0]
+c_self, c_resp, c_seps, c_oth = _g("Cancer itself"), _g("Respiratory failure"), _g("Sepsis"), _g("Other causes")
+named = by_site.drop("Other sites")
+top_resp, top_seps, top_oth = named[c_resp].idxmax(), named[c_seps].idxmax(), named[c_oth].idxmax()
+low_self, high_self = named[c_self].idxmin(), named[c_self].idxmax()
+r.md(f"""The Sankey diagram below follows the {sk_tot:,} deaths of {icf}–{icl} with known sex and a filled line A
+({int(skx.sum()):,} left out) from **sex** to the **cancer site** (underlying cause; the
+{int(cfg['plots']['top_sites'])} sites with most deaths, coloured as in the site figure) and to the **immediate cause**. The
+mix of immediate causes is almost the same for men and women (no group differs by more than {sex_gap:.1f} points),
+so the differences come from the site:
+
+- **{top_resp}**: respiratory failure is the immediate cause of {named.loc[top_resp, c_resp]:.0f}% of the deaths (all
+  cancers: {100 * sk.loc[sk['immediate_cause'] == c_resp, 'deaths'].sum() / sk_tot:.0f}%), as expected for a tumour of the lung
+  itself.
+- **{top_seps}**: sepsis in {named.loc[top_seps, c_seps]:.0f}% (all cancers:
+  {100 * sk.loc[sk['immediate_cause'] == c_seps, 'deaths'].sum() / sk_tot:.0f}%), consistent with bowel perforation, peritonitis
+  and infections after surgery.
+- **{top_oth}**: the largest share of "other causes" ({named.loc[top_oth, c_oth]:.0f}%), mainly liver failure (K72)
+  and gastrointestinal bleeding (K92), which fall outside the groups.
+- Cancer itself is written on line A for {named[c_self].min():.0f}% ({low_self}) to {named[c_self].max():.0f}% ({high_self})
+  of the deaths of each site.
+
+The immediate cause is how the death certificate was filled, not a clinical record: the same terminal event can
+be written as respiratory failure, shock or an ill-defined cause depending on the certifier.""")
+r.figure(sm.input.plot_sankey, f"Cancer deaths by sex, cancer site (underlying cause) and immediate cause of death "
+         f"(first code of line A), Brazil, {icf}–{icl}. Ribbon width = deaths; colour = cancer site. Counts in "
+         "`results/sex_site_immediate_cause.tsv`.")
 
 # ---------------------------------------------------------------------------------------------------------
 r.h2("Age at death and age-specific trends")
@@ -724,7 +843,9 @@ def cell(site, sex, ag):
 
 
 sig = atr.dropna(subset=["apc"])
+sig = sig[sig["sex"] != "all"]  # men and women only, so that no death is counted twice
 young = sig[(sig["age_group"] == "20–39") & (sig["apc_lo"] > 0)]
+young_names = young["site"].str.replace(r" \(C\d\d\)$", "", regex=True) + " (" + young["sex"].map(SEXW) + ")"
 r.md(f"""Age-specific rates (deaths per 100,000 people of that age, {rf_}–{rl_}, groups set in `config.yaml`)
 remove both population growth and ageing. For all cancers they changed little: the
 annual percent change (APC, quasi-Poisson regression of yearly deaths on calendar year with the log
@@ -732,7 +853,8 @@ population as offset) is between {ta['apc'].min():+.1f}% and {ta['apc'].max():+.
 age group. The 80+ rate rose most ({rr_.loc['80+', rf_]:.0f} → {rr_.loc['80+', rl_]:.0f} per 100,000), but
 part of that is the open age group itself getting older (more people over 90 inside "80+").
 
-The heatmap shows where the risk changes, by site and age:
+The heatmaps (one for both sexes, one for men, one for women, with the same colour scale) show where the
+risk changes, by site and age:
 
 - **Colon** rises in every adult age group, for both sexes, including the young: 20–39 years
   {cell('Colon (C18)', 'male', '20–39')} in men and {cell('Colon (C18)', 'female', '20–39')} in women. The
@@ -746,15 +868,21 @@ The heatmap shows where the risk changes, by site and age:
   of the female smoking epidemic.
 - **Stomach** and **oesophagus** fall at almost every age; **pancreas** rises at every age.
 
-In total, {len(young)} of {int((sig['age_group'] == '20–39').sum())} series have a significant rise at 20–39 years
-({', '.join(young['site'].str.replace(r' \\(C..\\)', '', regex=True) + ' ' + young['sex'].map(SEXW))}).
+In total, {len(young)} of the {int((sig['age_group'] == '20–39').sum())} series of men and women have a significant rise at 20–39 years
+({', '.join(young_names)}).
 Rates at young ages rest on few deaths per year, and part of a rise can be better diagnosis and
 certification; they are a signal to follow, not a measure of incidence.""")
 r.figure(sm.input.plot_age_rates, f"Age-specific cancer death rates, all cancers, both sexes, {rf_}–{rl_} "
          "(log scale). All series in `results/age_specific_rates.tsv`.")
-r.figure(sm.input.plot_age_trends, f"Annual percent change {rf_}–{rl_} of the age-specific death rate, per site, "
-         "sex and age group (quasi-Poisson regression on year). Bold: 95% CI excludes 0. Estimates and CIs in "
-         "`results/age_specific_trends.tsv`.")
+_cap = (f"(quasi-Poisson regression on year), {rf_}–{rl_}. Colour: white = 0, blue down to the largest fall, red up to "
+        f"the largest rise, the same scale in the three heatmaps; grey: fewer than {cfg['age']['min_deaths']} deaths, no "
+        "estimate. Bold: 95% CI excludes 0. Estimates and CIs in `results/age_specific_trends.tsv`.")
+r.figure(sm.input.plot_age_trends_all, "Annual percent change of the age-specific death rate, both sexes, per site and "
+         "age group (sites of both sexes) " + _cap)
+r.figure(sm.input.plot_age_trends_male, "Annual percent change of the age-specific death rate, men, per site and age "
+         "group " + _cap)
+r.figure(sm.input.plot_age_trends_female, "Annual percent change of the age-specific death rate, women, per site and "
+         "age group " + _cap)
 
 r.h3("Age-period-cohort model")
 apc_s = pd.read_csv(sm.input.apc_summary, sep="\t").set_index("series")
@@ -803,16 +931,22 @@ Cohort effects beyond the drift are significant (F test, APC vs age-period model
   **rose** up to the cohorts born around {lw_peak} and fell after (RR {coh('Lung (C34), women', 1930)} for
   1930, {coh('Lung (C34), women', 1980)} for 1980), the signature of a smoking epidemic that started and
   peaked a generation later than in men. That is why the female rate still rises at older ages.
-- **Colon, both sexes** (net drift {apc_s.loc['Colon (C18), both sexes', 'net_drift']:+.2f}%/yr): the risk rises
-  almost linearly across all cohorts, from {coh('Colon (C18), both sexes', cmin)} for {cmin} to
-  {coh('Colon (C18), both sexes', cmax)} for {cmax}: each generation carries more risk (diet, obesity,
-  inactivity), with no sign of levelling off.
+- **Colon** (net drift {apc_s.loc['Colon (C18), men', 'net_drift']:+.2f}%/yr in men,
+  {apc_s.loc['Colon (C18), women', 'net_drift']:+.2f}%/yr in women): the risk rises almost linearly across all
+  cohorts, from {coh('Colon (C18), men', cmin)} for {cmin} to {coh('Colon (C18), men', cmax)} for {cmax} in men
+  and from {coh('Colon (C18), women', cmin)} to {coh('Colon (C18), women', cmax)} in women: each generation
+  carries more risk (diet, obesity, inactivity), with no sign of levelling off.
 - **Cervix uteri** (net drift {apc_s.loc['Cervix uteri (C53), women', 'net_drift']:+.2f}%/yr): the risk fell
   from the cohorts born in the 1930s to those born in the 1960s–70s (consistent with Pap smear screening), but **rises
   again** in women born from 1975 (RR {coh('Cervix uteri (C53), women', cmax)} for {cmax}). The most recent
   cohorts are seen only in the youngest age groups (the 1990 cohort only at 30–34 years), so this is a signal
   worth following, consistent with the rise of the 20–39 rate above (HPV vaccination started in 2014 and
   does not reach these cohorts yet).
+- **Other sites**: **breast** and **pancreas** rise across cohorts like colon (breast {coh('Breast (C50), women', cmin)} for
+  {cmin} to {coh('Breast (C50), women', cmax)} for {cmax}; pancreas in women {coh('Pancreas (C25), women', cmin)} to
+  {coh('Pancreas (C25), women', cmax)}), while **stomach** and **oesophagus** fall (stomach in men
+  {coh('Stomach (C16), men', cmin)} for {cmin}; oesophagus in women {coh('Oesophagus (C15), women', cmin)}), the
+  long decline of these cancers with better food preservation, less salt and less smoking and alcohol.
 - **All cancers**: in men the cohorts born after {ref_c} have a clearly lower risk (largely lung and
   stomach); in women the risk is flat for the older cohorts and rises for those born after 1975.
 
@@ -888,9 +1022,84 @@ This is **not population incidence**, for three reasons:
 
 Within those limits the Painel shows the COVID-19 shock directly: malignant diagnoses in April 2020 were
 {abs(covid_apr):.0f}% below April 2019, and the whole of 2020 was {abs(covid_year):.0f}% below 2019.""")
-r.figure(sm.input.plot_painel_month, f"SUS cancer cases per month by date of diagnosis, Brazil, by category "
-         f"(Painel-Oncologia, {yr_files[0]}–{yr_files[1] - 1}; the last file year is partial and not shown). "
-         "Shaded: the analysis period. The fall after 2023 is the reporting lag, not fewer cancers.")
+r.figure(sm.input.plot_painel_month_malignant, f"SUS malignant cancer cases per day by month of "
+         f"diagnosis (monthly cases ÷ days in the month), Brazil (Painel-Oncologia, {yr_files[0]}–{yr_files[1] - 1}; the last "
+         "file year is partial and not shown). Shaded: the analysis period. The fall after 2023 is the reporting lag, "
+         "not fewer cancers.")
+
+pst_all = pd.read_csv(sm.input.painel_stl_summary, sep="\t").set_index("period")
+pstm_all = pd.read_csv(sm.input.painel_stl, sep="\t")
+stl_periods = [f"{a}-{b}" for a, b in cfg["painel"]["stl"]["periods"]]
+pkey, prev = f"{pf}-{pl}", [k for k in stl_periods if k != f"{pf}-{pl}"][0]
+pst, pstm = pst_all.loc[pkey], pstm_all[pstm_all["period"] == pkey].reset_index(drop=True)
+stl_png = dict(zip(stl_periods, sm.input.plot_painel_stl))
+pseas = pstm.groupby("month")["seasonal_pct"].mean()
+plow = pstm[pstm["robust_weight"] < 0.5]
+pcov = plow[plow["year"].between(2020, 2021) & (plow["remainder_pct"] < 0)]
+p19 = plow[(plow["year"] == pf) & (plow["month"] <= 3)]
+pc = cfg["painel"]["stl"]
+_mm = lambda k: MON[int(k) - 1]
+wshare_m = (pstm["working_days"] / pstm["days"]).groupby(pstm["month"]).mean() * 100
+_and = lambda xs: ", ".join(xs[:-1]) + " and " + xs[-1] if len(xs) > 1 else "".join(xs)
+r.md(f"""**Seasonality of diagnoses.** The malignant series over {pper} was decomposed with STL like the death
+series (log of cases per day, robust fit, same trend window). Five years cannot show a seasonal pattern that
+changes, so the seasonal component is held constant across years (a robust mean of each calendar month;
+`painel.stl` in `config.yaml`). The trend stays between {pstm['trend'].min():,.0f} and {pstm.loc[:pstm['trend'].idxmin(), 'trend'].max():,.0f} cases per day until
+{int(pstm.loc[pstm['trend'].idxmin(), 'year'])}-{int(pstm.loc[pstm['trend'].idxmin(), 'month']):02d} (its lowest point, after the COVID-19
+fall) and then rises to {pst['trend_last']:,.0f} at the end of {pl} ({100 * (pst['trend_last'] / pstm['trend'].min() - 1):+.0f}% from
+the low). The robust fit down-weights
+{int(pst['n_downweighted'])} of {int(pst['n_months'])} months: {len(pcov)} COVID-19 months of 2020–2021 below the trend (lowest
+{pst['largest_remainder_pct']:.0f}% in {pst['largest_remainder_month']}), {len(p19)} months of early {pf} still at the level before
+the recording change of May 2018, and a few isolated months.
+
+The monthly pattern is **large for a count of diagnoses** ({pst['seasonal_range_pct']:.0f} points between the highest
+and lowest month): above the trend in {_and([_mm(k) for k in pseas[pseas > 5].index])}, below in
+{_and([_mm(k) for k in pseas[pseas < -5].index])} (lowest {_mm(pst['trough_month'])}, {pst['trough_pct']:+.1f}%; highest
+{_mm(pst['peak_month'])}, {pst['peak_pct']:+.1f}%). Part of it is the **working calendar**, not disease: diagnoses are made by
+pathology services on working days; April (Easter, Tiradentes) has the lowest share of working days
+({wshare_m[4]:.1f}% of its days on average) and August, with no holiday, the highest ({wshare_m[8]:.1f}%); December
+loses less on paper ({wshare_m[12]:.1f}%) but services slow down over Christmas and New Year. Across the
+{int(pst['working_day_months'])} months kept by the robust fit, the detrended series goes with the share of working days
+(correlation {pst['working_day_corr']:.2f}; about {pst['working_day_elasticity']:.1f}% more cases per 1% more working days, i.e. less
+than proportional). Dividing by working days instead of calendar days was tried and over-corrects: the months
+with the most holidays then lie above the trend. The calendar does not explain everything either: February,
+whose share of working days ({wshare_m[2]:.1f}%, Carnival) is almost as low as April's, sits at the trend
+({pseas[2]:+.1f}%), and March and May look like a catch-up after the Carnival and Easter months (exams postponed
+rather than lost). Deaths, in contrast, do not depend on office hours, which is why the death series needed
+only the correction for days in the month. The strength of seasonality is low ({pst['strength_seasonal']:.2f}) because the
+remainder is dominated by the COVID-19 months.""")
+r.figure(stl_png[pkey], code=["painel_stl_decomposition"], caption=f"STL decomposition of SUS malignant cancer cases per day, Brazil, {pper}: data and "
+         "trend (top), seasonal component held constant across years (middle) and remainder (bottom), as % of the "
+         "trend; red points = months down-weighted by the robust fit. Values in `results/painel_stl_monthly.tsv`.")
+
+qa = pst_all.loc[prev]
+qm = pstm_all[pstm_all["period"] == prev]
+qseas = qm.groupby("month")["seasonal_pct"].mean()
+qlow = qm[qm["robust_weight"] < 0.5]
+q0, q1 = prev.split("-")
+r.md(f"""**The period before the recording change ({q0}–{q1}).** The same decomposition was fitted to the five complete
+years before May 2018. The series is different: pathology was recorded only for breast and cervix, and other
+cancers entered only when a treatment record carried the diagnosis, so it is mostly **cases reaching treatment**
+in the SUS ({qa['trend_first']:,.0f} to {qa['trend_last']:,.0f} cases per day along the trend, about half of the later level).
+The trend is flat until 2016 and then rises. The robust fit down-weights {int(qa['n_downweighted'])} months, all isolated
+(largest {qa['largest_remainder_pct']:+.0f}% in {qa['largest_remainder_month']}, a Carnival month; January {q0}, the first month of the
+files, is {qm.loc[(qm['year'] == int(q0)) & (qm['month'] == 1), 'remainder_pct'].iloc[0]:+.0f}%). The seasonal pattern spans
+{qa['seasonal_range_pct']:.0f} points (against {pst['seasonal_range_pct']:.0f} in {pper}) and has the same skeleton: the lowest month is
+{_mm(qa['trough_month'])} ({qa['trough_pct']:+.1f}%), March ({qseas[3]:+.1f}%) and August ({qseas[8]:+.1f}%) are high, and the detrended
+series again goes with the share of working days (correlation {qa['working_day_corr']:.2f}, elasticity {qa['working_day_elasticity']:.1f}).
+The main difference is April and May: {qseas[4]:+.1f}% and {qseas[5]:+.1f}% before 2018, against {pseas[4]:+.1f}% and
+{pseas[5]:+.1f}% after. That the shape survives a change of recording, of the cancers covered and of the source of the
+date (treatment rather than pathology) supports reading it as the calendar of the services (end-of-year slowdown,
+Carnival and catch-up in March, a full August), not as a seasonality of cancer.""")
+r.figure(stl_png[prev], code=["painel_stl_decomposition"], caption=f"STL decomposition of SUS malignant cancer cases per "
+         f"day, Brazil, {q0}–{q1}, before the May 2018 recording change (same settings as the previous figure).")
+cmp_ = pd.DataFrame({"Month": MON, f"{q0}–{q1} (%)": [f"{v:+.1f}" for v in qseas.values],
+                     f"{pf}–{pl} (%)": [f"{v:+.1f}" for v in pseas.values]})
+r.table(cmp_, f"Seasonal effect of SUS malignant cases per day by calendar month (% of the trend), before and after "
+        "the recording change (`results/painel_stl_monthly.tsv`).", digits=1)
+r.figure(sm.input.plot_painel_month_other, "SUS cases per month by date of diagnosis for the categories outside "
+         "the malignant definition: non-melanoma skin and thyroid, uncertain behaviour and in situ (per month; same "
+         "shading as the malignant-cases figure; own y scale).")
 
 r.h3("Deaths relative to SUS cases")
 r.md(f"""For each site the case rate is age-standardised exactly like the death rate (Segi–Doll standard,
@@ -945,6 +1154,239 @@ r.table(tab.rename(columns={"site": "Site", "cases": "SUS cases", "deaths": "Dea
         "per 100,000, their ratio, treatment and stage (`results/painel_asr.tsv`, "
         "`results/painel_time_to_treatment_summary.tsv`, `results/painel_stage.tsv`).", digits=2)
 
+# ---------------------------------------------------------------------------------------------------------
+r.h2("Municipal exposome")
+exv = pd.read_csv(sm.input.exposome_variables, sep="\t")
+exc = pd.read_csv(sm.input.exposome_correlation, sep="\t").set_index("variable")
+exm = pd.read_csv(sm.input.exposome_matrix, sep="\t", dtype={"mun": str})
+exc_cfg = cfg["exposome"]
+lab = dict(zip(exv["variable"], exv["label"]))
+n_var, n_dom = len(exv), exv["domain"].nunique()
+n_mun = len(exm)
+complete = int(exm[exv["variable"]].notna().all(axis=1).sum())
+_up = np.triu(np.ones(exc.shape, bool), 1)
+pairs = exc.where(_up).stack()
+strong = pairs[pairs.abs() >= 0.7]
+same_dom = sum(exv.set_index("variable").loc[a_, "domain"] == exv.set_index("variable").loc[b_, "domain"]
+               for a_, b_ in strong.index)
+inc = exc["income_per_capita"].drop("income_per_capita")
+hosp = exc["hospital_deaths"].drop("hospital_deaths")
+unsp = exc["unspecified_site"].drop("unspecified_site")
+skewed = exv.loc[exv["skewness"].abs() > 2, "label"].tolist()
+cy0, cy1 = exc_cfg["certificate_years"]
+r.md(f"""The analyses above follow one exposure at a time. The **exposome** view asks which *combination* of
+exposures goes with cancer mortality. As a first step, a **municipal exposome matrix** gathers {n_var} variables in
+{n_dom} domains for the {n_mun:,} municipalities (`results/exposome_matrix.tsv`; both census years in
+`data/exposome_long.tsv`):
+
+- **Socioeconomic, urbanisation, housing and occupation**: Atlas do Desenvolvimento Humano (census
+  {exc_cfg['matrix_year']}; also {', '.join(str(y) for y in exc_cfg['years'] if y != exc_cfg['matrix_year'])} in the long table).
+  The matrix uses {exc_cfg['matrix_year']}, about two decades before the recent deaths, because cancer reflects
+  exposures of years to decades earlier. Population density = POPSVS population / area of the IBGE mesh.
+- **Climate**: the recent INMET station means interpolated to each municipality (section on climate above).
+- **Care and registration**: from the cancer death certificates of {cy0}–{cy1}, the share of deaths in hospital
+  (access to care) and the share with an unspecified site, C76–C80 (diagnostic quality). They are not exposures
+  but must enter any model as adjustment: the income gradient of 2000 was mostly registration.
+
+{complete:,} municipalities have every variable ({n_mun - complete} created after the census have no Atlas
+values). Strongly skewed variables (|skewness| > 2: {', '.join(skewed)}) will need a log or rank
+transformation in models.""")
+ext = pd.read_csv(sm.input.exposome_tests, sep="\t")
+exw = pd.read_csv(sm.input.exposome_correlation_within, sep="\t").set_index("variable")
+ex_alpha = exc_cfg["alpha"]
+ex_min_r = exc_cfg["mark_min_abs_r"]
+tn, tw = ext[ext["scope"] == "national"], ext[ext["scope"] == "within_state"]
+pair_r = lambda t_, a_, b_: t_[((t_["var1"] == a_) & (t_["var2"] == b_)) | ((t_["var1"] == b_) & (t_["var2"] == a_))].iloc[0]
+ip = pair_r(tn, "income_per_capita", "poverty")
+star_note = (f"* |r| > {ex_min_r} and Benjamini–Hochberg q < {ex_alpha} with Dutilleul's test (effective sample size "
+             "for spatial autocorrelation)")
+r.figure(sm.input.plot_exposome, f"Spearman correlation between the {n_var} exposome variables across municipalities, "
+         f"grouped by domain; {star_note}. Tables in `results/exposome_correlation.tsv` and "
+         "`results/exposome_correlation_tests.tsv`.")
+r.md(f"""The exposures are strongly intertwined. {len(strong)} of {len(pairs)} pairs have |r| ≥ 0.7, {same_dom} of
+them inside one domain; the strongest is {lab[strong.abs().idxmax()[0]].split(' (')[0].lower()} with
+{lab[strong.abs().idxmax()[1]].split(' (')[0].lower()} (r = {strong[strong.abs().idxmax()]:.2f}). Income per capita
+is correlated with most variables (|r| ≥ 0.5 with {int((inc.abs() >= 0.5).sum())} of {len(inc)}), including the
+climate: temperature r = {inc['temperature']:.2f}, because the poorer North and Northeast are also the warmer
+regions. The share of cancer deaths in hospital follows income (r = {hosp['income_per_capita']:.2f}), so access to
+care is confounded with socioeconomic level, while the unspecified-site share is almost unrelated to everything
+(max |r| = {unsp.abs().max():.2f}). This collinearity is the reason the exposome literature uses mixture models
+(penalised regression, weighted quantile sums, BKMR) or dimension reduction rather than one regression per
+exposure: a single exposure tested alone mostly picks up the socioeconomic gradient.
+
+**Significance and spatial autocorrelation.** An ordinary test treats the {int(tn['n'].iloc[0]):,} municipalities as
+independent, but neighbouring municipalities are alike, so its P values are far too small. **Dutilleul's modified
+t test** replaces n by an *effective sample size* computed from the spatial autocorrelation of both variables
+(Moran's I in {exc_cfg['correlation']['distance_classes']} distance classes). Nationally the variables follow
+large regional gradients, and the effective size is tiny: median {tn['n_eff'].median():.0f} (range
+{tn['n_eff'].min():.0f}–{tn['n_eff'].max():.0f}) instead of {int(tn['n'].iloc[0]):,}. Only {int(tn['significant'].sum())}
+of {len(tn)} pairs have q < {ex_alpha}, and the figure marks {int(tn['marked'].sum())} (|r| > {ex_min_r} as well). Even
+income with poverty (r = {ip['rho']:.2f}) is not marked: with an effective size of {ip['n_eff']:.0f}, a shared
+north–south gradient could produce it alone. The national correlations describe how the exposures are arranged on
+the map, and most of that arrangement is the contrast between regions.""")
+r.figure(sm.input.plot_exposome_within, f"Correlation between the {n_var} exposome variables within states (ranks minus "
+         f"the state's mean rank), grouped by domain; same colour scale as the previous figure; {star_note}. Table "
+         "in `results/exposome_correlation_within_state.tsv`.")
+_iu = np.triu(np.ones(exw.shape, bool), 1)
+wpairs = exw.where(_iu).stack()
+it_n, it_w = exc.loc["income_per_capita", "temperature"], exw.loc["income_per_capita", "temperature"]
+hi_n, hi_w = exc.loc["hospital_deaths", "income_per_capita"], exw.loc["hospital_deaths", "income_per_capita"]
+ua_n, ua_w = exc.loc["urban_population", "agriculture_work"], exw.loc["urban_population", "agriculture_work"]
+r.md(f"""**Within states.** Removing each state's mean rank keeps only the differences between municipalities of the
+same state, as in the state fixed effects of the association study below. The correlations shrink: pairs with
+|r| > {ex_min_r} fall from {int((pairs.abs() > ex_min_r).sum())} to {int((wpairs.abs() > ex_min_r).sum())}, and the median |r|
+from {pairs.abs().median():.2f} to {wpairs.abs().median():.2f}. What disappears is the regional contrast: income with
+temperature goes from {it_n:.2f} to {it_w:.2f}, and the share of deaths in hospital with income from {hi_n:.2f} to
+{hi_w:.2f}. What stays are relations that hold inside any state, such as urban population with agricultural work
+({ua_n:.2f} → {ua_w:.2f}). The remaining spatial autocorrelation is much weaker (median effective size
+{tw['n_eff'].median():.0f}), so {int(tw['significant'].sum())} of {len(tw)} pairs have q < {ex_alpha} and every pair with
+|r| > {ex_min_r} is marked ({int(tw['marked'].sum())}).""")
+desc = exv[["domain", "label", "source", "municipalities", "median", "p5", "p95", "skewness"]].rename(columns={
+    "domain": "Domain", "label": "Variable", "source": "Source", "municipalities": "Municipalities",
+    "median": "Median", "p5": "P5", "p95": "P95", "skewness": "Skewness"})
+r.table(desc, "Municipal exposome variables: source, coverage and distribution across municipalities "
+        "(`results/exposome_variables.tsv`).", digits=3)
+
+r.h3("Exposome-wide association study by cancer site")
+ew = pd.read_csv(sm.input.exwas, sep="\t")
+ewm = pd.read_csv(sm.input.exwas_moran, sep="\t")
+ewo = pd.read_csv(sm.input.exwas_observed, sep="\t")
+ecfg = cfg["exwas"]
+ey0, ey1 = ecfg["years"]
+ex_alpha = exc_cfg["alpha"]
+ew_n = int(ew["n"].iloc[0])
+ew_sites = list(cfg["asr"]["sites"])
+ew_tot = int(ewo.loc[ewo["site"] == ew_sites[0], "observed"].sum())
+n_tests = len(ew)
+n_sig = int((ew["q_bh"] < ex_alpha).sum())
+ew_min = float(ecfg["mark_min_rr"])
+ew["marked"] = (ew["q_bh"] < ex_alpha) & (np.log(ew["rr"]).abs() >= np.log(ew_min) - 1e-12)
+ew_med = float(np.exp(np.log(ew["rr"]).abs().median()))
+mk = ew[ew["marked"]]
+g = lambda site, e: ew[(ew["site"] == site) & (ew["exposure"] == e)].iloc[0]
+site_of = lambda code: [k for k in ew_sites if code in k][0]
+colon, oes, cerv, stom = site_of("C18"), site_of("C15"), site_of("C53"), site_of("C16")
+fmt_rr = lambda row: f"{row['rr']:.2f} (95% CI {row['rr_lo']:.2f}–{row['rr_hi']:.2f})"
+short = lambda e_: lab[e_].split(" (")[0].lower()
+inc_max = ew[ew["exposure"] == "income_per_capita"].sort_values("rr").iloc[-1]
+ses_mk = mk[mk["exposure"].isin(["poverty", "illiteracy"])]
+ses_sites = list(dict.fromkeys(ses_mk["site"]))
+other_mk = mk[~mk["exposure"].isin(["poverty", "illiteracy"])]
+clim_vars = exv.loc[exv["domain"] == "Climate", "variable"].tolist()
+none_sites = [s_ for s_ in ew_sites if not (mk["site"] == s_).any()]
+if mk["exposure"].isin(clim_vars).any() or (mk["site"].isin([oes, stom])).any():
+    raise ValueError("report text assumes no climate, oesophagus or stomach association of weak size")
+lexp = ", ".join(ecfg["log_variables"]).replace("_", " ")
+r.md(f"""The exposome matrix is next related to cancer mortality, **one exposure at a time for each cancer site**
+(an exposome-wide association study, ExWAS). For each of the {len(ew_sites)} sites and {ew_n:,} municipalities with
+every variable, the observed deaths of {ey0}–{ey1} ({ew_tot:,} cancer deaths in all) are modelled with a **negative
+binomial regression** whose offset is the number of deaths **expected** from the national age- and sex-specific rates
+(indirect standardisation), so the exponentiated coefficient is a ratio of standardised mortality ratios. Each
+exposure is standardised (z-score, after log(1 + x) for the skewed {lexp}), so the **rate ratio (RR) is per 1 SD**.
+Every model is **adjusted** for the two death-certificate indicators (share of deaths in hospital, share with
+unspecified site) and for **state fixed effects**, so each exposure is compared between municipalities of the same
+state; this removes most differences of registration, region and climate zone between states.
+
+Standard errors are cluster-robust by state and P values are corrected with Benjamini–Hochberg over the
+{n_tests} tests. The usual tool for spatial data (a Poisson model with BYM2 spatial random effects in R-INLA) is not
+available from conda; state fixed effects with clustered errors are the substitute. They do not remove all spatial
+structure: Moran's I of the residuals of the model without exposure (k = {ecfg['moran_k']} nearest neighbours) is
+{ewm['moran_i'].min():.2f}–{ewm['moran_i'].max():.2f}, above zero, so neighbouring municipalities remain alike and the
+confidence intervals are probably too narrow.
+
+{n_sig} of {n_tests} associations have q < {ex_alpha}, but with about {ew_n:,} municipalities small effects pass the
+test, and most effects are small (median {ew_med:.2f}, in either direction). The figure therefore marks only
+associations of at least a weak size on the usual epidemiological scale (Monson: RR 1.0–1.2 none, 1.2–1.5 weak,
+1.5–3.0 moderate, > 3 strong; inverse for RR < 1), **RR ≥ {ew_min:g} or ≤ {1 / ew_min:.2f}**, with q < {ex_alpha}:
+{len(mk)} of {n_tests}, none moderate.""")
+r.figure(sm.input.plot_exwas, f"Rate ratio of cancer mortality per 1 SD of each exposure, by cancer site, municipalities "
+         f"{ey0}–{ey1}, adjusted for state and death-certificate indicators; * RR ≥ {ew_min:g} or ≤ {1 / ew_min:.2f} and "
+         f"Benjamini–Hochberg q < {ex_alpha}. Table in `results/exwas.tsv`.")
+r.md(f"""Read by effect size:
+
+- **Income itself has no effect of weak size** within states: no site has an income RR ≥ {ew_min:g} (largest:
+  {inc_max['site']}, {fmt_rr(inc_max)}).
+- **Lower mortality in poorer and less literate municipalities** for {', '.join(ses_sites)}
+  (RR {ses_mk['rr'].min():.2f}–{ses_mk['rr'].max():.2f}): these cancers are more frequent with urban diets, obesity,
+  smoking history and fewer children, and, where there are fewer doctors, a cancer death is more often recorded as
+  an ill-defined cause. The two explanations cannot be separated here.
+- **Other effects of weak size**: {'; '.join(f"{s_} × {short(e_)} {rr_:.2f}" for s_, e_, rr_ in other_mk[['site', 'exposure', 'rr']].itertuples(index=False))}.
+  Cervix uteri is the only site where a deprivation measure raises mortality (crowded homes: HPV, lack of
+  screening).
+- **No effect of weak size** for {', '.join(none_sites)}. Oesophagus has the most inverse income association
+  ({fmt_rr(g(oes, 'income_per_capita'))}), stomach its largest with temperature
+  ({fmt_rr(g(stom, 'temperature'))}), both below the threshold; their known regional contrasts (oesophagus high in
+  the South, hot mate drinking) lie between states and are absorbed by the state effects.
+- **Climate**: no effect of weak size within states.
+
+These are ecological associations between municipalities, with exposures measured in {exc_cfg['matrix_year']}
+(climate and certificates recent): they describe where deaths are higher, not why for an individual. The next step
+is to fit the exposures jointly (mixture models), since one exposure alone mostly stands for the whole
+socioeconomic profile.""")
+ewt = (ew.assign(RR=lambda x: x.apply(lambda r_: f"{r_['rr']:.2f} ({r_['rr_lo']:.2f}–{r_['rr_hi']:.2f})" +
+                                      ("*" if r_["marked"] else ""), axis=1))
+       .pivot(index="label", columns="site", values="RR"))
+ewt = ewt.reindex(index=[l_ for l_ in exv["label"] if l_ in ewt.index], columns=ew_sites).reset_index()
+r.table(ewt.rename(columns={"label": "Exposure"}),
+        f"Adjusted rate ratio per 1 SD (95% CI), by exposure and site, {ey0}–{ey1}; * RR ≥ {ew_min:g} or ≤ "
+        f"{1 / ew_min:.2f} and q < {ex_alpha} (`results/exwas.tsv`).", collapsed=True)
+
+r.h3("Mixture model: quantile g-computation")
+mq = pd.read_csv(sm.input.mixture, sep="\t").set_index("site").loc[ew_sites]
+mw = pd.read_csv(sm.input.mixture_weights, sep="\t")
+mcfg = cfg["mixture"]
+mq_q = int(mq["quantiles"].iloc[0])
+mix_vars = mw["exposure"].unique().tolist()
+weak = lambda rr_: abs(np.log(rr_)) >= np.log(ew_min) - 1e-12
+excl1 = (mq["rr_quantile_lo"] > 1) | (mq["rr_quantile_hi"] < 1)
+down = mq[excl1 & (mq["rr_quantile"] < 1)].sort_values("rr_quantile")
+up = mq[excl1 & (mq["rr_quantile"] > 1)].sort_values("rr_quantile", ascending=False)
+null = mq[~excl1]
+fq = lambda r_: (f"{r_['rr_quantile']:.2f} ({r_['rr_quantile_lo']:.2f}–{r_['rr_quantile_hi']:.2f}; Q1→Q{mq_q} "
+                 f"{r_['rr_full']:.2f})")
+def top_w(site, direction, k=2):
+    t_ = mw[(mw["site"] == site) & (mw["direction"] == direction)].nlargest(k, "weight")
+    return ", ".join(f"{'less ' if rv_ else ''}{lab[e_].split(' (')[0].lower()} {w_:.2f}"   # reversed = less of it
+                     for e_, w_, rv_ in t_[["exposure", "weight", "reversed"]].itertuples(index=False))
+r.md(f"""The ExWAS tests one exposure at a time, but the exposures move together: a municipality with low income also
+has low education, little formal work and poor sanitation. A **mixture model** estimates their **joint effect**.
+Here, **quantile g-computation** (Keil et al. 2020; the non-bootstrap form of the R package *qgcomp*, implemented
+in Python): the {len(mix_vars)} socioeconomic, urbanisation, housing and occupation exposures are cut into {mq_q}
+national quantiles and **oriented so that a higher quantile always means more deprivation** (income, education,
+formal work, urbanisation, density, garbage collection and manufacturing are reversed). One negative binomial model
+per site includes all of them together, with the same outcome, offset, certificate indicators and state fixed
+effects as the ExWAS, plus the four climate variables as covariates (climate has no "deprived" direction). The joint
+effect ψ is the sum of the {len(mix_vars)} coefficients: **the rate ratio when every exposure moves one quantile
+towards deprivation at once**; Q1→Q{mq_q} is the contrast between a municipality in the least and one in the most
+deprived quantile of every exposure. Standard errors are cluster-robust by state.
+
+- **Lower mortality with more deprivation** (95% CI below 1) for {len(down)} sites:
+  {'; '.join(f"{s_} {fq(r_)}" for s_, r_ in down.iterrows())}. Of weak size or more (RR ≤ {1 / ew_min:.2f}):
+  {', '.join(s_ for s_, r_ in down.iterrows() if weak(r_['rr_quantile'])) or 'none'}.
+- **Higher mortality with more deprivation** for {', '.join(up.index)}:
+  {'; '.join(f"{s_} {fq(r_)}" for s_, r_ in up.iterrows())}.
+- **No joint effect** (CI includes 1): {', '.join(null.index) or 'none'}.
+
+The **weights** show which exposures carry each direction of the joint effect (they describe the fitted model and
+are unstable when exposures are strongly correlated, so read them as indicative). For colon cancer the negative
+part comes mostly from {top_w(colon, 'negative')}; for oesophagus the positive part from {top_w(oes, 'positive')};
+for cervix uteri from {top_w(cerv, 'positive')}. Taken together, the mixture confirms the ExWAS: within states,
+more deprived municipalities record **fewer** deaths from the cancers of urban, westernised life (colon, breast,
+pancreas, lung) and **more** from those linked to poverty, tobacco and alcohol, and infection (oesophagus, cervix).
+The joint effects are larger than any single exposure because they move the whole profile at once.""")
+r.figure(sm.input.plot_mixture, f"Quantile g-computation of {len(mix_vars)} deprivation-oriented exposures, by cancer "
+         f"site, municipalities {ey0}–{ey1}: rate ratio per quantile of the whole mixture (left; dashed = weak-effect "
+         f"limits {1 / ew_min:.2f} and {ew_min:g}) and the weights of the exposures (right). Tables in "
+         "`results/mixture_qgcomp.tsv` and `results/mixture_weights.tsv`.")
+mqt = mq.reset_index()[["site", "rr_quantile", "rr_quantile_lo", "rr_quantile_hi", "rr_full", "rr_full_lo",
+                        "rr_full_hi", "q_bh", "psi_pos", "psi_neg"]]
+r.table(mqt.rename(columns={"site": "Site", "rr_quantile": "RR per quantile", "rr_quantile_lo": "Lower 95%",
+                            "rr_quantile_hi": "Upper 95%", "rr_full": f"RR Q1→Q{mq_q}", "rr_full_lo": "Lower 95% ",
+                            "rr_full_hi": "Upper 95% ", "q_bh": "q (BH)", "psi_pos": "ψ positive part",
+                            "psi_neg": "ψ negative part"}),
+        f"Quantile g-computation: joint effect of the deprivation mixture per site, {ey0}–{ey1} "
+        "(`results/mixture_qgcomp.tsv`).", digits=3)
+
 r.appendix(
     outputs=[("results/deaths_by_year.tsv", "Cancer deaths per year"),
              ("results/deaths_by_year_site.tsv", "Cancer deaths per year and ICD-10 site (zeros included)"),
@@ -952,10 +1394,9 @@ r.appendix(
              ("data/population_uf_sex_age.tsv", "Resident population per year, state, sex and single age (0-79, 80 = 80+)"),
              ("plots/deaths_by_year.png", "Figure 1"),
              ("plots/deaths_by_year_site.png", "Figure 2"),
-             ("results/deaths_by_month.tsv", "Cancer deaths per month, with the share of the year's deaths"),
-             ("results/monthly_share.tsv", "Mean, minimum and maximum share of each month across years"),
+             ("results/deaths_by_month.tsv", "Cancer deaths per month"),
              ("results/deaths_by_month_excluded.tsv", "Records without a month (incomplete date), per year"),
-             ("results/cancer_by_region_year.tsv", "Per year and area (Brazil, regions): cancer deaths, deaths of all causes, cancer share, population, rate per 100,000"),
+             ("results/cancer_by_region_year.tsv", "Per year and area (Brazil, regions): cancer deaths, deaths of all causes, cancer share"),
              ("data/uf_regions.tsv", "IBGE state codes, abbreviations, names and regions"),
              ("data/icd10_cancer_sites.tsv", "Short English names of the ICD-10 categories C00–C97"),
              ("results/asr_by_year.tsv", "Crude and age-standardised rates (95% CI) per site, area, sex and year"),
@@ -966,57 +1407,98 @@ r.appendix(
              ("results/asr_municipality.tsv", "Raw and empirical Bayes smoothed age-standardised rate, shrinkage weight, deaths and population per municipality and map year"),
              ("results/asr_municipality_excluded.tsv", "Deaths left out of the municipal rates (unknown age or municipality)"),
              ("plots/asr_municipality_map.png", "Figure 5"),
+             ("data/income_municipality.tsv", "Mean (and 2022 median) household income per capita per municipality and census year"),
+             ("data/municipality_deaths_pop_age.tsv", "Cancer deaths and population per municipality and 5-year age group, map years"),
+             ("results/asr_income_municipality.tsv", "Municipal rate, income and national income fifth"),
+             ("results/asr_by_income_group.tsv", "Age-standardised rate per income fifth, Brazil and regions"),
+             ("results/asr_income_summary.tsv", "Rate ratio richest / poorest fifth and rank correlations, Brazil and regions"),
+             ("plots/income_municipality_map.png", "Figure 6"),
+             ("plots/asr_by_income.png", "Figure 7"),
+             ("data/life_expectancy_municipality.tsv", "Life expectancy at birth per municipality, census years (Atlas DH)"),
+             ("results/life_expectancy_summary.tsv", "Life expectancy: Brazil, state range, municipal distribution and municipalities per class, per year"),
+             ("plots/life_expectancy_municipality_map.png", "Figure 8"),
              ("results/joinpoint_segments.tsv", "Joinpoint segments: years, APC with 95% CI, p-value"),
              ("results/joinpoint_aapc.tsv", "AAPC with 95% CI, number and years of joinpoints, per series"),
              ("results/joinpoint_fitted.tsv", "Observed and fitted rate per series and year"),
              ("results/joinpoint_model_selection.tsv", "Best fit and BIC for each number of joinpoints"),
-             ("plots/joinpoint_trends.png", "Figure 6"),
-             ("plots/joinpoint_aapc.png", "Figure 7"),
-             ("results/stl_monthly.tsv", "STL components per month (cancer deaths, cancer deaths per day, deaths of all causes per day): trend, seasonal and remainder (%), robust weight"),
+             ("plots/joinpoint_trends.png", "Figure 9"),
+             ("plots/joinpoint_aapc.png", "Figure 10"),
+             ("results/stl_monthly.tsv", "STL components per month (cancer deaths per day, deaths of all causes per day): trend, seasonal and remainder (%), robust weight"),
              ("results/stl_seasonal_by_month.tsv", "Seasonal effect per calendar month: mean, range, first and last decade"),
              ("results/stl_summary.tsv", "Strength of trend and seasonality, remainder SD, down-weighted months"),
-             ("plots/stl_decomposition.png", "Figure 9"),
-             ("plots/stl_seasonal_by_month.png", "Figure 10"),
-             ("results/stl_residual_acf.tsv", "ACF and PACF of the STL remainder per lag, series and period"),
+             ("plots/stl_decomposition.png", "Figure 12"),
+             ("plots/stl_seasonal_by_month.png", "Figure 13"),
              ("results/stl_ljungbox.tsv", "Ljung-Box tests of the STL remainder"),
-             ("plots/stl_residual_acf.png", "Figure 11"),
              ("results/stl_seasonal_by_region.tsv", "STL seasonal effect of cancer deaths per day per area and month (mean, min, max)"),
              ("results/stl_region_summary.tsv", "Seasonal peak, trough, range and strength per area"),
-             ("results/climate_normals_region_month.tsv", "INMET normals 1991-2020: mean temperature and relative humidity per area and month (population-weighted)"),
+             ("results/climate_normals_region_month.tsv", "INMET normals 1991-2020: mean temperature, relative humidity, sunshine and rainfall per day per area and month (population-weighted)"),
              ("results/climate_normals_stations.tsv", "INMET normals per station and month (long format)"),
-             ("plots/season_climate_by_region.png", "Figure 12"),
+             ("plots/season_climate_by_region.png", "Figure 14"),
+             ("results/climate_stations_recent.tsv", "INMET automatic stations: coordinates and mean annual value per variable over the recent years"),
+             ("results/climate_stations_qc.tsv", "Station value vs neighbours (leave-one-out IDW), robust z and exclusion"),
+             ("results/climate_municipality.tsv", "Recent climate per municipality (IDW to the centroid) and distance to the nearest station"),
+             ("results/climate_municipality_summary.tsv", "Stations used and excluded, Brazil mean, municipal range per climate variable"),
+             ("data/municipality_coordinates.tsv", "Municipality centroids (latitude, longitude) from the IBGE mesh"),
+             ("plots/climate_map_by_municipality.png", "Figure 15"),
              ("results/immediate_cause_by_month.tsv", "Cancer deaths per year, month and immediate-cause group (line A)"),
              ("results/immediate_cause_seasonal.tsv", "STL seasonal effect per immediate-cause group and month (mean, min, max)"),
              ("results/immediate_cause_summary.tsv", "Deaths, share, peak, trough, range and strength of seasonality per immediate-cause group"),
-             ("plots/immediate_cause_seasonal.png", "Figure 13"),
+             ("plots/immediate_cause_seasonal.png", "Figure 16"),
+             ("results/sex_site_immediate_cause.tsv", "Cancer deaths by sex, cancer site (top sites + other) and immediate-cause group"),
+             ("results/sex_site_immediate_cause_excluded.tsv", "Deaths left out of the Sankey diagram (unknown sex, blank line A)"),
+             ("plots/sankey_sex_site_cause.png", "Figure 17"),
              ("results/joinpoint_sensitivity.tsv", "Joinpoint results per series under each sensitivity scenario"),
-             ("plots/joinpoint_sensitivity.png", "Figure 8"),
+             ("plots/joinpoint_sensitivity.png", "Figure 11"),
              ("data/deaths_year_sex_age_site.tsv", "Cancer deaths per year, sex, 5-year age group (90 = 90+) and ICD-10 site"),
              ("results/age_at_death.tsv", "Mean, median and quartiles of the age at death per site, sex and year"),
              ("results/deaths_by_age_excluded.tsv", "Deaths with unknown age or sex, per year"),
-             ("plots/age_at_death.png", "Figure 14"),
-             ("plots/death_pyramid.png", "Figure 15"),
+             ("plots/age_at_death.png", "Figure 18"),
+             ("plots/death_pyramid.png", "Figure 19"),
              ("results/age_specific_rates.tsv", "Deaths, population and rate per site, sex, age group and year"),
              ("results/age_specific_trends.tsv", "Annual percent change (95% CI) of the age-specific rates"),
-             ("plots/age_specific_rates.png", "Figure 16"),
-             ("plots/age_specific_trends.png", "Figure 17"),
+             ("plots/age_specific_rates.png", "Figure 20"),
+             ("plots/age_specific_trends_both_sexes.png", "Figure 21"),
+             ("plots/age_specific_trends_men.png", "Figure 22"),
+             ("plots/age_specific_trends_women.png", "Figure 23"),
              ("results/apc_summary.tsv", "Age-period-cohort models: net drift, deviance, scale, curvature tests"),
              ("results/apc_local_drifts.tsv", "Local drifts per age group (95% CI)"),
              ("results/apc_cohort_rr.tsv", "Cohort rate ratios (95% CI)"),
              ("results/apc_period_rr.tsv", "Period rate ratios (95% CI)"),
-             ("plots/apc_cohort_rr.png", "Figure 18"),
-             ("plots/apc_local_drifts.png", "Figure 19"),
+             ("plots/apc_cohort_rr.png", "Figure 24"),
+             ("plots/apc_local_drifts.png", "Figure 25"),
              ("data/painel_cases.tsv", "Painel-Oncologia: SUS cancer cases per year of diagnosis, region, sex, 5-year age group (80 = 80+) and ICD-10 C code"),
              ("data/painel_cases_month.tsv", "Painel-Oncologia: cases per year, month, region and category"),
              ("results/painel_qc.tsv", "Painel-Oncologia records per year and category, with unknown age or sex and no treatment"),
              ("results/painel_first_treatment.tsv", "Malignant cases per year, region, site, first treatment and stage"),
              ("results/painel_time_to_treatment.tsv", "Malignant cases per year, region, site and time to first treatment"),
-             ("plots/painel_cases_by_month.png", "Figure 20"),
+             ("plots/painel_cases_by_month_malignant.png", "Figure 26"),
+             ("results/painel_stl_monthly.tsv", "STL components of SUS malignant cases per day per period, with days and working days per month"),
+             ("results/painel_stl_summary.tsv", "STL summary of SUS malignant cases per day per period: trend, seasonal peak and trough, working-day correlation"),
+             ("plots/painel_stl_decomposition_2019_2023.png", "Figure 27"),
+             ("plots/painel_stl_decomposition_2013_2017.png", "Figure 28"),
+             ("plots/painel_cases_by_month_other.png", "Figure 29"),
              ("results/painel_asr.tsv", "SUS case ASR, death ASR and their ratio per site, area and year (and the period mean)"),
-             ("plots/painel_mortality_case_ratio.png", "Figure 21"),
+             ("plots/painel_mortality_case_ratio.png", "Figure 30"),
              ("results/painel_time_to_treatment_summary.tsv", "Share untreated, treated within 30/60 days and after 180 days per year, area and site"),
              ("results/painel_stage.tsv", "Stage at first chemotherapy or radiotherapy per site and area"),
-             ("plots/painel_time_to_treatment.png", "Figure 22"),
-             ("plots/painel_stage.png", "Figure 23")],
+             ("plots/painel_time_to_treatment.png", "Figure 31"),
+             ("plots/painel_stage.png", "Figure 32"),
+             ("data/municipality_certificate_indicators.tsv", "Per municipality: cancer deaths, % in hospital, % unspecified site (death certificates)"),
+             ("data/exposome_long.tsv", "Municipal exposome, long format (municipality, census year, variable, value)"),
+             ("results/exposome_matrix.tsv", "Municipal exposome matrix: one row per municipality, one column per variable"),
+             ("results/exposome_variables.tsv", "Exposome variables: domain, source, coverage and distribution"),
+             ("results/exposome_correlation.tsv", "Spearman correlation between exposome variables"),
+             ("results/exposome_correlation_within_state.tsv", "Correlation between exposome variables within states (ranks minus the state mean rank)"),
+             ("results/exposome_correlation_tests.tsv", "Exposome correlations, national and within states: rho, n, effective n (Dutilleul), p, Benjamini-Hochberg q, marked"),
+             ("plots/exposome_correlation.png", "Figure 33"),
+             ("plots/exposome_correlation_within_state.png", "Figure 34"),
+             ("data/municipality_site_observed_expected.tsv", "Observed and expected (age-sex standardised) cancer deaths per municipality and site, ExWAS period"),
+             ("results/exwas_excluded.tsv", "Deaths left out of the ExWAS (unknown age or sex, unknown municipality)"),
+             ("results/exwas.tsv", "ExWAS: adjusted rate ratio per SD, 95% CI, P and Benjamini-Hochberg q per site and exposure"),
+             ("results/exwas_moran.tsv", "ExWAS: Moran's I of the residuals of the model without exposure, per site"),
+             ("plots/exwas_heatmap.png", "Figure 35"),
+             ("results/mixture_qgcomp.tsv", "Quantile g-computation: joint effect (psi, RR per quantile and Q1 to Q4, CI, q) per site"),
+             ("results/mixture_weights.tsv", "Quantile g-computation: coefficient, direction and weight of each exposure per site"),
+             ("plots/mixture_qgcomp.png", "Figure 36")],
     env_files=list(sm.input.envs), config_files=[sm.input.config], session_file=sm.input.session)
 r.write(sm.output[0])

@@ -19,11 +19,76 @@ Lung (C34), women	2005–2009	0.9605	0.9378	0.9836	False
 Lung (C34), women	2010–2014	1.0000	1.0000	1.0000	True
 Lung (C34), women	2015–2019	1.0221	1.0006	1.0440	False
 Lung (C34), women	2020–2024	0.9744	0.9515	0.9980	False
-Colon (C18), both sexes	2000–2004	0.8371	0.8190	0.8556	False
-Colon (C18), both sexes	2005–2009	0.9181	0.9011	0.9354	False
-Colon (C18), both sexes	2010–2014	1.0000	1.0000	1.0000	True
-Colon (C18), both sexes	2015–2019	1.0634	1.0459	1.0812	False
-Colon (C18), both sexes	2020–2024	1.1360	1.1172	1.1552	False
+Breast (C50), women	2000–2004	0.8946	0.8825	0.9069	False
+Breast (C50), women	2005–2009	0.9461	0.9344	0.9580	False
+Breast (C50), women	2010–2014	1.0000	1.0000	1.0000	True
+Breast (C50), women	2015–2019	1.0581	1.0462	1.0702	False
+Breast (C50), women	2020–2024	1.0597	1.0479	1.0716	False
+Stomach (C16), men	2000–2004	1.1590	1.1351	1.1835	False
+Stomach (C16), men	2005–2009	1.0884	1.0688	1.1083	False
+Stomach (C16), men	2010–2014	1.0000	1.0000	1.0000	True
+Stomach (C16), men	2015–2019	0.9150	0.8991	0.9312	False
+Stomach (C16), men	2020–2024	0.7837	0.7692	0.7984	False
+Stomach (C16), women	2000–2004	1.0318	0.9969	1.0680	False
+Stomach (C16), women	2005–2009	1.0316	1.0004	1.0638	False
+Stomach (C16), women	2010–2014	1.0000	1.0000	1.0000	True
+Stomach (C16), women	2015–2019	0.9445	0.9174	0.9725	False
+Stomach (C16), women	2020–2024	0.8299	0.8057	0.8549	False
+Prostate (C61), men	2000–2004	0.9478	0.9065	0.9910	False
+Prostate (C61), men	2005–2009	1.0216	0.9951	1.0488	False
+Prostate (C61), men	2010–2014	1.0000	1.0000	1.0000	True
+Prostate (C61), men	2015–2019	0.9679	0.9437	0.9926	False
+Prostate (C61), men	2020–2024	0.9022	0.8652	0.9407	False
+Colon (C18), men	2000–2004	0.8217	0.7926	0.8519	False
+Colon (C18), men	2005–2009	0.9066	0.8792	0.9348	False
+Colon (C18), men	2010–2014	1.0000	1.0000	1.0000	True
+Colon (C18), men	2015–2019	1.0782	1.0495	1.1077	False
+Colon (C18), men	2020–2024	1.1667	1.1350	1.1993	False
+Colon (C18), women	2000–2004	0.8522	0.8297	0.8753	False
+Colon (C18), women	2005–2009	0.9287	0.9077	0.9503	False
+Colon (C18), women	2010–2014	1.0000	1.0000	1.0000	True
+Colon (C18), women	2015–2019	1.0493	1.0280	1.0710	False
+Colon (C18), women	2020–2024	1.1081	1.0856	1.1311	False
+Pancreas (C25), men	2000–2004	0.8604	0.8365	0.8849	False
+Pancreas (C25), men	2005–2009	0.9379	0.9164	0.9598	False
+Pancreas (C25), men	2010–2014	1.0000	1.0000	1.0000	True
+Pancreas (C25), men	2015–2019	1.0935	1.0713	1.1161	False
+Pancreas (C25), men	2020–2024	1.1211	1.0964	1.1463	False
+Pancreas (C25), women	2000–2004	0.8536	0.8291	0.8789	False
+Pancreas (C25), women	2005–2009	0.9387	0.9169	0.9609	False
+Pancreas (C25), women	2010–2014	1.0000	1.0000	1.0000	True
+Pancreas (C25), women	2015–2019	1.0906	1.0681	1.1136	False
+Pancreas (C25), women	2020–2024	1.1426	1.1167	1.1690	False
+Liver (C22), men	2000–2004	0.9313	0.9050	0.9582	False
+Liver (C22), men	2005–2009	0.9799	0.9568	1.0037	False
+Liver (C22), men	2010–2014	1.0000	1.0000	1.0000	True
+Liver (C22), men	2015–2019	1.0055	0.9840	1.0274	False
+Liver (C22), men	2020–2024	0.8989	0.8780	0.9204	False
+Liver (C22), women	2000–2004	0.9865	0.9585	1.0154	False
+Liver (C22), women	2005–2009	1.0010	0.9769	1.0258	False
+Liver (C22), women	2010–2014	1.0000	1.0000	1.0000	True
+Liver (C22), women	2015–2019	0.9857	0.9639	1.0081	False
+Liver (C22), women	2020–2024	0.9029	0.8816	0.9247	False
+Oesophagus (C15), men	2000–2004	1.0862	1.0613	1.1117	False
+Oesophagus (C15), men	2005–2009	1.0672	1.0476	1.0872	False
+Oesophagus (C15), men	2010–2014	1.0000	1.0000	1.0000	True
+Oesophagus (C15), men	2015–2019	0.9263	0.9100	0.9428	False
+Oesophagus (C15), men	2020–2024	0.8094	0.7928	0.8264	False
+Oesophagus (C15), women	2000–2004	1.0926	1.0422	1.1453	False
+Oesophagus (C15), women	2005–2009	1.0984	1.0582	1.1402	False
+Oesophagus (C15), women	2010–2014	1.0000	1.0000	1.0000	True
+Oesophagus (C15), women	2015–2019	0.9123	0.8803	0.9455	False
+Oesophagus (C15), women	2020–2024	0.7575	0.7265	0.7898	False
+Brain (C71), men	2000–2004	0.9324	0.9065	0.9590	False
+Brain (C71), men	2005–2009	0.9661	0.9413	0.9914	False
+Brain (C71), men	2010–2014	1.0000	1.0000	1.0000	True
+Brain (C71), men	2015–2019	0.9664	0.9435	0.9899	False
+Brain (C71), men	2020–2024	0.9169	0.8950	0.9393	False
+Brain (C71), women	2000–2004	0.9470	0.9182	0.9767	False
+Brain (C71), women	2005–2009	0.9944	0.9669	1.0227	False
+Brain (C71), women	2010–2014	1.0000	1.0000	1.0000	True
+Brain (C71), women	2015–2019	0.9597	0.9351	0.9851	False
+Brain (C71), women	2020–2024	0.9036	0.8803	0.9275	False
 Cervix uteri (C53), women	2000–2004	1.0298	1.0114	1.0486	False
 Cervix uteri (C53), women	2005–2009	1.0245	1.0070	1.0423	False
 Cervix uteri (C53), women	2010–2014	1.0000	1.0000	1.0000	True

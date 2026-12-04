@@ -5,6 +5,9 @@ until 2005, 6 from 2006; the 7th is a check digit). Population: POPSVS zip of ea
 age (80 = 80+), first 6 digits of COD_MUN. Standard and method as in age_standardised_rates.py (direct
 method, 5-year groups to 80+, Poisson 95% CI).
 
+Also writes the deaths and population per municipality x 5-year age group (output `ages`), so that
+rates of groups of municipalities can be standardised by pooling (asr_by_income.py).
+
 Deaths with unknown age, and deaths whose municipality is not in the population file (codes UF0000 =
 municipality unknown), are left out and counted in results/asr_municipality_excluded.tsv.
 
@@ -34,7 +37,7 @@ std = pd.read_csv(sm.input.standard, sep="\t")
 std["w"] = std["weight"] / std["weight"].sum()
 
 con = sqlite3.connect(f"file:{sm.input.db}?mode=ro", uri=True)
-rows, excluded = [], []
+rows, excluded, ages = [], [], []
 for year, zpath in zip(years, sm.input.zips):
     p = read_popsvs_zip(zpath)
     if set(p["ANO"].astype(int)) != {year}:
@@ -63,6 +66,7 @@ for year, zpath in zip(years, sm.input.zips):
     d = d.groupby(["mun", "age_start"], as_index=False)["deaths"].sum()
     g = pop.merge(d, on=["mun", "age_start"], how="left").fillna({"deaths": 0}).merge(std[["age_start", "w"]])
     g["uf"] = g["mun"].str[:2]
+    ages.append(g[["mun", "age_start", "deaths", "population"]].assign(year=year))
     g["wr"] = g["w"] * g["deaths"] / g["population"]
     g["wv"] = g["w"] ** 2 * g["deaths"] / g["population"] ** 2
     s = g.groupby("mun", as_index=False).agg(deaths=("deaths", "sum"), population=("population", "sum"),
@@ -102,3 +106,6 @@ out = pd.concat(rows, ignore_index=True)
 out["deaths"] = out["deaths"].astype(int)
 out.to_csv(sm.output.asr, sep="\t", index=False, float_format="%.4f")
 pd.DataFrame(excluded).to_csv(sm.output.excluded, sep="\t", index=False)
+ages = pd.concat(ages, ignore_index=True)[["year", "mun", "age_start", "deaths", "population"]]
+ages["deaths"] = ages["deaths"].astype(int)
+ages.to_csv(sm.output.ages, sep="\t", index=False)

@@ -22,9 +22,16 @@ for f in (DATABASE, ALL_CAUSES):
         raise FileNotFoundError(f"Input not found: {f}")
 
 
+# The HTML report is NOT built by default (user decision 2026-12-04: results are being explored first; the
+# final content of the report will be chosen later). `rule all` builds every table and figure the report would
+# use; build the report on demand with `snakemake --use-conda reports/report.html`.
+REPORT_PREFIXES = ("plots/", "results/", "data/", "reports/sessionInfo")
+
+
 rule all:
     input:
-        "reports/report.html",
+        lambda w: [f for f in rules.report.input if str(f).startswith(REPORT_PREFIXES)],
+        "data/municipality_coordinates.tsv",
 
 
 rule deaths_by_year:
@@ -79,12 +86,11 @@ rule plot_deaths_by_year:
 
 
 rule deaths_by_month:
-    """Monthly cancer deaths and each month's share of its year, from the SQLite database."""
+    """Monthly cancer deaths from the SQLite database."""
     input:
         db=DATABASE,
     output:
         monthly="results/deaths_by_month.tsv",
-        share="results/monthly_share.tsv",
         excluded="results/deaths_by_month_excluded.tsv",
     log:
         "logs/deaths_by_month.log",
@@ -95,11 +101,10 @@ rule deaths_by_month:
 
 
 rule cancer_by_region:
-    """Cancer deaths per year for Brazil and each region: share of all deaths and rate per 100,000."""
+    """Cancer deaths per year for Brazil and each region, and their share of all deaths."""
     input:
         db=DATABASE,
         all_causes=ALL_CAUSES,
-        population="data/population_uf_sex_age.tsv",
         ufs="data/uf_regions.tsv",
     output:
         "results/cancer_by_region_year.tsv",
@@ -193,7 +198,6 @@ rule stl_decomposition:
         components="results/stl_monthly.tsv",
         by_month="results/stl_seasonal_by_month.tsv",
         summary="results/stl_summary.tsv",
-        acf="results/stl_residual_acf.tsv",
         ljungbox="results/stl_ljungbox.tsv",
     log:
         "logs/stl_decomposition.log",
@@ -208,12 +212,11 @@ rule plot_stl:
     input:
         components="results/stl_monthly.tsv",
         by_month="results/stl_seasonal_by_month.tsv",
-        acf="results/stl_residual_acf.tsv",
+        immediate="results/immediate_cause_seasonal.tsv",
         style=f"{S}/plot_style.py",
     output:
         decomposition="plots/stl_decomposition.png",
         seasonal="plots/stl_seasonal_by_month.png",
-        acf="plots/stl_residual_acf.png",
     log:
         "logs/plot_stl.log",
     conda:
@@ -235,6 +238,23 @@ rule download_municipality_mesh:
         "../scripts/geo/download_ibge_mesh.py"
 
 
+rule municipality_centroids:
+    """Mean latitude/longitude of each municipality: centroid of its IBGE boundary polygon."""
+    input:
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+    output:
+        "data/municipality_coordinates.tsv",
+    params:
+        expected=config["geo"]["municipalities"],
+    log:
+        "logs/municipality_centroids.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/geo/municipality_centroids.py"
+
+
 rule municipality_asr:
     """Age-standardised cancer death rate per municipality for the map years (both sexes)."""
     input:
@@ -245,6 +265,7 @@ rule municipality_asr:
     output:
         asr="results/asr_municipality.tsv",
         excluded="results/asr_municipality_excluded.tsv",
+        ages="data/municipality_deaths_pop_age.tsv",
     params:
         popdir="../scripts/population",
     log:
@@ -262,6 +283,7 @@ rule plot_asr_map:
         municipalities="cache/ibge_municipalities.geojson",
         states="cache/ibge_states.geojson",
         style=f"{S}/plot_style.py",
+        mesh="../scripts/geo/mesh.py",
     output:
         "plots/asr_municipality_map.png",
     log:
@@ -270,6 +292,302 @@ rule plot_asr_map:
         "envs/timeseries.yaml"
     script:
         f"{S}/plot_asr_map.py"
+
+
+INCOME_YEARS = list(config["income"]["sources"])
+
+
+rule download_income:
+    """Municipal household income per capita (Ipeadata / IBGE SIDRA APIs); downloaded once into cache/."""
+    output:
+        [f"cache/income_municipality_{y}.json" for y in INCOME_YEARS],
+    log:
+        "logs/download_income.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/income/download_income.py"
+
+
+rule income_municipality:
+    """Mean (and 2022 median) household income per capita per municipality and census year."""
+    input:
+        [f"cache/income_municipality_{y}.json" for y in INCOME_YEARS],
+    output:
+        "data/income_municipality.tsv",
+    log:
+        "logs/income_municipality.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/income/income_by_municipality.py"
+
+
+ATLAS_CODES = sorted({c for v in config["exposome"]["atlas"].values() for c in v.get("ratio", [v.get("code")])})
+
+
+rule download_atlas_series:
+    """One Atlas do Desenvolvimento Humano series (Ipeadata API) for the exposome matrix; cached in cache/atlas/."""
+    output:
+        "cache/atlas/{code}.json",
+    params:
+        url=lambda w: config["exposome"]["url"].format(code=w.code),
+    log:
+        "logs/download_atlas_series/{code}.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/development/download_ipeadata.py"
+
+
+rule certificate_indicators:
+    """Per municipality: % of cancer deaths in hospital and % with unspecified site (death certificates)."""
+    input:
+        db=DATABASE,
+    output:
+        "data/municipality_certificate_indicators.tsv",
+    log:
+        "logs/certificate_indicators.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/certificate_indicators.py"
+
+
+rule exposome_matrix:
+    """Municipal exposome matrix: Atlas DH, density, climate and certificate indicators; variable summaries."""
+    input:
+        atlas=expand("cache/atlas/{code}.json", code=ATLAS_CODES),
+        coordinates="data/municipality_coordinates.tsv",
+        population="data/municipality_deaths_pop_age.tsv",
+        climate="results/climate_municipality.tsv",
+        certificate="data/municipality_certificate_indicators.tsv",
+    output:
+        long="data/exposome_long.tsv",
+        matrix="results/exposome_matrix.tsv",
+        variables="results/exposome_variables.tsv",
+    params:
+        atlas_dir="cache/atlas",
+    log:
+        "logs/exposome_matrix.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/exposome_matrix.py"
+
+
+rule exposome_correlation:
+    """Exposome correlations, national and within states; Dutilleul's test (effective sample size)."""
+    input:
+        matrix="results/exposome_matrix.tsv",
+        variables="results/exposome_variables.tsv",
+        coordinates="data/municipality_coordinates.tsv",
+    output:
+        national="results/exposome_correlation.tsv",
+        within_state="results/exposome_correlation_within_state.tsv",
+        tests="results/exposome_correlation_tests.tsv",
+    log:
+        "logs/exposome_correlation.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/exposome_correlation.py"
+
+
+rule municipality_site_expected:
+    """Observed and expected (indirect age-sex standardisation) cancer deaths per municipality and site."""
+    input:
+        db=DATABASE,
+        zips=[DATA / POP["dataset"] / "POPSVS" / f"POPSBR{y % 100:02d}.zip"
+              for y in range(config["exwas"]["years"][0], config["exwas"]["years"][1] + 1)],
+        reader="../scripts/population/popsvs.py",
+    output:
+        table="data/municipality_site_observed_expected.tsv",
+        excluded="results/exwas_excluded.tsv",
+    params:
+        popdir="../scripts/population",
+    log:
+        "logs/municipality_site_expected.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/municipality_site_expected.py"
+
+
+rule exwas:
+    """ExWAS: negative binomial per site x exposure (crude; adjusted for registration + state), Moran's I."""
+    input:
+        observed="data/municipality_site_observed_expected.tsv",
+        matrix="results/exposome_matrix.tsv",
+        variables="results/exposome_variables.tsv",
+        coordinates="data/municipality_coordinates.tsv",
+    output:
+        table="results/exwas.tsv",
+        moran="results/exwas_moran.tsv",
+    log:
+        "logs/exwas.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/exwas.py"
+
+
+rule plot_exwas:
+    """ExWAS heatmap: rate ratio per SD by site and exposure, crude and adjusted."""
+    input:
+        table="results/exwas.tsv",
+        variables="results/exposome_variables.tsv",
+        style=f"{S}/plot_style.py",
+    output:
+        "plots/exwas_heatmap.png",
+    log:
+        "logs/plot_exwas.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/plot_exwas.py"
+
+
+rule mixture_qgcomp:
+    """Mixture model: quantile g-computation of the deprivation exposures, per cancer site."""
+    input:
+        observed="data/municipality_site_observed_expected.tsv",
+        matrix="results/exposome_matrix.tsv",
+        variables="results/exposome_variables.tsv",
+    output:
+        table="results/mixture_qgcomp.tsv",
+        weights="results/mixture_weights.tsv",
+    log:
+        "logs/mixture_qgcomp.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/mixture_qgcomp.py"
+
+
+rule plot_mixture:
+    """Quantile g-computation: joint effect per site (forest plot) and exposure weights (heatmap)."""
+    input:
+        table="results/mixture_qgcomp.tsv",
+        weights="results/mixture_weights.tsv",
+        variables="results/exposome_variables.tsv",
+        style=f"{S}/plot_style.py",
+    output:
+        "plots/mixture_qgcomp.png",
+    log:
+        "logs/plot_mixture.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/plot_mixture.py"
+
+
+rule plot_exposome:
+    """Correlation heatmaps of the municipal exposome (national, within states), variables grouped by domain."""
+    input:
+        variables="results/exposome_variables.tsv",
+        national="results/exposome_correlation.tsv",
+        within_state="results/exposome_correlation_within_state.tsv",
+        tests="results/exposome_correlation_tests.tsv",
+        style=f"{S}/plot_style.py",
+    output:
+        national="plots/exposome_correlation.png",
+        within_state="plots/exposome_correlation_within_state.png",
+    log:
+        "logs/plot_exposome.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/plot_exposome.py"
+
+
+rule download_life_expectancy:
+    """Life expectancy at birth per municipality (Atlas DH via the Ipeadata API); downloaded once into cache/."""
+    output:
+        "cache/life_expectancy_municipality.json",
+    params:
+        url=config["life_expectancy"]["url"],
+    log:
+        "logs/download_life_expectancy.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/development/download_ipeadata.py"
+
+
+rule life_expectancy_municipality:
+    """Life expectancy at birth per municipality for the configured census years, and a summary."""
+    input:
+        "cache/life_expectancy_municipality.json",
+    output:
+        municipality="data/life_expectancy_municipality.tsv",
+        summary="results/life_expectancy_summary.tsv",
+    log:
+        "logs/life_expectancy_municipality.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/development/life_expectancy_by_municipality.py"
+
+
+rule plot_life_expectancy_map:
+    """Side-by-side municipality maps of life expectancy at birth (fixed classes)."""
+    input:
+        municipality="data/life_expectancy_municipality.tsv",
+        summary="results/life_expectancy_summary.tsv",
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+        style=f"{S}/plot_style.py",
+        mesh="../scripts/geo/mesh.py",
+    output:
+        "plots/life_expectancy_municipality_map.png",
+    log:
+        "logs/plot_life_expectancy_map.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/development/plot_life_expectancy_map.py"
+
+
+rule asr_by_income:
+    """Age-standardised rate by population-weighted municipal income group; rate ratios and correlations."""
+    input:
+        ages="data/municipality_deaths_pop_age.tsv",
+        asr="results/asr_municipality.tsv",
+        income="data/income_municipality.tsv",
+        ufs="data/uf_regions.tsv",
+        standard=config["asr"]["standard"],
+    output:
+        groups="results/asr_by_income_group.tsv",
+        summary="results/asr_income_summary.tsv",
+        municipality="results/asr_income_municipality.tsv",
+    log:
+        "logs/asr_by_income.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        f"{S}/asr_by_income.py"
+
+
+rule plot_asr_income:
+    """Map of municipal income groups and the rate by income group."""
+    input:
+        municipality="results/asr_income_municipality.tsv",
+        groups="results/asr_by_income_group.tsv",
+        summary="results/asr_income_summary.tsv",
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+        style=f"{S}/plot_style.py",
+        mesh="../scripts/geo/mesh.py",
+    output:
+        map="plots/income_municipality_map.png",
+        ratio="plots/asr_by_income.png",
+    log:
+        "logs/plot_asr_income.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        f"{S}/plot_asr_income.py"
 
 
 rule deaths_by_age:
@@ -338,7 +656,9 @@ rule plot_age:
         age_at_death="plots/age_at_death.png",
         pyramid="plots/death_pyramid.png",
         rates="plots/age_specific_rates.png",
-        trends="plots/age_specific_trends.png",
+        trends_all="plots/age_specific_trends_both_sexes.png",
+        trends_male="plots/age_specific_trends_men.png",
+        trends_female="plots/age_specific_trends_women.png",
         cohort="plots/apc_cohort_rr.png",
         local="plots/apc_local_drifts.png",
     log:
@@ -361,6 +681,32 @@ rule download_climate_normals:
         "../scripts/climate/download_inmet_normals.py"
 
 
+rule download_inmet_stations:
+    """INMET automatic stations, hourly records, one zip per year (heavy: stored under $DATA)."""
+    output:
+        [DATA / config["climate"]["stations"]["dataset"] / f"{y}.zip" for y in config["climate"]["stations"]["years"]],
+    log:
+        "logs/download_inmet_stations.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/climate/download_inmet_stations.py"
+
+
+rule climate_stations_recent:
+    """Recent annual climate per INMET automatic station (mean of the configured years, quality rules)."""
+    input:
+        zips=[DATA / config["climate"]["stations"]["dataset"] / f"{y}.zip" for y in config["climate"]["stations"]["years"]],
+    output:
+        "results/climate_stations_recent.tsv",
+    log:
+        "logs/climate_stations_recent.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/climate/climate_stations_recent.py"
+
+
 rule climate_by_region:
     """Monthly climate normals per region and Brazil (state means, population-weighted)."""
     input:
@@ -376,6 +722,45 @@ rule climate_by_region:
         "envs/timeseries.yaml"
     script:
         "../scripts/climate/climate_by_region.py"
+
+
+rule climate_by_municipality:
+    """Recent climate per municipality: station quality control and IDW to the municipality centroids."""
+    input:
+        stations="results/climate_stations_recent.tsv",
+        coordinates="data/municipality_coordinates.tsv",
+        population="data/municipality_deaths_pop_age.tsv",
+    output:
+        municipality="results/climate_municipality.tsv",
+        qc="results/climate_stations_qc.tsv",
+        summary="results/climate_municipality_summary.tsv",
+    log:
+        "logs/climate_by_municipality.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/climate/climate_by_municipality.py"
+
+
+rule plot_climate_map:
+    """2 x 2 municipality maps of the recent climate, diverging scale centred on Brazil's mean."""
+    input:
+        climate="results/climate_municipality.tsv",
+        summary="results/climate_municipality_summary.tsv",
+        qc="results/climate_stations_qc.tsv",
+        stations="results/climate_stations_recent.tsv",
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+        style=f"{S}/plot_style.py",
+        mesh="../scripts/geo/mesh.py",
+    output:
+        "plots/climate_map_by_municipality.png",
+    log:
+        "logs/plot_climate_map.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/climate/plot_climate_map.py"
 
 
 rule stl_by_region:
@@ -425,6 +810,37 @@ rule immediate_cause:
         "envs/timeseries.yaml"
     script:
         f"{S}/immediate_cause.py"
+
+
+rule sex_site_immediate_cause:
+    """Cancer deaths by sex, cancer site (top sites + other) and immediate cause group, for the Sankey diagram."""
+    input:
+        db=DATABASE,
+        sites="results/deaths_by_year_site.tsv",
+    output:
+        table="results/sex_site_immediate_cause.tsv",
+        excluded="results/sex_site_immediate_cause_excluded.tsv",
+    log:
+        "logs/sex_site_immediate_cause.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        f"{S}/sex_site_immediate_cause.py"
+
+
+rule plot_sankey:
+    """Sankey diagram: sex -> cancer site -> immediate cause of death."""
+    input:
+        table="results/sex_site_immediate_cause.tsv",
+        style=f"{S}/plot_style.py",
+    output:
+        "plots/sankey_sex_site_cause.png",
+    log:
+        "logs/plot_sankey.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        f"{S}/plot_sankey.py"
 
 
 rule plot_immediate_cause:
@@ -488,6 +904,22 @@ rule painel_analysis:
         "../scripts/painel/painel_analysis.py"
 
 
+rule painel_stl:
+    """STL decomposition of SUS malignant cancer cases per day (Painel-Oncologia, analysis period)."""
+    input:
+        month="data/painel_cases_month.tsv",
+        calendar="../scripts/painel/working_days.py",
+    output:
+        components="results/painel_stl_monthly.tsv",
+        summary="results/painel_stl_summary.tsv",
+    log:
+        "logs/painel_stl.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/painel/painel_stl.py"
+
+
 rule plot_painel:
     """Figures of the Painel-Oncologia analysis."""
     input:
@@ -496,8 +928,11 @@ rule plot_painel:
         delay="results/painel_time_to_treatment.tsv",
         delay_summary="results/painel_time_to_treatment_summary.tsv",
         stage="results/painel_stage.tsv",
+        stl="results/painel_stl_monthly.tsv",
     output:
-        month="plots/painel_cases_by_month.png",
+        month_malignant="plots/painel_cases_by_month_malignant.png",
+        stl=[f"plots/painel_stl_decomposition_{a}_{b}.png" for a, b in config["painel"]["stl"]["periods"]],
+        month_other="plots/painel_cases_by_month_other.png",
         ratio="plots/painel_mortality_case_ratio.png",
         delay="plots/painel_time_to_treatment.png",
         stage="plots/painel_stage.png",
@@ -530,7 +965,6 @@ rule report:
         plot_total="plots/deaths_by_year.png",
         plot_by_site="plots/deaths_by_year_site.png",
         monthly="results/deaths_by_month.tsv",
-        share="results/monthly_share.tsv",
         excluded="results/deaths_by_month_excluded.tsv",
         region="results/cancer_by_region_year.tsv",
         asr="results/asr_by_year.tsv",
@@ -541,6 +975,14 @@ rule report:
         asr_mun="results/asr_municipality.tsv",
         asr_mun_excluded="results/asr_municipality_excluded.tsv",
         plot_asr_map="plots/asr_municipality_map.png",
+        income_table="data/income_municipality.tsv",
+        income_groups="results/asr_by_income_group.tsv",
+        income_summary="results/asr_income_summary.tsv",
+        plot_income_map="plots/income_municipality_map.png",
+        plot_asr_income="plots/asr_by_income.png",
+        life_summary="results/life_expectancy_summary.tsv",
+        life_table="data/life_expectancy_municipality.tsv",
+        plot_life_map="plots/life_expectancy_municipality_map.png",
         ufs="data/uf_regions.tsv",
         jp_segments="results/joinpoint_segments.tsv",
         jp_aapc="results/joinpoint_aapc.tsv",
@@ -552,9 +994,7 @@ rule report:
         stl="results/stl_monthly.tsv",
         stl_by_month="results/stl_seasonal_by_month.tsv",
         stl_summary="results/stl_summary.tsv",
-        stl_acf="results/stl_residual_acf.tsv",
         stl_ljungbox="results/stl_ljungbox.tsv",
-        plot_stl_acf="plots/stl_residual_acf.png",
         plot_stl="plots/stl_decomposition.png",
         plot_stl_month="plots/stl_seasonal_by_month.png",
         season_region="results/stl_seasonal_by_region.tsv",
@@ -562,8 +1002,32 @@ rule report:
         climate="results/climate_normals_region_month.tsv",
         climate_stations="results/climate_normals_stations.tsv",
         plot_season_climate="plots/season_climate_by_region.png",
+        climate_mun_summary="results/climate_municipality_summary.tsv",
+        climate_mun="results/climate_municipality.tsv",
+        climate_qc="results/climate_stations_qc.tsv",
+        climate_stations_recent="results/climate_stations_recent.tsv",
+        plot_climate_map="plots/climate_map_by_municipality.png",
         ic_summary="results/immediate_cause_summary.tsv",
         plot_immediate_cause="plots/immediate_cause_seasonal.png",
+        sankey_table="results/sex_site_immediate_cause.tsv",
+        sankey_excluded="results/sex_site_immediate_cause_excluded.tsv",
+        plot_sankey="plots/sankey_sex_site_cause.png",
+        exposome_variables="results/exposome_variables.tsv",
+        exposome_correlation="results/exposome_correlation.tsv",
+        exposome_correlation_within="results/exposome_correlation_within_state.tsv",
+        exposome_tests="results/exposome_correlation_tests.tsv",
+        exposome_matrix="results/exposome_matrix.tsv",
+        certificate="data/municipality_certificate_indicators.tsv",
+        plot_exposome="plots/exposome_correlation.png",
+        plot_exposome_within="plots/exposome_correlation_within_state.png",
+        exwas="results/exwas.tsv",
+        exwas_moran="results/exwas_moran.tsv",
+        exwas_observed="data/municipality_site_observed_expected.tsv",
+        exwas_excluded="results/exwas_excluded.tsv",
+        plot_exwas="plots/exwas_heatmap.png",
+        mixture="results/mixture_qgcomp.tsv",
+        mixture_weights="results/mixture_weights.tsv",
+        plot_mixture="plots/mixture_qgcomp.png",
         age_table="data/deaths_year_sex_age_site.tsv",
         age_at_death="results/age_at_death.tsv",
         age_excluded="results/deaths_by_age_excluded.tsv",
@@ -577,7 +1041,9 @@ rule report:
         plot_age_at_death="plots/age_at_death.png",
         plot_pyramid="plots/death_pyramid.png",
         plot_age_rates="plots/age_specific_rates.png",
-        plot_age_trends="plots/age_specific_trends.png",
+        plot_age_trends_all="plots/age_specific_trends_both_sexes.png",
+        plot_age_trends_male="plots/age_specific_trends_men.png",
+        plot_age_trends_female="plots/age_specific_trends_women.png",
         plot_apc_cohort="plots/apc_cohort_rr.png",
         plot_apc_local="plots/apc_local_drifts.png",
         painel_qc="results/painel_qc.tsv",
@@ -588,7 +1054,11 @@ rule report:
         painel_cases="data/painel_cases.tsv",
         painel_first_treatment="results/painel_first_treatment.tsv",
         painel_time_to_treatment="results/painel_time_to_treatment.tsv",
-        plot_painel_month="plots/painel_cases_by_month.png",
+        plot_painel_month_malignant="plots/painel_cases_by_month_malignant.png",
+        plot_painel_month_other="plots/painel_cases_by_month_other.png",
+        painel_stl="results/painel_stl_monthly.tsv",
+        painel_stl_summary="results/painel_stl_summary.tsv",
+        plot_painel_stl=[f"plots/painel_stl_decomposition_{a}_{b}.png" for a, b in config["painel"]["stl"]["periods"]],
         plot_painel_ratio="plots/painel_mortality_case_ratio.png",
         plot_painel_delay="plots/painel_time_to_treatment.png",
         plot_painel_stage="plots/painel_stage.png",
@@ -598,9 +1068,12 @@ rule report:
         scripts=[f"{S}/report.py", "../scripts/html_report.py"],
         code=[f"{S}/plot_deaths_by_year.py",
               f"{S}/plot_asr.py", f"{S}/plot_joinpoint.py",
-              f"{S}/plot_stl.py", f"{S}/plot_asr_map.py",
+              f"{S}/plot_stl.py", f"{S}/plot_asr_map.py", f"{S}/plot_asr_income.py",
               f"{S}/plot_age.py", f"{S}/plot_season_climate.py",
-              f"{S}/plot_immediate_cause.py", "../scripts/painel/plot_painel.py"],
+              f"{S}/plot_immediate_cause.py", f"{S}/plot_sankey.py", "../scripts/painel/plot_painel.py",
+              "../scripts/climate/plot_climate_map.py", "../scripts/development/plot_life_expectancy_map.py",
+              "../scripts/exposome/plot_exposome.py", "../scripts/exposome/plot_exwas.py",
+              "../scripts/exposome/plot_mixture.py"],
     output:
         "reports/report.html",
     log:

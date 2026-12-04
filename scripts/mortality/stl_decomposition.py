@@ -1,20 +1,19 @@
 """STL decomposition of the monthly cancer death series (Snakemake script).
 
 Input: results/deaths_by_month.tsv (year, month, deaths). Two series are decomposed with statsmodels STL
-(period, windows and robustness from config `stl`), both on the log scale (multiplicative model):
-- "deaths": the monthly count;
-- "deaths_per_day": count / days in the month (leap years included), which removes the calendar effect;
+(period, windows and robustness from config `stl`), both on the log scale (multiplicative model) and both
+per day, so that month length (28-31 days, leap years) plays no role:
+- "deaths_per_day": cancer deaths / days in the month;
 - "all_deaths_per_day": deaths of all causes per day (input `all_causes`: deaths per year x month x state;
   records without a month are left out), the reference for the seasonality of cancer deaths.
 
 Components are returned on the log scale and as % effects: seasonal_pct = 100 (exp(seasonal) - 1), etc.
 Strength of trend and seasonality (Wang, Smith & Hyndman 2006):
 F_T = max(0, 1 - Var(R) / Var(T + R)), F_S = max(0, 1 - Var(R) / Var(S + R)).
-Residual diagnostics: autocorrelation (ACF) and partial autocorrelation (PACF) of the remainder (log scale)
-up to `diagnostics.max_lag`, and Ljung-Box tests, for the whole series and for the months before
+Residual check: Ljung-Box tests of the remainder (log scale), for the whole series and for the months before
 `diagnostics.split_year` (the COVID-19 years are a run of low months that the remainder cannot absorb).
-Writes results/stl_monthly.tsv, results/stl_seasonal_by_month.tsv, results/stl_summary.tsv,
-results/stl_residual_acf.tsv and results/stl_ljungbox.tsv.
+Writes results/stl_monthly.tsv, results/stl_seasonal_by_month.tsv, results/stl_summary.tsv and
+results/stl_ljungbox.tsv.
 """
 import calendar
 import sys
@@ -23,7 +22,6 @@ import numpy as np
 import pandas as pd
 from statsmodels.stats.diagnostic import acorr_ljungbox
 from statsmodels.tsa.seasonal import STL
-from statsmodels.tsa.stattools import acf, pacf
 
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
@@ -43,8 +41,8 @@ if len(idx) != idx.max().ordinal - idx.min().ordinal + 1:
     raise ValueError("Monthly series has gaps")
 
 diag = cfg["diagnostics"]
-rows, summary, by_month, acf_rows, lb_rows = [], [], [], [], []
-for series in ["deaths", "deaths_per_day", "all_deaths_per_day"]:
+rows, summary, by_month, lb_rows = [], [], [], []
+for series in ["deaths_per_day", "all_deaths_per_day"]:
     y = pd.Series(np.log(m[series].to_numpy(float)), index=idx.to_timestamp())
     res = STL(y, period=cfg["period"], seasonal=cfg["seasonal_window"], trend=cfg["trend_window"],
               robust=cfg["robust"]).fit()
@@ -78,10 +76,7 @@ for series in ["deaths", "deaths_per_day", "all_deaths_per_day"]:
                f"{out['year'].min()}-{diag['split_year'] - 1}": (out["year"] < diag["split_year"]).to_numpy()}
     for period, keep in periods.items():
         r_ = R[keep]
-        n, L = len(r_), diag["max_lag"]
-        acf_rows.append(pd.DataFrame({"series": series, "period": period, "lag": np.arange(1, L + 1),
-                                      "acf": acf(r_, nlags=L)[1:], "pacf": pacf(r_, nlags=L)[1:],
-                                      "bound": 1.96 / np.sqrt(n), "n_months": n}))
+        n = len(r_)
         lb = acorr_ljungbox(r_, lags=diag["ljungbox_lags"])
         lb_rows.append(pd.DataFrame({"series": series, "period": period, "lags": diag["ljungbox_lags"],
                                      "q_statistic": lb["lb_stat"].to_numpy(), "p_value": lb["lb_pvalue"].to_numpy(),
@@ -91,5 +86,4 @@ for series in ["deaths", "deaths_per_day", "all_deaths_per_day"]:
 pd.concat(rows).to_csv(sm.output.components, sep="\t", index=False, float_format="%.4f")
 pd.concat(by_month).to_csv(sm.output.by_month, sep="\t", index=False, float_format="%.4f")
 pd.DataFrame(summary).to_csv(sm.output.summary, sep="\t", index=False, float_format="%.4f")
-pd.concat(acf_rows).to_csv(sm.output.acf, sep="\t", index=False, float_format="%.4f")
 pd.concat(lb_rows).to_csv(sm.output.ljungbox, sep="\t", index=False, float_format="%.6g")

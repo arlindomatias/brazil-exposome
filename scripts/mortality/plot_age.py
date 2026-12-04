@@ -51,7 +51,7 @@ ax.tick_params(length=0)
 ps.title(ax, f"Mean age at death from cancer, Brazil, {aad['year'].min()}–{last}",
          "Both sexes unless stated · y axis does not start at zero")
 fig.tight_layout()
-fig.savefig(sm.output.age_at_death, dpi=200)
+fig.savefig(sm.output.age_at_death, dpi=ps.DPI)
 plt.close(fig)
 # </figure>
 
@@ -85,7 +85,7 @@ ax.legend(handles=[Patch(facecolor=ps.PALETTE[0], label=f"Men, {y1}"), Patch(fac
 ps.title(ax, f"Cancer deaths by age and sex, Brazil, {y0} and {y1}",
          f"Bars: {y1} · outline: {y0} · counts (not rates)")
 fig.tight_layout()
-fig.savefig(sm.output.pyramid, dpi=200)
+fig.savefig(sm.output.pyramid, dpi=ps.DPI)
 plt.close(fig)
 # </figure>
 
@@ -116,52 +116,69 @@ ax.set_ylabel("Cancer deaths per 100,000 (log scale)")
 ax.tick_params(length=0, which="both")
 ps.title(ax, f"Age-specific cancer death rates, Brazil, {r['year'].min()}–{rl}", "All cancers, both sexes")
 fig.tight_layout()
-fig.savefig(sm.output.rates, dpi=200)
+fig.savefig(sm.output.rates, dpi=ps.DPI)
 plt.close(fig)
 # </figure>
 
-# <figure name="age_specific_trends">
-# Heatmap of the annual percent change (quasi-Poisson) per series x age group; diverging blue-grey-red
+# <figure name="age_specific_trends_both_sexes">
+# Heatmaps of the annual percent change (quasi-Poisson) per site x age group, one figure per sex. Diverging:
+# blue at the minimum, white at 0, red at the maximum, each arm scaled to its own extreme; the same scale
+# (minimum and maximum over the three figures) in all three, so a colour means the same value everywhere.
 tr = pd.read_csv(sm.input.trends, sep="\t")
-tr["series"] = tr["site"] + " · " + tr["sex"].map(SEXW)
-rows = list(dict.fromkeys(tr["series"]))
 cols = list(dict.fromkeys(tr["age_group"]))
-M = tr.pivot(index="series", columns="age_group", values="apc").loc[rows, cols]
-LO = tr.pivot(index="series", columns="age_group", values="apc_lo").loc[rows, cols]
-HI = tr.pivot(index="series", columns="age_group", values="apc_hi").loc[rows, cols]
-cmap = LinearSegmentedColormap.from_list("div", ["#1757ac", "#84b9f3", "#efefef", "#f59a9a", "#b3282a"])
-lim = 5.0
-fig, ax = plt.subplots(figsize=(10, 0.36 * len(rows) + 1.9))
-ax.imshow(np.ma.masked_invalid(M.to_numpy()), cmap=cmap, norm=TwoSlopeNorm(0, -lim, lim), aspect="auto")
-ax.imshow(np.where(M.isna(), 1.0, np.nan), cmap=LinearSegmentedColormap.from_list("na", ["#f7f7f7", "#f7f7f7"]),
-          aspect="auto")
-for i in range(len(rows)):
-    for j in range(len(cols)):
-        v = M.iat[i, j]
-        if np.isnan(v):
-            ax.text(j, i, "·", ha="center", va="center", fontsize=8, color=ps.TEXT2)
-            continue
-        sig = LO.iat[i, j] > 0 or HI.iat[i, j] < 0
-        ax.text(j, i, f"{v:+.1f}", ha="center", va="center", fontsize=7.5,
-                color="white" if abs(v) > 0.6 * lim else ps.TEXT, fontweight="bold" if sig else "normal")
-ax.set_xticks(range(len(cols)), cols, fontsize=9)
-ax.set_yticks(range(len(rows)), rows, fontsize=8.5)
-ax.xaxis.set_ticks_position("bottom")
-ax.set_xlabel("Age group")
-ax.tick_params(length=0)
-ax.grid(False)
-for sp in ax.spines.values():
-    sp.set_visible(False)
-ax.set_xticks(np.arange(-0.5, len(cols)), minor=True)
-ax.set_yticks(np.arange(-0.5, len(rows)), minor=True)
-ax.grid(which="minor", color="white", linewidth=1.5)
-ax.tick_params(which="minor", length=0)
-ps.title(ax, f"Annual percent change of age-specific cancer death rates, Brazil, {int(rates['year'].min())}–{int(rates['year'].max())}",
-         f"Quasi-Poisson regression on year · bold: 95% CI excludes 0 · dot: fewer than {cfg['age']['min_deaths']} deaths · "
-         f"colour capped at ±{lim:.0f}%")
-fig.tight_layout()
-fig.savefig(sm.output.trends, dpi=200)
-plt.close(fig)
+cmap = LinearSegmentedColormap.from_list("div", ps.HEATMAP)
+vmin, vmax = float(np.nanmin(tr["apc"])), float(np.nanmax(tr["apc"]))
+norm = TwoSlopeNorm(0, min(vmin, -1e-9), max(vmax, 1e-9))
+period = f"{int(rates['year'].min())}–{int(rates['year'].max())}"
+
+
+def apc_heatmap(sex, output):
+    t = tr[tr["sex"] == sex]
+    rows = list(dict.fromkeys(t["site"]))
+    M, LO, HI = (t.pivot(index="site", columns="age_group", values=v).loc[rows, cols]
+                 for v in ("apc", "apc_lo", "apc_hi"))
+    fig, ax = plt.subplots(figsize=(10, 0.42 * len(rows) + 1.9))
+    ax.imshow(np.ma.masked_invalid(M.to_numpy()), cmap=cmap, norm=norm, aspect="auto")
+    ax.imshow(np.where(M.isna(), 1.0, np.nan), cmap=LinearSegmentedColormap.from_list("na", [ps.HEATMAP_NA] * 2),
+              aspect="auto")
+    for i in range(len(rows)):
+        for j in range(len(cols)):
+            v = M.iat[i, j]
+            if np.isnan(v):
+                ax.text(j, i, "·", ha="center", va="center", fontsize=8, color=ps.TEXT2)
+                continue
+            sig = LO.iat[i, j] > 0 or HI.iat[i, j] < 0
+            ax.text(j, i, f"{v:+.1f}", ha="center", va="center", fontsize=8,
+                    color="white" if abs(norm(v) - 0.5) > 0.3 else ps.TEXT, fontweight="bold" if sig else "normal")
+    ax.set_xticks(range(len(cols)), cols, fontsize=9)
+    ax.set_yticks(range(len(rows)), rows, fontsize=9)
+    ax.xaxis.set_ticks_position("bottom")
+    ax.set_xlabel("Age group")
+    ax.tick_params(length=0)
+    ax.grid(False)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.set_xticks(np.arange(-0.5, len(cols)), minor=True)
+    ax.set_yticks(np.arange(-0.5, len(rows)), minor=True)
+    ax.grid(which="minor", color="white", linewidth=1.5)
+    ax.tick_params(which="minor", length=0)
+    ps.title(ax, f"Annual percent change of age-specific cancer death rates, {SEXW[sex]}, Brazil, {period}",
+             f"Quasi-Poisson on year · bold: 95% CI excludes 0 · grey: < {cfg['age']['min_deaths']} deaths · "
+             f"scale {vmin:+.1f}% (min) to {vmax:+.1f}% (max), same in the three sex panels")
+    fig.tight_layout()
+    fig.savefig(output, dpi=ps.DPI)
+    plt.close(fig)
+
+
+apc_heatmap("all", sm.output.trends_all)
+# </figure>
+
+# <figure name="age_specific_trends_men">
+apc_heatmap("male", sm.output.trends_male)
+# </figure>
+
+# <figure name="age_specific_trends_women">
+apc_heatmap("female", sm.output.trends_female)
 # </figure>
 
 # <figure name="apc_cohort_rr">
@@ -169,9 +186,23 @@ plt.close(fig)
 coh = pd.read_csv(sm.input.cohort, sep="\t")
 summ = pd.read_csv(sm.input.summary, sep="\t").set_index("series")
 series = list(dict.fromkeys(coh["series"]))
-ncol = 3
+ncol = 4
 nrow = int(np.ceil(len(series) / ncol))
-fig, axes = plt.subplots(nrow, ncol, figsize=(12, 3.4 * nrow), sharex=True)
+
+
+def panel_grid():
+    """nrow x ncol panels sharing x; the unused slots of the last row are hidden, and the panel above each
+    of them gets the x tick labels and label instead."""
+    fig, axes = plt.subplots(nrow, ncol, figsize=(16, 3.2 * nrow), sharex=True)
+    for ax in axes.flat[len(series):]:
+        ax.axis("off")
+    bottom = [axes[max(r for r in range(nrow) if r * ncol + c < len(series)), c] for c in range(ncol)]
+    for ax in bottom:
+        ax.tick_params(labelbottom=True)
+    return fig, axes, bottom
+
+
+fig, axes, bottom = panel_grid()
 for ax, s in zip(axes.flat, series):
     c = coh[coh["series"] == s]
     ax.axhline(1, color=ps.REFERENCE, linewidth=0.9)
@@ -190,25 +221,23 @@ for ax, s in zip(axes.flat, series):
     ax.text(0.02, 0.04, f"net drift {summ.loc[s, 'net_drift']:+.2f}%/yr", transform=ax.transAxes, fontsize=8.5,
             color=ps.TEXT2)
     ax.tick_params(length=0, labelsize=8, which="both")
-for ax in axes.flat[len(series):]:
-    ax.axis("off")
-for ax in axes[-1]:
+for ax in bottom:
     ax.set_xlabel("Birth cohort (central year)")
 for ax in axes[:, 0]:
     ax.set_ylabel("Rate ratio (log scale)")
 fig.suptitle("Birth cohort rate ratios from age-period-cohort models, Brazil", x=0.01, ha="left", fontsize=14,
              fontweight="bold", color=ps.TEXT)
-fig.text(0.01, 0.935, f"Ages {summ['ages'].iloc[0]}, periods {summ['periods'].iloc[0]} · relative to the "
+fig.text(0.01, 0.958, f"Ages {summ['ages'].iloc[0]}, periods {summ['periods'].iloc[0]} · relative to the "
          f"middle cohort (black point) · band: 95% CI", fontsize=9.5, color=ps.TEXT2)
-fig.tight_layout(rect=(0, 0, 1, 0.92))
-fig.savefig(sm.output.cohort, dpi=200)
+fig.tight_layout(rect=(0, 0, 1, 0.95))
+fig.savefig(sm.output.cohort, dpi=ps.DPI)
 plt.close(fig)
 # </figure>
 
 # <figure name="apc_local_drifts">
 # Local drifts (annual % change within each age group) with 95% CI; dashed = net drift
 loc = pd.read_csv(sm.input.local, sep="\t")
-fig, axes = plt.subplots(nrow, ncol, figsize=(12, 3.4 * nrow), sharex=True)
+fig, axes, bottom = panel_grid()
 for ax, s in zip(axes.flat, series):
     d = loc[loc["series"] == s].reset_index(drop=True)
     x = np.arange(len(d))
@@ -219,17 +248,15 @@ for ax, s in zip(axes.flat, series):
     ax.set_xticks(x, d["age_group"], rotation=60, fontsize=7.5)
     ax.set_title(s, fontsize=10, loc="left", color=ps.TEXT, fontweight="bold")
     ax.tick_params(length=0, labelsize=8)
-for ax in axes.flat[len(series):]:
-    ax.axis("off")
-for ax in axes[-1]:
+for ax in bottom:
     ax.set_xlabel("Age group")
 for ax in axes[:, 0]:
     ax.set_ylabel("Annual % change")
 fig.suptitle("Local drifts: annual change of the death rate within each age group, Brazil", x=0.01, ha="left",
              fontsize=14, fontweight="bold", color=ps.TEXT)
-fig.text(0.01, 0.935, f"Age-period-cohort models, periods {summ['periods'].iloc[0]} · bars: 95% CI · "
+fig.text(0.01, 0.958, f"Age-period-cohort models, periods {summ['periods'].iloc[0]} · bars: 95% CI · "
          "dashed: net drift", fontsize=9.5, color=ps.TEXT2)
-fig.tight_layout(rect=(0, 0, 1, 0.92))
-fig.savefig(sm.output.local, dpi=200)
+fig.tight_layout(rect=(0, 0, 1, 0.95))
+fig.savefig(sm.output.local, dpi=ps.DPI)
 plt.close(fig)
 # </figure>

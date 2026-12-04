@@ -2,7 +2,8 @@
 
 Inputs: data/deaths_year_sex_age_site.tsv (5-year groups, 90 = 90+) and data/population_uf_sex_age.tsv
 (single ages, 80 = 80+), Brazil, years of the population series. Age groups: config `age.groups` (lower
-bounds; the last group is open). Series: config `asr.sites` with the sexes of the joinpoint analysis.
+bounds; the last group is open). Series: config `asr.sites`, each for both sexes, men and women, except the
+sex-specific sites of `asr.sex_only` (one sex only).
 
 Trend per series x age group: Poisson regression of the yearly deaths on calendar year with
 log(population) as offset, over-dispersion allowed (scale = Pearson chi2 / df, i.e. quasi-Poisson);
@@ -41,8 +42,7 @@ sex_only = cfg["asr"].get("sex_only", {})
 rate_rows, trend_rows = [], []
 for label, codes in cfg["asr"]["sites"].items():
     sel = dea if codes == "ALL" else dea[dea["code"].isin(codes)]
-    sexes = [sex_only[label]] if label in sex_only else (["all", "male", "female"] if codes == "ALL"
-                                                          else ["male", "female"])
+    sexes = [sex_only[label]] if label in sex_only else ["all", "male", "female"]
     for sex in sexes:
         s = sel if sex == "all" else sel[sel["sex"] == sex]
         s = s.groupby(["year", "age_group"], observed=True, as_index=False)["deaths"].sum()

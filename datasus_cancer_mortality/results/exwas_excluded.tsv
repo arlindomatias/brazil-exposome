@@ -1,0 +1,23 @@
+site	reason	deaths
+All cancers	unknown age or sex	362
+All cancers	municipality not in the population files	378
+Lung (C34)	unknown age or sex	55
+Lung (C34)	municipality not in the population files	43
+Breast (C50)	unknown age or sex	9
+Breast (C50)	municipality not in the population files	26
+Stomach (C16)	unknown age or sex	22
+Stomach (C16)	municipality not in the population files	27
+Prostate (C61)	unknown age or sex	9
+Prostate (C61)	municipality not in the population files	19
+Colon (C18)	unknown age or sex	8
+Colon (C18)	municipality not in the population files	16
+Pancreas (C25)	unknown age or sex	21
+Pancreas (C25)	municipality not in the population files	23
+Liver (C22)	unknown age or sex	27
+Liver (C22)	municipality not in the population files	31
+Oesophagus (C15)	unknown age or sex	19
+Oesophagus (C15)	municipality not in the population files	11
+Brain (C71)	unknown age or sex	14
+Brain (C71)	municipality not in the population files	24
+Cervix uteri (C53)	unknown age or sex	3
+Cervix uteri (C53)	municipality not in the population files	8

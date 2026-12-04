@@ -46,14 +46,13 @@ style(ax, b[["asr_hi", "crude_rate"]].max().max())
 ps.title(ax, f"Crude and age-standardised cancer death rates, Brazil, {first}–{last}",
          "Standard: Segi–Doll world population · underlying cause ICD-10 C00–C97 · DATASUS SIM and POPSVS")
 fig.tight_layout()
-fig.savefig(sm.output.crude_vs_asr, dpi=200)
+fig.savefig(sm.output.crude_vs_asr, dpi=ps.DPI)
 plt.close(fig)
 # </figure>
 
 # <figure name="asr_by_region">
-REGIONS = ["North", "Northeast", "Southeast", "South", "Center-West"]
 STYLE = {"Brazil": dict(color=ps.TEXT, linewidth=2.8, zorder=4)}
-STYLE.update({r: dict(color=c, linewidth=2, zorder=3) for r, c in zip(REGIONS, ps.PALETTE)})
+STYLE.update({r: dict(color=c, linewidth=2, zorder=3) for r, c in ps.REGION_COLOURS.items()})
 a = allc[allc["sex"] == "all"]
 fig, ax = plt.subplots(figsize=(10, 5.2))
 for area, st in STYLE.items():
@@ -68,6 +67,6 @@ style(ax, a["asr"].max())
 ps.title(ax, f"Age-standardised cancer death rate, Brazil and regions, {first}–{last}",
          "Both sexes · standard: Segi–Doll world population · region of residence")
 fig.tight_layout()
-fig.savefig(sm.output.region, dpi=200)
+fig.savefig(sm.output.region, dpi=ps.DPI)
 plt.close(fig)
 # </figure>

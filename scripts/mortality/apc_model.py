@@ -1,6 +1,7 @@
 """Age-period-cohort (APC) models of cancer death rates (Snakemake script).
 
-Lexis table per series (config `apc.series`): 5-year age groups from `apc.age_min` to `apc.age_max`,
+Lexis table per series (every site of config `asr.sites` for each sex of `apc.sexes`; the sites of
+`asr.sex_only` for their own sex only): 5-year age groups from `apc.age_min` to `apc.age_max`,
 5-year periods from `apc.first_year`, Brazil; birth cohort labelled by its central year
 (period start - age start). Poisson model with log(population) offset and over-dispersion (scale =
 Pearson chi2 / df):  log rate = mu + age_a + period_p + cohort_c,  factors coded as dummies.
@@ -102,8 +103,11 @@ def detrend(M, levels):
     return R @ M
 
 
+sex_only = sm.config["asr"].get("sex_only", {})
+SERIES = [dict(site=site, sex=sex) for site in codes_of
+          for sex in ([sex_only[site]] if site in sex_only else cfg["sexes"])]
 summary, local, cohort_rows, period_rows = [], [], [], []
-for s in cfg["series"]:
+for s in SERIES:
     label = f"{s['site']}, {dict(all='both sexes', male='men', female='women')[s['sex']]}"
     t = lexis(s)
     res, X, blocks = fit(t, "apc")

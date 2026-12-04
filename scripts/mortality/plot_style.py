@@ -8,7 +8,16 @@ from matplotlib.ticker import FuncFormatter  # noqa: E402
 # Categorical palette in fixed order (validated: adjacent CVD and normal-vision separation pass)
 PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 TEXT, TEXT2, GRID, REFERENCE = "#191919", "#666666", "#e6e6e6", "#9c9c9c"
+# Fixed colour per region, used by every regional figure (user choice 2026-12-04)
+REGION_COLOURS = {"North": "#8AC926", "Northeast": "#FF595E", "Center-West": "#FFCA3A",
+                  "Southeast": "#1982C4", "South": "#6A4C93"}
+# Diverging heatmap colours (user choice 2026-12-04): data minimum, zero, data maximum
+HEATMAP = ["#1207A3", "#FFFEFE", "#BB0103"]
+HEATMAP_NA = "#d9d9d9"   # cells without a value (not white: white means 0)
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+# Resolution of every saved figure (PNG)
+DPI = 600
 
 THOUSANDS = FuncFormatter(lambda v, _: f"{v:,.0f}")
 

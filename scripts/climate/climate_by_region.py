@@ -7,7 +7,8 @@ the standard library (zip + XML), so no Excel package is needed.
 Aggregation, per variable and month: mean of the stations of each state, then the mean of the states of
 each area (Brazil and regions) **weighted by the state's population** (mean over the population years), so
 the value describes the climate where people live. States without a station for that month are left out of
-the mean and counted. Writes results/climate_normals_region_month.tsv and
+the mean and counted. Variables with `per_day: true` in the config (monthly totals, e.g. sunshine hours) are
+divided by the mean number of days in the month (February 28.25) before averaging. Writes results/climate_normals_region_month.tsv and
 results/climate_normals_stations.tsv (station values in long format).
 """
 import re
@@ -20,6 +21,8 @@ import pandas as pd
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
 cfg = sm.config["climate"]["normals"]
+# Mean days per month (February over leap years), for variables published as monthly totals
+DAYS = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 
 
@@ -64,6 +67,8 @@ for var, path in zip(cfg["variables"], sm.input.normals):
         for mo in range(1, 13):
             v = r[2 + mo]
             v = None if v in (None, "-", "") else float(str(v).replace(",", "."))
+            if v is not None and cfg["variables"][var].get("per_day"):
+                v /= DAYS[mo - 1]
             stations.append(dict(variable=var, station=str(r[0]).strip(), name=str(r[1]).strip(),
                                  abbreviation=str(r[2]).strip(), month=mo, value=v))
 st = pd.DataFrame(stations)

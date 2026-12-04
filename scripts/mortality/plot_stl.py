@@ -1,6 +1,8 @@
-"""STL decomposition plots (Snakemake script): the three components of the monthly death count, and the
-seasonal effect of each month for cancer deaths per day and deaths of all causes per day.
-Reads results/stl_monthly.tsv and results/stl_seasonal_by_month.tsv.
+"""STL decomposition plots (Snakemake script): the three components of cancer deaths per day, and the
+seasonal effect of each month for cancer-related deaths per day (underlying cause cancer), deaths with cancer
+itself as the immediate cause per day (from results/immediate_cause_seasonal.tsv, same STL settings,
+years of the immediate-cause analysis) and deaths of all causes per day.
+Reads results/stl_monthly.tsv, results/stl_seasonal_by_month.tsv and results/immediate_cause_seasonal.tsv.
 """
 import sys
 
@@ -18,7 +20,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 ps.apply()
 comp = pd.read_csv(sm.input.components, sep="\t")
 bym = pd.read_csv(sm.input.by_month, sep="\t")
-c = comp[comp["series"] == "deaths"].copy()
+c = comp[comp["series"] == "deaths_per_day"].copy()
 c["t"] = c["year"] + (c["month"] - 0.5) / 12
 first, last = int(c["year"].min()), int(c["year"].max())
 
@@ -26,14 +28,15 @@ first, last = int(c["year"].min()), int(c["year"].max())
 # Three stacked panels sharing the time axis: data + trend, seasonal effect (%), remainder (%)
 fig, axes = plt.subplots(3, 1, figsize=(11, 8.2), sharex=True, gridspec_kw={"height_ratios": [2.2, 1, 1]})
 ax = axes[0]
-ax.plot(c["t"], c["observed"], color=ps.PALETTE[0], linewidth=1, alpha=0.55, label="Deaths per month")
+ax.plot(c["t"], c["observed"], color=ps.PALETTE[0], linewidth=1, alpha=0.55, label="Deaths per day")
 ax.plot(c["t"], c["trend"], color=ps.TEXT, linewidth=2.2, label="Trend")
 ax.set_ylim(0, c["observed"].max() * 1.1)
 ax.yaxis.set_major_formatter(ps.THOUSANDS)
-ax.set_ylabel("Deaths")
+ax.set_ylabel("Deaths per day")
 ax.legend(frameon=False, loc="upper left", labelcolor=ps.TEXT)
-ps.title(ax, f"STL decomposition of monthly cancer deaths, Brazil, {first}–{last}",
-         "Multiplicative (STL on log counts), robust · seasonal and remainder as % of the trend")
+ps.title(ax, f"STL decomposition of cancer deaths per day, Brazil, {first}–{last}",
+         "Monthly deaths ÷ days in the month · multiplicative (STL on the log), robust · seasonal and remainder "
+         "as % of the trend")
 
 ax = axes[1]
 ax.axhline(0, color=ps.REFERENCE, linewidth=0.8)
@@ -54,15 +57,23 @@ for a in axes:
     a.set_xlim(first, last + 1)
     a.tick_params(length=0)
 fig.tight_layout()
-fig.savefig(sm.output.decomposition, dpi=200)
+fig.savefig(sm.output.decomposition, dpi=ps.DPI)
 plt.close(fig)
 # </figure>
 
 # <figure name="stl_seasonal_by_month">
 # Mean seasonal effect per month (line), min-max across years (band); colour = series
-SERIES = {"deaths_per_day": ("Cancer deaths per day", ps.PALETTE[0]),
+# Cancer as the immediate cause: the immediate-cause group whose name starts with "Cancer itself"
+ic = pd.read_csv(sm.input.immediate, sep="\t")
+ic_group = [g for g in ic["group"].unique() if g.startswith("Cancer itself")]
+if len(ic_group) != 1:
+    raise ValueError(f"Expected one 'Cancer itself' immediate-cause group, found {ic_group}")
+ic_first = sm.config["immediate_cause"]["first_year"]
+bym = pd.concat([bym, ic[ic["group"] == ic_group[0]].assign(series="cancer_immediate_per_day")])
+SERIES = {"deaths_per_day": ("Cancer-related deaths per day", ps.PALETTE[0]),
+          "cancer_immediate_per_day": (f"Cancer as immediate cause, per day ({ic_first}–{last})", ps.PALETTE[2]),
           "all_deaths_per_day": ("Deaths of all causes per day", ps.PALETTE[1])}
-fig, ax = plt.subplots(figsize=(10, 5))
+fig, ax = plt.subplots(figsize=(11, 5))
 ax.axhline(0, color=ps.REFERENCE, linewidth=1)
 for series, (label, colour) in SERIES.items():
     b = bym[bym["series"] == series]
@@ -73,47 +84,12 @@ ax.set_xlim(0.7, 12.3)
 ax.set_ylabel("Seasonal effect (% of trend)")
 ax.tick_params(length=0)
 handles = [Line2D([], [], color=col, linewidth=2.2, marker="o", markersize=4, label=l) for l, col in SERIES.values()]
-handles.append(Patch(color=ps.TEXT2, alpha=0.2, label=f"Range across years ({first}–{last})"))
+handles.append(Patch(color=ps.TEXT2, alpha=0.2, label="Range across years"))
 ax.legend(handles=handles, frameon=False, loc="upper left", bbox_to_anchor=(1.01, 1), labelcolor=ps.TEXT)
 ps.title(ax, "Seasonal effect of each month on deaths per day, Brazil",
          "STL seasonal component · line: mean over years · above 0 = more deaths than the trend · "
          "per day, so month length plays no role")
 fig.tight_layout()
-fig.savefig(sm.output.seasonal, dpi=200)
-plt.close(fig)
-# </figure>
-
-# <figure name="stl_residual_acf">
-# ACF (top) and PACF (bottom) of the STL remainder of deaths per day; columns = period; grey band =
-# approximate 95% limits for white noise (+/- 1.96 / sqrt(n))
-acf_t = pd.read_csv(sm.input.acf, sep="\t")
-a = acf_t[acf_t["series"] == "deaths_per_day"]
-periods = list(dict.fromkeys(a["period"]))
-fig, axes = plt.subplots(2, len(periods), figsize=(11, 6), sharex=True, sharey=True)
-for j, period in enumerate(periods):
-    p = a[a["period"] == period]
-    for i, (col, name) in enumerate([("acf", "Autocorrelation"), ("pacf", "Partial autocorrelation")]):
-        ax = axes[i, j]
-        bound = p["bound"].iloc[0]
-        ax.axhspan(-bound, bound, color=ps.GRID, alpha=0.8, linewidth=0)
-        ax.axhline(0, color=ps.REFERENCE, linewidth=0.8)
-        out_ = (p[col].abs() > bound).to_numpy()
-        colours = [ps.PALETTE[7] if o else ps.PALETTE[0] for o in out_]
-        ax.vlines(p["lag"], 0, p[col], colors=colours, linewidth=2)
-        ax.scatter(p["lag"], p[col], s=16, color=colours, zorder=3)
-        ax.set_xticks([1, 6, 12, 18, 24])
-        ax.tick_params(length=0)
-        if j == 0:
-            ax.set_ylabel(name)
-        if i == 0:
-            ax.set_title(f"{period} ({int(p['n_months'].iloc[0])} months)", fontsize=11)
-        if i == 1:
-            ax.set_xlabel("Lag (months)")
-fig.suptitle("Autocorrelation of the STL remainder, cancer deaths per day, Brazil", x=0.01, ha="left",
-             fontsize=13, fontweight="bold", color=ps.TEXT)
-fig.text(0.01, 0.925, "Grey band: 95% limits for white noise · red: lags outside the band", fontsize=9.5,
-         color=ps.TEXT2)
-fig.tight_layout(rect=(0, 0, 1, 0.94))
-fig.savefig(sm.output.acf, dpi=200)
+fig.savefig(sm.output.seasonal, dpi=ps.DPI)
 plt.close(fig)
 # </figure>

@@ -11,6 +11,30 @@ Brazil	humidity	%	9	66.511	164	26	27
 Brazil	humidity	%	10	68.846	165	26	27
 Brazil	humidity	%	11	72.388	163	26	27
 Brazil	humidity	%	12	74.515	163	26	27
+Brazil	rainfall	mm per day	1	6.680	210	26	27
+Brazil	rainfall	mm per day	2	6.141	218	26	27
+Brazil	rainfall	mm per day	3	5.874	215	26	27
+Brazil	rainfall	mm per day	4	4.107	219	26	27
+Brazil	rainfall	mm per day	5	2.977	220	26	27
+Brazil	rainfall	mm per day	6	2.350	215	26	27
+Brazil	rainfall	mm per day	7	1.928	209	26	27
+Brazil	rainfall	mm per day	8	1.389	220	26	27
+Brazil	rainfall	mm per day	9	2.116	220	26	27
+Brazil	rainfall	mm per day	10	3.189	219	26	27
+Brazil	rainfall	mm per day	11	4.647	219	26	27
+Brazil	rainfall	mm per day	12	5.682	217	26	27
+Brazil	sunshine	hours per day	1	5.962	139	25	27
+Brazil	sunshine	hours per day	2	6.214	146	25	27
+Brazil	sunshine	hours per day	3	6.171	147	25	27
+Brazil	sunshine	hours per day	4	6.593	150	25	27
+Brazil	sunshine	hours per day	5	6.480	147	25	27
+Brazil	sunshine	hours per day	6	6.657	147	25	27
+Brazil	sunshine	hours per day	7	7.082	139	24	27
+Brazil	sunshine	hours per day	8	7.565	145	25	27
+Brazil	sunshine	hours per day	9	6.987	150	25	27
+Brazil	sunshine	hours per day	10	6.666	149	25	27
+Brazil	sunshine	hours per day	11	6.356	150	25	27
+Brazil	sunshine	hours per day	12	6.085	148	25	27
 Brazil	temperature	°C	1	24.780	133	24	27
 Brazil	temperature	°C	2	24.770	144	25	27
 Brazil	temperature	°C	3	24.266	143	25	27
@@ -35,6 +59,30 @@ Center-West	humidity	%	9	54.943	15	4	4
 Center-West	humidity	%	10	64.820	15	4	4
 Center-West	humidity	%	11	75.128	15	4	4
 Center-West	humidity	%	12	77.994	15	4	4
+Center-West	rainfall	mm per day	1	8.018	18	4	4
+Center-West	rainfall	mm per day	2	7.672	19	4	4
+Center-West	rainfall	mm per day	3	7.197	19	4	4
+Center-West	rainfall	mm per day	4	3.689	18	4	4
+Center-West	rainfall	mm per day	5	1.120	19	4	4
+Center-West	rainfall	mm per day	6	0.382	18	4	4
+Center-West	rainfall	mm per day	7	0.172	19	4	4
+Center-West	rainfall	mm per day	8	0.385	19	4	4
+Center-West	rainfall	mm per day	9	1.448	19	4	4
+Center-West	rainfall	mm per day	10	4.025	19	4	4
+Center-West	rainfall	mm per day	11	6.930	19	4	4
+Center-West	rainfall	mm per day	12	7.938	19	4	4
+Center-West	sunshine	hours per day	1	5.264	12	4	4
+Center-West	sunshine	hours per day	2	5.623	11	4	4
+Center-West	sunshine	hours per day	3	5.797	12	4	4
+Center-West	sunshine	hours per day	4	6.983	12	4	4
+Center-West	sunshine	hours per day	5	7.552	12	4	4
+Center-West	sunshine	hours per day	6	7.974	12	4	4
+Center-West	sunshine	hours per day	7	8.449	12	4	4
+Center-West	sunshine	hours per day	8	8.507	12	4	4
+Center-West	sunshine	hours per day	9	7.030	12	4	4
+Center-West	sunshine	hours per day	10	6.333	12	4	4
+Center-West	sunshine	hours per day	11	5.565	12	4	4
+Center-West	sunshine	hours per day	12	5.101	12	4	4
 Center-West	temperature	°C	1	24.245	13	3	4
 Center-West	temperature	°C	2	24.285	15	3	4
 Center-West	temperature	°C	3	24.260	15	3	4
@@ -59,6 +107,30 @@ North	humidity	%	9	75.603	31	6	7
 North	humidity	%	10	77.146	31	6	7
 North	humidity	%	11	79.580	31	6	7
 North	humidity	%	12	82.080	31	6	7
+North	rainfall	mm per day	1	8.910	35	6	7
+North	rainfall	mm per day	2	10.687	35	6	7
+North	rainfall	mm per day	3	11.247	35	6	7
+North	rainfall	mm per day	4	10.398	35	6	7
+North	rainfall	mm per day	5	7.444	35	6	7
+North	rainfall	mm per day	6	4.515	35	6	7
+North	rainfall	mm per day	7	3.409	32	6	7
+North	rainfall	mm per day	8	2.177	35	6	7
+North	rainfall	mm per day	9	2.233	35	6	7
+North	rainfall	mm per day	10	3.116	35	6	7
+North	rainfall	mm per day	11	4.650	35	6	7
+North	rainfall	mm per day	12	6.272	34	6	7
+North	sunshine	hours per day	1	4.722	22	5	7
+North	sunshine	hours per day	2	4.192	23	5	7
+North	sunshine	hours per day	3	4.086	23	5	7
+North	sunshine	hours per day	4	4.601	23	5	7
+North	sunshine	hours per day	5	5.534	23	5	7
+North	sunshine	hours per day	6	6.833	23	5	7
+North	sunshine	hours per day	7	7.617	19	4	7
+North	sunshine	hours per day	8	8.034	21	5	7
+North	sunshine	hours per day	9	7.522	23	5	7
+North	sunshine	hours per day	10	6.924	23	5	7
+North	sunshine	hours per day	11	6.154	23	5	7
+North	sunshine	hours per day	12	5.391	22	5	7
 North	temperature	°C	1	26.461	22	5	7
 North	temperature	°C	2	26.329	23	6	7
 North	temperature	°C	3	26.401	24	6	7
@@ -83,6 +155,30 @@ Northeast	humidity	%	9	65.824	54	9	9
 Northeast	humidity	%	10	64.769	54	9	9
 Northeast	humidity	%	11	66.867	54	9	9
 Northeast	humidity	%	12	68.759	53	9	9
+Northeast	rainfall	mm per day	1	3.657	70	9	9
+Northeast	rainfall	mm per day	2	4.224	74	9	9
+Northeast	rainfall	mm per day	3	5.205	73	9	9
+Northeast	rainfall	mm per day	4	4.893	76	9	9
+Northeast	rainfall	mm per day	5	3.617	76	9	9
+Northeast	rainfall	mm per day	6	3.325	72	9	9
+Northeast	rainfall	mm per day	7	2.545	69	9	9
+Northeast	rainfall	mm per day	8	1.394	75	9	9
+Northeast	rainfall	mm per day	9	0.912	76	9	9
+Northeast	rainfall	mm per day	10	1.073	75	9	9
+Northeast	rainfall	mm per day	11	1.896	76	9	9
+Northeast	rainfall	mm per day	12	2.267	74	9	9
+Northeast	sunshine	hours per day	1	7.056	56	9	9
+Northeast	sunshine	hours per day	2	6.947	60	9	9
+Northeast	sunshine	hours per day	3	6.748	60	9	9
+Northeast	sunshine	hours per day	4	6.758	61	9	9
+Northeast	sunshine	hours per day	5	6.728	61	9	9
+Northeast	sunshine	hours per day	6	6.746	59	9	9
+Northeast	sunshine	hours per day	7	7.033	57	9	9
+Northeast	sunshine	hours per day	8	7.970	59	9	9
+Northeast	sunshine	hours per day	9	8.282	61	9	9
+Northeast	sunshine	hours per day	10	8.336	60	9	9
+Northeast	sunshine	hours per day	11	7.917	62	9	9
+Northeast	sunshine	hours per day	12	7.553	60	9	9
 Northeast	temperature	°C	1	26.732	41	9	9
 Northeast	temperature	°C	2	26.554	48	9	9
 Northeast	temperature	°C	3	26.400	46	9	9
@@ -107,6 +203,30 @@ South	humidity	%	9	77.482	24	3	3
 South	humidity	%	10	78.106	24	3	3
 South	humidity	%	11	74.649	23	3	3
 South	humidity	%	12	75.476	23	3	3
+South	rainfall	mm per day	1	6.416	27	3	3
+South	rainfall	mm per day	2	6.341	26	3	3
+South	rainfall	mm per day	3	4.812	25	3	3
+South	rainfall	mm per day	4	4.235	27	3	3
+South	rainfall	mm per day	5	4.066	27	3	3
+South	rainfall	mm per day	6	4.208	27	3	3
+South	rainfall	mm per day	7	4.030	27	3	3
+South	rainfall	mm per day	8	3.270	27	3	3
+South	rainfall	mm per day	9	4.968	27	3	3
+South	rainfall	mm per day	10	5.941	27	3	3
+South	rainfall	mm per day	11	4.695	27	3	3
+South	rainfall	mm per day	12	5.308	27	3	3
+South	sunshine	hours per day	1	6.613	21	3	3
+South	sunshine	hours per day	2	6.369	22	3	3
+South	sunshine	hours per day	3	6.277	23	3	3
+South	sunshine	hours per day	4	5.900	23	3	3
+South	sunshine	hours per day	5	5.142	21	3	3
+South	sunshine	hours per day	6	4.677	22	3	3
+South	sunshine	hours per day	7	5.240	23	3	3
+South	sunshine	hours per day	8	5.794	22	3	3
+South	sunshine	hours per day	9	5.241	23	3	3
+South	sunshine	hours per day	10	5.431	23	3	3
+South	sunshine	hours per day	11	6.702	23	3	3
+South	sunshine	hours per day	12	6.611	23	3	3
 South	temperature	°C	1	22.849	23	3	3
 South	temperature	°C	2	22.694	22	3	3
 South	temperature	°C	3	21.376	22	3	3
@@ -131,6 +251,30 @@ Southeast	humidity	%	9	63.646	40	4	4
 Southeast	humidity	%	10	67.564	41	4	4
 Southeast	humidity	%	11	73.430	40	4	4
 Southeast	humidity	%	12	75.956	41	4	4
+Southeast	rainfall	mm per day	1	8.096	60	4	4
+Southeast	rainfall	mm per day	2	6.235	64	4	4
+Southeast	rainfall	mm per day	3	5.480	63	4	4
+Southeast	rainfall	mm per day	4	2.508	63	4	4
+Southeast	rainfall	mm per day	5	1.725	63	4	4
+Southeast	rainfall	mm per day	6	1.048	63	4	4
+Southeast	rainfall	mm per day	7	0.858	62	4	4
+Southeast	rainfall	mm per day	8	0.780	64	4	4
+Southeast	rainfall	mm per day	9	2.020	63	4	4
+Southeast	rainfall	mm per day	10	3.486	63	4	4
+Southeast	rainfall	mm per day	11	6.009	62	4	4
+Southeast	rainfall	mm per day	12	7.520	63	4	4
+Southeast	sunshine	hours per day	1	5.367	28	4	4
+Southeast	sunshine	hours per day	2	6.139	30	4	4
+Southeast	sunshine	hours per day	3	6.185	29	4	4
+Southeast	sunshine	hours per day	4	6.997	31	4	4
+Southeast	sunshine	hours per day	5	6.748	30	4	4
+Southeast	sunshine	hours per day	6	7.012	31	4	4
+Southeast	sunshine	hours per day	7	7.413	28	4	4
+Southeast	sunshine	hours per day	8	7.659	31	4	4
+Southeast	sunshine	hours per day	9	6.644	31	4	4
+Southeast	sunshine	hours per day	10	6.021	31	4	4
+Southeast	sunshine	hours per day	11	5.401	30	4	4
+Southeast	sunshine	hours per day	12	5.246	31	4	4
 Southeast	temperature	°C	1	23.964	34	4	4
 Southeast	temperature	°C	2	24.115	36	4	4
 Southeast	temperature	°C	3	23.490	36	4	4

@@ -1,0 +1,12 @@
+site	model	moran_i	p_perm
+All cancers	adjusted	0.2245	0.005
+Lung (C34)	adjusted	0.2238	0.005
+Breast (C50)	adjusted	0.1244	0.005
+Stomach (C16)	adjusted	0.2118	0.005
+Prostate (C61)	adjusted	0.1125	0.005
+Colon (C18)	adjusted	0.1216	0.005
+Pancreas (C25)	adjusted	0.09888	0.005
+Liver (C22)	adjusted	0.0749	0.005
+Oesophagus (C15)	adjusted	0.2546	0.005
+Brain (C71)	adjusted	0.058	0.005
+Cervix uteri (C53)	adjusted	0.1139	0.005

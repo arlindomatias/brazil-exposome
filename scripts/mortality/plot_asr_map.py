@@ -6,7 +6,7 @@ The value drawn is config `map.value` (asr_eb = empirical Bayes smoothed rate; a
 one-hue sequential ramp in fixed classes (config `map.breaks`), the same for every year. For the raw rate,
 municipalities with no cancer death in the year are grey; the smoothed rate is never 0.
 """
-import json
+import os
 import sys
 
 import numpy as np
@@ -17,21 +17,14 @@ from matplotlib.patches import Patch
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
 sys.path.insert(0, sm.scriptdir)
+sys.path.insert(0, os.path.join(sm.scriptdir, "..", "geo"))
 import plot_style as ps  # noqa: E402
+from mesh import load_mesh  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
 ps.apply()
 
-
-def rings(geom):
-    """Outer rings of a GeoJSON Polygon/MultiPolygon (holes are left out: no municipality has an enclave
-    that matters at this scale)."""
-    polys = [geom["coordinates"]] if geom["type"] == "Polygon" else geom["coordinates"]
-    return [np.asarray(p[0]) for p in polys]
-
-
-mun = json.load(open(sm.input.municipalities))["features"]
-states = json.load(open(sm.input.states))["features"]
+codes, shapes, state_lines = load_mesh(sm.input.municipalities, sm.input.states)
 asr = pd.read_csv(sm.input.asr, sep="\t", dtype={"mun": str})
 years = sorted(asr["year"].unique())
 
@@ -43,9 +36,6 @@ NO_DEATH = "#e6e6e6"
 labels = ([f"< {BREAKS[0]}"] + [f"{a}–{b}" for a, b in zip(BREAKS[:-1], BREAKS[1:])] + [f"≥ {BREAKS[-1]}"])
 
 VALUE = sm.config["map"]["value"]
-codes = [f["properties"]["codarea"][:6] for f in mun]
-shapes = [rings(f["geometry"]) for f in mun]
-state_lines = [r for f in states for r in rings(f["geometry"])]
 fig, axes = plt.subplots(1, len(years), figsize=(14, 7.4))
 for ax, year in zip(axes, years):
     a = asr[asr["year"] == year].set_index("mun")
@@ -80,6 +70,6 @@ fig.suptitle("Age-standardised cancer death rate by municipality of residence, B
 fig.text(0.02, 0.925, "Underlying cause ICD-10 C00–C97 · Segi–Doll world standard · one year of deaths per map · "
          + ("empirical Bayes, shrunk towards the state rate" if VALUE == "asr_eb" else "DATASUS SIM, POPSVS, IBGE"), fontsize=9.5, color=ps.TEXT2)
 fig.tight_layout(rect=(0, 0.07, 1, 0.9))
-fig.savefig(sm.output[0], dpi=200)
+fig.savefig(sm.output[0], dpi=ps.DPI)
 plt.close(fig)
 # </figure>

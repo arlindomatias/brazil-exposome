@@ -46,6 +46,6 @@ fig.text(0.01, 0.925, f"Deaths per day, STL seasonal effect, mean over {first}â€
          "dashed grey: all cancer deaths Â· immediate cause = first code of line A of the death certificate",
          fontsize=9.5, color=ps.TEXT2)
 fig.tight_layout(rect=(0, 0, 1, 0.91))
-fig.savefig(sm.output[0], dpi=200)
+fig.savefig(sm.output[0], dpi=ps.DPI)
 plt.close(fig)
 # </figure>

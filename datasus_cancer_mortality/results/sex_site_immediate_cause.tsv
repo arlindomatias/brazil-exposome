@@ -1,0 +1,138 @@
+years	sex	site_rank	site_code	site	immediate_cause	deaths
+2006-2024	female	1	C34	Bronchus and lung	Cancer itself (C00–D48)	57833
+2006-2024	female	1	C34	Bronchus and lung	Cardiovascular (I00–I99)	5930
+2006-2024	female	1	C34	Bronchus and lung	Other causes	4730
+2006-2024	female	1	C34	Bronchus and lung	Other ill-defined (R00–R99)	18133
+2006-2024	female	1	C34	Bronchus and lung	Pneumonia and other respiratory (J)	8916
+2006-2024	female	1	C34	Bronchus and lung	Respiratory failure (J96, R09)	78292
+2006-2024	female	1	C34	Bronchus and lung	Sepsis (A40–A41)	17210
+2006-2024	female	1	C34	Bronchus and lung	Shock (R57)	4879
+2006-2024	female	2	C50	Breast	Cancer itself (C00–D48)	94755
+2006-2024	female	2	C50	Breast	Cardiovascular (I00–I99)	8480
+2006-2024	female	2	C50	Breast	Other causes	18465
+2006-2024	female	2	C50	Breast	Other ill-defined (R00–R99)	37351
+2006-2024	female	2	C50	Breast	Pneumonia and other respiratory (J)	8775
+2006-2024	female	2	C50	Breast	Respiratory failure (J96, R09)	82209
+2006-2024	female	2	C50	Breast	Sepsis (A40–A41)	25774
+2006-2024	female	2	C50	Breast	Shock (R57)	8272
+2006-2024	female	3	C16	Stomach	Cancer itself (C00–D48)	31837
+2006-2024	female	3	C16	Stomach	Cardiovascular (I00–I99)	2876
+2006-2024	female	3	C16	Stomach	Other causes	8365
+2006-2024	female	3	C16	Stomach	Other ill-defined (R00–R99)	15167
+2006-2024	female	3	C16	Stomach	Pneumonia and other respiratory (J)	2023
+2006-2024	female	3	C16	Stomach	Respiratory failure (J96, R09)	18731
+2006-2024	female	3	C16	Stomach	Sepsis (A40–A41)	8462
+2006-2024	female	3	C16	Stomach	Shock (R57)	4908
+2006-2024	female	4	C61	Prostate	Respiratory failure (J96, R09)	1
+2006-2024	female	5	C18	Colon	Cancer itself (C00–D48)	28715
+2006-2024	female	5	C18	Colon	Cardiovascular (I00–I99)	2714
+2006-2024	female	5	C18	Colon	Other causes	12776
+2006-2024	female	5	C18	Colon	Other ill-defined (R00–R99)	15093
+2006-2024	female	5	C18	Colon	Pneumonia and other respiratory (J)	2220
+2006-2024	female	5	C18	Colon	Respiratory failure (J96, R09)	18237
+2006-2024	female	5	C18	Colon	Sepsis (A40–A41)	18601
+2006-2024	female	5	C18	Colon	Shock (R57)	4835
+2006-2024	female	6	C25	Pancreas	Cancer itself (C00–D48)	31410
+2006-2024	female	6	C25	Pancreas	Cardiovascular (I00–I99)	2417
+2006-2024	female	6	C25	Pancreas	Other causes	9320
+2006-2024	female	6	C25	Pancreas	Other ill-defined (R00–R99)	14143
+2006-2024	female	6	C25	Pancreas	Pneumonia and other respiratory (J)	1607
+2006-2024	female	6	C25	Pancreas	Respiratory failure (J96, R09)	17211
+2006-2024	female	6	C25	Pancreas	Sepsis (A40–A41)	9878
+2006-2024	female	6	C25	Pancreas	Shock (R57)	3854
+2006-2024	female	7	C22	Liver and intrahepatic bile ducts	Cancer itself (C00–D48)	22791
+2006-2024	female	7	C22	Liver and intrahepatic bile ducts	Cardiovascular (I00–I99)	2363
+2006-2024	female	7	C22	Liver and intrahepatic bile ducts	Other causes	10710
+2006-2024	female	7	C22	Liver and intrahepatic bile ducts	Other ill-defined (R00–R99)	11340
+2006-2024	female	7	C22	Liver and intrahepatic bile ducts	Pneumonia and other respiratory (J)	1360
+2006-2024	female	7	C22	Liver and intrahepatic bile ducts	Respiratory failure (J96, R09)	14663
+2006-2024	female	7	C22	Liver and intrahepatic bile ducts	Sepsis (A40–A41)	6589
+2006-2024	female	7	C22	Liver and intrahepatic bile ducts	Shock (R57)	3317
+2006-2024	female	8	C15	Oesophagus	Cancer itself (C00–D48)	11073
+2006-2024	female	8	C15	Oesophagus	Cardiovascular (I00–I99)	894
+2006-2024	female	8	C15	Oesophagus	Other causes	1834
+2006-2024	female	8	C15	Oesophagus	Other ill-defined (R00–R99)	4865
+2006-2024	female	8	C15	Oesophagus	Pneumonia and other respiratory (J)	1415
+2006-2024	female	8	C15	Oesophagus	Respiratory failure (J96, R09)	8426
+2006-2024	female	8	C15	Oesophagus	Sepsis (A40–A41)	2915
+2006-2024	female	8	C15	Oesophagus	Shock (R57)	1393
+2006-2024	female	9	other	Other sites	Cancer itself (C00–D48)	261614
+2006-2024	female	9	other	Other sites	Cardiovascular (I00–I99)	33379
+2006-2024	female	9	other	Other sites	Other causes	79425
+2006-2024	female	9	other	Other sites	Other ill-defined (R00–R99)	132200
+2006-2024	female	9	other	Other sites	Pneumonia and other respiratory (J)	25250
+2006-2024	female	9	other	Other sites	Respiratory failure (J96, R09)	205974
+2006-2024	female	9	other	Other sites	Sepsis (A40–A41)	120538
+2006-2024	female	9	other	Other sites	Shock (R57)	41036
+2006-2024	male	1	C34	Bronchus and lung	Cancer itself (C00–D48)	79463
+2006-2024	male	1	C34	Bronchus and lung	Cardiovascular (I00–I99)	8170
+2006-2024	male	1	C34	Bronchus and lung	Other causes	6456
+2006-2024	male	1	C34	Bronchus and lung	Other ill-defined (R00–R99)	27427
+2006-2024	male	1	C34	Bronchus and lung	Pneumonia and other respiratory (J)	13530
+2006-2024	male	1	C34	Bronchus and lung	Respiratory failure (J96, R09)	109566
+2006-2024	male	1	C34	Bronchus and lung	Sepsis (A40–A41)	24187
+2006-2024	male	1	C34	Bronchus and lung	Shock (R57)	6645
+2006-2024	male	2	C50	Breast	Cancer itself (C00–D48)	1102
+2006-2024	male	2	C50	Breast	Cardiovascular (I00–I99)	117
+2006-2024	male	2	C50	Breast	Other causes	184
+2006-2024	male	2	C50	Breast	Other ill-defined (R00–R99)	451
+2006-2024	male	2	C50	Breast	Pneumonia and other respiratory (J)	116
+2006-2024	male	2	C50	Breast	Respiratory failure (J96, R09)	963
+2006-2024	male	2	C50	Breast	Sepsis (A40–A41)	306
+2006-2024	male	2	C50	Breast	Shock (R57)	124
+2006-2024	male	3	C16	Stomach	Cancer itself (C00–D48)	55857
+2006-2024	male	3	C16	Stomach	Cardiovascular (I00–I99)	5054
+2006-2024	male	3	C16	Stomach	Other causes	15362
+2006-2024	male	3	C16	Stomach	Other ill-defined (R00–R99)	27646
+2006-2024	male	3	C16	Stomach	Pneumonia and other respiratory (J)	3939
+2006-2024	male	3	C16	Stomach	Respiratory failure (J96, R09)	33690
+2006-2024	male	3	C16	Stomach	Sepsis (A40–A41)	14557
+2006-2024	male	3	C16	Stomach	Shock (R57)	9104
+2006-2024	male	4	C61	Prostate	Cancer itself (C00–D48)	77428
+2006-2024	male	4	C61	Prostate	Cardiovascular (I00–I99)	12807
+2006-2024	male	4	C61	Prostate	Other causes	19559
+2006-2024	male	4	C61	Prostate	Other ill-defined (R00–R99)	43098
+2006-2024	male	4	C61	Prostate	Pneumonia and other respiratory (J)	9425
+2006-2024	male	4	C61	Prostate	Respiratory failure (J96, R09)	62579
+2006-2024	male	4	C61	Prostate	Sepsis (A40–A41)	31078
+2006-2024	male	4	C61	Prostate	Shock (R57)	9123
+2006-2024	male	5	C18	Colon	Cancer itself (C00–D48)	26249
+2006-2024	male	5	C18	Colon	Cardiovascular (I00–I99)	2477
+2006-2024	male	5	C18	Colon	Other causes	12010
+2006-2024	male	5	C18	Colon	Other ill-defined (R00–R99)	14105
+2006-2024	male	5	C18	Colon	Pneumonia and other respiratory (J)	2406
+2006-2024	male	5	C18	Colon	Respiratory failure (J96, R09)	16667
+2006-2024	male	5	C18	Colon	Sepsis (A40–A41)	17185
+2006-2024	male	5	C18	Colon	Shock (R57)	4436
+2006-2024	male	6	C25	Pancreas	Cancer itself (C00–D48)	30274
+2006-2024	male	6	C25	Pancreas	Cardiovascular (I00–I99)	2351
+2006-2024	male	6	C25	Pancreas	Other causes	9715
+2006-2024	male	6	C25	Pancreas	Other ill-defined (R00–R99)	13843
+2006-2024	male	6	C25	Pancreas	Pneumonia and other respiratory (J)	1874
+2006-2024	male	6	C25	Pancreas	Respiratory failure (J96, R09)	16718
+2006-2024	male	6	C25	Pancreas	Sepsis (A40–A41)	9879
+2006-2024	male	6	C25	Pancreas	Shock (R57)	4045
+2006-2024	male	7	C22	Liver and intrahepatic bile ducts	Cancer itself (C00–D48)	30087
+2006-2024	male	7	C22	Liver and intrahepatic bile ducts	Cardiovascular (I00–I99)	2943
+2006-2024	male	7	C22	Liver and intrahepatic bile ducts	Other causes	17615
+2006-2024	male	7	C22	Liver and intrahepatic bile ducts	Other ill-defined (R00–R99)	14625
+2006-2024	male	7	C22	Liver and intrahepatic bile ducts	Pneumonia and other respiratory (J)	2079
+2006-2024	male	7	C22	Liver and intrahepatic bile ducts	Respiratory failure (J96, R09)	18137
+2006-2024	male	7	C22	Liver and intrahepatic bile ducts	Sepsis (A40–A41)	7884
+2006-2024	male	7	C22	Liver and intrahepatic bile ducts	Shock (R57)	5188
+2006-2024	male	8	C15	Oesophagus	Cancer itself (C00–D48)	38874
+2006-2024	male	8	C15	Oesophagus	Cardiovascular (I00–I99)	3037
+2006-2024	male	8	C15	Oesophagus	Other causes	6720
+2006-2024	male	8	C15	Oesophagus	Other ill-defined (R00–R99)	16752
+2006-2024	male	8	C15	Oesophagus	Pneumonia and other respiratory (J)	5112
+2006-2024	male	8	C15	Oesophagus	Respiratory failure (J96, R09)	29334
+2006-2024	male	8	C15	Oesophagus	Sepsis (A40–A41)	10500
+2006-2024	male	8	C15	Oesophagus	Shock (R57)	5147
+2006-2024	male	9	other	Other sites	Cancer itself (C00–D48)	249445
+2006-2024	male	9	other	Other sites	Cardiovascular (I00–I99)	32200
+2006-2024	male	9	other	Other sites	Other causes	67900
+2006-2024	male	9	other	Other sites	Other ill-defined (R00–R99)	123679
+2006-2024	male	9	other	Other sites	Pneumonia and other respiratory (J)	31687
+2006-2024	male	9	other	Other sites	Respiratory failure (J96, R09)	210251
+2006-2024	male	9	other	Other sites	Sepsis (A40–A41)	117992
+2006-2024	male	9	other	Other sites	Shock (R57)	39948
