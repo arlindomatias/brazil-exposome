@@ -209,6 +209,10 @@ exposome_maps:
   land_cover: [agriculture, soybean, pasture, natural_forest, urban_area]
   land_breaks: [1, 5, 10, 25, 50]
 
+smr_map:
+  # SMR maps per cancer site (user request 2026-12-04), fixed classes, log scale symmetric around 1
+  breaks: [0.5, 0.67, 0.8, 0.91, 1.1, 1.25, 1.5, 2]
+
 exwas:
   # Exposome-wide association study (user request 2026-12-04): municipal deaths per site (asr.sites) pooled over
   # these years, offset = expected deaths (indirect age-sex standardisation), one negative binomial model per
