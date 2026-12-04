@@ -600,6 +600,20 @@ rule plot_smr_map:
         "../scripts/exposome/plot_smr_map.py"
 
 
+rule neighbour_graph:
+    """Queen-contiguity graph of the municipalities (islands and separate components linked to the nearest)."""
+    input:
+        municipalities="cache/ibge_municipalities.geojson",
+    output:
+        "data/municipality_neighbours.tsv",
+    log:
+        "logs/neighbour_graph.log",
+    conda:
+        "envs/inla.yaml"
+    script:
+        "../scripts/exposome/neighbour_graph.R"
+
+
 import re as _re
 
 BKMR_SLUG = {_re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_"): s for s in config["bkmr"]["sites"]}
@@ -623,6 +637,62 @@ rule bkmr_site:
         "envs/bkmr.yaml"
     script:
         "../scripts/exposome/bkmr_site.R"
+
+
+BYM2_SLUG = {_re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_"): s for s in config["asr"]["sites"]}
+
+
+rule exwas_bym2_site:
+    """Spatial ExWAS of one site: BYM2 Poisson models (R-INLA), null + one per exposure."""
+    input:
+        observed="data/municipality_site_observed_expected.tsv",
+        matrix="results/exposome_matrix.tsv",
+        variables="results/exposome_variables.tsv",
+        graph="data/municipality_neighbours.tsv",
+    output:
+        "data/bym2/{slug}.tsv",
+    params:
+        site=lambda w: BYM2_SLUG[w.slug],
+    log:
+        "logs/bym2/{slug}.log",
+    threads: config["bym2"]["threads"]
+    conda:
+        "envs/inla.yaml"
+    script:
+        "../scripts/exposome/exwas_bym2.R"
+
+
+rule exwas_bym2_collect:
+    """Collect the BYM2 ExWAS tables; join the non-spatial ExWAS estimates for comparison."""
+    input:
+        sites=expand("data/bym2/{slug}.tsv", slug=BYM2_SLUG),
+        exwas="results/exwas.tsv",
+        variables="results/exposome_variables.tsv",
+    output:
+        "results/exwas_bym2.tsv",
+    log:
+        "logs/exwas_bym2_collect.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/exwas_bym2_collect.py"
+
+
+rule plot_exwas_bym2:
+    """BYM2 ExWAS heatmap and comparison with the non-spatial ExWAS."""
+    input:
+        table="results/exwas_bym2.tsv",
+        variables="results/exposome_variables.tsv",
+        style=f"{S}/plot_style.py",
+    output:
+        heatmap="plots/exwas_bym2_heatmap.png",
+        scatter="plots/exwas_bym2_vs_nb.png",
+    log:
+        "logs/plot_exwas_bym2.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/plot_exwas_bym2.py"
 
 
 rule bkmr_collect:
@@ -1211,6 +1281,9 @@ rule report:
         plot_air_land="plots/air_land_cover_map.png",
         smr="results/smr_municipality.tsv",
         smr_summary="results/smr_summary.tsv",
+        exwas_bym2="results/exwas_bym2.tsv",
+        neighbours="data/municipality_neighbours.tsv",
+        plot_exwas_bym2=["plots/exwas_bym2_heatmap.png", "plots/exwas_bym2_vs_nb.png"],
         plot_smr=["plots/smr_municipality_map.png", "plots/smr_municipality_map_eb.png"],
         plot_bkmr=["plots/bkmr_overall_pip.png", "plots/bkmr_single_variable.png", "plots/bkmr_univariate.png"],
         age_table="data/deaths_year_sex_age_site.tsv",
@@ -1260,7 +1333,8 @@ rule report:
               "../scripts/exposome/plot_exposome.py", "../scripts/exposome/plot_exwas.py",
               "../scripts/exposome/plot_mixture.py", "../scripts/exposome/plot_bkmr.py",
               "../scripts/exposome/plot_air_land_map.py",
-              "../scripts/exposome/plot_smr_map.py"],
+              "../scripts/exposome/plot_smr_map.py",
+              "../scripts/exposome/plot_exwas_bym2.py"],
     output:
         "reports/report.html",
     log:

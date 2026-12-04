@@ -242,6 +242,21 @@ mixture:
   # Adjustment covariates besides exwas.adjust (z-scores, not part of the mixture): climate has no direction
   covariates: [temperature, humidity, radiation, rainfall]
 
+bym2:
+  # Spatial ExWAS with BYM2 models in R-INLA (user request 2026-12-04; INLA 26.08.07 from its own repository,
+  # env envs/inla.yaml + post-deploy). Replaces state fixed effects + clustered SEs of `exwas` by a spatial random
+  # effect on the municipality neighbour graph. PC priors as Riebler et al. 2016: P(sigma > 1) = 0.01,
+  # P(phi < 0.5) = 0.5.
+  snap: 0.001             # poly2nb snap tolerance (degrees) for gaps between neighbours in the coarse IBGE mesh
+  threads: 4              # INLA threads per site job (~14 s per model with 4 threads)
+  sigma_u: 1
+  sigma_alpha: 0.01
+  phi_u: 0.5
+  phi_alpha: 0.5
+  strategy: auto
+  int_strategy: auto
+  # marked in the figure: 95% credible interval excludes 1 and RR >= exwas.mark_min_rr or <= 1 / mark_min_rr
+
 bkmr:
   # Bayesian kernel machine regression of the mixture (user request 2026-12-04; R package bkmr 0.2.2 from CRAN,
   # env envs/bkmr.yaml + post-deploy). Gaussian outcome = log SMR 2015-2024; same exposures, orientation and

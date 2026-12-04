@@ -6,7 +6,7 @@ not on differential omics.
 
 | Folder | Dataset | Input | What it does |
 |---|---|---|---|
-| [`datasus_cancer_mortality/`](datasus_cancer_mortality) | [DATASUS SIM](https://datasus.saude.gov.br/) (Brazilian Mortality Information System), 1996–2024 | SQLite database of cancer deaths (ICD-10 C00–C97 as underlying cause), one record per death | Aggregates the deaths into time series and analyses them over time. Done: yearly counts (total and by cancer site, with population); cancer share of all deaths by region (table); age-standardised rates (Brazil, regions, sex, site); joinpoint trend regression (APC/AAPC) with a sensitivity analysis; STL decomposition of the monthly series with residual diagnostics, by region, next to the climate (INMET normals) and by immediate cause of death; municipal maps of the age-standardised rate (2000 vs 2024, empirical Bayes smoothed) and the rate by municipal income fifth; age at death, age–sex pyramid, age-specific rate trends and age-period-cohort models. Planned: COVID-19 counterfactual (SARIMA), seasonality by region |
+| [`datasus_cancer_mortality/`](datasus_cancer_mortality) | [DATASUS SIM](https://datasus.saude.gov.br/) (Brazilian Mortality Information System), 1996–2024 | SQLite database of cancer deaths (ICD-10 C00–C97 as underlying cause), one record per death | Aggregates the deaths into time series and analyses them over time. Done: yearly counts (total and by cancer site, with population); cancer share of all deaths by region (table); age-standardised rates (Brazil, regions, sex, site); joinpoint trend regression (APC/AAPC) with a sensitivity analysis; STL decomposition of the monthly series with residual diagnostics, by region, next to the climate (INMET normals) and by immediate cause of death; municipal maps of the age-standardised rate (2000 vs 2024, empirical Bayes smoothed) and the rate by municipal income fifth; age at death, age–sex pyramid, age-specific rate trends and age-period-cohort models; SUS cancer cases (Painel-Oncologia); a municipal exposome (socioeconomic, urbanisation, housing, occupation, PM2.5, land use, climate) analysed with SMR maps, an exposome-wide association study (non-spatial and BYM2 spatial), quantile g-computation and Bayesian kernel machine regression. Planned: COVID-19 counterfactual (SARIMA) |
 
 ## Data
 
@@ -125,6 +125,20 @@ Mean monthly household income per capita by municipality, downloaded by the rule
 The IBGE SIDRA has no municipal mean income per capita for the 2000 census, hence the Atlas. The levels of
 the two sources are not compared; the analysis ranks municipalities within each year.
 
+### Air pollution and land use (exposome)
+
+- **PM2.5.** Satellite-derived annual mean surface PM2.5 of the Atmospheric Composition Analysis Group,
+  Washington University in St. Louis ([SatPM V6.GL.03](https://satpm.org/), CC BY 4.0), 0.01° grid, South
+  America tile, years 1998–2002 (the first available, around the 2000 census), downloaded by `download_pm25`
+  from the public S3 bucket `satpmdata` into `$DATA/acag_pm25/` (5 × ~46 MB). Municipal value = mean of the grid
+  cells whose centre falls inside the municipality (nearest cell for 2 small island municipalities).
+- **Land use.** [MapBiomas](https://brasil.mapbiomas.org/estatisticas/) Collection 11 (30 m Landsat, CC BY 4.0),
+  area per land cover class × biome × municipality, downloaded by `download_mapbiomas` into `$DATA/mapbiomas/`
+  (78 MB zip). Shares of the municipality's mapped area in 2000 and 2010: agriculture, soybean, sugar cane,
+  pasture, natural forest and savanna, urban area, mining (class groups in `config.yaml`).
+- The Brazilian Deprivation Index (IBP, CIDACS) was considered but is distributed only after a registration
+  form; it is not used.
+
 ## Analyses (`datasus_cancer_mortality`)
 
 | Rule | Output | Content |
@@ -148,13 +162,17 @@ the two sources are not compared; the analysis ranks municipalities within each 
 | `download_inmet_stations`, `climate_stations_recent`, `climate_by_municipality`, `plot_climate_map` | `results/climate_stations_recent.tsv`, `results/climate_stations_qc.tsv`, `results/climate_municipality*.tsv`, `plots/climate_map_by_municipality.png` | Recent climate (mean 2023–2025) per INMET automatic station, spatial quality control, inverse-distance interpolation to the municipality centroids; 2 × 2 municipal maps (temperature, humidity, solar radiation, rainfall) with a diverging scale centred on Brazil's population-weighted mean |
 | `immediate_cause`, `plot_immediate_cause` | `results/immediate_cause_*.tsv`, `plots/immediate_cause_seasonal.png` | Cancer deaths per month by immediate cause of death (first code of line A of the certificate, 2006–2024, grouped in `config.yaml`) and the STL seasonal effect of each group (small multiples) |
 | `sex_site_immediate_cause`, `plot_sankey` | `results/sex_site_immediate_cause*.tsv`, `plots/sankey_sex_site_cause.png` | Sankey diagram of cancer deaths 2006–2024: sex → cancer site (top 8 + other) → immediate cause group (line A); drawn with matplotlib |
-| `download_atlas_series`, `certificate_indicators`, `exposome_matrix`, `plot_exposome` | `results/exposome_{matrix,variables,correlation}.tsv`, `data/exposome_long.tsv`, `plots/exposome_correlation.png` | Municipal exposome matrix: 21 variables in 6 domains (Atlas DH census 2000/2010: income, inequality, education, urbanisation, housing, occupation; population density; recent INMET climate; % cancer deaths in hospital and with unspecified site), Spearman correlation national and within states, Dutilleul's test (effective sample size for spatial autocorrelation) |
+| `download_pm25`, `pm25_by_municipality`, `download_mapbiomas`, `land_cover_by_municipality`, `plot_air_land_map` | `data/municipality_pm25.tsv`, `data/municipality_land_cover.tsv`, `plots/air_land_cover_map.png` | PM2.5 per municipality (mean 1998–2002, env `spatial` with h5py) and land cover shares (2000, 2010); 2 × 3 maps |
+| `download_atlas_series`, `certificate_indicators`, `exposome_matrix`, `exposome_correlation`, `plot_exposome` | `results/exposome_{matrix,variables}.tsv`, `results/exposome_correlation*.tsv`, `data/exposome_long.tsv`, `plots/exposome_correlation{,_within_state}.png` | Municipal exposome matrix (census year 2000): 29 variables in 8 domains (Atlas DH: income, inequality, education, urbanisation, housing, occupation; population density; PM2.5; MapBiomas land use; recent INMET climate; % cancer deaths in hospital and with unspecified site); Spearman correlation national and within states, Dutilleul's test (effective sample size for spatial autocorrelation) |
+| `smr_municipality`, `plot_smr_map` | `results/smr_{municipality,summary}.tsv`, `plots/smr_municipality_map{,_eb}.png` | Standardised mortality ratio per municipality and cancer site, 2015–2024 (exact Poisson CI), raw and empirical Bayes smoothed towards the national level; 11-panel maps |
 | `municipality_site_expected`, `exwas`, `plot_exwas` | `data/municipality_site_observed_expected.tsv`, `results/exwas*.tsv`, `plots/exwas_heatmap.png` | Exposome-wide association study: per cancer site and exposure, negative binomial model of municipal deaths 2015–2024 with expected deaths (indirect age-sex standardisation) as offset, adjusted for state fixed effects + certificate indicators, state-clustered SEs, BH FDR, Moran's I of residuals |
+| `neighbour_graph`, `exwas_bym2_site`, `exwas_bym2_collect`, `plot_exwas_bym2` | `data/municipality_neighbours.tsv`, `data/bym2/*.tsv`, `results/exwas_bym2.tsv`, `plots/exwas_bym2_{heatmap,vs_nb}.png` | Spatial ExWAS: the same site × exposure models as Poisson GLMMs with a BYM2 random effect on the municipality neighbour graph (R-INLA, env `inla`), instead of state fixed effects; comparison with the non-spatial ExWAS |
 | `mixture_qgcomp`, `plot_mixture` | `results/mixture_{qgcomp,weights}.tsv`, `plots/mixture_qgcomp.png` | Mixture model: quantile g-computation (non-bootstrap qgcomp, own Python implementation) of 15 deprivation-oriented exposures in quartiles, per cancer site, same NB model/offset/adjustment as the ExWAS plus climate covariates; joint RR per quartile, Q1→Q4, weights |
+| `bkmr_site`, `bkmr_collect`, `plot_bkmr` | `data/bkmr/*.tsv`, `results/bkmr_*.tsv`, `plots/bkmr_{overall_pip,single_variable,univariate}.png` | Bayesian kernel machine regression (R package bkmr, env `bkmr`) of the log SMR of 5 sites on the same 15 deprivation exposures: overall mixture effect by quantile, posterior inclusion probabilities, single-exposure effects and exposure–response curves |
 | `painel_aggregate` | `data/painel_cases*.tsv`, `results/painel_{qc,first_treatment,time_to_treatment}.tsv` | Painel-Oncologia `.dbc` files (env `dbc`) → SUS cancer cases per year, region, sex, age group and site; per month and category; first treatment, stage and time to treatment |
 | `painel_analysis`, `plot_painel` | `results/painel_{asr,time_to_treatment_summary,stage}.tsv`, `plots/painel_*.png` | Age-standardised SUS case rates vs death rates (mortality-to-case ratio) by site and region, 2019–2023; share treated within 60 days by year, region and site; stage at first chemotherapy/radiotherapy |
 | `painel_stl` | `results/painel_stl_{monthly,summary}.tsv`, `plots/painel_stl_decomposition_*.png` | STL decomposition of SUS malignant cases per day (monthly cases ÷ days in the month), 2019–2023 and 2013–2017 (before the May 2018 recording change), seasonal pattern held constant across years; working days per month (weekends, national holidays, Carnival) to measure the calendar part of the seasonality |
-| `report` | `reports/report.html` | Report that explains every step, with the figures and numbers computed from the tables |
+| `report` | `reports/report.html` | Report that explains every step, with the figures and numbers computed from the tables (not built by default while the results are being explored: `snakemake --use-conda reports/report.html`) |
 
 Small reference tables written by hand: `data/icd10_cancer_sites.tsv` (short English names of ICD-10
 C00–C97), `data/uf_regions.tsv` (IBGE state codes, names and regions) and
@@ -214,20 +232,45 @@ stations; no altitude correction, and Amazon municipalities can be several hundr
   et al. 2014): net drift, local drifts, and cohort and period rate ratios (curvature plus net drift,
   relative to the middle cohort or period); F tests of the cohort and period curvatures against the
   age-period and age-cohort models. Own Python implementation (`scripts/mortality/apc_model.py`).
+- **Exposome: observed and expected deaths.** Cancer deaths per municipality and site over 2015–2024; expected
+  deaths from the national sex × 5-year-age rates of the same period applied to the municipal population
+  (indirect standardisation), so SMR = 1 is the national level. Exposures are z-scores (log(1 + x) first for
+  those with |skewness| > 2) and, for the mixture models, oriented so that higher = more deprived.
+- **SMR smoothing.** Poisson–gamma empirical Bayes (Clayton & Kaldor; Marshall's method of moments) with one
+  national prior per site, so municipalities with few expected deaths are pulled towards the national level.
+- **ExWAS.** One model per site × exposure, offset log(expected deaths), adjusted for the certificate indicators:
+  (1) negative binomial with state fixed effects and state-clustered SEs, Benjamini–Hochberg FDR; (2) Poisson with
+  a BYM2 random effect (scaled ICAR + unstructured; PC priors P(σ > 1) = 0.01, P(φ < 0.5) = 0.5; Riebler et al.
+  2016) on the queen-contiguity graph of the IBGE mesh, islands linked to the nearest municipality, fitted with
+  INLA. Effects are reported per SD and marked only when RR ≥ 1.2 or ≤ 0.83 (weak effect or larger). Exposures
+  that vary smoothly in space (climate) are confounded with the spatial effect, so the two models can disagree
+  for them.
+- **Quantile g-computation.** Non-bootstrap form (Keil et al. 2020): all exposures in quartiles in one negative
+  binomial model; ψ = sum of their coefficients = log RR when every exposure rises one quartile; weights =
+  share of the positive or negative part of ψ.
+- **BKMR.** Bobb et al. 2015, R package `bkmr` 0.2.2: log SMR (municipalities with ≥ 5 expected deaths) =
+  h(exposures) + linear covariates (state, climate, certificate indicators) + error, Gaussian kernel,
+  hierarchical variable selection with the domains as groups, Gaussian predictive process with 100 knots,
+  10,000 MCMC iterations (first half burn-in). Captures non-linear and interacting effects that the linear
+  g-computation misses.
 
-Environments: `envs/report.yaml` (aggregation, figures, report) and `envs/timeseries.yaml` (SciPy and
-statsmodels for the time-series analyses), each with a `*.linux-64.pin.txt` lock file.
+Environments, each with a `*.linux-64.pin.txt` lock file: `envs/report.yaml` (aggregation, figures, report),
+`envs/timeseries.yaml` (SciPy and statsmodels), `envs/dbc.yaml` (Painel-Oncologia `.dbc` files),
+`envs/spatial.yaml` (h5py, NetCDF4 grids), `envs/bkmr.yaml` and `envs/inla.yaml` (R). Two R packages are not on
+conda-forge and are installed at a fixed version by a post-deploy script next to the env file: `bkmr` 0.2.2 from
+CRAN and `INLA` 26.08.07 from the INLA repository.
 
 ## Reports
 
 | Project | Report |
 |---|---|
-| `datasus_cancer_mortality` | [Cancer mortality in Brazil, 1996–2024](https://arlindomatias.github.io/time-series/datasus_cancer_mortality/reports/report.html) |
+| `datasus_cancer_mortality` | Not published for now: the results are being explored and the report will be rebuilt once its content is chosen |
 
 ## Layout
 
 Each project folder has `data/` (inputs and intermediate tables), `results/` (final tables only),
-`plots/` (figures), `envs/` (pinned conda environments) and `reports/` (self-contained HTML report).
+`plots/` (figures; not versioned for now, regenerate them with Snakemake), `envs/` (pinned conda environments)
+and `reports/` (self-contained HTML report).
 Scripts live in the repository-level `scripts/` folder, grouped by role; `scripts/html_report.py` builds
 every report.
 
@@ -241,9 +284,13 @@ snakemake --use-conda --cores 2
 ```
 
 `$DATA` must point to the folder that holds `datasus_sim/` (with `sim_cancer.db` and
-`deaths_all_causes_by_month_uf.tsv`), `datasus_pop/POPSVS/`, `datasus_painel_oncologia/Dados/` and
-`inmet_automatic/` (created by `download_inmet_stations`).
+`deaths_all_causes_by_month_uf.tsv`), `datasus_pop/POPSVS/`, `datasus_painel_oncologia/Dados/` and the
+folders created by the download rules (`inmet_automatic/`, `acag_pm25/`, `mapbiomas/`).
+
+The BKMR models take several hours (about 6 h for all cancers, 5,564 municipalities); the BYM2 ExWAS about 50
+minutes on 8 cores.
 
 ## License
 
-MIT (code). DATASUS data are public and subject to the Brazilian Ministry of Health terms of use.
+MIT (code). DATASUS data are public and subject to the Brazilian Ministry of Health terms of use. SatPM PM2.5
+and MapBiomas data are CC BY 4.0.
