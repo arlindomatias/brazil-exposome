@@ -176,6 +176,39 @@ exposome:
     # municipality pairs) gives the effective sample size (user request 2026-12-04)
     distance_classes: 20
 
+pm25:
+  # Satellite-derived surface PM2.5 (user request 2026-12-04, new exposome domain "Air pollution"): ACAG/WashU SatPM
+  # V6.GL.03, annual mean, 0.01 degree, South America tile, public S3 bucket; ~50 MB per year in $DATA/<dataset>/.
+  # Years 1998-2002 = the first five available, centred on exposome.matrix_year 2000.
+  dataset: acag_pm25
+  url: "https://satpmdata.s3.amazonaws.com/V6GL03/CNNPM25/Annual/SA/V6GL03.CNNPM25.SA.{year}01-{year}12.nc"
+  file: "V6GL03.CNNPM25.SA.{year}01-{year}12.nc"
+  years: [1998, 1999, 2000, 2001, 2002]
+
+land_cover:
+  # MapBiomas Collection 11 land cover per municipality (user request 2026-12-04, new exposome domain "Land use"):
+  # zip with one .xlsx (area in ha per biome x municipality x class, 1985-2025), Google Drive link of
+  # https://brasil.mapbiomas.org/estatisticas/ ("Biomas, Estados e Municípios | Cobertura 30m - Coleção 11").
+  dataset: mapbiomas
+  url: "https://drive.google.com/uc?id=1otOqymHuixvkRGVl65zTTNyfaHo46Gqk&export=download"
+  file: MAPBIOMAS_BRAZIL-COL.11-BIOME_STATE_MUNICIPALITY.zip
+  years: [2000, 2010]
+  # groups of Collection 11 class IDs (legend sheet LEGEND_CODE); value = % of the municipality's mapped area
+  groups:
+    agriculture: {classes: [18, 19, 20, 35, 36, 39, 40, 41, 46, 47, 48, 62], label: "Agriculture (% of area)"}
+    soybean: {classes: [39], label: "Soybean (% of area)"}
+    sugar_cane: {classes: [20], label: "Sugar cane (% of area)"}
+    pasture: {classes: [15], label: "Pasture (% of area)"}
+    natural_forest: {classes: [3, 4, 5, 6, 7, 49], label: "Natural forest and savanna (% of area)"}
+    urban_area: {classes: [24], label: "Urban area (% of area)"}
+    mining_area: {classes: [30], label: "Mining area (% of area)"}
+
+exposome_maps:
+  # Fixed class breaks of plots/air_land_cover_map.png (user request 2026-12-04, exploration of the new layers)
+  pm25_breaks: [6, 8, 10, 12, 15]
+  land_cover: [agriculture, soybean, pasture, natural_forest, urban_area]
+  land_breaks: [1, 5, 10, 25, 50]
+
 exwas:
   # Exposome-wide association study (user request 2026-12-04): municipal deaths per site (asr.sites) pooled over
   # these years, offset = expected deaths (indirect age-sex standardisation), one negative binomial model per
@@ -203,6 +236,21 @@ mixture:
             population_density, garbage_collection, manufacturing_work]
   # Adjustment covariates besides exwas.adjust (z-scores, not part of the mixture): climate has no direction
   covariates: [temperature, humidity, radiation, rainfall]
+
+bkmr:
+  # Bayesian kernel machine regression of the mixture (user request 2026-12-04; R package bkmr 0.2.2 from CRAN,
+  # env envs/bkmr.yaml + post-deploy). Gaussian outcome = log SMR 2015-2024; same exposures, orientation and
+  # covariates as `mixture`. Sites chosen by the user (5 with a clear joint effect in the g-computation).
+  sites: ["All cancers", "Colon (C18)", "Pancreas (C25)", "Oesophagus (C15)", "Cervix uteri (C53)"]
+  # Municipalities with fewer expected deaths are left out (log SMR mostly noise; BKMR has no weights):
+  # keeps 2,048 (cervix) to 5,570 (all cancers) municipalities and 88-100% of the deaths
+  min_expected: 5
+  knots: 100
+  knot_candidates: 1500
+  iterations: 10000
+  thin: 5
+  grid: 30
+  seed: 20261204
 
 age:
   # Age-specific rates: lower bounds of the age groups (the last group is open: 80+, as in POPSVS)

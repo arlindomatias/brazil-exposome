@@ -482,6 +482,146 @@ rule plot_mixture:
         "../scripts/exposome/plot_mixture.py"
 
 
+PM25_GRIDS = [DATA / config["pm25"]["dataset"] / config["pm25"]["file"].format(year=y) for y in config["pm25"]["years"]]
+LAND_COVER_ZIP = DATA / config["land_cover"]["dataset"] / config["land_cover"]["file"]
+
+
+rule download_pm25:
+    """Annual satellite PM2.5 grids (ACAG SatPM V6.GL.03, 0.01 degree, South America; heavy: stored under $DATA)."""
+    output:
+        PM25_GRIDS,
+    log:
+        "logs/download_pm25.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/download_pm25.py"
+
+
+rule pm25_by_municipality:
+    """Mean annual PM2.5 of the grid cells inside each municipality."""
+    input:
+        grids=PM25_GRIDS,
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+        coordinates="data/municipality_coordinates.tsv",
+        mesh="../scripts/geo/mesh.py",
+    output:
+        "data/municipality_pm25.tsv",
+    params:
+        geo=str(Path(workflow.basedir).parent / "scripts" / "geo"),
+    log:
+        "logs/pm25_by_municipality.log",
+    conda:
+        "envs/spatial.yaml"
+    script:
+        "../scripts/exposome/pm25_by_municipality.py"
+
+
+rule download_mapbiomas:
+    """MapBiomas Collection 11 land cover statistics per municipality (zip with one .xlsx; stored under $DATA)."""
+    output:
+        LAND_COVER_ZIP,
+    log:
+        "logs/download_mapbiomas.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/download_mapbiomas.py"
+
+
+rule land_cover_by_municipality:
+    """Share of each municipality's area in the configured land cover groups."""
+    input:
+        LAND_COVER_ZIP,
+    output:
+        "data/municipality_land_cover.tsv",
+    log:
+        "logs/land_cover_by_municipality.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/land_cover_by_municipality.py"
+
+
+rule plot_air_land_map:
+    """2 x 3 municipality maps: PM2.5 and five land cover groups."""
+    input:
+        pm25="data/municipality_pm25.tsv",
+        land_cover="data/municipality_land_cover.tsv",
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+        style=f"{S}/plot_style.py",
+        mesh="../scripts/geo/mesh.py",
+    output:
+        "plots/air_land_cover_map.png",
+    log:
+        "logs/plot_air_land_map.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/plot_air_land_map.py"
+
+
+import re as _re
+
+BKMR_SLUG = {_re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_"): s for s in config["bkmr"]["sites"]}
+BKMR_TABLES = ["pips", "overall", "singvar", "univar", "trace", "info"]
+
+
+rule bkmr_site:
+    """BKMR of one cancer site (log SMR) on the deprivation mixture; R package bkmr (CRAN, fixed version)."""
+    input:
+        observed="data/municipality_site_observed_expected.tsv",
+        matrix="results/exposome_matrix.tsv",
+        variables="results/exposome_variables.tsv",
+    output:
+        **{t: f"data/bkmr/{{slug}}_{t}.tsv" for t in BKMR_TABLES},
+    params:
+        site=lambda w: BKMR_SLUG[w.slug],
+    log:
+        "logs/bkmr/{slug}.log",
+    threads: 1
+    conda:
+        "envs/bkmr.yaml"
+    script:
+        "../scripts/exposome/bkmr_site.R"
+
+
+rule bkmr_collect:
+    """Collect the per-site BKMR tables into one table per kind."""
+    input:
+        expand("data/bkmr/{slug}_{table}.tsv", slug=BKMR_SLUG, table=BKMR_TABLES),
+    output:
+        **{t: f"results/bkmr_{t}.tsv" for t in BKMR_TABLES},
+    params:
+        slugs=list(BKMR_SLUG),
+    log:
+        "logs/bkmr_collect.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/bkmr_collect.py"
+
+
+rule plot_bkmr:
+    """BKMR figures: overall effect + inclusion probabilities, single-exposure effects, exposure-response curves."""
+    input:
+        **{t: f"results/bkmr_{t}.tsv" for t in ["overall", "pips", "singvar", "univar", "info"]},
+        variables="results/exposome_variables.tsv",
+        style=f"{S}/plot_style.py",
+    output:
+        overall="plots/bkmr_overall_pip.png",
+        single="plots/bkmr_single_variable.png",
+        univariate="plots/bkmr_univariate.png",
+    log:
+        "logs/plot_bkmr.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/plot_bkmr.py"
+
+
 rule plot_exposome:
     """Correlation heatmaps of the municipal exposome (national, within states), variables grouped by domain."""
     input:
@@ -1028,6 +1168,11 @@ rule report:
         mixture="results/mixture_qgcomp.tsv",
         mixture_weights="results/mixture_weights.tsv",
         plot_mixture="plots/mixture_qgcomp.png",
+        bkmr=[f"results/bkmr_{t}.tsv" for t in BKMR_TABLES],
+        pm25="data/municipality_pm25.tsv",
+        land_cover="data/municipality_land_cover.tsv",
+        plot_air_land="plots/air_land_cover_map.png",
+        plot_bkmr=["plots/bkmr_overall_pip.png", "plots/bkmr_single_variable.png", "plots/bkmr_univariate.png"],
         age_table="data/deaths_year_sex_age_site.tsv",
         age_at_death="results/age_at_death.tsv",
         age_excluded="results/deaths_by_age_excluded.tsv",
@@ -1073,7 +1218,8 @@ rule report:
               f"{S}/plot_immediate_cause.py", f"{S}/plot_sankey.py", "../scripts/painel/plot_painel.py",
               "../scripts/climate/plot_climate_map.py", "../scripts/development/plot_life_expectancy_map.py",
               "../scripts/exposome/plot_exposome.py", "../scripts/exposome/plot_exwas.py",
-              "../scripts/exposome/plot_mixture.py"],
+              "../scripts/exposome/plot_mixture.py", "../scripts/exposome/plot_bkmr.py",
+              "../scripts/exposome/plot_air_land_map.py"],
     output:
         "reports/report.html",
     log:
