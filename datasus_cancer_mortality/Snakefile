@@ -695,6 +695,51 @@ rule plot_exwas_bym2:
         "../scripts/exposome/plot_exwas_bym2.py"
 
 
+REGION_SLUG = {_re.sub(r"[^a-z0-9]+", "_", r.lower()).strip("_"): r for r in config["replication"]["regions"]}
+
+
+rule exwas_bym2_region:
+    """BYM2 ExWAS of one site refitted within one region (replication sample)."""
+    input:
+        observed="data/municipality_site_observed_expected.tsv",
+        matrix="results/exposome_matrix.tsv",
+        variables="results/exposome_variables.tsv",
+        graph="data/municipality_neighbours.tsv",
+        regions="data/uf_regions.tsv",
+        coordinates="data/municipality_coordinates.tsv",
+    output:
+        "data/bym2_region/{region}_{slug}.tsv",
+    params:
+        site=lambda w: BYM2_SLUG[w.slug],
+        region=lambda w: REGION_SLUG[w.region],
+    wildcard_constraints:
+        region="|".join(REGION_SLUG),
+    log:
+        "logs/bym2_region/{region}_{slug}.log",
+    threads: config["replication"]["threads"]
+    conda:
+        "envs/inla.yaml"
+    script:
+        "../scripts/exposome/exwas_bym2_region.R"
+
+
+rule exwas_replication:
+    """Replication of the national BYM2 ExWAS across regions: counts, random-effects meta-analysis, I2."""
+    input:
+        regions=expand("data/bym2_region/{region}_{slug}.tsv", region=REGION_SLUG, slug=BYM2_SLUG),
+        national="results/exwas_bym2.tsv",
+        variables="results/exposome_variables.tsv",
+    output:
+        regions="results/exwas_region.tsv",
+        replication="results/exwas_replication.tsv",
+    log:
+        "logs/exwas_replication.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/exwas_replication.py"
+
+
 rule bkmr_collect:
     """Collect the per-site BKMR tables into one table per kind."""
     input:

@@ -257,6 +257,14 @@ bym2:
   int_strategy: auto
   # marked in the figure: 95% credible interval excludes 1 and RR >= exwas.mark_min_rr or <= 1 / mark_min_rr
 
+replication:
+  # Analysis 2 of Patel et al., Nat Med 2026, adapted (user request 2026-12-04): the BYM2 ExWAS refitted within each
+  # IBGE region (independent sets of municipalities). An association is replicated when its 95% credible interval
+  # excludes 1 in the national direction in at least `min_regions` regions and on the opposite side in none.
+  regions: [North, Northeast, Southeast, South, Center-West]
+  min_regions: 2
+  threads: 2              # INLA threads per region x site job
+
 bkmr:
   # Bayesian kernel machine regression of the mixture (user request 2026-12-04; R package bkmr 0.2.2 from CRAN,
   # env envs/bkmr.yaml + post-deploy). Gaussian outcome = log SMR 2015-2024; same exposures, orientation and
