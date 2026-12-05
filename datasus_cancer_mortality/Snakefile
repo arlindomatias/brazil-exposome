@@ -747,6 +747,40 @@ rule plot_variance_explained:
         "../scripts/exposome/plot_variance_explained.py"
 
 
+rule exwas_site_similarity:
+    """Shared architecture: correlation and clustering of the sites' ExWAS profiles (NB and BYM2)."""
+    input:
+        nb="results/exwas.tsv",
+        bym2="results/exwas_bym2.tsv",
+        variables="results/exposome_variables.tsv",
+    output:
+        similarity="results/exwas_site_similarity.tsv",
+        clusters="results/exwas_site_clusters.tsv",
+        shared="results/exwas_shared_exposures.tsv",
+    log:
+        "logs/exwas_site_similarity.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/exwas_site_similarity.py"
+
+
+rule plot_exwas_site_similarity:
+    """Heatmaps of the similarity between the sites' ExWAS profiles, in the BYM2 clustering order."""
+    input:
+        similarity="results/exwas_site_similarity.tsv",
+        clusters="results/exwas_site_clusters.tsv",
+        style=f"{S}/plot_style.py",
+    output:
+        "plots/exwas_site_similarity.png",
+    log:
+        "logs/plot_exwas_site_similarity.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/plot_exwas_site_similarity.py"
+
+
 REGION_SLUG = {_re.sub(r"[^a-z0-9]+", "_", r.lower()).strip("_"): r for r in config["replication"]["regions"]}
 
 
@@ -1384,6 +1418,9 @@ rule report:
         exwas_replication=["results/exwas_region.tsv", "results/exwas_replication.tsv"],
         plot_exwas_replication=["plots/exwas_replication_heatmap.png", "plots/exwas_replication_forest.png"],
         variance_explained="results/variance_explained.tsv",
+        site_similarity=["results/exwas_site_similarity.tsv", "results/exwas_site_clusters.tsv",
+                         "results/exwas_shared_exposures.tsv"],
+        plot_site_similarity="plots/exwas_site_similarity.png",
         plot_variance_explained=["plots/variance_explained.png", "plots/variance_explained_single.png"],
         plot_smr=["plots/smr_municipality_map.png", "plots/smr_municipality_map_eb.png"],
         plot_bkmr=["plots/bkmr_overall_pip.png", "plots/bkmr_single_variable.png", "plots/bkmr_univariate.png"],

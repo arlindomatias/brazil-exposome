@@ -273,6 +273,14 @@ variance_explained:
   folds: 10
   seed: 20261205
 
+site_similarity:
+  # Analysis 4 of Patel et al., Nat Med 2026, adapted (user decision 2026-12-04): correlation of the sites' ExWAS
+  # log RR profiles (NB + state and BYM2), average-linkage clustering, parametric bootstrap from the 95% intervals.
+  total_site: All cancers   # a mix of the other sites: in the similarity table, not in the clustering
+  k: 2
+  bootstrap: 1000
+  seed: 20261205
+
 bkmr:
   # Bayesian kernel machine regression of the mixture (user request 2026-12-04; R package bkmr 0.2.2 from CRAN,
   # env envs/bkmr.yaml + post-deploy). Gaussian outcome = log SMR 2015-2024; same exposures, orientation and

@@ -1,0 +1,55 @@
+model	exposure	domain	sites_above_1	sites_below_1	sites_marked	median_rr
+Negative binomial + state	income_per_capita	Socioeconomic	8	2	0	1.059
+Negative binomial + state	gini	Socioeconomic	3	0	0	1.009
+Negative binomial + state	poverty	Socioeconomic	1	8	4	0.8772
+Negative binomial + state	illiteracy	Socioeconomic	0	8	4	0.8824
+Negative binomial + state	primary_education	Socioeconomic	8	1	0	1.064
+Negative binomial + state	higher_education	Socioeconomic	8	0	0	1.082
+Negative binomial + state	formal_work	Socioeconomic	9	0	1	1.09
+Negative binomial + state	urban_population	Urbanisation	9	0	0	1.099
+Negative binomial + state	population_density	Urbanisation	9	1	0	1.044
+Negative binomial + state	inadequate_water_sewage	Housing	1	7	0	0.9409
+Negative binomial + state	crowding	Housing	2	5	1	0.9644
+Negative binomial + state	garbage_collection	Housing	8	0	0	1.086
+Negative binomial + state	agriculture_work	Occupation	0	10	0	0.9204
+Negative binomial + state	manufacturing_work	Occupation	9	0	0	1.055
+Negative binomial + state	mining_work	Occupation	1	1	0	1.006
+Negative binomial + state	pm25	Air pollution	4	0	0	1.047
+Negative binomial + state	agriculture	Land use	1	1	0	1.001
+Negative binomial + state	soybean	Land use	1	1	0	1.005
+Negative binomial + state	sugar_cane	Land use	1	2	0	0.997
+Negative binomial + state	pasture	Land use	0	3	0	0.9862
+Negative binomial + state	natural_forest	Land use	0	4	0	0.96
+Negative binomial + state	urban_area	Land use	8	1	0	1.032
+Negative binomial + state	mining_area	Land use	5	1	0	1.011
+Negative binomial + state	temperature	Climate	0	3	0	0.9567
+Negative binomial + state	humidity	Climate	3	0	0	1.03
+Negative binomial + state	radiation	Climate	0	5	0	0.965
+Negative binomial + state	rainfall	Climate	2	0	0	1.038
+BYM2	income_per_capita	Socioeconomic	9	2	0	1.061
+BYM2	gini	Socioeconomic	7	1	0	1.016
+BYM2	poverty	Socioeconomic	1	9	5	0.8462
+BYM2	illiteracy	Socioeconomic	0	9	4	0.8536
+BYM2	primary_education	Socioeconomic	9	1	0	1.071
+BYM2	higher_education	Socioeconomic	9	1	0	1.083
+BYM2	formal_work	Socioeconomic	10	0	1	1.107
+BYM2	urban_population	Urbanisation	10	0	0	1.104
+BYM2	population_density	Urbanisation	10	1	0	1.068
+BYM2	inadequate_water_sewage	Housing	0	9	0	0.9304
+BYM2	crowding	Housing	3	7	1	0.9393
+BYM2	garbage_collection	Housing	9	0	0	1.079
+BYM2	agriculture_work	Occupation	1	10	0	0.9145
+BYM2	manufacturing_work	Occupation	10	0	0	1.065
+BYM2	mining_work	Occupation	1	1	0	1.002
+BYM2	pm25	Air pollution	8	0	0	1.05
+BYM2	agriculture	Land use	4	0	0	1.012
+BYM2	soybean	Land use	6	0	0	1.024
+BYM2	sugar_cane	Land use	3	0	0	1.005
+BYM2	pasture	Land use	0	3	0	0.9915
+BYM2	natural_forest	Land use	0	8	0	0.9589
+BYM2	urban_area	Land use	9	1	0	1.043
+BYM2	mining_area	Land use	6	0	0	1.009
+BYM2	temperature	Climate	2	4	0	0.9928
+BYM2	humidity	Climate	2	2	0	0.9826
+BYM2	radiation	Climate	0	1	0	0.9828
+BYM2	rainfall	Climate	0	1	0	0.9799

@@ -1,0 +1,21 @@
+model	site	order	cluster
+Negative binomial + state	Oesophagus (C15)	1	2
+Negative binomial + state	Prostate (C61)	2	1
+Negative binomial + state	Brain (C71)	3	1
+Negative binomial + state	Liver (C22)	4	1
+Negative binomial + state	Breast (C50)	5	1
+Negative binomial + state	Lung (C34)	6	1
+Negative binomial + state	Colon (C18)	7	1
+Negative binomial + state	Pancreas (C25)	8	1
+Negative binomial + state	Stomach (C16)	9	1
+Negative binomial + state	Cervix uteri (C53)	10	1
+BYM2	Stomach (C16)	1	1
+BYM2	Prostate (C61)	2	1
+BYM2	Brain (C71)	3	1
+BYM2	Colon (C18)	4	1
+BYM2	Pancreas (C25)	5	1
+BYM2	Liver (C22)	6	1
+BYM2	Lung (C34)	7	1
+BYM2	Breast (C50)	8	1
+BYM2	Oesophagus (C15)	9	2
+BYM2	Cervix uteri (C53)	10	2
