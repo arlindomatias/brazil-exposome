@@ -13,14 +13,10 @@ age group over the period (deaths / person-years of the mesh municipalities) x t
 (data/population_municipality_sex_age.tsv.gz, POPSVS, every year of the period). Each period has its own national rates,
 so SMR 1 = the national level of that period. Empirical Bayes: Poisson-gamma, global prior, Marshall's moments.
 
-Adjusters (data/outcome_adjusters.tsv, one row per municipality, ExWAS period `outcomes.period` only): % of ALL deaths
-of the period with an ill-defined underlying cause (ICD-10 chapter R, config `outcomes.ill_defined_prefix`;
-registration quality).
-
 Outputs: data/outcome_observed_expected.tsv (period, outcome, mun, observed, expected, smr, smr_eb, eb_weight),
 data/outcome_observed_expected_annual.tsv.gz (year, outcome, mun, observed, expected; national rates of each year),
 data/outcome_ill_defined_annual.tsv.gz (year, mun, deaths_all, deaths_ill_defined),
-data/outcome_adjusters.tsv, results/outcome_summary.tsv (per period x outcome: counts, exclusions, municipalities
+results/outcome_summary.tsv (per period x outcome: counts, exclusions, municipalities
 without deaths, expected and SMR percentiles, SMR by region), results/outcome_national_rates.tsv (period, outcome, sex,
 age_group, deaths, person_years, rate per 100,000).
 """
@@ -34,9 +30,6 @@ sys.stderr = open(sm.log[0], "w")
 cfg = sm.config["outcomes"]
 periods = list(dict.fromkeys((int(a), int(b)) for a, b in cfg["map_periods"] + cfg["change"]["periods"]))
 a0, a1 = (int(y) for y in cfg["change"]["annual"])
-main = tuple(int(y) for y in cfg["period"])
-if main not in periods:
-    raise ValueError(f"outcomes.period {main} is not one of outcomes.map_periods")
 mesh = pd.read_csv(sm.input.coordinates, sep="\t", dtype={"mun": str})["mun"]
 mesh_set = set(mesh)
 regions = pd.read_csv(sm.input.regions, sep="\t", dtype={"uf": str}).set_index("uf")["region"]
@@ -73,17 +66,6 @@ for y0, y1 in periods:
     if set(py["mun"]) != mesh_set:
         raise ValueError("population municipalities differ from the mesh")
     nat = py.groupby(["sex", "age_group"])["person_years"].sum()
-
-    if (y0, y1) == main:
-        in_mesh = d["mun"].isin(mesh_set)
-        allc = d[in_mesh].groupby("mun")["deaths"].sum()
-        ill = d[in_mesh & d["cause"].str.startswith(cfg["ill_defined_prefix"])].groupby("mun")["deaths"].sum()
-        adj = pd.DataFrame({"deaths_all": allc, "deaths_ill_defined": ill}).reindex(mesh).fillna(0).astype(int)
-        adj["ill_defined_pct"] = 100 * adj["deaths_ill_defined"] / adj["deaths_all"].where(adj["deaths_all"] > 0)
-        adj.index.name = "mun"
-        adj.reset_index().to_csv(sm.output.adjusters, sep="\t", index=False, float_format="%.4f")
-        print(f"ill-defined causes {label}: Brazil {100 * adj['deaths_ill_defined'].sum() / adj['deaths_all'].sum():.1f}%"
-              f", municipal median {adj['ill_defined_pct'].median():.1f}%", file=sys.stderr)
 
     for name, o in cfg["definitions"].items():
         source = o.get("source", "underlying")

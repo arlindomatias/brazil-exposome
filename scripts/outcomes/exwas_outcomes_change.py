@@ -3,7 +3,7 @@
 User request 2026-12-05: "avaliamos a mudança ao invés do estado final, mitigando efeitos regionais". Two approaches,
 config `outcomes.change`; exposures = the mapped variables (scripts/exposome/map_variables.py) of the exposome years of
 `outcomes.exwas.exposome_years` with coverage >= `min_coverage`, log1p when |skewness| > `skew_log` and min >= 0, then
-z-scored (same as scripts/outcomes/exwas_outcomes.py). Every model has a `baseline` version: without (no) and with
+z-scored. Every model has a `baseline` version: without (no) and with
 (yes) the initial level = log of the empirical-Bayes SMR of the initial change period (z), which absorbs the expected
 convergence (registration catching up where the SMR started low) but carries regression to the mean. Config
 `outcomes.change.baseline` lists the versions fitted (user decision 2026-12-05: only `no`).

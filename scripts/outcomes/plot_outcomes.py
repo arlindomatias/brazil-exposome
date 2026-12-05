@@ -1,5 +1,4 @@
-"""Figures of the outcome analyses (Snakemake script; tables from scripts/outcomes/observed_expected.py and
-exwas_outcomes.py).
+"""SMR maps of the outcomes (Snakemake script; tables from scripts/outcomes/observed_expected.py).
 
 - plots/outcome_smr_map.png: municipal SMR (observed / expected from national sex x age rates of the period) of each
   outcome (columns) in each period of config `outcomes.map_periods` (rows), empirical-Bayes smoothed towards the
@@ -7,9 +6,6 @@ exwas_outcomes.py).
   (ColorBrewer Blues; cut points under each map; scripts/exposome/grid_classes.py); each panel gives the deaths and the
   SMR of each region (raw: observed / expected summed over the region). The classes are also written to
   results/outcome_smr_quintiles.tsv (period, outcome, mun, smr_eb, quintile).
-- plots/exwas_outcomes.png: ExWAS heatmap, rows = the mapped exposures grouped by map set (as in the map figures), columns = outcome x
-  exposome year; colour = log RR per SD (diverging, symmetric around RR 1), text = RR; * = q < alpha and RR beyond the
-  mark threshold; grey = not in that census year or not converged.
 """
 import os
 import sys
@@ -17,7 +13,6 @@ import textwrap
 
 import numpy as np
 import pandas as pd
-from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
@@ -28,24 +23,19 @@ import plot_style as ps  # noqa: E402
 import mesh  # noqa: E402
 import outline  # noqa: E402
 import grid_classes as gc  # noqa: E402
-from map_variables import map_variables  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
 ps.apply()
 ocfg = sm.config["outcomes"]
 ecfg = ocfg["exwas"]
 defs = ocfg["definitions"]
-DIV = LinearSegmentedColormap.from_list("div", ps.HEATMAP)
 oe = pd.read_csv(sm.input.observed_expected, sep="\t", dtype={"mun": str})
 summ = pd.read_csv(sm.input.summary, sep="\t").set_index(["period", "outcome"])
-ex = pd.read_csv(sm.input.exwas, sep="\t")
-mapped, group_of, short = map_variables(sm.config)
 regions = pd.read_csv(sm.input.regions, sep="\t", dtype={"uf": str}).set_index("uf")["region"]
 
 # <figure name="outcome_smr_map">
 codes, shapes, state_lines = mesh.load_mesh(sm.input.municipalities, sm.input.states)
 border = None
-norm = TwoSlopeNorm(vcenter=0, vmin=np.log(0.5), vmax=np.log(2))
 names = list(defs)
 periods = [f"{a}-{b}" for a, b in ocfg["map_periods"]]
 quint_rows = []
@@ -114,72 +104,5 @@ fig.text(0.012, 1 - 0.55 / H, textwrap.fill(
     fontsize=8.5, color=ps.TEXT2, va="top", linespacing=1.4)
 fig.savefig(sm.output.smr_map, dpi=ps.DPI)
 pd.concat(quint_rows).to_csv(sm.output.quintiles, sep="\t", index=False, float_format="%.6g")
-plt.close(fig)
-# </figure>
-
-# <figure name="exwas_outcomes">
-cols = [(o, int(y)) for o in names for y in ecfg["exposome_years"]]
-order = [v for v in mapped if v in set(ex["exposure"])]
-domain = group_of
-label = short
-ok = ex[ex["converged"]]
-R = ok.pivot_table(index="exposure", columns=["outcome", "exposome_year"], values="rr").reindex(
-    index=order, columns=pd.MultiIndex.from_tuples(cols))
-M = ok.assign(marked=ok["marked"].astype(int)).pivot_table(index="exposure", columns=["outcome", "exposome_year"],
-    values="marked", aggfunc="max").reindex(index=order, columns=pd.MultiIndex.from_tuples(cols)).fillna(0).astype(bool)
-L = np.log(R.to_numpy())
-lim = np.nanmax(np.abs(L))
-rnorm = TwoSlopeNorm(vcenter=0, vmin=-lim, vmax=lim)
-n, m = len(order), len(cols)
-cell, cw = 0.3, 0.7
-left, top, bottom = 3.4, 2.5, 0.4
-fig = plt.figure(figsize=(left + m * cw + 0.3, top + n * cell + bottom))
-W, H = fig.get_size_inches()
-ax = fig.add_axes([left / W, bottom / H, m * cw / W, n * cell / H])
-img = DIV(rnorm(np.nan_to_num(L)))
-img[np.isnan(L)] = (0.85, 0.85, 0.85, 1)
-ax.imshow(img, aspect="auto", interpolation="nearest")
-for i in range(n):
-    for j in range(m):
-        if not np.isnan(L[i, j]):
-            ax.text(j, i, f"{R.iat[i, j]:.2f}" + ("*" if M.iat[i, j] else ""), ha="center", va="center",
-                    fontsize=7, color="white" if abs(L[i, j]) > 0.6 * lim else ps.TEXT,
-                    fontweight="bold" if M.iat[i, j] else "normal")
-for j in range(len(ecfg["exposome_years"]), m, len(ecfg["exposome_years"])):
-    ax.axvline(j - 0.5, color="white", lw=3)
-ax.set_yticks(range(n), [label[v] for v in order], fontsize=8)
-ax.set_xticks(range(m), [str(y) for _, y in cols], fontsize=7.5)
-ax.xaxis.tick_top()
-ax.tick_params(length=0)
-ax.grid(False)
-for sp in ax.spines.values():
-    sp.set_visible(False)
-ny = len(ecfg["exposome_years"])
-for b, o in enumerate(names):
-    ax.text(b * ny + (ny - 1) / 2, -2.2, textwrap.fill(defs[o]["label"], 16), ha="center", va="bottom", fontsize=8,
-            fontweight="bold", color=ps.TEXT, linespacing=1.2)
-trans = ax.get_yaxis_transform()
-start = 0
-for dname in dict.fromkeys(domain[v] for v in order):
-    k = sum(domain[v] == dname for v in order)
-    end = start + k - 1
-    x = -2.6 / (m * cw)
-    ax.plot([x, x], [start - 0.4, end + 0.4], transform=trans, color=ps.TEXT2, lw=0.7, clip_on=False)
-    ax.text(x - 0.05 / (m * cw), (start + end) / 2, textwrap.fill(dname, max(8, int(k * cell / 0.07)),
-            break_long_words=False), transform=trans, rotation=90, ha="right", va="center", ma="center",
-            fontsize=8, color=ps.TEXT, fontweight="bold")
-    if start > 0:
-        ax.axhline(start - 0.5, color="white", lw=1.4)
-    start = end + 1
-fig.text(0.012, 1 - 0.15 / H, "Exposome of earlier census years and mortality above the age-expected level",
-         fontsize=12.5, fontweight="bold", color=ps.TEXT, va="top")
-fig.text(0.012, 1 - 0.45 / H, textwrap.fill(
-    f"Rate ratio of the SMR per 1 SD of the exposure (negative binomial, offset = expected deaths from national sex x "
-    f"age rates of {ocfg['period'][0]}-{ocfg['period'][1]}; adjusted for % ill-defined causes and state; cluster-robust "
-    f"SE by state). * = Benjamini-Hochberg "
-    f"q < {ecfg['alpha']} and RR >= {ecfg['mark_min_rr']} or <= 1/{ecfg['mark_min_rr']}. Grey = not available in that "
-    "year or not converged. Associations with socioeconomic level and health-care access largely reflect diagnosis and "
-    "certification, not only risk.", int(W * 17)), fontsize=7.2, color=ps.TEXT2, va="top", linespacing=1.35)
-fig.savefig(sm.output.exwas, dpi=ps.DPI)
 plt.close(fig)
 # </figure>

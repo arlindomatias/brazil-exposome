@@ -588,7 +588,6 @@ maps:
                                                                                     # as much as a whole domain
     components: 3
     analyses: {total: Total, between: Between states, within: Within states}
-    map_columns: [[total, 1], [total, 2], [within, 1], [within, 2]]   # score maps: (analysis, component)
   grids:
     climate:
       layer: physical
@@ -718,23 +717,19 @@ outcomes:
   # of residence, deaths with known sex and 5-year age group. Expected deaths = national sex x age rates of the period
   # (municipalities of the mesh) x the municipality's population of each year (data/population_municipality_sex_age.tsv.gz),
   # so SMR 1 = the national level for that age and sex structure.
-  # User decision 2026-12-05: 2015 to before the COVID-19 surge (first Brazilian COVID death March 2020; data are
-  # yearly) -> 2015-2019 (was 2015-2024).
-  period: [2015, 2019]
   # Map periods (user request 2026-12-05: "1995-2005, 2005-2015, 2015-2024"): POPSVS municipal population starts in 2000
   # (earlier decision: rates only from 2000) and the 1996 deaths miss the 533 municipalities installed in 1997, so the
   # first period is 2000-2004; periods do not overlap. Each period has its own national rates (SMR 1 = that period's
-  # national level). `period` above (the ExWAS outcome period) must be one of them.
+  # national level).
   map_periods: [[2000, 2004], [2005, 2014], [2015, 2019]]
   # source: underlying (default; `codes` = 3-character underlying causes) or any_mention (SIM multiple causes, `any` /
   # `exclude_any` = code prefixes searched in the underlying cause and every line of part I and II of the certificate).
-  # `adjust`: columns of data/outcome_adjusters.tsv used as adjusters in the ExWAS (z-scores).
   definitions:
     # GBD-like "Alzheimer disease and other dementias"; G31 at 3 characters also holds G31.2 (alcohol-related
     # degeneration) and G31.0 frontotemporal / G31.8 Lewy body; F00 and F02 are asterisk codes (never underlying).
-    dementia: {label: "Alzheimer disease and other dementias", codes: [F00, F01, F02, F03, G30, G31], adjust: [ill_defined_pct]}
-    alzheimer: {label: "Alzheimer disease", codes: [G30], adjust: [ill_defined_pct]}
-    parkinson: {label: "Parkinson disease", codes: [G20], adjust: [ill_defined_pct]}
+    dementia: {label: "Alzheimer disease and other dementias", codes: [F00, F01, F02, F03, G30, G31]}
+    alzheimer: {label: "Alzheimer disease", codes: [G30]}
+    parkinson: {label: "Parkinson disease", codes: [G20]}
     # user request 2026-12-05: dementia counted on any line of the certificate, except the confirmed Alzheimer cases
     # (deaths with G30 or F00 anywhere are left out: they are Alzheimer). F02 = dementia in other diseases (e.g. F02.3
     # Parkinson); G31.0 frontotemporal, G31.1 senile degeneration, G31.8 Lewy body (G31.2 alcohol-related and G31.9
@@ -744,7 +739,6 @@ outcomes:
       source: any_mention
       any: [F01, F02, F03, G310, G311, G318]
       exclude_any: [G30, F00]
-      adjust: [ill_defined_pct]
   # Change and trend designs (user request 2026-12-05: "avaliamos a mudança ao invés do estado final, mitigando efeitos
   # regionais"). Approach 1 (change): deaths of the final period / both periods, offset log(E_final / E_initial), so
   # exp(beta) = ratio of SMR_final / SMR_initial per SD of the exposure. Approach 2 (trend): annual deaths 2000-2024,
@@ -760,14 +754,11 @@ outcomes:
     baseline: [no]          # [no, yes] to add the version adjusted for the initial level
   ill_defined_prefix: R   # R00-R99: % of all deaths of the municipality in the period = registration quality (adjuster)
   exwas:
-    # One negative binomial (NB2) model per outcome x exposome year x exposure: observed deaths, offset log(expected),
-    # exposure z-score (log1p first when |skewness| > skew_log and min >= 0), adjusted for the % ill-defined causes
-    # (z) and state fixed effects, cluster-robust SE by state. Only census years BEFORE the outcome period.
+    # Settings shared by the change and trend ExWAS (scripts/outcomes/exwas_outcomes_change.py): exposure z-score
+    # (log1p first when |skewness| > skew_log and min >= 0). The cross-sectional ExWAS of the final period alone was
+    # removed 2026-12-05 (user: "remova as análises anteriores que consideraram apenas os resultados finais brutos").
     exposome_years: [2000, 2010]
     min_coverage: 0.9      # variables with values for at least this share of municipalities in the year
     skew_log: 2
     alpha: 0.05            # Benjamini-Hochberg within outcome x exposome year
     mark_min_rr: 1.1       # marked: q < alpha and RR >= 1.1 or <= 1/1.1 per SD
-    moran_k: 6             # Moran's I of the null-model Pearson residuals, k nearest neighbours
-    moran_permutations: 199
-    seed: 1

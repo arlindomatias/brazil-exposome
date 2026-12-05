@@ -71,13 +71,9 @@ rule all:
         "results/maps_correlation.tsv",
         "results/maps_correlation.xlsx",
         "results/maps_mfa_eigenvalues.tsv",
-        expand("plots/maps_mfa_loadings_{year}.png", year=YEARS),
         "plots/maps_mfa_groups.png",
-        "plots/maps_mfa_scores.png",
         "plots/maps_mfa_scores_2d.png",
-        "results/exwas_outcomes.tsv",
         "plots/outcome_smr_map.png",
-        "plots/exwas_outcomes.png",
         "results/exwas_outcomes_change.tsv",
         "plots/exwas_outcomes_change.png",
         "plots/exwas_outcomes_trend.png",
@@ -1264,23 +1260,15 @@ rule maps_mfa:
 
 
 rule plot_maps_mfa:
-    """Loadings per census year, group summary and municipal score maps of the MFA of the mapped variables."""
+    """Group summary of the MFA of the mapped variables (contributions, between-state share, RV)."""
     input:
         eigenvalues="results/maps_mfa_eigenvalues.tsv",
         groups="results/maps_mfa_groups.tsv",
-        loadings="results/maps_mfa_loadings.tsv",
         rv="results/maps_mfa_rv.tsv",
-        scores="results/maps_mfa_scores.tsv",
-        municipalities="cache/ibge_municipalities.geojson",
-        states="cache/ibge_states.geojson",
-        mesh="scripts/geo/mesh.py",
-        outline="scripts/geo/outline.py",
         variables="scripts/exposome/map_variables.py",
         style="scripts/mortality/plot_style.py",
     output:
-        loadings=expand("plots/maps_mfa_loadings_{year}.png", year=YEARS),
         groups="plots/maps_mfa_groups.png",
-        scores="plots/maps_mfa_scores.png",
     params:
         years=YEARS,
     log:
@@ -1289,7 +1277,6 @@ rule plot_maps_mfa:
         "envs/report.yaml"
     script:
         "scripts/exposome/plot_maps_mfa.py"
-
 
 rule plot_maps_mfa_2d:
     """Scatter plots of the municipal MFA scores on Dim 1 x Dim 2: rows = census years, columns = total / between /
@@ -1355,7 +1342,7 @@ rule sim_multiple_cause:
 
 rule outcome_observed_expected:
     """Observed and expected deaths per municipality for config `outcomes.definitions` (SIM underlying cause, SIM any
-    mention) in each period of `outcomes.map_periods`; adjuster: % ill-defined causes of all deaths."""
+    mention) in each period of `outcomes.map_periods` and `outcomes.change`, and per year."""
     input:
         deaths="data/deaths_municipality_sex_age_cause.tsv.gz",
         multiple="data/deaths_multiple_cause.tsv.gz",
@@ -1364,7 +1351,6 @@ rule outcome_observed_expected:
         regions="data/uf_regions.tsv",
     output:
         observed_expected="data/outcome_observed_expected.tsv",
-        adjusters="data/outcome_adjusters.tsv",
         annual="data/outcome_observed_expected_annual.tsv.gz",
         registry="data/outcome_ill_defined_annual.tsv.gz",
         summary="results/outcome_summary.tsv",
@@ -1377,32 +1363,11 @@ rule outcome_observed_expected:
         "scripts/outcomes/observed_expected.py"
 
 
-rule exwas_outcomes:
-    """ExWAS (NB2, offset log expected) of each outcome with the exposome of earlier census years."""
-    input:
-        observed_expected="data/outcome_observed_expected.tsv",
-        adjusters="data/outcome_adjusters.tsv",
-        exposome="results/exposome_long.tsv",
-        coordinates="data/municipality_coordinates.tsv",
-        variables="scripts/exposome/map_variables.py",
-    output:
-        table="results/exwas_outcomes.tsv",
-        moran="results/exwas_outcomes_moran.tsv",
-    log:
-        "logs/exwas_outcomes.log",
-    conda:
-        "envs/timeseries.yaml"
-    script:
-        "scripts/outcomes/exwas_outcomes.py"
-
-
 rule plot_outcomes:
-    """SMR quintile maps (empirical Bayes) of the outcomes by period and ExWAS heatmap."""
+    """SMR quintile maps (empirical Bayes) of the outcomes by period."""
     input:
         observed_expected="data/outcome_observed_expected.tsv",
         summary="results/outcome_summary.tsv",
-        exwas="results/exwas_outcomes.tsv",
-        variables="scripts/exposome/map_variables.py",
         regions="data/uf_regions.tsv",
         municipalities="cache/ibge_municipalities.geojson",
         states="cache/ibge_states.geojson",
@@ -1413,7 +1378,6 @@ rule plot_outcomes:
     output:
         smr_map="plots/outcome_smr_map.png",
         quintiles="results/outcome_smr_quintiles.tsv",
-        exwas="plots/exwas_outcomes.png",
     log:
         "logs/plot_outcomes.log",
     conda:
