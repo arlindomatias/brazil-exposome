@@ -577,6 +577,7 @@ maps:
     supplementary: [race_brown]
     reference: {year: 2010, weight: none}   # signs: PCs oriented by congruence with this version (largest loading +)
     map_components: [1, 2]     # one map figure per component: rows = census years, columns = weightings
+    view_3d: [22, -55]         # elevation, azimuth of the 3D score plots (plots/maps_pca_scores_3d_<year>.png)
   grids:
     climate:
       layer: physical
