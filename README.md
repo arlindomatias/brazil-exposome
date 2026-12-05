@@ -1,12 +1,85 @@
-# Brazil exposome: cancer mortality and the municipal exposome
+# Brazil exposome atlas
 
-A reproducible Snakemake workflow on real, public Brazilian data: cancer deaths (DATASUS SIM, 1996–2024), their
-trends over time, and their relation to a municipal exposome (socioeconomic, urbanisation, housing, occupation,
-air pollution, land use, climate). The repository is one project; its workflow lives at the root.
+An open, reproducible **atlas of the exposome of Brazil's 5,570 municipalities**, built only from public data, for
+researchers who want to study how where people live (socioeconomic conditions, urbanisation, housing, occupation,
+air pollution, land use, climate, access to care) relates to health. Public Brazilian health information systems
+(DATASUS) record deaths, hospitalisations, births and notifiable diseases for every municipality, so the same
+exposome can be linked to many health outcomes.
 
-| Dataset | Input | What it does |
+**Cancer mortality is the proof of concept.** It was the first outcome studied (DATASUS SIM, 1996–2024) and is used
+to develop and test the atlas: harmonising the sources to one municipal key, building the exposome matrix, and
+running the statistical toolkit (exposome-wide association, spatial models, mixtures, non-linearity, replication,
+variance explained). Most cancer analyses are done (a few remain, see the roadmap); other outcomes are planned.
+
+The repository is one project: one Snakemake workflow at the root, from the public sources to versioned tables.
+
+## The atlas
+
+### Aims
+
+1. **Exposome layers**: one table per municipality and period for every exposure domain, with documented sources,
+   units, coverage and processing, ready to join to any municipal health outcome.
+2. **Outcome layers**: municipal counts, expected counts (age–sex standardised) and SMRs for health outcomes from
+   DATASUS, starting with cancer mortality.
+3. **Exposome–outcome associations**: the same analysis toolkit applied to every outcome, so results are comparable
+   across diseases.
+4. **Open access**: every table versioned in this repository (`data/`, `results/`), a data model
+   ([`docs/database.dbml`](docs/database.dbml)), and a published report.
+
+### Unit and key
+
+The unit is the **municipality** (current IBGE division, 5,570 municipalities, boundaries from the IBGE mesh API).
+Tables are joined on the **6-digit IBGE code** (`mun`), the format used by DATASUS (7-digit codes are cut to 6);
+states (`uf`, 2 digits) and regions come from [`data/uf_regions.tsv`](data/uf_regions.tsv). Coordinates,
+area and the neighbour graph for spatial models are in [`data/municipality_coordinates.tsv`](data/municipality_coordinates.tsv)
+and [`data/municipality_neighbours.tsv`](data/municipality_neighbours.tsv).
+
+### Exposome layers
+
+Current matrix: [`results/exposome_matrix.tsv`](results/exposome_matrix.tsv) (one row per municipality),
+described in [`results/exposome_variables.tsv`](results/exposome_variables.tsv) (variable, domain, label, source,
+year, coverage). Reference year **2000** (census), chosen for a ~20-year latency before the cancer deaths of
+2015–2024; 2010 census values are also downloaded for the Atlas DH and MapBiomas variables.
+
+| Domain | Variables | Source | Status |
+|---|---|---|---|
+| Socioeconomic | Income per capita, Gini, poverty, illiteracy, primary and higher education, formal work | Atlas do Desenvolvimento Humano (Ipeadata) | 2000, 2010 |
+| Urbanisation | Urban population, population density | Atlas DH; POPSVS + IBGE mesh | 2000, 2010 |
+| Housing | Inadequate water and sewage, crowding, garbage collection | Atlas DH | 2000, 2010 |
+| Occupation | Employment in agriculture, manufacturing, mining | Atlas DH | 2000, 2010 |
+| Air pollution | PM2.5 (satellite) | ACAG / WashU SatPM | Mean 1998–2002 |
+| Land use | Agriculture, soybean, sugar cane, pasture, natural forest and savanna, urban area, mining | MapBiomas Collection 11 | 2000, 2010 |
+| Climate | Temperature, relative humidity, solar radiation, rainfall | INMET automatic stations (interpolated); normals 1991–2020 by region | Mean 2023–2025 |
+| Development | Life expectancy at birth; household income 2022 | Atlas DH; Census 2022 (SIDRA) | 2000, 2010; 2022 |
+
+The two certificate indicators in the matrix (% of cancer deaths in hospital, % with unspecified site) describe
+access to care and registration quality for the cancer outcome: they are outcome-specific adjustment variables,
+not exposome layers, and each new outcome needs its own.
+
+Planned layers (municipal, public): drinking-water quality (SISAGUA: pesticides, nitrate), pesticide use (Censo
+Agro 2017) and pesticide poisoning (SINAN); health care supply and coverage (CNES distance to oncology centres,
+Family Health Strategy coverage, screening and vaccination coverage); composite deprivation and vulnerability
+indices (IVS, IBP); NO2 and fire hotspots (INPE); disasters (S2iD), heat days and drought (SPEI); obesity (SISVAN).
+
+### Outcome layers
+
+| Outcome | Source | Status |
 |---|---|---|
-| [DATASUS SIM](https://datasus.saude.gov.br/) (Brazilian Mortality Information System), 1996–2024 | SQLite database of cancer deaths (ICD-10 C00–C97 as underlying cause), one record per death | Aggregates the deaths into time series and analyses them over time. Done: yearly counts (total and by cancer site, with population); cancer share of all deaths by region (table); age-standardised rates (Brazil, regions, sex, site); joinpoint trend regression (APC/AAPC) with a sensitivity analysis; STL decomposition of the monthly series with residual diagnostics, by region, next to the climate (INMET normals) and by immediate cause of death; municipal maps of the age-standardised rate (2000 vs 2024, empirical Bayes smoothed) and the rate by municipal income fifth; age at death, age–sex pyramid, age-specific rate trends and age-period-cohort models; SUS cancer cases (Painel-Oncologia); a municipal exposome (socioeconomic, urbanisation, housing, occupation, PM2.5, land use, climate) analysed with SMR maps, an exposome-wide association study (non-spatial and BYM2 spatial), quantile g-computation and Bayesian kernel machine regression. Planned: COVID-19 counterfactual (SARIMA) |
+| Cancer mortality (ICD-10 C00–C97, 11 sites) | DATASUS SIM 1996–2024 | **Done (proof of concept)**, below |
+| SUS cancer cases, time to treatment, stage | DATASUS Painel-Oncologia 2013–2026 | Done at region level |
+| Deaths of all causes and by cause group (communicable, non-communicable, external, ill-defined) | DATASUS SIM | Planned (all causes already counted by state × month) |
+| Hospitalisations by cause | DATASUS SIH/SUS | Planned |
+| Birth outcomes (low birth weight, preterm birth, congenital anomalies) | DATASUS SINASC | Planned |
+| Notifiable diseases (e.g. dengue, tuberculosis, leprosy, poisoning) | DATASUS SINAN | Planned |
+
+### Roadmap
+
+1. Finish the cancer proof of concept: change design (change in SMR vs change in exposures 2000 → 2010),
+   sex-stratified and 2010-exposure ExWAS, exposome burden score, machine-learning comparison.
+2. Add the planned exposome layers, starting with drinking water, pesticides and health care supply.
+3. Generalise the outcome pipeline (counts, expected counts, SMR, ExWAS) so a new outcome is a configuration
+   entry, not new code, and add all-cause and cause-group mortality, then SIH, SINASC and SINAN outcomes.
+4. Publish the atlas: report on GitHub Pages and a data dictionary for every versioned table.
 
 ## Data
 
@@ -163,7 +236,11 @@ the two sources are not compared; the analysis ranks municipalities within each 
 - The Brazilian Deprivation Index (IBP, CIDACS) was considered but is distributed only after a registration
   form; it is not used.
 
-## Analyses
+## Proof of concept: cancer mortality
+
+The cancer analyses below develop the atlas methods on one outcome: descriptive epidemiology (trends, seasonality,
+age, place) and then the exposome toolkit (SMR maps, ExWAS, spatial models, mixtures, non-linearity, replication,
+variance explained, shared exposures between sites).
 
 | Rule | Output | Content |
 |---|---|---|
@@ -193,6 +270,11 @@ the two sources are not compared; the analysis ranks municipalities within each 
 | `neighbour_graph`, `exwas_bym2_site`, `exwas_bym2_collect`, `plot_exwas_bym2` | `data/municipality_neighbours.tsv`, `data/bym2/*.tsv`, `results/exwas_bym2.tsv`, `plots/exwas_bym2_{heatmap,vs_nb}.png` | Spatial ExWAS: the same site × exposure models as Poisson GLMMs with a BYM2 random effect on the municipality neighbour graph (R-INLA, env `inla`), instead of state fixed effects; comparison with the non-spatial ExWAS |
 | `mixture_qgcomp`, `plot_mixture` | `results/mixture_{qgcomp,weights}.tsv`, `plots/mixture_qgcomp.png` | Mixture model: quantile g-computation (non-bootstrap qgcomp, own Python implementation) of 15 deprivation-oriented exposures in quartiles, per cancer site, same NB model/offset/adjustment as the ExWAS plus climate covariates; joint RR per quartile, Q1→Q4, weights |
 | `bkmr_site`, `bkmr_collect`, `plot_bkmr` | `data/bkmr/*.tsv`, `results/bkmr_*.tsv`, `plots/bkmr_{overall_pip,single_variable,univariate}.png` | Bayesian kernel machine regression (R package bkmr, env `bkmr`) of the log SMR of 5 sites on the same 15 deprivation exposures: overall mixture effect by quantile, posterior inclusion probabilities, single-exposure effects and exposure–response curves |
+| `exwas_bym2_region`, `exwas_replication`, `plot_exwas_replication` | `data/bym2_region/*.tsv`, `results/exwas_{region,replication}.tsv`, `plots/exwas_replication_{heatmap,forest}.png` | Replication: the BYM2 ExWAS refitted within each of the 5 regions (independent sets of municipalities); number of regions with a significant effect in the national direction, DerSimonian–Laird pooled RR, I² |
+| `variance_explained`, `plot_variance_explained` | `results/variance_explained.tsv`, `plots/variance_explained{,_single}.png` | Share of the between-municipality variation of the relative risk (negative binomial over-dispersion) explained by state, certificate indicators, each exposure, each domain and the whole exposome, in-sample, 10-fold and leave-one-state-out cross-validation |
+| `exwas_site_similarity`, `plot_exwas_site_similarity` | `results/exwas_site_{similarity,clusters}.tsv`, `results/exwas_shared_exposures.tsv`, `plots/exwas_site_similarity.png` | Shared exposome architecture: correlation of the 27-exposure ExWAS profiles between cancer sites (bootstrap intervals), clustering, exposures shared by several sites |
+| `exwas_nonlinear`, `plot_exwas_nonlinear` | `results/exwas_nonlinear{,_curves}.tsv`, `plots/exwas_nonlinear_{heatmap,curves}.png` | Non-linear exposure–response: natural cubic spline vs linear term in the adjusted negative binomial ExWAS (ΔAIC, likelihood-ratio test), curves of the RR against the median municipality |
+| `database_schema` | `plots/database_schema.png` | Diagram of the data model ([`docs/database.dbml`](docs/database.dbml)); fails if the documented columns differ from the files |
 | `painel_aggregate` | `data/painel_cases*.tsv`, `results/painel_{qc,first_treatment,time_to_treatment}.tsv` | Painel-Oncologia `.dbc` files (env `dbc`) → SUS cancer cases per year, region, sex, age group and site; per month and category; first treatment, stage and time to treatment |
 | `painel_analysis`, `plot_painel` | `results/painel_{asr,time_to_treatment_summary,stage}.tsv`, `plots/painel_*.png` | Age-standardised SUS case rates vs death rates (mortality-to-case ratio) by site and region, 2019–2023; share treated within 60 days by year, region and site; stage at first chemotherapy/radiotherapy |
 | `painel_stl` | `results/painel_stl_{monthly,summary}.tsv`, `plots/painel_stl_decomposition_*.png` | STL decomposition of SUS malignant cases per day (monthly cases ÷ days in the month), 2019–2023 and 2013–2017 (before the May 2018 recording change), seasonal pattern held constant across years; working days per month (weekends, national holidays, Carnival) to measure the calendar part of the seasonality |
@@ -292,7 +374,7 @@ is chosen (GitHub Pages: `https://arlindomatias.github.io/brazil-exposome/report
 ## Layout
 
 The repository is a single project (renamed from `time-series` on 2026-12-05, when the cancer mortality project
-became its only content). Everything sits at the root: `Snakefile`, `config.yaml`, `data/` (inputs and
+became its only content, and refocused the same day as a municipal exposome atlas with cancer as proof of concept). Everything sits at the root: `Snakefile`, `config.yaml`, `data/` (inputs and
 intermediate tables), `results/` (final tables only), `plots/` (figures; not versioned for now, regenerate them with
 Snakemake), `envs/` (pinned conda environments), `reports/` (self-contained HTML report), `docs/` (data model:
 [`docs/database.dbml`](docs/database.dbml)), `scripts/` (grouped by role; `scripts/html_report.py` builds the
