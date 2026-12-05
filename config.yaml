@@ -761,3 +761,20 @@ outcomes:
     moran_k: 6             # Moran's I of the null-model Pearson residuals, k nearest neighbours
     moran_permutations: 199
     seed: 1
+  region:
+    # User request 2026-12-05 ("e se fizer uma análise separada para cada região?" -> "pode seguir"): the outcome ExWAS
+    # refitted within each IBGE region (independent sets of municipalities), Poisson + offset log(expected) + BYM2 spatial
+    # effect (R-INLA; with 3-4 states per region, state-clustered SEs are not usable), in two versions: `base` (the
+    # outcome's own adjusters) and `access` (+ the health-care access of the outcome period). Exposures and adjusters
+    # are z-scores on the NATIONAL set (RR per national SD, same scale in every region).
+    access: [doctors, distance_ct_km]   # adjusters of the access version (log1p when skewed, as the exposures)
+    access_year: 2022                   # CNES July 2022, inside the outcome period 2015-2024
+    skip_in_access: [doctors, distance_icu_km, distance_ct_km, distance_oncology_km]   # the access group itself
+    threads: 2
+    sigma_u: 1             # PC priors as Riebler et al. 2016: P(sigma > 1) = 0.01, P(phi < 0.5) = 0.5
+    sigma_alpha: 0.01
+    phi_u: 0.5
+    phi_alpha: 0.5
+    min_regions: 2         # replicated: 95% CrI excludes 1 in >= 2 regions in the pooled direction and in none opposite
+    figure_year: 2010
+    forest: [income_per_capita, poverty, primary_education, formal_work, race_white, no2, temperature, doctors]

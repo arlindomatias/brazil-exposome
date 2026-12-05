@@ -1,0 +1,64 @@
+year	exposure	transform	n
+2000	altitude_mean	z	5570
+2000	temperature	z	5570
+2000	humidity	z	5570
+2000	radiation	z	5570
+2000	rainfall	z	5570
+2000	income_per_capita	z	5564
+2000	poverty	z	5564
+2000	primary_education	z	5564
+2000	garbage_collection	z	5564
+2000	inadequate_water_sewage	z	5564
+2000	aged_65_plus	z	5570
+2000	population_density	log1p, z	5570
+2000	formal_work	z	5564
+2000	urban_population	z	5564
+2000	race_brown	z	5507
+2000	race_white	z	5507
+2000	race_black	log1p, z	5507
+2000	race_indigenous	log1p, z	5507
+2000	race_asian	log1p, z	5507
+2000	agriculture	log1p, z	5569
+2000	pasture	z	5569
+2000	natural_forest	z	5569
+2000	urban_area	log1p, z	5569
+2000	mining_area	log1p, z	5569
+2000	pm25	z	5570
+2000	no2	log1p, z	5570
+2010	altitude_mean	z	5570
+2010	temperature	z	5570
+2010	humidity	z	5570
+2010	radiation	z	5570
+2010	rainfall	z	5570
+2010	income_per_capita	z	5564
+2010	poverty	z	5564
+2010	primary_education	z	5564
+2010	garbage_collection	log1p, z	5564
+2010	inadequate_water_sewage	z	5564
+2010	aged_65_plus	z	5570
+2010	population_density	log1p, z	5570
+2010	formal_work	z	5564
+2010	urban_population	z	5564
+2010	race_brown	z	5565
+2010	race_white	z	5565
+2010	race_black	log1p, z	5565
+2010	race_indigenous	log1p, z	5565
+2010	race_asian	log1p, z	5565
+2010	hospital_beds	log1p, z	5570
+2010	vaccination_coverage	log1p, z	5565
+2010	obesity_adults	z	5154
+2010	pap_smear_ratio	z	5570
+2010	mammography_ratio	log1p, z	5570
+2010	doctors	log1p, z	5570
+2010	distance_icu_km	log1p, z	5570
+2010	distance_ct_km	log1p, z	5570
+2010	distance_oncology_km	log1p, z	5570
+2010	agriculture	z	5569
+2010	pasture	z	5569
+2010	natural_forest	z	5569
+2010	urban_area	log1p, z	5569
+2010	mining_area	log1p, z	5569
+2010	pm25	z	5570
+2010	no2	log1p, z	5570
+2010	fire_hotspots	log1p, z	5570
+2010	pesticide_poisoning	log1p, z	5570

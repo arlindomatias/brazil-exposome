@@ -1540,3 +1540,47 @@ rule plot_outcomes:
         "envs/report.yaml"
     script:
         "scripts/outcomes/plot_outcomes.py"
+
+
+# Regional replication of the outcome ExWAS, with and without health-care access adjustment (2026-12-05)
+OUT_REGIONS = ["North", "Northeast", "Southeast", "South", "Center-West"]
+
+
+rule outcome_region_design:
+    """National z-scores of the exposures, outcome adjusters and access adjusters for the regional ExWAS."""
+    input:
+        exposome="results/exposome_long.tsv",
+        adjusters="data/outcome_adjusters.tsv",
+        coordinates="data/municipality_coordinates.tsv",
+        regions="data/uf_regions.tsv",
+        variables="scripts/exposome/map_variables.py",
+    output:
+        design="data/outcome_region/design.tsv",
+        exposures="data/outcome_region/exposures.tsv",
+    log:
+        "logs/outcome_region_design.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/outcomes/outcome_region_design.py"
+
+
+rule exwas_outcomes_region:
+    """Outcome ExWAS within one region (BYM2, R-INLA), base and access-adjusted versions."""
+    input:
+        design="data/outcome_region/design.tsv",
+        observed_expected="data/outcome_observed_expected.tsv",
+        graph="data/municipality_neighbours.tsv",
+        coordinates="data/municipality_coordinates.tsv",
+    output:
+        "data/outcome_region/{region}_{outcome}.tsv",
+    wildcard_constraints:
+        region="|".join(OUT_REGIONS),
+        outcome="|".join(OUT["definitions"]),
+    threads: config["outcomes"]["region"]["threads"]
+    log:
+        "logs/exwas_outcomes_region/{region}_{outcome}.log",
+    conda:
+        "envs/inla.yaml"
+    script:
+        "scripts/outcomes/exwas_outcomes_region.R"
