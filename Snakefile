@@ -66,6 +66,7 @@ rule all:
         "results/exposome_dictionary.tsv",
         "results/exposome_correlation_matrix.xlsx",
         "plots/altitude_municipality_map.png",
+        "plots/climate_municipality_map.png",
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -1085,3 +1086,23 @@ rule plot_altitude_map:
         "envs/report.yaml"
     script:
         "scripts/geo/plot_altitude_map.py"
+
+
+rule plot_climate_map:
+    """2 x 2 maps of the climate of one census-year window per municipality (BR-DWGD, physical layer)."""
+    input:
+        physical="results/layer_physical.tsv",
+        dictionary="results/layer_physical_variables.tsv",
+        population="data/population_municipality_sex_age.tsv.gz",
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+        mesh="scripts/geo/mesh.py",
+        style="scripts/mortality/plot_style.py",
+    output:
+        "plots/climate_municipality_map.png",
+    log:
+        "logs/plot_climate_map.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/climate/plot_climate_grid_map.py"
