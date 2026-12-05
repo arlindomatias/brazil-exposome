@@ -6,7 +6,11 @@ Each agricultural census is assigned to a census year (`year`): 2006 -> 2010, 20
 
 Variables per municipality (current division, data/municipality_coordinates.tsv) and census year:
 - pesticide_establishments: % of farm establishments that used pesticides;
-- pesticide_establishment_density: farm establishments that used pesticides per 100 km² of municipal area.
+- pesticide_establishment_density: farm establishments that used pesticides per 100 km² of municipal area;
+- pesticide_poisoning_agricultural, pesticide_poisoning (config `pesticide_poisoning.agents`): confirmed SINAN
+  poisonings per 100,000 person-years over +- `pesticide_poisoning.window` years of the census year
+  (data/municipality_pesticide_poisoning.tsv; population = sum of the yearly totals of
+  data/population_municipality_sex_age.tsv.gz); a census year whose window has no SINAN data (2000) is left empty.
 
 Outputs results/layer_pesticides.tsv (mun, year, variables) and results/layer_pesticides_variables.tsv.
 """
@@ -75,6 +79,32 @@ for name, label in labels.items():
         meta.append(dict(variable=name, domain="Pesticides", label=label, year=y, source=sources.get(y, ""),
                          note=(f"Agricultural census {census[0]} (reference year), assigned to the census year {y}"
                                if census else "No municipal pesticide table for this period")))
+
+pc = sm.config["pesticide_poisoning"]
+cases = pd.read_csv(sm.input.poisoning, sep="\t", dtype={"mun": str})
+pop = pd.read_csv(sm.input.population, sep="\t", dtype={"mun": str}, usecols=["mun", "year", "population"])
+pop = pop.groupby(["mun", "year"])["population"].sum()
+w = int(pc["window"])
+for y in years:
+    span = list(range(y - w, y + w + 1))
+    have = set(cases["year"]) & set(span)
+    if not have:
+        note = f"No SINAN exogenous-intoxication data for {span[0]}-{span[-1]} (series starts in {pc['first_year']})"
+    elif have != set(span):
+        raise ValueError(f"pesticide poisoning: years {sorted(set(span) - have)} missing for {y}")
+    else:
+        py = pop[pop.index.get_level_values("year").isin(span)].groupby("mun").sum().reindex(muns)
+        prelim = [v for v in span if v > int(pc["final_last_year"])]
+        note = (f"Confirmed intoxications (CLASSI_FIN 1) {span[0]}-{span[-1]}, municipality of residence, per 100,000 "
+                "person-years; notifications grew strongly over time (reporting)"
+                + (f"; {', '.join(map(str, prelim))} preliminary data" if prelim else ""))
+    for name, a in pc["agents"].items():
+        if have:
+            c = cases[(cases["variable"] == name) & cases["year"].isin(span)].groupby("mun")["cases"].sum()
+            rate = 1e5 * c.reindex(muns, fill_value=0) / py
+            layer.loc[pd.MultiIndex.from_product([muns, [y]]), name] = rate.to_numpy()
+        meta.append(dict(variable=name, domain="Pesticides", label=a["label"], year=y,
+                         source="SINAN exogenous intoxication (IEXO), DATASUS", note=note))
 meta = summarise(layer, pd.DataFrame(meta), years)
 layer.reset_index().to_csv(sm.output.layer, sep="\t", index=False, float_format="%.4g")
 meta.to_csv(sm.output.variables, sep="\t", index=False, float_format="%.4g")

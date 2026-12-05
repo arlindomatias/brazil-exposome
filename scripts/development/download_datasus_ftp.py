@@ -47,7 +47,7 @@ for url, out in zip(urls, outputs):
             total += size
             print(f"{out}: {size} bytes", file=sys.stderr)
             break
-        except (ftplib.all_errors, IOError) as e:
+        except (*ftplib.all_errors, IOError) as e:
             print(f"{path}: attempt {attempt} failed: {e}", file=sys.stderr)
             if attempt == 3:
                 raise

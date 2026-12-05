@@ -274,6 +274,25 @@ health_supply:
     mammographs: {type: 1, codes: [2, 3, 17, 19], label: "Mammographs per 100,000"}
   oncology_habilitations: [1701, 1702, 1703, 1706, 1707, 1708, 1709, 1710, 1711, 1712, 1713]  # HB: CACON / UNACON
 
+pesticide_poisoning:
+  # SINAN exogenous intoxication notifications (IEXO), national files on the DATASUS FTP (finals 2007-2026; checked
+  # 2026-12-05) in $DATA/<dataset>/IEXO/. Confirmed intoxications (CLASSI_FIN 1) by municipality of residence
+  # (ID_MN_RESI) and toxic agent (AGENTE_TOX); rate per 100,000 person-years over +- `window` years of the census year
+  # (population from data/population_municipality_sex_age.tsv.gz); 2000 empty (SINAN IEXO starts in 2007).
+  # Notifications grew about 4 times from 2010 to 2022 (better reporting): levels not comparable between years.
+  dataset: datasus_sinan
+  url: "ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/DADOS/FINAIS/IEXOBR{yy}.dbc"
+  # years after `final_last_year` are only in the preliminary folder (2023-2026 on 2026-12-05): used, with a note
+  url_prelim: "ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/DADOS/PRELIM/IEXOBR{yy}.dbc"
+  final_last_year: 2022
+  file: "IEXO/IEXOBR{yy}.dbc"
+  first_year: 2007
+  window: 2
+  confirmed: ["1"]
+  agents:
+    pesticide_poisoning_agricultural: {codes: ["02"], label: "Confirmed agricultural pesticide poisonings per 100,000 per year"}
+    pesticide_poisoning: {codes: ["02", "03", "04", "05"], label: "Confirmed pesticide poisonings (agricultural, domestic, public-health, rodenticide) per 100,000 per year"}
+
 agro_census:
   # Pesticide use on farms, IBGE Censo Agropecuário (SIDRA): share of farm establishments that used pesticides in the
   # census reference year. 2006 census -> census year 2010, 2017 census -> 2022 (2000 empty: no municipal table of
@@ -368,6 +387,7 @@ exposome:
     "per 1,000 inhabitants per year": [disaster_displaced]
     "% of mapped area": [agriculture, soybean, sugar_cane, pasture, natural_forest, urban_area, mining_area]
     "establishments per 100 km²": [pesticide_establishment_density]
+    "per 100,000 inhabitants per year": [pesticide_poisoning_agricultural, pesticide_poisoning]
 
 disasters:
   # Atlas Digital de Desastres no Brasil (MIDR/Sedec; S2iD records + earlier reports, 1991-2025; consolidated CSV of

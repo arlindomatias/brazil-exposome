@@ -457,10 +457,51 @@ rule download_agro_census:
         "scripts/development/download_ipeadata.py"
 
 
+POISON = config["pesticide_poisoning"]
+POISON_YEARS = sorted({y + d for y in YEARS for d in range(-POISON["window"], POISON["window"] + 1)
+                       if y + d >= POISON["first_year"]})
+POISON_DIR = DATA / POISON["dataset"]
+
+
+rule download_sinan_iexo:
+    """SINAN exogenous intoxication national files of the census-year windows (FTP, size checked), kept in $DATA."""
+    output:
+        [str(POISON_DIR / POISON["file"].format(yy=f"{y % 100:02d}")) for y in POISON_YEARS],
+    params:
+        urls=[POISON["url" if y <= POISON["final_last_year"] else "url_prelim"].format(yy=f"{y % 100:02d}")
+              for y in POISON_YEARS],
+    log:
+        "logs/download_sinan_iexo.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_datasus_ftp.py"
+
+
+rule pesticide_poisoning_by_municipality:
+    """Confirmed pesticide poisonings per municipality of residence and year (SINAN IEXO; aggregates only)."""
+    input:
+        files=[str(POISON_DIR / POISON["file"].format(yy=f"{y % 100:02d}")) for y in POISON_YEARS],
+        reader="scripts/development/dbc_reader.py",
+        coordinates="data/municipality_coordinates.tsv",
+    output:
+        "data/municipality_pesticide_poisoning.tsv",
+    params:
+        years=POISON_YEARS,
+    log:
+        "logs/pesticide_poisoning_by_municipality.log",
+    conda:
+        "envs/dbc.yaml"
+    script:
+        "scripts/health/pesticide_poisoning_by_municipality.py"
+
+
 rule pesticide_layer:
-    """Share and density of farm establishments that used pesticides (Censo Agro 2006 -> 2010, 2017 -> 2022)."""
+    """Pesticide use (Censo Agro 2006 -> 2010, 2017 -> 2022) and confirmed pesticide poisonings (SINAN)."""
     input:
         census=expand(str(AGRO_DIR / "pesticides_{census}.json"), census=list(AGRO["censuses"])),
+        poisoning="data/municipality_pesticide_poisoning.tsv",
+        population="data/population_municipality_sex_age.tsv.gz",
         coordinates="data/municipality_coordinates.tsv",
         summary="scripts/exposome/layer_summary.py",
     output:
