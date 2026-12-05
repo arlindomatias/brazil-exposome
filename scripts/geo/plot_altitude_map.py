@@ -3,8 +3,8 @@
 Reads data/municipality_elevation.tsv (mean of the WorldClim 2.1 30-arc-second elevation cells whose centre is inside
 the municipality; scripts/geo/elevation_by_municipality.py) and the IBGE meshes in cache/ (scripts/geo/mesh.py).
 Fixed classes from config `maps.altitude_breaks` (m), one sequential ramp (ColorBrewer YlOrBr, light = low, dark =
-high); state borders in white. Municipal means smooth the relief: peaks and valleys inside a municipality are
-averaged (the altitude SD of the physical layer measures that).
+high); thin black outline of the states and the country, no municipal borders. Municipal means smooth the relief:
+peaks and valleys inside a municipality are averaged (the altitude SD of the physical layer measures that).
 """
 import os
 import sys
@@ -39,8 +39,10 @@ for code, rs in zip(codes, shapes):
     polys += rs
     colours += [colour[code]] * len(rs)
 fig, ax = plt.subplots(figsize=(9, 9.6))
-ax.add_collection(PolyCollection(polys, facecolors=colours, edgecolors="none"))
-ax.add_collection(PolyCollection(state_lines, facecolors="none", edgecolors="white", linewidths=0.6))
+# edges in the fill colour close the hairline gaps between neighbours (no visible municipal border)
+ax.add_collection(PolyCollection(polys, facecolors=colours, edgecolors=colours, linewidths=0.25))
+# thin black outline of the states (their outer edges form the country border); no municipal borders
+ax.add_collection(PolyCollection(state_lines, facecolors="none", edgecolors="black", linewidths=0.4))
 ax.autoscale_view()
 ax.set_aspect(1 / np.cos(np.radians(15)))
 ax.axis("off")
