@@ -192,3 +192,37 @@ ivs:
     ivs_renda_e_trabalho: {name: ivs_income_work, label: "IVS income and work dimension"}
   # consistency checks against the socioeconomic layer (same Atlas DH census microdata): IVS column -> layer variable
   checks: {t_analf_15m: illiteracy, t_sem_agua_esgoto: inadequate_water_sewage, t_densidadem2: crowding}
+
+health_supply:
+  # Health-care supply from the DATASUS CNES (Cadastro Nacional de Estabelecimentos de Saúde), monthly files per
+  # type x state on the public FTP (August 2005 on; user decisions 2026-12-05): competence July (census reference
+  # month) of the census years with CNES data (2000 stays empty); counts by municipality where the establishment is.
+  dataset: datasus_cnes
+  url: "ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/200508_/Dados/{type}/{type}{uf}{yymm}.dbc"
+  month: 7
+  years: [2010, 2022]
+  types: [LT, PF, EP, EQ, HB]
+  beds:
+    # LT: hospital (inpatient) beds = every TP_LEITO except 3 (complementary: ICU, intermediate, isolation);
+    # ICU beds = CODLEITO of the adult, paediatric, neonatal, burns and coronary ICUs (old 61-63, current 74-83, 85, 86;
+    # 51-52 = adult / paediatric COVID-19 ICU type II, still 696 beds in July 2022)
+    complementary_type: "3"
+    icu_codes: [51, 52, 61, 62, 63, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 85, 86]
+  professionals:
+    # PF: distinct professionals (CPF_PROF) per municipality, by CBO prefix (doctors 2231 in the CBO version used
+    # until ~2012, 225 after; nurses 2235)
+    doctors: ["2231", "225"]
+    nurses: ["2235"]
+  esf:
+    # EP: Family Health Strategy teams active in the competence month (TIPO_EQP: ESF with or without oral health,
+    # riverine and fluvial, ESF 1-4 and transitional variants, eSF 70 from 2020); coverage = teams x people per team
+    # / population (Ministry of Health convention, 3,450 people per team), capped at 100%
+    types: ["01", "02", "03", "12", "13", "14", "15", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34",
+            "35", "36", "37", "38", "39", "70"]
+    people_per_team: 3450
+  equipment:
+    # EQ: existing units (QT_EXIST), TIPEQUIP 1 (diagnostic imaging) x CODEQUIP
+    ct_scanners: {type: 1, codes: [11, 26, 27, 28, 29, 30], label: "CT scanners per 100,000"}
+    mri_scanners: {type: 1, codes: [12, 32, 33, 34, 35], label: "MRI scanners per 100,000"}
+    mammographs: {type: 1, codes: [2, 3, 17, 19], label: "Mammographs per 100,000"}
+  oncology_habilitations: [1701, 1702, 1703, 1706, 1707, 1708, 1709, 1710, 1711, 1712, 1713]  # HB: CACON / UNACON

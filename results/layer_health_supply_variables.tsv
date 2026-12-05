@@ -1,0 +1,37 @@
+variable	domain	label	year	source	note	n	missing	mean	sd	p5	median	p95	spearman_previous
+hospital_beds	Health-care supply	Hospital beds per 1,000	2000		No CNES before August 2005.	0	5570						
+hospital_beds	Health-care supply	Hospital beds per 1,000	2010	DATASUS CNES, July 2010 (LT)		5570	0	1.787	2.112	0	1.431	5.444	
+hospital_beds	Health-care supply	Hospital beds per 1,000	2022	DATASUS CNES, July 2022 (LT)		5570	0	1.527	1.889	0	1.184	4.783	0.8028
+hospital_beds_sus	Health-care supply	SUS hospital beds per 1,000	2000		No CNES before August 2005.	0	5570						
+hospital_beds_sus	Health-care supply	SUS hospital beds per 1,000	2010	DATASUS CNES, July 2010 (LT)		5570	0	1.521	1.811	0	1.2	4.713	
+hospital_beds_sus	Health-care supply	SUS hospital beds per 1,000	2022	DATASUS CNES, July 2022 (LT)		5570	0	1.297	1.608	0	1.008	4.111	0.7915
+icu_beds	Health-care supply	ICU beds per 100,000	2000		No CNES before August 2005.	0	5570						
+icu_beds	Health-care supply	ICU beds per 100,000	2010	DATASUS CNES, July 2010 (LT)		5570	0	2.14	8.968	0	0	17.04	
+icu_beds	Health-care supply	ICU beds per 100,000	2022	DATASUS CNES, July 2022 (LT)		5570	0	4.673	16.4	0	0	35.28	0.7916
+doctors	Health-care supply	Doctors per 1,000	2000		No CNES before August 2005.	0	5570						
+doctors	Health-care supply	Doctors per 1,000	2010	DATASUS CNES, July 2010 (PF)	Distinct professionals per municipality (CBO 2231 or 225); one person working in two municipalities counts in both.	5570	0	1.199	0.8507	0.3437	0.9861	2.814	
+doctors	Health-care supply	Doctors per 1,000	2022	DATASUS CNES, July 2022 (PF)	Distinct professionals per municipality (CBO 2231 or 225); one person working in two municipalities counts in both.	5570	0	2	1.674	0.5362	1.542	4.915	0.7134
+nurses	Health-care supply	Nurses per 1,000	2000		No CNES before August 2005.	0	5570						
+nurses	Health-care supply	Nurses per 1,000	2010	DATASUS CNES, July 2010 (PF)	Distinct professionals per municipality (CBO 2235); one person working in two municipalities counts in both.	5570	0	0.5704	0.254	0.2812	0.521	1.028	
+nurses	Health-care supply	Nurses per 1,000	2022	DATASUS CNES, July 2022 (PF)	Distinct professionals per municipality (CBO 2235); one person working in two municipalities counts in both.	5570	0	1.338	0.6156	0.6376	1.208	2.495	0.4014
+ct_scanners	Health-care supply	CT scanners per 100,000	2000		No CNES before August 2005.	0	5570						
+ct_scanners	Health-care supply	CT scanners per 100,000	2010	DATASUS CNES, July 2010 (EQ)		5570	0	0.3008	1.783	0	0	2.311	
+ct_scanners	Health-care supply	CT scanners per 100,000	2022	DATASUS CNES, July 2022 (EQ)		5570	0	0.915	2.549	0	0	5.761	0.6764
+mri_scanners	Health-care supply	MRI scanners per 100,000	2000		No CNES before August 2005.	0	5570						
+mri_scanners	Health-care supply	MRI scanners per 100,000	2010	DATASUS CNES, July 2010 (EQ)		5570	0	0.06553	0.3932	0	0	0	
+mri_scanners	Health-care supply	MRI scanners per 100,000	2022	DATASUS CNES, July 2022 (EQ)		5570	0	0.2987	1.109	0	0	2.562	0.6279
+mammographs	Health-care supply	Mammographs per 100,000	2000		No CNES before August 2005.	0	5570						
+mammographs	Health-care supply	Mammographs per 100,000	2010	DATASUS CNES, July 2010 (EQ)		5570	0	0.6324	1.778	0	0	4.458	
+mammographs	Health-care supply	Mammographs per 100,000	2022	DATASUS CNES, July 2022 (EQ)		5570	0	1.346	3.477	0	0	7.263	0.7185
+esf_coverage	Health-care supply	Family Health Strategy coverage (%)	2000		No CNES before August 2005.	0	5570						
+esf_coverage	Health-care supply	Family Health Strategy coverage (%)	2010	DATASUS CNES, July 2010 (EP)	Teams x 3450 people / population, capped at 100% (Ministry of Health convention).	5570	0	80.9	29.62	4.701	100	100	
+esf_coverage	Health-care supply	Family Health Strategy coverage (%)	2022	DATASUS CNES, July 2022 (EP)	Teams x 3450 people / population, capped at 100% (Ministry of Health convention).	5570	0	93.22	16.77	55.48	100	100	0.6228
+distance_icu_km	Health-care supply	Distance to the nearest municipality with ICU beds (km)	2000		No CNES before August 2005.	0	5570						
+distance_icu_km	Health-care supply	Distance to the nearest municipality with ICU beds (km)	2010	DATASUS CNES, July 2010 (LT)	Great-circle distance between mesh centroids; 0 when the municipality has the service.	5570	0	57.33	58.23	0	41.22	160	
+distance_icu_km	Health-care supply	Distance to the nearest municipality with ICU beds (km)	2022	DATASUS CNES, July 2022 (LT)	Great-circle distance between mesh centroids; 0 when the municipality has the service.	5570	0	43.13	44.36	0	32.72	119.1	0.7883
+distance_ct_km	Health-care supply	Distance to the nearest municipality with a CT scanner (km)	2000		No CNES before August 2005.	0	5570						
+distance_ct_km	Health-care supply	Distance to the nearest municipality with a CT scanner (km)	2010	DATASUS CNES, July 2010 (EQ)	Great-circle distance between mesh centroids; 0 when the municipality has the service.	5570	0	53.19	58.8	0	37.72	147.7	
+distance_ct_km	Health-care supply	Distance to the nearest municipality with a CT scanner (km)	2022	DATASUS CNES, July 2022 (EQ)	Great-circle distance between mesh centroids; 0 when the municipality has the service.	5570	0	32.51	33.8	0	25.62	89.49	0.6947
+distance_oncology_km	Health-care supply	Distance to the nearest CACON/UNACON oncology centre (km)	2000		No CNES before August 2005.	0	5570						
+distance_oncology_km	Health-care supply	Distance to the nearest CACON/UNACON oncology centre (km)	2010	DATASUS CNES, July 2010 (HB)	Great-circle distance between mesh centroids; 0 when the municipality has the service.	5570	0	110.1	116.5	16.2	69.78	328.6	
+distance_oncology_km	Health-care supply	Distance to the nearest CACON/UNACON oncology centre (km)	2022	DATASUS CNES, July 2022 (HB)	Great-circle distance between mesh centroids; 0 when the municipality has the service.	5570	0	89.42	86.66	14.6	61.27	265.6	0.9004

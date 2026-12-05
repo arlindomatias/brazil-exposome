@@ -22,6 +22,9 @@ LAND_COVER_ZIP = DATA / config["land_cover"]["dataset"] / config["land_cover"]["
 CLIMATE = config["climate"]
 CLIMATE_ZIP = DATA / CLIMATE["dataset"] / CLIMATE["file"]
 IVS_ZIP = DATA / config["ivs"]["dataset"] / config["ivs"]["file"]
+HEALTH = config["health_supply"]
+UFS = [l.split("\t")[1] for l in open("data/uf_regions.tsv").read().splitlines()[1:]]
+CNES_DIR = DATA / HEALTH["dataset"]
 CLIMATE_YEARS = sorted({y + d for y in YEARS for d in range(-CLIMATE["window"], CLIMATE["window"] + 1)})
 
 
@@ -43,6 +46,7 @@ rule all:
         "results/layer_socioeconomic.tsv",
         "results/layer_environment.tsv",
         "results/layer_ivs.tsv",
+        "results/layer_health_supply.tsv",
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -315,3 +319,66 @@ rule ivs_layer:
         "envs/timeseries.yaml"
     script:
         "scripts/exposome/ivs_layer.py"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Health-care supply layer: DATASUS CNES (beds, professionals, ESF teams, equipment, oncology centres), July
+# ---------------------------------------------------------------------------------------------------------------
+
+def cnes_yymm(year):
+    return f"{int(year) % 100:02d}{int(HEALTH['month']):02d}"
+
+
+rule download_cnes:
+    """One CNES file type for one census year: the 27 state files of the competence month (FTP, size checked)."""
+    output:
+        expand(str(CNES_DIR / "{{type}}" / "{{type}}{uf}{{yymm}}.dbc"), uf=UFS),
+    params:
+        urls=lambda w: [HEALTH["url"].format(type=w.type, uf=uf, yymm=w.yymm) for uf in UFS],
+    log:
+        "logs/download_cnes_{type}_{yymm}.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_datasus_ftp.py"
+
+
+rule cnes_by_municipality:
+    """CNES counts per municipality where the establishment is located (aggregates only; PF never leaves $DATA)."""
+    input:
+        files=[str(CNES_DIR / t / f"{t}{uf}{cnes_yymm(y)}.dbc")
+               for y in HEALTH["years"] for t in HEALTH["types"] for uf in UFS],
+    output:
+        "data/municipality_health_supply_counts.tsv",
+    params:
+        years=HEALTH["years"],
+        ufs=UFS,
+        cnes_dir=str(CNES_DIR),
+    log:
+        "logs/cnes_by_municipality.log",
+    conda:
+        "envs/dbc.yaml"
+    script:
+        "scripts/health/cnes_by_municipality.py"
+
+
+rule health_supply_layer:
+    """Rates per population (POPSVS of the census year), ESF coverage and distance to the nearest service."""
+    input:
+        counts="data/municipality_health_supply_counts.tsv",
+        coordinates="data/municipality_coordinates.tsv",
+        popsvs=[POPSVS / f"POPSBR{y % 100:02d}.zip" for y in HEALTH["years"]],
+        reader="scripts/population/popsvs.py",
+        summary="scripts/exposome/layer_summary.py",
+    output:
+        layer="results/layer_health_supply.tsv",
+        variables="results/layer_health_supply_variables.tsv",
+    params:
+        years=YEARS,
+        popdir="scripts/population",
+    log:
+        "logs/health_supply_layer.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/health_supply_layer.py"
