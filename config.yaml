@@ -251,3 +251,14 @@ sisagua:
   nitrate: "Nitrato (como N)"
   nitrate_limit: 10                       # mg/L N (drinking-water standard)
   many_pesticides: 10                     # a sample with >= this many pesticides "quantified" is flagged
+
+ibp:
+  # Brazilian Deprivation Index (IBP, CIDACS/Fiocruz), Census 2010, municipal level. Downloaded by hand by the user
+  # (2026-12-05) after the CIDACS Google Form into $DATA/<dataset>/. Columns: codmun6, measure_1f_12 (score; higher =
+  # more deprived), d_ (decile), q_ (quintile).
+  dataset: cidacs_ibp
+  file: BDI_Municipalities-Level_Short.csv
+  year: 2010
+  score: measure_1f_12
+  # direction and consistency checks against the 2010 socioeconomic and IVS layers (Spearman, logged)
+  checks: [poverty, illiteracy, income_per_capita, ivs]

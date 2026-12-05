@@ -52,6 +52,7 @@ rule all:
         "results/layer_ivs.tsv",
         "results/layer_health_supply.tsv",
         "results/layer_pesticides.tsv",
+        "results/layer_ibp.tsv",
         "results/pesticide_sources_comparison.tsv",
 
 
@@ -472,3 +473,28 @@ rule compare_pesticide_sources:
         "envs/timeseries.yaml"
     script:
         "scripts/water/compare_pesticide_sources.py"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Deprivation: Brazilian Deprivation Index (IBP, CIDACS), Census 2010; file downloaded by hand into $DATA
+# ---------------------------------------------------------------------------------------------------------------
+
+rule ibp_layer:
+    """IBP score per municipality (2010 only), with direction checks against the socioeconomic and IVS layers."""
+    input:
+        ibp=DATA / config["ibp"]["dataset"] / config["ibp"]["file"],
+        coordinates="data/municipality_coordinates.tsv",
+        socioeconomic="results/layer_socioeconomic.tsv",
+        ivs="results/layer_ivs.tsv",
+        summary="scripts/exposome/layer_summary.py",
+    output:
+        layer="results/layer_ibp.tsv",
+        variables="results/layer_ibp_variables.tsv",
+    params:
+        years=YEARS,
+    log:
+        "logs/ibp_layer.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/ibp_layer.py"
