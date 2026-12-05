@@ -1405,15 +1405,7 @@ rule plot_maps_mfa_2d:
 # ---------------------------------------------------------------------------------------------------------------
 
 OUT = config["outcomes"]
-OUT_YEARS = list(range(int(OUT["period"][0]), int(OUT["period"][1]) + 1))
-CENSUS_OUTCOMES = [n for n, o in OUT["definitions"].items() if o.get("source") == "census2022"]
-
-
-def census_outcome_url(name):
-    """SIDRA API query of a Census 2022 outcome (all municipalities)."""
-    o = OUT["definitions"][name]
-    url = SOC["census2022_url"].format(table=o["table"], variable=o["variable"], classification=o["classification"])
-    return urllib.parse.quote(url, safe=":/?=&,()'")
+OUT_YEARS = list(range(min(int(p[0]) for p in OUT["map_periods"]), max(int(p[1]) for p in OUT["map_periods"]) + 1))
 
 
 rule sim_multiple_cause_year:
@@ -1448,41 +1440,12 @@ rule sim_multiple_cause:
         "scripts/mortality/merge_multiple_cause.py"
 
 
-rule download_census_outcome:
-    """Census 2022 counts of a census outcome for all municipalities (IBGE SIDRA API)."""
-    output:
-        "cache/census2022_outcomes/{outcome}.json",
-    params:
-        url=lambda w: census_outcome_url(w.outcome),
-    log:
-        "logs/download_census_outcome/{outcome}.log",
-    conda:
-        "envs/timeseries.yaml"
-    script:
-        "scripts/development/download_ipeadata.py"
-
-
-rule census_outcome:
-    """Persons with a functional difficulty by degree per municipality (Census 2022)."""
-    input:
-        "cache/census2022_outcomes/{outcome}.json",
-    output:
-        "data/census2022_{outcome}.tsv",
-    log:
-        "logs/census_outcome/{outcome}.log",
-    conda:
-        "envs/timeseries.yaml"
-    script:
-        "scripts/outcomes/census_functional_difficulty.py"
-
-
 rule outcome_observed_expected:
-    """Observed and expected counts per municipality for config `outcomes.definitions` (SIM underlying cause, SIM any
-    mention, Census 2022); adjusters: % ill-defined causes of all deaths and age structure."""
+    """Observed and expected deaths per municipality for config `outcomes.definitions` (SIM underlying cause, SIM any
+    mention) in each period of `outcomes.map_periods`; adjuster: % ill-defined causes of all deaths."""
     input:
         deaths="data/deaths_municipality_sex_age_cause.tsv.gz",
         multiple="data/deaths_multiple_cause.tsv.gz",
-        census=expand("data/census2022_{outcome}.tsv", outcome=CENSUS_OUTCOMES),
         population="data/population_municipality_sex_age.tsv.gz",
         coordinates="data/municipality_coordinates.tsv",
         regions="data/uf_regions.tsv",

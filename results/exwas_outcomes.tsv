@@ -103,32 +103,6 @@ dementia_any_mention	2000	urban_area	Urban area	Land use	log1p, z	5569	131747	1.
 dementia_any_mention	2000	mining_area	Mining area	Land use	log1p, z	5569	131747	1.085	1.0701	1.1001	6.2779e-31	5.4409e-30	False	0.37424	True
 dementia_any_mention	2000	pm25	PM2.5	Air, fire and pesticides	z	5570	131747	1.2317	1.0875	1.3951	0.0010392	0.0015894	True	0.37399	True
 dementia_any_mention	2000	no2	NO2	Air, fire and pesticides	log1p, z	5570	131747	1.2801	1.1843	1.3837	4.9654e-10	1.1736e-09	True	0.33531	True
-mental_function_difficulty	2000	altitude_mean	Mean altitude	Altitude	z	5570	2689643	0.9648	0.94061	0.98961	0.0056763	0.016398	False	0.11855	True
-mental_function_difficulty	2000	temperature	Mean temperature	Climate	z	5570	2689643	1.0566	1.0174	1.0973	0.0043136	0.014019	False	0.11858	True
-mental_function_difficulty	2000	humidity	Relative humidity	Climate	z	5570	2689643	0.99096	0.96951	1.0129	0.41604	0.5151	False	0.11924	True
-mental_function_difficulty	2000	radiation	Solar radiation	Climate	z	5570	2689643	1.0505	1.0238	1.0779	0.00017605	0.00091546	False	0.11883	True
-mental_function_difficulty	2000	rainfall	Rainfall	Climate	z	5570	2689643	0.97062	0.92915	1.0139	0.18075	0.3133	False	0.11906	True
-mental_function_difficulty	2000	income_per_capita	Income per capita	Socioeconomic	z	5564	2688731	0.92841	0.90189	0.95571	5.0743e-07	5.7184e-06	False	0.11721	True
-mental_function_difficulty	2000	poverty	Poverty	Socioeconomic	z	5564	2688731	1.0961	1.0309	1.1654	0.0033622	0.012488	False	0.11739	True
-mental_function_difficulty	2000	primary_education	Primary education, 25+	Socioeconomic	z	5564	2688731	0.98805	0.96336	1.0134	0.35194	0.4816	False	0.11924	True
-mental_function_difficulty	2000	garbage_collection	Garbage collection	Socioeconomic	z	5564	2688731	0.9881	0.95194	1.0256	0.52887	0.56771	False	0.11926	True
-mental_function_difficulty	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	5564	2688731	1.0234	0.99036	1.0575	0.16731	0.31073	False	0.11911	True
-mental_function_difficulty	2000	aged_65_plus	Population aged 65+	Demography	z	5570	2689643	0.9691	0.93082	1.009	0.12693	0.25386	False	0.11907	True
-mental_function_difficulty	2000	population_density	Population density	Demography	log1p, z	5570	2689643	1.0145	0.98565	1.0442	0.32826	0.4816	False	0.11918	True
-mental_function_difficulty	2000	formal_work	Formal work	Demography	z	5564	2688731	0.96582	0.93371	0.99903	0.043778	0.094852	False	0.11886	True
-mental_function_difficulty	2000	urban_population	Urban population	Demography	z	5564	2688731	1.0254	1.0032	1.0481	0.024484	0.057871	False	0.11889	True
-mental_function_difficulty	2000	race_brown	Brown (parda)	Demography	z	5507	2683032	1.0859	1.0485	1.1245	3.9047e-06	2.5381e-05	False	0.11592	True
-mental_function_difficulty	2000	race_white	White	Demography	z	5507	2683032	0.91433	0.88261	0.94718	6.5982e-07	5.7184e-06	False	0.11598	True
-mental_function_difficulty	2000	race_black	Black (preta)	Demography	log1p, z	5507	2683032	1.0193	1.0027	1.0361	0.022672	0.057871	False	0.11751	True
-mental_function_difficulty	2000	race_indigenous	Indigenous	Demography	log1p, z	5507	2683032	0.99463	0.97904	1.0105	0.50467	0.56771	False	0.11774	True
-mental_function_difficulty	2000	race_asian	Asian (amarela)	Demography	log1p, z	5507	2683032	1.006	0.99439	1.0178	0.31061	0.4816	False	0.11773	True
-mental_function_difficulty	2000	agriculture	Agriculture	Land use	log1p, z	5569	2689636	0.99067	0.96432	1.0177	0.49539	0.56771	False	0.11904	True
-mental_function_difficulty	2000	pasture	Pasture	Land use	z	5569	2689636	1.0104	0.98713	1.0343	0.38358	0.49865	False	0.11902	True
-mental_function_difficulty	2000	natural_forest	Natural forest and savanna	Land use	z	5569	2689636	0.98257	0.94806	1.0183	0.33504	0.4816	False	0.11894	True
-mental_function_difficulty	2000	urban_area	Urban area	Land use	log1p, z	5569	2689636	0.99845	0.98029	1.0169	0.86812	0.86812	False	0.11908	True
-mental_function_difficulty	2000	mining_area	Mining area	Land use	log1p, z	5569	2689636	0.98693	0.98241	0.99147	1.9479e-08	5.0644e-07	False	0.11891	True
-mental_function_difficulty	2000	pm25	PM2.5	Air, fire and pesticides	z	5570	2689643	0.92246	0.87629	0.97107	0.0020645	0.0089461	False	0.11786	True
-mental_function_difficulty	2000	no2	NO2	Air, fire and pesticides	log1p, z	5570	2689643	0.99068	0.96105	1.0212	0.54587	0.56771	False	0.11923	True
 dementia	2010	altitude_mean	Mean altitude	Altitude	z	5570	303713	1.0118	0.95863	1.0678	0.67105	0.70939	False	0.13065	True
 dementia	2010	temperature	Mean temperature	Climate	z	5570	303713	0.98574	0.88471	1.0983	0.79459	0.81666	False	0.13065	True
 dementia	2010	humidity	Relative humidity	Climate	z	5570	303713	0.9887	0.94074	1.0391	0.6542	0.70939	False	0.13056	True
@@ -277,40 +251,3 @@ dementia_any_mention	2010	pm25	PM2.5	Air, fire and pesticides	z	5570	131747	1.21
 dementia_any_mention	2010	no2	NO2	Air, fire and pesticides	log1p, z	5570	131747	1.2957	1.2008	1.398	2.3904e-11	5.5277e-11	True	0.3316	True
 dementia_any_mention	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	5570	131747	0.99885	0.93965	1.0618	0.97068	0.97068	False	0.38602	True
 dementia_any_mention	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	5570	131747	1.0187	0.97963	1.0592	0.35378	0.40623	False	0.38593	True
-mental_function_difficulty	2010	altitude_mean	Mean altitude	Altitude	z	5570	2689643	0.9648	0.94061	0.98961	0.0056763	0.021514	False	0.11855	True
-mental_function_difficulty	2010	temperature	Mean temperature	Climate	z	5570	2689643	1.0643	1.02	1.1106	0.004097	0.018949	False	0.1185	True
-mental_function_difficulty	2010	humidity	Relative humidity	Climate	z	5570	2689643	0.98968	0.96871	1.0111	0.3424	0.55082	False	0.11922	True
-mental_function_difficulty	2010	radiation	Solar radiation	Climate	z	5570	2689643	1.03	0.99909	1.0619	0.057236	0.15111	False	0.11901	True
-mental_function_difficulty	2010	rainfall	Rainfall	Climate	z	5570	2689643	0.95584	0.9165	0.99687	0.035183	0.10014	False	0.11869	True
-mental_function_difficulty	2010	income_per_capita	Income per capita	Socioeconomic	z	5564	2688731	0.91677	0.89085	0.94345	2.88e-09	1.0656e-07	False	0.11675	True
-mental_function_difficulty	2010	poverty	Poverty	Socioeconomic	z	5564	2688731	1.0784	1.0112	1.15	0.021466	0.066186	False	0.11827	True
-mental_function_difficulty	2010	primary_education	Primary education, 25+	Socioeconomic	z	5564	2688731	0.98252	0.96025	1.0053	0.13178	0.23218	False	0.11918	True
-mental_function_difficulty	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	5564	2688731	0.99868	0.98811	1.0094	0.80852	0.83098	False	0.11932	True
-mental_function_difficulty	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	5564	2688731	0.99699	0.97617	1.0183	0.77972	0.82428	False	0.11932	True
-mental_function_difficulty	2010	aged_65_plus	Population aged 65+	Demography	z	5570	2689643	0.96802	0.89665	1.0451	0.40549	0.60013	False	0.11919	True
-mental_function_difficulty	2010	population_density	Population density	Demography	log1p, z	5570	2689643	1.0104	0.98195	1.0396	0.47816	0.6617	False	0.11923	True
-mental_function_difficulty	2010	formal_work	Formal work	Demography	z	5564	2688731	0.95501	0.92393	0.98714	0.0063961	0.021514	False	0.11863	True
-mental_function_difficulty	2010	urban_population	Urban population	Demography	z	5564	2688731	1.0181	0.99814	1.0385	0.075729	0.16482	False	0.1191	True
-mental_function_difficulty	2010	race_brown	Brown (parda)	Demography	z	5565	2688859	1.1145	1.0713	1.1594	7.6075e-08	1.192e-06	True	0.11677	True
-mental_function_difficulty	2010	race_white	White	Demography	z	5565	2688859	0.88753	0.84946	0.92732	9.6648e-08	1.192e-06	True	0.11674	True
-mental_function_difficulty	2010	race_black	Black (preta)	Demography	log1p, z	5565	2688859	1.0323	1.0132	1.0516	0.00082818	0.0051071	False	0.11872	True
-mental_function_difficulty	2010	race_indigenous	Indigenous	Demography	log1p, z	5565	2688859	0.99337	0.97509	1.012	0.48286	0.6617	False	0.11928	True
-mental_function_difficulty	2010	race_asian	Asian (amarela)	Demography	log1p, z	5565	2688859	1.0311	1.0149	1.0475	0.0001439	0.0010649	False	0.11861	True
-mental_function_difficulty	2010	hospital_beds	Hospital beds	Health care	log1p, z	5570	2689643	1.0196	1.0056	1.0339	0.006102	0.021514	False	0.11896	True
-mental_function_difficulty	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	5565	2688859	0.98491	0.96894	1.0011	0.068353	0.15807	False	0.11912	True
-mental_function_difficulty	2010	obesity_adults	Adult obesity	Health care	z	5154	2402621	0.97673	0.95295	1.0011	0.06126	0.15111	False	0.11672	True
-mental_function_difficulty	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	5570	2689643	1.0049	0.98916	1.0209	0.54429	0.6747	False	0.11926	True
-mental_function_difficulty	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	5570	2689643	0.99474	0.97709	1.0127	0.56371	0.6747	False	0.11926	True
-mental_function_difficulty	2010	doctors	Doctors	Health-care access	log1p, z	5570	2689643	0.97701	0.94912	1.0057	0.11549	0.21663	False	0.11896	True
-mental_function_difficulty	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	5570	2689643	1.001	0.9868	1.0154	0.89039	0.89039	False	0.11928	True
-mental_function_difficulty	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	5570	2689643	1.0032	0.9882	1.0184	0.67922	0.76155	False	0.11927	True
-mental_function_difficulty	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	5570	2689643	1.0104	0.98831	1.0329	0.3602	0.5553	False	0.11921	True
-mental_function_difficulty	2010	agriculture	Agriculture	Land use	z	5569	2689636	0.99732	0.97897	1.016	0.77683	0.82428	False	0.11907	True
-mental_function_difficulty	2010	pasture	Pasture	Land use	z	5569	2689636	1.018	0.99554	1.0409	0.1171	0.21663	False	0.1189	True
-mental_function_difficulty	2010	natural_forest	Natural forest and savanna	Land use	z	5569	2689636	0.98281	0.9509	1.0158	0.30344	0.51033	False	0.11893	True
-mental_function_difficulty	2010	urban_area	Urban area	Land use	log1p, z	5569	2689636	0.99493	0.97699	1.0132	0.58352	0.6747	False	0.11906	True
-mental_function_difficulty	2010	mining_area	Mining area	Land use	log1p, z	5569	2689636	0.98646	0.98076	0.9922	4.1345e-06	3.8244e-05	False	0.1189	True
-mental_function_difficulty	2010	pm25	PM2.5	Air, fire and pesticides	z	5570	2689643	0.92598	0.88193	0.97224	0.0019875	0.010505	False	0.11784	True
-mental_function_difficulty	2010	no2	NO2	Air, fire and pesticides	log1p, z	5570	2689643	0.991	0.96115	1.0218	0.5625	0.6747	False	0.11923	True
-mental_function_difficulty	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	5570	2689643	1.0131	0.99674	1.0298	0.117	0.21663	False	0.11916	True
-mental_function_difficulty	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	5570	2689643	0.99453	0.97563	1.0138	0.57541	0.6747	False	0.11925	True

@@ -1,23 +1,21 @@
 """Exposome-wide association study of the outcomes of config `outcomes.definitions` with the exposome of earlier
 census years (Snakemake script).
 
-Outcome: observed count per municipality (deaths of the period, or persons for a census outcome), offset log(expected)
-(scripts/outcomes/observed_expected.py: national sex x age rates for deaths, national crude prevalence for the census),
-so exp(beta) is a ratio of SMRs: above or below the level expected for the municipality's age and sex structure (census:
-crude ratio, age structure adjusted in the model). Exposures: the variables of results/exposome_long.tsv with values for at
+Outcome: observed deaths per municipality in the period `outcomes.period`, offset log(expected deaths) from national
+sex x age rates (scripts/outcomes/observed_expected.py), so exp(beta) is a ratio of SMRs: mortality above or below the
+level expected for the municipality's age and sex structure. Exposures: the variables of results/exposome_long.tsv with values for at
 least `outcomes.exwas.min_coverage` of the municipalities in each census year of `outcomes.exwas.exposome_years` (years
 before the outcome period: lagged exposome); only the variables drawn on the municipal maps
 (scripts/exposome/map_variables.py; user decision 2026-12-05), labelled and grouped as in the map figures; log1p when |skewness| > `skew_log` and all values >= 0; z-score, so RR is
 per 1 SD of that year's municipal distribution.
 
 Model: negative binomial NB2 (statsmodels), one exposure at a time, adjusted for the outcome's `adjust` columns of
-data/outcome_adjusters.tsv (z-scores: % ill-defined causes for the SIM outcomes = registration quality; age structure
-for the census outcome, whose expected count is not age-standardised) and state fixed effects; cluster-robust SE by state. Municipalities with
+data/outcome_adjusters.tsv (z-scores: % ill-defined causes = registration quality) and state fixed effects; cluster-robust SE by state. Municipalities with
 expected > 0, the outcome, the adjusters and the exposure observed. Benjamini-Hochberg within outcome x exposome year; marked = q < alpha and RR
 beyond `mark_min_rr` (either direction). Moran's I of the Pearson residuals of the null model (adjusters only), k
 nearest centroids, permutation p value: residual spatial structure means the CIs are too narrow.
 
-Outputs: results/exwas_outcomes.tsv (outcome, exposome_year, exposure, label, group (map set), transform, n, cases (deaths or persons), rr, rr_lo,
+Outputs: results/exwas_outcomes.tsv (outcome, exposome_year, exposure, label, group (map set), transform, n, cases (deaths), rr, rr_lo,
 rr_hi, p, q_bh, marked, alpha, converged) and results/exwas_outcomes_moran.tsv.
 """
 import os
@@ -42,6 +40,7 @@ cfg = sm.config["outcomes"]["exwas"]
 rng = np.random.default_rng(int(cfg["seed"]))
 
 oe = pd.read_csv(sm.input.observed_expected, sep="\t", dtype={"mun": str})
+oe = oe[oe["period"] == "-".join(str(y) for y in sm.config["outcomes"]["period"])].drop(columns="period")
 adjusters = pd.read_csv(sm.input.adjusters, sep="\t", dtype={"mun": str}).set_index("mun")
 long = pd.read_csv(sm.input.exposome, sep="\t", dtype={"mun": str})
 mapped, group_of, short = map_variables(sm.config)

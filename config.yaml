@@ -712,11 +712,14 @@ outcomes:
   # (municipalities of the mesh) x the municipality's population of each year (data/population_municipality_sex_age.tsv.gz),
   # so SMR 1 = the national level for that age and sex structure.
   period: [2015, 2024]
-  # source: underlying (default; `codes` = 3-character underlying causes), any_mention (SIM multiple causes, `any` /
-  # `exclude_any` = code prefixes searched in the underlying cause and every line of part I and II of the certificate)
-  # or census2022 (SIDRA counts of persons; expected = persons 2+ x national crude prevalence, NOT age-standardised:
-  # the census publishes the functional-difficulty types without age, so the age structure enters the model as
-  # adjusters). `adjust`: columns of data/outcome_adjusters.tsv used as adjusters in the ExWAS (z-scores).
+  # Map periods (user request 2026-12-05: "1995-2005, 2005-2015, 2015-2024"): POPSVS municipal population starts in 2000
+  # (earlier decision: rates only from 2000) and the 1996 deaths miss the 533 municipalities installed in 1997, so the
+  # first period is 2000-2004; periods do not overlap. Each period has its own national rates (SMR 1 = that period's
+  # national level). `period` above (the ExWAS outcome period) must be one of them.
+  map_periods: [[2000, 2004], [2005, 2014], [2015, 2024]]
+  # source: underlying (default; `codes` = 3-character underlying causes) or any_mention (SIM multiple causes, `any` /
+  # `exclude_any` = code prefixes searched in the underlying cause and every line of part I and II of the certificate).
+  # `adjust`: columns of data/outcome_adjusters.tsv used as adjusters in the ExWAS (z-scores).
   definitions:
     # GBD-like "Alzheimer disease and other dementias"; G31 at 3 characters also holds G31.2 (alcohol-related
     # degeneration) and G31.0 frontotemporal / G31.8 Lewy body; F00 and F02 are asterisk codes (never underlying).
@@ -733,21 +736,6 @@ outcomes:
       any: [F01, F02, F03, G310, G311, G318]
       exclude_any: [G30, F00]
       adjust: [ill_defined_pct]
-    # Census 2022 (user request 2026-12-05: "resultados relacionados à perda de memória ... no censo 2022"): the census
-    # has NO memory item (that is the PNAD); its mental-function item is "permanent difficulty to communicate, take care
-    # of oneself, work or study because of a limitation of mental functions" (table 10133, all ages 2+: includes
-    # intellectual disability, mental illness, autism and dementia). Degrees "a lot" + "cannot at all" = IBGE's
-    # disability criterion.
-    mental_function_difficulty:
-      label: "Mental-function difficulty (Census 2022)"
-      source: census2022
-      table: 10133
-      variable: 11852
-      classification: "1509[73790]|623[56918,60004,56921,56920]"
-      total: 56918
-      cases: [60004, 56921]
-      adjust: [age_0_14_pct, age_60_69_pct, age_70_79_pct, age_80_plus_pct]
-  adjusters_year: 2022   # population year of the age-structure adjusters (POPSVS)
   ill_defined_prefix: R   # R00-R99: % of all deaths of the municipality in the period = registration quality (adjuster)
   exwas:
     # One negative binomial (NB2) model per outcome x exposome year x exposure: observed deaths, offset log(expected),
