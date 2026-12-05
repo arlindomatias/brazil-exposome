@@ -58,6 +58,8 @@ rule all:
         "results/layer_pesticides.tsv",
         "results/layer_ibp.tsv",
         "results/layer_ethnicity.tsv",
+        "results/exposome_long.tsv",
+        "results/exposome_dictionary.tsv",
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -662,3 +664,31 @@ rule sim_deaths:
         "envs/timeseries.yaml"
     script:
         "scripts/mortality/merge_sim_deaths.py"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Stage E: long exposome table and variable dictionary
+# ---------------------------------------------------------------------------------------------------------------
+
+EXPOSOME_LAYERS = config["exposome"]["layers"]
+
+
+rule exposome_long:
+    """All layers in one long table (mun, year, variable, value) + the variable dictionary."""
+    input:
+        layers=expand("results/layer_{layer}.tsv", layer=EXPOSOME_LAYERS),
+        variables=expand("results/layer_{layer}_variables.tsv", layer=EXPOSOME_LAYERS),
+        coordinates="data/municipality_coordinates.tsv",
+    output:
+        long="results/exposome_long.tsv",
+        dictionary="results/exposome_dictionary.tsv",
+        years="results/exposome_dictionary_years.tsv",
+    params:
+        layers=EXPOSOME_LAYERS,
+        years=YEARS,
+    log:
+        "logs/exposome_long.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/exposome_long.py"

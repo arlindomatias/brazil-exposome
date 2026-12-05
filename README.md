@@ -30,36 +30,47 @@ The repository has two Snakemake workflows (since 2026-12-05): the **exposome** 
 
 The unit is the **municipality** (current IBGE division, 5,570 municipalities, boundaries from the IBGE mesh API).
 Tables are joined on the **6-digit IBGE code** (`mun`), the format used by DATASUS (7-digit codes are cut to 6);
-states (`uf`, 2 digits) and regions come from [`data/uf_regions.tsv`](cancer/data/uf_regions.tsv). Coordinates,
-area and the neighbour graph for spatial models are in [`data/municipality_coordinates.tsv`](cancer/data/municipality_coordinates.tsv)
-and [`data/municipality_neighbours.tsv`](cancer/data/municipality_neighbours.tsv).
+states (`uf`, 2 digits) and regions come from [`data/uf_regions.tsv`](data/uf_regions.tsv). Coordinates,
+area and the neighbour graph for spatial models are in [`data/municipality_coordinates.tsv`](data/municipality_coordinates.tsv)
+and [`data/municipality_neighbours.tsv`](data/municipality_neighbours.tsv). Reference years are the **census years
+2000, 2010 and 2022**; sources without a census-year value use a window around it (± 2 years for PM2.5 and climate)
+or the nearest survey (Censo Agro 2006 → 2010, 2017 → 2022; CNES July of 2010 and 2022).
 
 ### Exposome layers
 
-Current matrix: [`results/exposome_matrix.tsv`](cancer/results/exposome_matrix.tsv) (one row per municipality),
-described in [`results/exposome_variables.tsv`](cancer/results/exposome_variables.tsv) (variable, domain, label, source,
-year, coverage). Reference year **2000** (census), chosen for a ~20-year latency before the cancer deaths of
-2015–2024; 2010 census values are also downloaded for the Atlas DH and MapBiomas variables.
+The exposome is built by the root workflow as **one table per layer** (`results/layer_<layer>.tsv`: `mun`, `year`,
+one column per variable, with a `_variables.tsv` dictionary per layer) and assembled into:
 
-| Domain | Variables | Source | Status |
-|---|---|---|---|
-| Socioeconomic | Income per capita, Gini, poverty, illiteracy, primary and higher education, formal work | Atlas do Desenvolvimento Humano (Ipeadata) | 2000, 2010 |
-| Urbanisation | Urban population, population density | Atlas DH; POPSVS + IBGE mesh | 2000, 2010 |
-| Housing | Inadequate water and sewage, crowding, garbage collection | Atlas DH | 2000, 2010 |
-| Occupation | Employment in agriculture, manufacturing, mining | Atlas DH | 2000, 2010 |
-| Air pollution | PM2.5 (satellite) | ACAG / WashU SatPM | Mean 1998–2002 |
-| Land use | Agriculture, soybean, sugar cane, pasture, natural forest and savanna, urban area, mining | MapBiomas Collection 11 | 2000, 2010 |
-| Climate | Temperature, relative humidity, solar radiation, rainfall | INMET automatic stations (interpolated); normals 1991–2020 by region | Mean 2023–2025 |
-| Development | Life expectancy at birth; household income 2022 | Atlas DH; Census 2022 (SIDRA) | 2000, 2010; 2022 |
+- [`results/exposome_long.tsv`](results/exposome_long.tsv): every value as `mun`, `year`, `variable`, `value`
+  (non-missing values only; time-invariant variables repeated in every census year);
+- [`results/exposome_dictionary.tsv`](results/exposome_dictionary.tsv): one row per variable (layer, domain, label,
+  unit, whether it changes over time, census years with data, municipalities per year, source and notes per year);
+- [`results/exposome_dictionary_years.tsv`](results/exposome_dictionary_years.tsv): variable × year statistics
+  (n, missing, mean, SD, P5, median, P95, Spearman with the previous census year).
 
-The two certificate indicators in the matrix (% of cancer deaths in hospital, % with unspecified site) describe
-access to care and registration quality for the cancer outcome: they are outcome-specific adjustment variables,
-not exposome layers, and each new outcome needs its own.
+| Layer | Domains | Variables | Source | Census years |
+|---|---|---|---|---|
+| `physical` | Geography, Climate | Latitude, longitude, mean altitude, relief (altitude SD); mean, maximum and minimum temperature, annual temperature range, humidity, solar radiation, rainfall, dry months (census-year window and 1991–2020 normal) | IBGE mesh; WorldClim 2.1; BR-DWGD | 2000, 2010, 2022 (geography and normals time-invariant) |
+| `socioeconomic` | Socioeconomic, Urbanisation, Housing, Occupation, Demography | Income per capita, Gini, poverty, illiteracy, primary and higher education, formal work; urban population, population density; water and sewage, crowding, garbage collection; agriculture, mining, manufacturing work; % aged 65+, dependency ratio, sex ratio | Atlas DH (2000, 2010); Census 2022 (SIDRA); POPSVS | 2000, 2010, 2022 (Gini, urban population, joint water and sewage: 2000, 2010) |
+| `ethnicity` | Ethnicity | % white, black, brown, Asian-descendant, indigenous (IBGE colour or race) | Censuses (SIDRA) | 2000, 2010, 2022 |
+| `ivs` | Social vulnerability | Social Vulnerability Index and its 3 dimensions | IPEA Atlas da Vulnerabilidade Social | 2000, 2010 |
+| `ibp` | Social vulnerability | Brazilian Deprivation Index | CIDACS/Fiocruz | 2010 |
+| `health_supply` | Health-care supply | Hospital and SUS beds, ICU beds, doctors, nurses, CT, MRI, mammographs, Family Health Strategy coverage; distance to ICU, CT and oncology centre | DATASUS CNES (July) | 2010, 2022 |
+| `environment` | Air pollution, Land use | PM2.5; agriculture, soybean, sugar cane, pasture, natural forest and savanna, urban area, mining area | ACAG/WashU SatPM; MapBiomas Collection 11 | 2000, 2010, 2022 |
+| `pesticides` | Pesticides | % of farm establishments that used pesticides, density per 100 km² | IBGE Censo Agropecuário 2006, 2017 | 2010, 2022 |
 
-Planned layers (municipal, public): drinking-water quality (SISAGUA: pesticides, nitrate), pesticide use (Censo
-Agro 2017) and pesticide poisoning (SINAN); health care supply and coverage (CNES distance to oncology centres,
-Family Health Strategy coverage, screening and vaccination coverage); composite deprivation and vulnerability
-indices (IVS, IBP); NO2 and fire hotspots (INPE); disasters (S2iD), heat days and drought (SPEI); obesity (SISVAN).
+SISAGUA drinking-water pesticide results were evaluated and **not used** (most "detections" are laboratory
+reporting artefacts; see `results/pesticide_sources_comparison.tsv`); SISAGUA nitrate is undecided. The cancer proof
+of concept keeps its own frozen matrix ([`cancer/results/exposome_matrix.tsv`](cancer/results/exposome_matrix.tsv),
+reference year 2000) and its outcome-specific certificate indicators (% of cancer deaths in hospital, % with
+unspecified site), which are adjustment variables, not exposome layers.
+
+Still planned (municipal, public): pesticide poisoning (SINAN); screening and vaccination coverage; NO2 and fire
+hotspots (INPE); disasters (S2iD), heat days and drought (SPEI); obesity (SISVAN).
+
+Analysis copies of the outcome denominators and numerators are built in `data/` (git-ignored, rebuilt from `$DATA`):
+population by municipality × year × sex × 5-year age group (POPSVS 2000–2024) and SIM deaths by municipality × year
+× sex × 5-year age group × 3-character ICD-10 cause (1996–2024).
 
 ### Outcome layers
 
@@ -76,7 +87,8 @@ indices (IVS, IBP); NO2 and fire hotspots (INPE); disasters (S2iD), heat days an
 
 1. Finish the cancer proof of concept: change design (change in SMR vs change in exposures 2000 → 2010),
    sex-stratified and 2010-exposure ExWAS, exposome burden score, machine-learning comparison.
-2. Add the planned exposome layers, starting with drinking water, pesticides and health care supply.
+2. Add the planned exposome layers (done 2026-12-05: health care supply, pesticides, IVS, IBP, physical,
+   demography, ethnicity; still planned: see Exposome layers).
 3. Generalise the outcome pipeline (counts, expected counts, SMR, ExWAS) so a new outcome is a configuration
    entry, not new code, and add all-cause and cause-group mortality, then SIH, SINASC and SINAN outcomes.
 4. Publish the atlas: report on GitHub Pages and a data dictionary for every versioned table.

@@ -323,3 +323,34 @@ ethnicity:
       notes: {2010: "2010 overcount: municipal medians about 10 times those of 2000 and 2022 in every region (Brazil
         1.09% vs 0.45% and 0.42%), consistent with misdeclaration of 'amarela' in the 2010 census; use with caution"}
     race_indigenous: {name: "Indígena", label: "Indigenous population, by colour or race (%)"}
+
+exposome:
+  # Stage E (2026-12-05): one long table results/exposome_long.tsv (mun, year, variable, value; non-missing values
+  # only; time-invariant variables repeated in every census year, as in the layers) and the variable dictionary
+  # results/exposome_dictionary.tsv (one row per variable) + results/exposome_dictionary_years.tsv (variable x year
+  # statistics, the layer `_variables.tsv` files stacked). Layers in this order; variables keep the layer order.
+  layers: [physical, socioeconomic, ethnicity, ivs, ibp, health_supply, environment, pesticides]
+  # unit -> variables; a `<variable>_normal` takes the unit of <variable>. The script fails if a variable has no unit.
+  units:
+    "decimal degrees": [latitude, longitude]
+    "m": [altitude_mean, altitude_sd]
+    "°C": [temperature, tmax, tmin, temperature_range]
+    "%": [humidity, poverty, illiteracy, primary_education, higher_education, formal_work, urban_population,
+          inadequate_water_sewage, inadequate_water, inadequate_sewage, crowding, garbage_collection, agriculture_work,
+          mining_work, manufacturing_work, aged_65_plus, race_white, race_black, race_brown, race_asian,
+          race_indigenous, esf_coverage, pesticide_establishments]
+    "MJ/m² per day": [radiation]
+    "mm per day": [rainfall]
+    "months per year": [dry_months]
+    "R$ of August 2010": [income_per_capita]
+    "index, 0-1": [gini, ivs, ivs_urban_infrastructure, ivs_human_capital, ivs_income_work]
+    "standardised score": [ibp]
+    "inhabitants per km²": [population_density]
+    "per 100 aged 15-64": [dependency_ratio]
+    "men per 100 women": [sex_ratio]
+    "per 1,000 inhabitants": [hospital_beds, hospital_beds_sus, doctors, nurses]
+    "per 100,000 inhabitants": [icu_beds, ct_scanners, mri_scanners, mammographs]
+    "km": [distance_icu_km, distance_ct_km, distance_oncology_km]
+    "µg/m³": [pm25]
+    "% of mapped area": [agriculture, soybean, sugar_cane, pasture, natural_forest, urban_area, mining_area]
+    "establishments per 100 km²": [pesticide_establishment_density]
