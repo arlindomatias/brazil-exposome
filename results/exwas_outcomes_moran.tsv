@@ -1,9 +1,9 @@
 outcome	exposome_year	n	cases	alpha	adjusters	moran_i	p_perm
-dementia	2000	5570	303713	0.1306	ill_defined_pct RR 0.798	0.1873	0.005
-alzheimer	2000	5570	238958	0.14	ill_defined_pct RR 0.789	0.1821	0.005
-parkinson	2000	5570	46975	0.1421	ill_defined_pct RR 0.800	0.09092	0.005
-dementia_any_mention	2000	5570	131747	0.386	ill_defined_pct RR 0.786	0.2246	0.005
-dementia	2010	5570	303713	0.1306	ill_defined_pct RR 0.798	0.1873	0.005
-alzheimer	2010	5570	238958	0.14	ill_defined_pct RR 0.789	0.1821	0.005
-parkinson	2010	5570	46975	0.1421	ill_defined_pct RR 0.800	0.09092	0.005
-dementia_any_mention	2010	5570	131747	0.386	ill_defined_pct RR 0.786	0.2246	0.005
+dementia	2000	5570	125120	0.1642	ill_defined_pct RR 0.760	0.1243	0.005
+alzheimer	2000	5570	99282	0.1753	ill_defined_pct RR 0.754	0.1246	0.005
+parkinson	2000	5570	19483	0.1629	ill_defined_pct RR 0.776	0.04633	0.005
+dementia_any_mention	2000	5570	48929	0.5489	ill_defined_pct RR 0.741	0.1505	0.005
+dementia	2010	5570	125120	0.1642	ill_defined_pct RR 0.760	0.1243	0.005
+alzheimer	2010	5570	99282	0.1753	ill_defined_pct RR 0.754	0.1246	0.005
+parkinson	2010	5570	19483	0.1629	ill_defined_pct RR 0.776	0.04633	0.005
+dementia_any_mention	2010	5570	48929	0.5489	ill_defined_pct RR 0.741	0.1505	0.005

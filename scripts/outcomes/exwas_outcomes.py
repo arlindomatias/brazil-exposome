@@ -78,13 +78,29 @@ def moran(resid):
     return i_obs, (1 + np.sum(perm >= i_obs)) / (1 + len(perm))
 
 
-def fit(y, offset, design, groups):
-    """NB2 fit by BFGS; Newton when BFGS stops where the Hessian is singular."""
+def ok_fit(r):
+    """Converged, finite estimates and SEs, and overdispersion not collapsed to 0 (a degenerate optimum seen with
+    BFGS from the default start: alpha 0, log-likelihood far below the null model's)."""
+    return (bool(r.mle_retvals.get("converged", True)) and np.isfinite(r.params).all() and np.isfinite(r.bse).all()
+            and r.params["alpha"] > 1e-6)
+
+
+def fit(y, offset, design, groups, start=None):
+    """NB2 fit by BFGS (from `start` = the null model's estimates with the exposure at 0, when given); Newton (from
+    the BFGS estimates when usable) when BFGS fails, does not converge or gives non-finite or degenerate estimates."""
     model = smapi.NegativeBinomial(y, smapi.add_constant(design, has_constant="add"), offset=offset)
+    kw = dict(disp=0, cov_type="cluster", cov_kwds={"groups": groups})
     try:
-        return model.fit(disp=0, maxiter=500, method="bfgs", cov_type="cluster", cov_kwds={"groups": groups})
+        r = model.fit(start_params=start, maxiter=500, method="bfgs", **kw)
+        if ok_fit(r):
+            return r
+        start = r.params if np.isfinite(r.params).all() else None
     except np.linalg.LinAlgError:
-        return model.fit(disp=0, maxiter=200, method="newton", cov_type="cluster", cov_kwds={"groups": groups})
+        start = None
+    try:
+        return model.fit(start_params=start, maxiter=200, method="newton", **kw)
+    except np.linalg.LinAlgError:
+        return model.fit(maxiter=200, method="newton", **kw)
 
 
 rows, morans = [], []
@@ -111,6 +127,7 @@ for year in [int(y) for y in cfg["exposome_years"]]:
             groups = pd.factorize(uf[idx])[0]
             if e is None:
                 r = fit(y, off, B, groups)
+                null_params = r.params
                 mu = np.exp(off + smapi.add_constant(B, has_constant="add").to_numpy() @ r.params[:-1].to_numpy())
                 al = r.params["alpha"]
                 resid = pd.Series((y - mu) / np.sqrt(mu + al * mu ** 2), index=idx)
@@ -128,7 +145,10 @@ for year in [int(y) for y in cfg["exposome_years"]]:
                 continue
             X = pd.concat([((x - x.mean()) / x.std()).rename("exposure"), B], axis=1)
             try:
-                r = fit(y, off, X, groups)
+                start = None
+                if list(null_params.index) == ["const"] + list(B.columns) + ["alpha"]:
+                    start = np.r_[null_params.iloc[0], 0.0, null_params.iloc[1:].to_numpy()]
+                r = fit(y, off, X, groups, start)
             except np.linalg.LinAlgError:
                 print(f"  {name} x {year} x {e}: singular (not estimable)", file=sys.stderr)
                 continue
@@ -137,7 +157,7 @@ for year in [int(y) for y in cfg["exposome_years"]]:
                              group=group_of[e], transform=transform, n=len(idx), cases=int(y.sum()),
                              rr=np.exp(b), rr_lo=np.exp(b - 1.96 * se), rr_hi=np.exp(b + 1.96 * se),
                              p=r.pvalues["exposure"], alpha=r.params["alpha"],
-                             converged=bool(r.mle_retvals.get("converged", True))))
+                             converged=ok_fit(r)))
         m = morans[-1]
         print(f"  {name} x {year}: {m['cases']:,} cases, {m['n']} municipalities; alpha {m['alpha']:.3f}; "
               f"adjusters per SD: {m['adjusters']}; Moran I {m['moran_i']:.3f} (p {m['p_perm']:.3f})",
@@ -146,6 +166,7 @@ for year in [int(y) for y in cfg["exposome_years"]]:
 res = pd.DataFrame(rows)
 res["q_bh"] = np.nan
 for _, g in res.groupby(["outcome", "exposome_year"]):
+    g = g[g["converged"] & g["p"].notna()]   # a NaN p would turn every q of the family into NaN
     res.loc[g.index, "q_bh"] = multipletests(g["p"], method="fdr_bh")[1]
 thr = float(cfg["mark_min_rr"])
 res["marked"] = (res["q_bh"] < float(cfg["alpha"])) & ((res["rr"] >= thr) | (res["rr"] <= 1 / thr))

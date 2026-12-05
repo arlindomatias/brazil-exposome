@@ -711,12 +711,14 @@ outcomes:
   # of residence, deaths with known sex and 5-year age group. Expected deaths = national sex x age rates of the period
   # (municipalities of the mesh) x the municipality's population of each year (data/population_municipality_sex_age.tsv.gz),
   # so SMR 1 = the national level for that age and sex structure.
-  period: [2015, 2024]
+  # User decision 2026-12-05: 2015 to before the COVID-19 surge (first Brazilian COVID death March 2020; data are
+  # yearly) -> 2015-2019 (was 2015-2024).
+  period: [2015, 2019]
   # Map periods (user request 2026-12-05: "1995-2005, 2005-2015, 2015-2024"): POPSVS municipal population starts in 2000
   # (earlier decision: rates only from 2000) and the 1996 deaths miss the 533 municipalities installed in 1997, so the
   # first period is 2000-2004; periods do not overlap. Each period has its own national rates (SMR 1 = that period's
   # national level). `period` above (the ExWAS outcome period) must be one of them.
-  map_periods: [[2000, 2004], [2005, 2014], [2015, 2024]]
+  map_periods: [[2000, 2004], [2005, 2014], [2015, 2019]]
   # source: underlying (default; `codes` = 3-character underlying causes) or any_mention (SIM multiple causes, `any` /
   # `exclude_any` = code prefixes searched in the underlying cause and every line of part I and II of the certificate).
   # `adjust`: columns of data/outcome_adjusters.tsv used as adjusters in the ExWAS (z-scores).
