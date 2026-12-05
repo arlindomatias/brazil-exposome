@@ -443,6 +443,8 @@ exposome:
   # results/exposome_dictionary.tsv (one row per variable) + results/exposome_dictionary_years.tsv (variable x year
   # statistics, the layer `_variables.tsv` files stacked). Layers in this order; variables keep the layer order.
   correlation_min_n: 100   # municipalities with both values, else the pair is left empty
+  correlation_distance_classes: 20   # Dutilleul's test: Moran's I per distance class (equal numbers of pairs)
+  alpha: 0.05               # Benjamini-Hochberg false discovery rate for the correlation tests
   layers: [physical, socioeconomic, ethnicity, ivs, ibp, health_supply, nutrition, environment, pesticides, hazards]
   # unit -> variables; a `<variable>_normal` takes the unit of <variable>. The script fails if a variable has no unit.
   units:

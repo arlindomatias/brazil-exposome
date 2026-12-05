@@ -65,6 +65,7 @@ rule all:
         "results/exposome_long.tsv",
         "results/exposome_dictionary.tsv",
         expand("plots/exposome_correlation_{year}.png", year=YEARS),
+        "results/exposome_correlation_matrix.xlsx",
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -1034,10 +1035,11 @@ rule hazards_layer:
 
 
 rule exposome_correlation_matrix:
-    """Spearman correlation between all exposome variables per census year (pairwise complete)."""
+    """Spearman correlation between all exposome variables per census year: effect sizes, naive and spatial tests."""
     input:
         long="results/exposome_long.tsv",
         dictionary="results/exposome_dictionary.tsv",
+        coordinates="data/municipality_coordinates.tsv",
     output:
         "results/exposome_correlation_matrix.tsv",
     params:
@@ -1066,3 +1068,20 @@ rule plot_exposome_correlation_matrix:
         "envs/report.yaml"
     script:
         "scripts/exposome/plot_exposome_correlation_matrix.py"
+
+
+rule exposome_correlation_excel:
+    """Excel workbook of the exposome correlations: notes, one sheet of pairs per census year, rho matrices."""
+    input:
+        table="results/exposome_correlation_matrix.tsv",
+        dictionary="results/exposome_dictionary.tsv",
+    output:
+        "results/exposome_correlation_matrix.xlsx",
+    params:
+        years=YEARS,
+    log:
+        "logs/exposome_correlation_excel.log",
+    conda:
+        "envs/excel.yaml"
+    script:
+        "scripts/exposome/exposome_correlation_excel.py"

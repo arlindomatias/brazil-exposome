@@ -1,0 +1,9 @@
+# Excel workbooks of results (openpyxl), written from the TSV tables in results/ (Python).
+name: excel
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pandas=2.3
+  - numpy=2.3
+  - openpyxl=3.1
