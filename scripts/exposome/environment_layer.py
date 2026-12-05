@@ -3,6 +3,9 @@
 Per municipality (6-digit IBGE code, current division from data/municipality_coordinates.tsv) and census year:
 - PM2.5 (data/municipality_pm25.tsv, annual municipal means of the ACAG SatPM grids): mean of the years within
   +- config `pm25.window` of the census year;
+- fire hotspots (data/municipality_fire.tsv, INPE reference satellite): mean annual hotspots per 100 km2 (mesh area
+  of data/municipality_coordinates.tsv) over the years within +- config `fire.window` of the census year; a census
+  year whose window has no data (2000: the reference series starts in 2003) is left empty;
 - land cover (data/municipality_land_cover.tsv, MapBiomas, % of the mapped area per group): the census year itself;
   MapBiomas codes outside the IBGE mesh (lagoons 430000, 510183) are dropped.
 A census year needs every year of its window (fails otherwise). Climate moved to the physical layer
@@ -46,6 +49,25 @@ notes = window_mean(pm, ["pm25"], int(cfg["pm25"]["window"]), "PM2.5", "Mean of 
 for y in years:
     meta.append(dict(variable="pm25", domain="Air pollution", label="PM2.5, annual mean (µg/m³)", year=y,
                      source="ACAG/WashU SatPM V6.GL.03 (0.01° grid)", note=notes[y]))
+
+fire = pd.read_csv(sm.input.fire, sep="\t", dtype={"mun": str})
+area = pd.read_csv(sm.input.coordinates, sep="\t", dtype={"mun": str}).set_index("mun")["area_km2"]
+w = int(cfg["fire"]["window"])
+for y in years:
+    span = list(range(y - w, y + w + 1))
+    have = set(fire["year"]) & set(span)
+    if not have:
+        print(f"fire: no data for the census year {y} (window {span[0]}-{span[-1]}); left empty", file=sys.stderr)
+        note = f"No reference-satellite data for {span[0]}-{span[-1]} (series starts in {cfg['fire']['first_year']})"
+    elif have != set(span):
+        raise ValueError(f"fire: years {sorted(set(span) - have)} missing for the census year {y}")
+    else:
+        m = fire[fire["year"].isin(span)].groupby("mun")["hotspots"].mean()
+        dens = 100 * m / area.reindex(m.index)
+        layer.loc[pd.MultiIndex.from_product([dens.index, [y]]), "fire_hotspots"] = dens.to_numpy()
+        note = f"Mean annual hotspots {span[0]}-{span[-1]} per 100 km² of mesh area"
+    meta.append(dict(variable="fire_hotspots", domain="Air pollution", label="Fire hotspots per 100 km² per year",
+                     year=y, source="INPE BDQueimadas, reference satellite (AQUA afternoon)", note=note))
 
 lc = pd.read_csv(sm.input.land_cover, sep="\t", dtype={"mun": str})
 outside = sorted(set(lc["mun"]) - set(muns))

@@ -19,6 +19,9 @@ CENSUS2022_VARS = [k for k, v in SOC_VARS.items() if "census2022" in v]
 PM25 = config["pm25"]
 PM25_YEARS = sorted({y + d for y in YEARS for d in range(-PM25["window"], PM25["window"] + 1)})
 LAND_COVER_ZIP = DATA / config["land_cover"]["dataset"] / config["land_cover"]["file"]
+FIRE = config["fire"]
+FIRE_YEARS = sorted({y + d for y in YEARS for d in range(-FIRE["window"], FIRE["window"] + 1)
+                     if y + d >= FIRE["first_year"]})
 CLIMATE = config["climate"]
 CLIMATE_ZIP = DATA / CLIMATE["dataset"] / CLIMATE["file"]
 IVS_ZIP = DATA / config["ivs"]["dataset"] / config["ivs"]["file"]
@@ -292,10 +295,46 @@ rule climate_by_municipality:
         "scripts/climate/climate_grid_by_municipality.py"
 
 
+rule download_fire:
+    """One year of INPE reference-satellite fire hotspots (CSV in a zip), kept in $DATA."""
+    output:
+        str(DATA / FIRE["dataset"] / FIRE["file"].replace("{year}", "{year,[0-9]+}", 1)),
+    params:
+        url=lambda w: FIRE["url"].format(year=w.year),
+    log:
+        "logs/download_fire/{year}.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_http.py"
+
+
+rule fire_by_municipality:
+    """Fire hotspots per municipality and year (point-in-polygon on the IBGE mesh)."""
+    input:
+        zips=[str(DATA / FIRE["dataset"] / FIRE["file"].format(year=y)) for y in FIRE_YEARS],
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+        uf_regions="data/uf_regions.tsv",
+        mesh="scripts/geo/mesh.py",
+    output:
+        "data/municipality_fire.tsv",
+    params:
+        years=FIRE_YEARS,
+        geo="scripts/geo",
+    log:
+        "logs/fire_by_municipality.log",
+    conda:
+        "envs/spatial.yaml"
+    script:
+        "scripts/geo/fire_by_municipality.py"
+
+
 rule environment_layer:
-    """PM2.5 and land use per municipality and census year (window mean for PM2.5); climate is in the physical layer."""
+    """PM2.5, fire hotspots and land use per municipality and census year; climate is in the physical layer."""
     input:
         pm25="data/municipality_pm25.tsv",
+        fire="data/municipality_fire.tsv",
         land_cover="data/municipality_land_cover.tsv",
         coordinates="data/municipality_coordinates.tsv",
         summary="scripts/exposome/layer_summary.py",

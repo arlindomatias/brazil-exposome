@@ -188,6 +188,9 @@ distance_oncology_km	health_supply	Health-care supply	Distance to the nearest CA
 pm25	environment	Air pollution	PM2.5, annual mean (µg/m³)	µg/m³	2000	ACAG/WashU SatPM V6.GL.03 (0.01° grid)	Mean of 1998-2002	5570	0	8.885	3.148	5.54	8.405	14.69	
 pm25	environment	Air pollution	PM2.5, annual mean (µg/m³)	µg/m³	2010	ACAG/WashU SatPM V6.GL.03 (0.01° grid)	Mean of 2008-2012	5570	0	10.24	3.105	6.927	9.562	17	0.9245
 pm25	environment	Air pollution	PM2.5, annual mean (µg/m³)	µg/m³	2022	ACAG/WashU SatPM V6.GL.03 (0.01° grid)	Mean of 2020-2024	5570	0	11.68	4.355	7.188	11.32	18.13	0.962
+fire_hotspots	environment	Air pollution	Fire hotspots per 100 km² per year	hotspots per 100 km² per year	2000	INPE BDQueimadas, reference satellite (AQUA afternoon)	No reference-satellite data for 1998-2002 (series starts in 2003)	0	5570						
+fire_hotspots	environment	Air pollution	Fire hotspots per 100 km² per year	hotspots per 100 km² per year	2010	INPE BDQueimadas, reference satellite (AQUA afternoon)	Mean annual hotspots 2008-2012 per 100 km² of mesh area	5570	0	2.17	2.566	0.05673	1.355	7.518	
+fire_hotspots	environment	Air pollution	Fire hotspots per 100 km² per year	hotspots per 100 km² per year	2022	INPE BDQueimadas, reference satellite (AQUA afternoon)	Mean annual hotspots 2020-2024 per 100 km² of mesh area	5570	0	1.953	2.19	0	1.236	6.475	0.7794
 agriculture	environment	Land use	Agriculture (% of area)	% of mapped area	2000	MapBiomas Collection 11	2000 land cover; class 0 (not observed) excluded	5569	1	10.85	19.17	0	0.7312	58.73	
 agriculture	environment	Land use	Agriculture (% of area)	% of mapped area	2010	MapBiomas Collection 11	2010 land cover; class 0 (not observed) excluded	5569	1	13.18	20.67	0	1.635	63.33	0.9572
 agriculture	environment	Land use	Agriculture (% of area)	% of mapped area	2022	MapBiomas Collection 11	2022 land cover; class 0 (not observed) excluded	5569	1	14.94	21.38	0	3.232	64.97	0.968

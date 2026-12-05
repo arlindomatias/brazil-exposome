@@ -153,6 +153,17 @@ pm25:
   file: "V6GL03.CNNPM25.SA.{year}01-{year}12.nc"
   window: 2
 
+fire:
+  # INPE BDQueimadas active-fire hotspots of the reference satellite (AQUA afternoon, comparable over time), annual
+  # CSV per year (2003-2025 available; checked 2026-12-05) in $DATA/<dataset>/. Each hotspot is placed in a
+  # municipality by point-in-polygon on the IBGE mesh (the CSV has names, not codes). Census-year value = mean annual
+  # hotspots per 100 km2 over +- `window` years; 2000 empty (no reference-satellite data before 2003).
+  dataset: inpe_queimadas
+  url: "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/Brasil_sat_ref/focos_br_ref_{year}.zip"
+  file: "focos_br_ref_{year}.zip"
+  first_year: 2003
+  window: 2
+
 land_cover:
   # MapBiomas Collection 11 land cover per municipality: zip with one .xlsx (area in ha per biome x municipality x
   # class, 1985-2025), Google Drive link of https://brasil.mapbiomas.org/estatisticas/ ("Biomas, Estados e
@@ -352,5 +363,6 @@ exposome:
     "per 100,000 inhabitants": [icu_beds, ct_scanners, mri_scanners, mammographs]
     "km": [distance_icu_km, distance_ct_km, distance_oncology_km]
     "µg/m³": [pm25]
+    "hotspots per 100 km² per year": [fire_hotspots]
     "% of mapped area": [agriculture, soybean, sugar_cane, pasture, natural_forest, urban_area, mining_area]
     "establishments per 100 km²": [pesticide_establishment_density]
