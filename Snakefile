@@ -80,6 +80,7 @@ rule all:
         expand("plots/maps_mfa_loadings_{year}.png", year=YEARS),
         "plots/maps_mfa_groups.png",
         "plots/maps_mfa_scores.png",
+        expand("plots/maps_mfa_scores_2d_{year}.png", year=YEARS),
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -1391,3 +1392,24 @@ rule plot_maps_mfa:
         "envs/report.yaml"
     script:
         "scripts/exposome/plot_maps_mfa.py"
+
+
+rule plot_maps_mfa_2d:
+    """Scatter plots of the municipal MFA scores on Dim1-Dim3 in pairs: rows = total / between / within states, one
+    figure per census year."""
+    input:
+        eigenvalues="results/maps_mfa_eigenvalues.tsv",
+        loadings="results/maps_mfa_loadings.tsv",
+        scores="results/maps_mfa_scores.tsv",
+        regions="data/uf_regions.tsv",
+        style="scripts/mortality/plot_style.py",
+    output:
+        expand("plots/maps_mfa_scores_2d_{year}.png", year=YEARS),
+    params:
+        years=YEARS,
+    log:
+        "logs/plot_maps_mfa_2d.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/exposome/plot_maps_mfa_2d.py"
