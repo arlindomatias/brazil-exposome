@@ -3,8 +3,9 @@
 Joins, per municipality (first 6 digits of the IBGE code, 5,570 current municipalities):
 - Atlas do Desenvolvimento Humano series (config `exposome.atlas`; Ipeadata JSON in cache/atlas/, census
   years `exposome.years`; a `ratio` entry is numerator / denominator x 100);
-- population density = population (POPSVS, data/municipality_deaths_pop_age.tsv, closest available year to
-  each census year) / area (data/municipality_coordinates.tsv, from the IBGE mesh), inhabitants per km2;
+- population density = population of each census year (POPSVS zip of that year; fixed 2026-12-05: before, the
+  closest year in data/municipality_deaths_pop_age.tsv was used, which has only 2000 and 2024, so 2010 repeated
+  2000) / area (data/municipality_coordinates.tsv, from the IBGE mesh), inhabitants per km2;
 - satellite PM2.5 (data/municipality_pm25.tsv; mean of the grid years within 2 years of each census year) and
   MapBiomas land cover shares (data/municipality_land_cover.tsv; census years), domains "Air pollution" and
   "Land use" (added 2026-12-04);
@@ -29,6 +30,8 @@ import pandas as pd
 
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
+sys.path.insert(0, sm.params.popdir)
+from popsvs import read_popsvs_zip  # noqa: E402
 cfg = sm.config["exposome"]
 years = [int(y) for y in cfg["years"]]
 myear = int(cfg["matrix_year"])
@@ -60,16 +63,16 @@ for name, spec in cfg["atlas"].items():
         rows.append(pd.DataFrame({"mun": s.loc[y].index, "year": y, "variable": name, "value": s.loc[y].values}))
     meta.append(dict(variable=name, domain=spec["domain"], label=spec["label"], source=source, year=myear))
 
-# population density, from POPSVS (closest population year to each census year)
-pop = pd.read_csv(sm.input.population, sep="\t", dtype={"mun": str}).groupby(["year", "mun"])["population"].sum()
-pop_years = sorted(pop.index.get_level_values("year").unique())
+# population density, from the POPSVS population of each census year (one zip per census year)
 area = coords.set_index("mun")["area_km2"]
+zips = dict(zip(sm.params.census_years, sm.input.popsvs))
 for y in years:
-    py = min(pop_years, key=lambda p: abs(p - y))
-    dens = pop.loc[py] / area.reindex(pop.loc[py].index)
+    raw = read_popsvs_zip(zips[y])
+    pop = raw["POP"].astype(np.int64).groupby(raw["COD_MUN"].str[:6]).sum()
+    dens = pop / area.reindex(pop.index)
     rows.append(pd.DataFrame({"mun": dens.index, "year": y, "variable": "population_density", "value": dens.values}))
 meta.append(dict(variable="population_density", domain="Urbanisation", label="Population density (per km²)",
-                 source=f"POPSVS population / IBGE mesh area (population year closest to the census)", year=myear))
+                 source="POPSVS population of the census year / IBGE mesh area", year=myear))
 
 # air pollution: satellite PM2.5 (data/municipality_pm25.tsv), mean of the grid years within +-2 of each census
 # year (a census year without grid years gets no value)

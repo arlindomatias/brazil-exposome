@@ -289,6 +289,21 @@ nonlinear:
   percentiles: [1, 2, 3, 4, 5, 7.5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 92.5, 95, 96, 97, 98, 99]
   plot_exposures: [poverty, illiteracy, crowding, formal_work, pm25, temperature]
 
+change:
+  # Change design (Legaz, Moguilner et al., Nat Med 2026, analysis 6 adapted; README roadmap step 1, user request
+  # 2026-12-05): change in the municipal SMR between two death periods vs change in the exposures between two
+  # censuses. Two periods per municipality, so a conditional Poisson model (deaths of period 2 given the total)
+  # removes every fixed municipal characteristic, including stable registration differences.
+  periods: [[2005, 2014], [2015, 2024]]
+  exposure_years: [2000, 2010]
+  # Exposures with no change between the censuses are left out (climate: one recent period; PM2.5: no 2010 grid;
+  # adjustment variables). Population density is recomputed from POPSVS 2000 and 2010 (the long exposome table
+  # repeats 2000 for 2010 because its population table has no 2010).
+  exclude: [pm25, temperature, humidity, radiation, rainfall, hospital_deaths, unspecified_site]
+  # Change in the death-certificate indicators (cancer deaths, per period) as adjustment, plus state fixed effects
+  # (state-specific trends, e.g. improving registration in the North and Northeast)
+  adjust: [hospital_deaths, unspecified_site]
+
 schema:
   # Data model diagram from docs/database.dbml (user request 2026-12-05; style of dbdiagram.io)
   max_rows: 10            # longer tables show key/relation columns + the first others, then "... n more"

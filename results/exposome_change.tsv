@@ -1,0 +1,23 @@
+variable	label	domain	log	n	mean_1	mean_2	mean_change	sd_level_1	sd_change_in_level_sd	spearman_censuses
+income_per_capita	Income per capita (R$ of 2010)	Socioeconomic	False	5563	338.44	493.55	155.11	192.18	0.52392	0.93483
+gini	Gini index of income	Socioeconomic	False	5563	0.54707	0.49439	-0.052687	0.06868	0.96878	0.51919
+poverty	Poor population (%)	Socioeconomic	False	5563	41.058	23.207	-17.852	22.77	0.38897	0.94008
+illiteracy	Illiteracy, 15+ years (%)	Socioeconomic	False	5563	21.749	16.158	-5.5903	12.465	0.27864	0.98125
+primary_education	Primary education completed, 25+ (%)	Socioeconomic	False	5563	19.365	33.748	14.384	9.6738	0.42256	0.91306
+higher_education	Higher education completed, 25+ (%)	Socioeconomic	True	5563	2.3291	5.4958	3.1667	0.6223	0.5817	0.8029
+formal_work	Formal work, employed (%)	Socioeconomic	False	5563	36.033	43.505	7.4722	18.126	0.49159	0.88793
+urban_population	Urban population (%)	Urbanisation	False	5563	58.494	63.828	5.3335	23.648	0.28352	0.96378
+population_density	Population density (per km²)	Urbanisation	True	5563	163.15	189.47	26.316	1.3044	0.08947	0.99481
+inadequate_water_sewage	Inadequate water and sewage (%)	Housing	False	5563	13.474	9.2025	-4.2712	15.605	0.63393	0.80387
+crowding	Crowded homes, > 2 per bedroom (%)	Housing	False	5563	38.131	25.122	-13.009	14.918	0.37746	0.9261
+garbage_collection	Urban garbage collection (%)	Housing	False	5563	79.21	94.05	14.84	25.575	0.76782	0.78283
+agriculture_work	Employed in agriculture (%)	Occupation	False	5563	42.488	35.561	-6.9271	20.471	0.39807	0.90883
+manufacturing_work	Employed in manufacturing (%)	Occupation	True	5563	9.3805	9.6152	0.23468	0.73066	0.70865	0.76822
+mining_work	Employed in mining (%)	Occupation	True	5563	0.55153	0.55788	0.0063545	0.46161	0.70573	0.54299
+agriculture	Agriculture (% of area)	Land use	True	5563	10.859	13.184	2.3254	1.4828	0.27921	0.95715
+soybean	Soybean (% of area)	Land use	True	5563	3.8631	5.054	1.1908	1.0814	0.33952	0.93266
+sugar_cane	Sugar cane (% of area)	Land use	True	5563	2.5335	4.1007	1.5672	0.91756	0.46221	0.9709
+pasture	Pasture (% of area)	Land use	False	5563	34.883	32.331	-2.5517	26.928	0.29977	0.95917
+natural_forest	Natural forest and savanna (% of area)	Land use	False	5563	40.273	38.819	-1.4536	28.64	0.16004	0.98971
+urban_area	Urban area (% of area)	Land use	True	5563	1.4837	1.7729	0.28925	0.63271	0.11869	0.98929
+mining_area	Mining area (% of area)	Land use	True	5563	0.033452	0.041133	0.007681	0.12167	0.31734	0.96132

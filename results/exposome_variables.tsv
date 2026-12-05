@@ -7,7 +7,7 @@ primary_education	Socioeconomic	Primary education completed, 25+ (%)	Atlas DH (A
 higher_education	Socioeconomic	Higher education completed, 25+ (%)	Atlas DH (ADH_T_SUPER25M)	2000	5564	6	2.33	2.361	0	1.63	6.798	2.151
 formal_work	Socioeconomic	Formal work, employed (%)	Atlas DH (ADH_P_FORMAL)	2000	5564	6	36.03	18.12	10.49	34.41	66.78	0.2787
 urban_population	Urbanisation	Urban population (%)	Atlas DH (ADH_PESOURB / ADH_PESOTOT)	2000	5564	6	58.5	23.65	19.48	59.22	95.26	-0.1249
-population_density	Urbanisation	Population density (per km²)	POPSVS population / IBGE mesh area (population year closest to the census)	2000	5570	0	163	4555	2.042	23.93	212.6	72.77
+population_density	Urbanisation	Population density (per km²)	POPSVS population of the census year / IBGE mesh area	2000	5570	0	163	4555	2.042	23.93	212.6	72.77
 inadequate_water_sewage	Housing	Inadequate water and sewage (%)	Atlas DH (ADH_T_AGUA_ESGOTO)	2000	5564	6	13.47	15.6	0.19	7.545	48.03	1.728
 crowding	Housing	Crowded homes, > 2 per bedroom (%)	Atlas DH (ADH_T_DENS)	2000	5564	6	38.13	14.92	16.46	36.87	63.3	0.4791
 garbage_collection	Housing	Urban garbage collection (%)	Atlas DH (ADH_T_LIXO)	2000	5564	6	79.21	25.57	15.37	90.1	99.7	-1.669

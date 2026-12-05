@@ -359,7 +359,9 @@ rule exposome_matrix:
     input:
         atlas=expand("cache/atlas/{code}.json", code=ATLAS_CODES),
         coordinates="data/municipality_coordinates.tsv",
-        population="data/municipality_deaths_pop_age.tsv",
+        popsvs=[DATA / POP["dataset"] / "POPSVS" / f"POPSBR{int(y) % 100:02d}.zip"
+                for y in config["exposome"]["years"]],
+        reader="scripts/population/popsvs.py",
         climate="results/climate_municipality.tsv",
         certificate="data/municipality_certificate_indicators.tsv",
         pm25="data/municipality_pm25.tsv",
@@ -370,6 +372,8 @@ rule exposome_matrix:
         variables="results/exposome_variables.tsv",
     params:
         atlas_dir="cache/atlas",
+        popdir="scripts/population",
+        census_years=[int(y) for y in config["exposome"]["years"]],
     log:
         "logs/exposome_matrix.log",
     conda:
@@ -815,6 +819,71 @@ rule plot_exwas_nonlinear:
         "envs/timeseries.yaml"
     script:
         "scripts/exposome/plot_exwas_nonlinear.py"
+
+
+CHANGE_ZIP_YEARS = sorted(set(config["change"]["exposure_years"]) | {
+    y for p in config["change"]["periods"] for y in range(p[0], p[1] + 1)})
+
+
+rule change_observed_expected:
+    """Change design: observed/expected cancer deaths and certificate indicators per municipality x period."""
+    input:
+        db=DATABASE,
+        zips=[DATA / POP["dataset"] / "POPSVS" / f"POPSBR{y % 100:02d}.zip" for y in CHANGE_ZIP_YEARS],
+        reader="scripts/population/popsvs.py",
+    output:
+        table="data/change_observed_expected.tsv",
+        certificate="data/change_municipality_period.tsv",
+        census="data/change_census_population.tsv",
+        excluded="results/exwas_change_excluded.tsv",
+    params:
+        popdir="scripts/population",
+        zip_years=CHANGE_ZIP_YEARS,
+    log:
+        "logs/change_observed_expected.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/change_observed_expected.py"
+
+
+rule exwas_change:
+    """Change design: conditional Poisson of the change in SMR on the change in each exposure 2000 -> 2010."""
+    input:
+        observed="data/change_observed_expected.tsv",
+        certificate="data/change_municipality_period.tsv",
+        census="data/change_census_population.tsv",
+        long="data/exposome_long.tsv",
+        variables="results/exposome_variables.tsv",
+        coordinates="data/municipality_coordinates.tsv",
+        cross="results/exwas.tsv",
+    output:
+        table="results/exwas_change.tsv",
+        exposures="results/exposome_change.tsv",
+    log:
+        "logs/exwas_change.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/exwas_change.py"
+
+
+rule plot_exwas_change:
+    """Change-design heatmap and comparison with the cross-sectional ExWAS."""
+    input:
+        table="results/exwas_change.tsv",
+        exposures="results/exposome_change.tsv",
+        variables="results/exposome_variables.tsv",
+        style=f"{S}/plot_style.py",
+    output:
+        heatmap="plots/exwas_change_heatmap.png",
+        versus="plots/exwas_change_vs_cross.png",
+    log:
+        "logs/plot_exwas_change.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/plot_exwas_change.py"
 
 
 rule database_schema:
@@ -1481,6 +1550,8 @@ rule report:
         database_schema="plots/database_schema.png",
         exwas_nonlinear=["results/exwas_nonlinear.tsv", "results/exwas_nonlinear_curves.tsv"],
         plot_exwas_nonlinear=["plots/exwas_nonlinear_heatmap.png", "plots/exwas_nonlinear_curves.png"],
+        exwas_change=["results/exwas_change.tsv", "results/exposome_change.tsv", "results/exwas_change_excluded.tsv"],
+        plot_exwas_change=["plots/exwas_change_heatmap.png", "plots/exwas_change_vs_cross.png"],
         plot_variance_explained=["plots/variance_explained.png", "plots/variance_explained_single.png"],
         plot_smr=["plots/smr_municipality_map.png", "plots/smr_municipality_map_eb.png"],
         plot_bkmr=["plots/bkmr_overall_pip.png", "plots/bkmr_single_variable.png", "plots/bkmr_univariate.png"],
