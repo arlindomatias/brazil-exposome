@@ -19,7 +19,7 @@
 .httr-oauth
 
 # ---- Logs, caches and stray figures in the repository root ------
-/logs/
+logs/
 /*.png
 /*.pdf
 cache/
@@ -30,6 +30,8 @@ cache/
 # ---- Figures: not versioned for now (user decision 2026-12-04, exploration phase) ----
 /plots/*
 !/plots/.gitkeep
+/*/plots/*
+!/*/plots/.gitkeep
 
 # ---- OS and editor files ----------------------------------
 .~lock.*#

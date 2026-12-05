@@ -11,7 +11,7 @@ to develop and test the atlas: harmonising the sources to one municipal key, bui
 running the statistical toolkit (exposome-wide association, spatial models, mixtures, non-linearity, replication,
 variance explained). Most cancer analyses are done (a few remain, see the roadmap); other outcomes are planned.
 
-The repository is one project: one Snakemake workflow at the root, from the public sources to versioned tables.
+The repository has two Snakemake workflows (since 2026-12-05): the **exposome** at the root, rebuilt from scratch as an outcome-agnostic set of municipal layers (in progress), and the **cancer** proof of concept in [`cancer/`](cancer/), which keeps its own frozen copy of the exposome tables it was developed with. Both use the scripts in [`scripts/`](scripts/). Unless stated otherwise, the data, methods and paths below describe the cancer project (paths relative to `cancer/`).
 
 ## The atlas
 
@@ -24,20 +24,20 @@ The repository is one project: one Snakemake workflow at the root, from the publ
 3. **Exposome–outcome associations**: the same analysis toolkit applied to every outcome, so results are comparable
    across diseases.
 4. **Open access**: every table versioned in this repository (`data/`, `results/`), a data model
-   ([`docs/database.dbml`](docs/database.dbml)), and a published report.
+   ([`docs/database.dbml`](cancer/docs/database.dbml)), and a published report.
 
 ### Unit and key
 
 The unit is the **municipality** (current IBGE division, 5,570 municipalities, boundaries from the IBGE mesh API).
 Tables are joined on the **6-digit IBGE code** (`mun`), the format used by DATASUS (7-digit codes are cut to 6);
-states (`uf`, 2 digits) and regions come from [`data/uf_regions.tsv`](data/uf_regions.tsv). Coordinates,
-area and the neighbour graph for spatial models are in [`data/municipality_coordinates.tsv`](data/municipality_coordinates.tsv)
-and [`data/municipality_neighbours.tsv`](data/municipality_neighbours.tsv).
+states (`uf`, 2 digits) and regions come from [`data/uf_regions.tsv`](cancer/data/uf_regions.tsv). Coordinates,
+area and the neighbour graph for spatial models are in [`data/municipality_coordinates.tsv`](cancer/data/municipality_coordinates.tsv)
+and [`data/municipality_neighbours.tsv`](cancer/data/municipality_neighbours.tsv).
 
 ### Exposome layers
 
-Current matrix: [`results/exposome_matrix.tsv`](results/exposome_matrix.tsv) (one row per municipality),
-described in [`results/exposome_variables.tsv`](results/exposome_variables.tsv) (variable, domain, label, source,
+Current matrix: [`results/exposome_matrix.tsv`](cancer/results/exposome_matrix.tsv) (one row per municipality),
+described in [`results/exposome_variables.tsv`](cancer/results/exposome_variables.tsv) (variable, domain, label, source,
 year, coverage). Reference year **2000** (census), chosen for a ~20-year latency before the cancer deaths of
 2015–2024; 2010 census values are also downloaded for the Atlas DH and MapBiomas variables.
 
@@ -119,7 +119,7 @@ in 2024 alone) and split into one file per year, so downloading and converting t
 hand, on 2026-12-03, with two standalone Python scripts that are not Snakemake rules and are kept, as they were
 run, in [`scripts/sim/`](scripts/sim): `sim_to_sqlite.py` (the database) and `sim_all_causes.py` (deaths of all
 causes, below). They ran in the conda environment `datasus`
-([`envs/datasus.yaml`](envs/datasus.yaml): Python 3.12,
+([`envs/datasus.yaml`](cancer/envs/datasus.yaml): Python 3.12,
 pandas 2.3, NumPy 2.3 and, from PyPI, `pyreaddbc` 1.2.0):
 
 1. **Download.** The 29 national files `DOBR1996.dbc` … `DOBR2024.dbc` (consolidated years) were downloaded
@@ -274,7 +274,7 @@ variance explained, shared exposures between sites).
 | `variance_explained`, `plot_variance_explained` | `results/variance_explained.tsv`, `plots/variance_explained{,_single}.png` | Share of the between-municipality variation of the relative risk (negative binomial over-dispersion) explained by state, certificate indicators, each exposure, each domain and the whole exposome, in-sample, 10-fold and leave-one-state-out cross-validation |
 | `exwas_site_similarity`, `plot_exwas_site_similarity` | `results/exwas_site_{similarity,clusters}.tsv`, `results/exwas_shared_exposures.tsv`, `plots/exwas_site_similarity.png` | Shared exposome architecture: correlation of the 27-exposure ExWAS profiles between cancer sites (bootstrap intervals), clustering, exposures shared by several sites |
 | `exwas_nonlinear`, `plot_exwas_nonlinear` | `results/exwas_nonlinear{,_curves}.tsv`, `plots/exwas_nonlinear_{heatmap,curves}.png` | Non-linear exposure–response: natural cubic spline vs linear term in the adjusted negative binomial ExWAS (ΔAIC, likelihood-ratio test), curves of the RR against the median municipality |
-| `database_schema` | `plots/database_schema.png` | Diagram of the data model ([`docs/database.dbml`](docs/database.dbml)); fails if the documented columns differ from the files |
+| `database_schema` | `plots/database_schema.png` | Diagram of the data model ([`docs/database.dbml`](cancer/docs/database.dbml)); fails if the documented columns differ from the files |
 | `painel_aggregate` | `data/painel_cases*.tsv`, `results/painel_{qc,first_treatment,time_to_treatment}.tsv` | Painel-Oncologia `.dbc` files (env `dbc`) → SUS cancer cases per year, region, sex, age group and site; per month and category; first treatment, stage and time to treatment |
 | `painel_analysis`, `plot_painel` | `results/painel_{asr,time_to_treatment_summary,stage}.tsv`, `plots/painel_*.png` | Age-standardised SUS case rates vs death rates (mortality-to-case ratio) by site and region, 2019–2023; share treated within 60 days by year, region and site; stage at first chemotherapy/radiotherapy |
 | `painel_stl` | `results/painel_stl_{monthly,summary}.tsv`, `plots/painel_stl_decomposition_*.png` | STL decomposition of SUS malignant cases per day (monthly cases ÷ days in the month), 2019–2023 and 2013–2017 (before the May 2018 recording change), seasonal pattern held constant across years; working days per month (weekends, national holidays, Carnival) to measure the calendar part of the seasonality |
@@ -369,21 +369,25 @@ CRAN and `INLA` 26.08.07 from the INLA repository.
 ## Reports
 
 Not published for now: the results are being explored and `reports/report.html` will be rebuilt once its content
-is chosen (GitHub Pages: `https://arlindomatias.github.io/brazil-exposome/reports/report.html`).
+is chosen (GitHub Pages: `https://arlindomatias.github.io/brazil-exposome/cancer/reports/report.html`).
 
 ## Layout
 
-The repository is a single project (renamed from `time-series` on 2026-12-05, when the cancer mortality project
-became its only content, and refocused the same day as a municipal exposome atlas with cancer as proof of concept). Everything sits at the root: `Snakefile`, `config.yaml`, `data/` (inputs and
-intermediate tables), `results/` (final tables only), `plots/` (figures; not versioned for now, regenerate them with
-Snakemake), `envs/` (pinned conda environments), `reports/` (self-contained HTML report), `docs/` (data model:
-[`docs/database.dbml`](docs/database.dbml)), `scripts/` (grouped by role; `scripts/html_report.py` builds the
-report), and `cache/` and `logs/` (not versioned).
+Renamed from `time-series` on 2026-12-05 and refocused the same day as a municipal exposome atlas. Also on
+2026-12-05 the cancer workflow moved to its own folder and the root was freed for the exposome:
+
+- `cancer/`: cancer mortality project: `Snakefile`, `config.yaml`, `data/` (inputs and intermediate tables),
+  `results/` (final tables only), `plots/` (figures; not versioned for now, regenerate them with Snakemake),
+  `envs/` (pinned conda environments), `reports/` (self-contained HTML report), `docs/` (data model:
+  [`cancer/docs/database.dbml`](cancer/docs/database.dbml)), and `cache/` and `logs/` (not versioned).
+- `scripts/`: all scripts, grouped by role, shared by both workflows (`scripts/html_report.py` builds the reports).
+- Root: the exposome workflow (being set up).
 
 ## Running
 
 ```bash
 conda activate genomic-variants      # Snakemake 9
+cd cancer                            # cancer project (each workflow runs from its own folder)
 snakemake -n --use-conda             # dry-run
 snakemake --use-conda --cores 2
 ```
