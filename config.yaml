@@ -153,3 +153,24 @@ land_cover:
     natural_forest: {classes: [3, 4, 5, 6, 7, 49], label: "Natural forest and savanna (% of area)"}
     urban_area: {classes: [24], label: "Urban area (% of area)"}
     mining_area: {classes: [30], label: "Mining area (% of area)"}
+
+climate:
+  # Brazilian Daily Weather Gridded Data, BR-DWGD (Xavier et al. 2016, 2022; v3.2.4, 0.1 degree, 1961-2025),
+  # monthly files (zip shared on the authors' Google Drive folder, README of
+  # https://github.com/AlexandreCandidoXavier/BR-DWGD); ~340 MB in $DATA/<dataset>/. User decision 2026-12-05: same
+  # source for every census year. Value of a census year = mean over the complete years within +- `window`.
+  dataset: br_dwgd
+  url: "https://drive.google.com/uc?id=15B0p-U0tBj8iIC24tOE33URcr9y1LpZ8&export=download"
+  file: BR-DWGD_monthly.zip
+  window: 2
+  # Annual value per calendar year: day-weighted mean of the monthly means, or (total: true) sum of the monthly
+  # totals / days in the year. `files`: BR-DWGD variables averaged month by month (mean temperature = (Tmax+Tmin)/2).
+  variables:
+    temperature: {files: [Tmax, Tmin], label: "Mean temperature (°C)"}
+    humidity: {files: [RH], label: "Relative humidity (%)"}
+    radiation: {files: [Rs], label: "Global solar radiation (MJ/m² per day)"}
+    rainfall: {files: [pr], total: true, label: "Rainfall (mm per day)"}
+  # Area weights: every 0.1-degree cell is split into `subdivide` x `subdivide` sub-points; a cell's weight in a
+  # municipality = sub-points inside the polygon (an area-weighted zonal mean on the coarse grid). A municipality with
+  # no sub-point inside takes the nearest valid cell to its centroid.
+  subdivide: 10

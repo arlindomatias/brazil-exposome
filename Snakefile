@@ -19,6 +19,9 @@ CENSUS2022_VARS = [k for k, v in SOC_VARS.items() if "census2022" in v]
 PM25 = config["pm25"]
 PM25_YEARS = sorted({y + d for y in YEARS for d in range(-PM25["window"], PM25["window"] + 1)})
 LAND_COVER_ZIP = DATA / config["land_cover"]["dataset"] / config["land_cover"]["file"]
+CLIMATE = config["climate"]
+CLIMATE_ZIP = DATA / CLIMATE["dataset"] / CLIMATE["file"]
+CLIMATE_YEARS = sorted({y + d for y in YEARS for d in range(-CLIMATE["window"], CLIMATE["window"] + 1)})
 
 
 def census2022_url(name):
@@ -37,8 +40,7 @@ rule all:
         "data/municipality_coordinates.tsv",
         "data/municipality_neighbours.tsv",
         "results/layer_socioeconomic.tsv",
-        "data/municipality_pm25.tsv",
-        "data/municipality_land_cover.tsv",
+        "results/layer_environment.tsv",
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -207,12 +209,15 @@ rule download_mapbiomas:
     """MapBiomas Collection 11 land cover statistics per municipality (zip with one .xlsx; stored under $DATA)."""
     output:
         LAND_COVER_ZIP,
+    params:
+        url=config["land_cover"]["url"],
+        expect=".xlsx",
     log:
         "logs/download_mapbiomas.log",
     conda:
         "envs/timeseries.yaml"
     script:
-        "scripts/exposome/download_mapbiomas.py"
+        "scripts/development/download_gdrive.py"
 
 
 rule land_cover_by_municipality:
@@ -227,3 +232,60 @@ rule land_cover_by_municipality:
         "envs/timeseries.yaml"
     script:
         "scripts/exposome/land_cover_by_municipality.py"
+
+
+rule download_climate:
+    """BR-DWGD monthly grids (0.1 degree, 1961-2025; zip of NetCDF files from the authors' Google Drive) into $DATA."""
+    output:
+        CLIMATE_ZIP,
+    params:
+        url=CLIMATE["url"],
+        expect=".nc",
+    log:
+        "logs/download_climate.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_gdrive.py"
+
+
+rule climate_by_municipality:
+    """Annual climate per municipality (area-weighted mean of the BR-DWGD cells), for the census-year windows."""
+    input:
+        grids=CLIMATE_ZIP,
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+        coordinates="data/municipality_coordinates.tsv",
+        mesh="scripts/geo/mesh.py",
+    output:
+        "data/municipality_climate.tsv",
+    params:
+        years=CLIMATE_YEARS,
+        geo="scripts/geo",
+    log:
+        "logs/climate_by_municipality.log",
+    conda:
+        "envs/spatial.yaml"
+    script:
+        "scripts/climate/climate_grid_by_municipality.py"
+
+
+rule environment_layer:
+    """PM2.5, land use and climate per municipality and census year (window means where the source is annual)."""
+    input:
+        pm25="data/municipality_pm25.tsv",
+        land_cover="data/municipality_land_cover.tsv",
+        climate="data/municipality_climate.tsv",
+        coordinates="data/municipality_coordinates.tsv",
+        summary="scripts/exposome/layer_summary.py",
+    output:
+        layer="results/layer_environment.tsv",
+        variables="results/layer_environment_variables.tsv",
+    params:
+        years=YEARS,
+    log:
+        "logs/environment_layer.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/environment_layer.py"

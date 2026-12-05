@@ -1,9 +1,10 @@
-"""Download the MapBiomas land cover statistics per biome x state x municipality (Snakemake script).
+"""Download one file shared on Google Drive (Snakemake script).
 
-Source (config `land_cover`): MapBiomas Brasil, Collection 11 (30 m Landsat, 1985-2025, CC BY 4.0), table of area
-(ha) per land cover class, biome, state and municipality, published as a zip (one .xlsx inside) on Google Drive
-from https://brasil.mapbiomas.org/estatisticas/. Drive answers large files with a virus-scan page whose form gives
-the real download URL; it is followed here. The zip goes to $DATA/<dataset>/ (heavy, not versioned).
+Params: `url` (https://drive.google.com/uc?id=<id>&export=download) and `expect` (an extension, e.g. ".xlsx",
+that must be among the members of the downloaded zip). Drive answers large files with a virus-scan page whose
+form gives the real download URL; it is followed here. Used for the MapBiomas statistics zip and the BR-DWGD
+monthly grids zip; the file goes to $DATA/<dataset>/ (heavy, not versioned). The log keeps the date, URL, size and
+the zip members.
 """
 import datetime
 import html
@@ -17,7 +18,6 @@ import zipfile
 
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
-cfg = sm.config["land_cover"]
 out = sm.output[0]
 
 
@@ -25,7 +25,7 @@ def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=1800)
 
 
-with get(cfg["url"]) as resp:
+with get(sm.params.url) as resp:
     head = resp.read(1 << 16)
     if head.lstrip().startswith(b"<!DOCTYPE html") or b"<html" in head[:200]:
         page = head.decode("utf-8", "replace") + resp.read().decode("utf-8", "replace")
@@ -35,11 +35,11 @@ with get(cfg["url"]) as resp:
         with get(url) as r2, open(out, "wb") as fh:
             shutil.copyfileobj(r2, fh, length=1 << 20)
     else:
-        url = cfg["url"]
+        url = sm.params.url
         with open(out, "wb") as fh:
             fh.write(head)
             shutil.copyfileobj(resp, fh, length=1 << 20)
 names = zipfile.ZipFile(out).namelist()
-if not any(n.endswith(".xlsx") for n in names):
-    raise ValueError(f"no .xlsx inside {out}: {names}")
+if not any(n.endswith(sm.params.expect) for n in names):
+    raise ValueError(f"no {sm.params.expect} inside {out}: {names}")
 print(f"{datetime.date.today()}: {url}, {os.path.getsize(out):,} bytes, contents {names}", file=sys.stderr)
