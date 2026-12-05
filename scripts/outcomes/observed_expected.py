@@ -1,5 +1,6 @@
 """Observed and expected deaths per municipality for the outcomes of config `outcomes.definitions`, for each period of
-config `outcomes.map_periods` (Snakemake script).
+config `outcomes.map_periods` and `outcomes.change.periods`, and for every year of `outcomes.change.annual`
+(Snakemake script).
 
 Sources (key `source` of each outcome):
 - underlying (default): deaths by underlying cause from data/deaths_municipality_sex_age_cause.tsv.gz (SIM, 3-character
@@ -17,6 +18,8 @@ of the period with an ill-defined underlying cause (ICD-10 chapter R, config `ou
 registration quality).
 
 Outputs: data/outcome_observed_expected.tsv (period, outcome, mun, observed, expected, smr, smr_eb, eb_weight),
+data/outcome_observed_expected_annual.tsv.gz (year, outcome, mun, observed, expected; national rates of each year),
+data/outcome_ill_defined_annual.tsv.gz (year, mun, deaths_all, deaths_ill_defined),
 data/outcome_adjusters.tsv, results/outcome_summary.tsv (per period x outcome: counts, exclusions, municipalities
 without deaths, expected and SMR percentiles, SMR by region), results/outcome_national_rates.tsv (period, outcome, sex,
 age_group, deaths, person_years, rate per 100,000).
@@ -29,14 +32,15 @@ import pandas as pd
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
 cfg = sm.config["outcomes"]
-periods = [(int(a), int(b)) for a, b in cfg["map_periods"]]
+periods = list(dict.fromkeys((int(a), int(b)) for a, b in cfg["map_periods"] + cfg["change"]["periods"]))
+a0, a1 = (int(y) for y in cfg["change"]["annual"])
 main = tuple(int(y) for y in cfg["period"])
 if main not in periods:
     raise ValueError(f"outcomes.period {main} is not one of outcomes.map_periods")
 mesh = pd.read_csv(sm.input.coordinates, sep="\t", dtype={"mun": str})["mun"]
 mesh_set = set(mesh)
 regions = pd.read_csv(sm.input.regions, sep="\t", dtype={"uf": str}).set_index("uf")["region"]
-first, last = min(p[0] for p in periods), max(p[1] for p in periods)
+first, last = min([p[0] for p in periods] + [a0]), max([p[1] for p in periods] + [a1])
 d_all = pd.read_csv(sm.input.deaths, sep="\t", dtype={"mun": str, "cause": str, "sex": int, "age_group": "float"})
 d_all = d_all[d_all["year"].between(first, last)]
 mc_all = pd.read_csv(sm.input.multiple, sep="\t", dtype={"mun": str, "sex": int, "age_group": "float"})
@@ -128,6 +132,50 @@ for y0, y1 in periods:
               + ", ".join(f"{r} {v:.2f}" for r, v in reg.items())
               + (f"; underlying cause in {row['underlying_pct']:.0f}%" if "underlying_pct" in row else ""),
               file=sys.stderr)
+
+
+
+def select(name, o, d, mc):
+    """Death records of one outcome (underlying cause or any mention)."""
+    if o.get("source", "underlying") == "underlying":
+        return d[d["cause"].isin(o["codes"])]
+    return mc[mc["outcome"] == name]
+
+
+# annual observed and expected (national rates of each year) and registration quality per municipality-year
+ann, reg_rows = [], []
+for year in range(a0, a1 + 1):
+    d = d_all[d_all["year"] == year]
+    mc = mc_all[mc_all["year"] == year]
+    py = pop_all[pop_all["year"] == year].groupby(["mun", "sex", "age_group"])["population"].sum().rename(
+        "person_years").reset_index()
+    if py.empty:
+        raise ValueError(f"no population for {year}")
+    nat = py.groupby(["sex", "age_group"])["person_years"].sum()
+    in_mesh = d["mun"].isin(mesh_set)
+    reg_rows.append(pd.DataFrame({
+        "year": year,
+        "deaths_all": d[in_mesh].groupby("mun")["deaths"].sum(),
+        "deaths_ill_defined": d[in_mesh & d["cause"].str.startswith(cfg["ill_defined_prefix"])].groupby("mun")[
+            "deaths"].sum()}).reindex(mesh).fillna({"deaths_all": 0, "deaths_ill_defined": 0}).assign(year=year)
+        .rename_axis("mun").reset_index())
+    for name, o in cfg["definitions"].items():
+        x = select(name, o, d, mc)
+        ok = x[(x["sex"] != 0) & x["age_group"].notna() & x["mun"].isin(mesh_set)].assign(
+            age_group=lambda t: t["age_group"].astype(int))
+        rate = (ok.groupby(["sex", "age_group"])["deaths"].sum().reindex(nat.index).fillna(0) / nat).rename("rate")
+        e = py.join(rate, on=["sex", "age_group"])
+        ann.append(pd.DataFrame({"year": year, "outcome": name, "mun": mesh.values,
+                                 "observed": ok.groupby("mun")["deaths"].sum().reindex(mesh).fillna(0).astype(int).values,
+                                 "expected": (e["person_years"] * e["rate"]).groupby(e["mun"]).sum().reindex(mesh).values}))
+ann = pd.concat(ann)
+ann.to_csv(sm.output.annual, sep="\t", index=False, float_format="%.6g",
+           compression={"method": "gzip", "compresslevel": 6, "mtime": 0})
+reg = pd.concat(reg_rows)[["year", "mun", "deaths_all", "deaths_ill_defined"]]
+reg[["deaths_all", "deaths_ill_defined"]] = reg[["deaths_all", "deaths_ill_defined"]].astype(int)
+reg.to_csv(sm.output.registry, sep="\t", index=False, compression={"method": "gzip", "compresslevel": 6, "mtime": 0})
+print("annual deaths used: " + "; ".join(f"{n} {int(g['observed'].sum()):,}" for n, g in ann.groupby("outcome",
+      sort=False)), file=sys.stderr)
 
 pd.concat(oe_rows).to_csv(sm.output.observed_expected, sep="\t", index=False, float_format="%.6g")
 pd.DataFrame(summary).to_csv(sm.output.summary, sep="\t", index=False, float_format="%.4g")

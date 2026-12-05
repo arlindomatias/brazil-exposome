@@ -78,7 +78,7 @@ population by municipality × year × sex × 5-year age group (POPSVS 2000–202
 |---|---|---|
 | Cancer mortality (ICD-10 C00–C97, 11 sites) | DATASUS SIM 1996–2024 | **Done (proof of concept)**, below |
 | SUS cancer cases, time to treatment, stage | DATASUS Painel-Oncologia 2013–2026 | Done at region level |
-| Neurodegenerative mortality: dementia and Alzheimer (G30) and Parkinson (G20) as underlying cause; non-Alzheimer dementia (F01–F03, G31.0/.1/.8) on any line of the certificate, deaths with G30/F00 left out | DATASUS SIM (underlying and multiple causes) | Done: SMR per municipality for 2000–2004, 2005–2014 and 2015–2019 (before the COVID-19 surge); ExWAS of 2015–2019 with the 2000 and 2010 exposome |
+| Neurodegenerative mortality: dementia and Alzheimer (G30) and Parkinson (G20) as underlying cause; non-Alzheimer dementia (F01–F03, G31.0/.1/.8) on any line of the certificate, deaths with G30/F00 left out | DATASUS SIM (underlying and multiple causes) | Done: SMR per municipality for 2000–2004, 2005–2014 and 2015–2019 (before the COVID-19 surge); ExWAS of 2015–2019 with the 2000 and 2010 exposome; change (2000–2010 → 2015–2024) and annual-trend (2000–2024) ExWAS |
 | Deaths of all causes and by cause group (communicable, non-communicable, external, ill-defined) | DATASUS SIM | Planned (all causes already counted by state × month) |
 | Hospitalisations by cause | DATASUS SIH/SUS | Planned |
 | Birth outcomes (low birth weight, preterm birth, congenital anomalies) | DATASUS SINASC | Planned |

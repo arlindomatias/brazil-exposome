@@ -83,6 +83,9 @@ rule all:
         "results/exwas_outcomes.tsv",
         "plots/outcome_smr_map.png",
         "plots/exwas_outcomes.png",
+        "results/exwas_outcomes_change.tsv",
+        "plots/exwas_outcomes_change.png",
+        "plots/exwas_outcomes_trend.png",
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -1405,7 +1408,8 @@ rule plot_maps_mfa_2d:
 # ---------------------------------------------------------------------------------------------------------------
 
 OUT = config["outcomes"]
-OUT_YEARS = list(range(min(int(p[0]) for p in OUT["map_periods"]), max(int(p[1]) for p in OUT["map_periods"]) + 1))
+OUT_SPANS = OUT["map_periods"] + OUT["change"]["periods"] + [OUT["change"]["annual"]]
+OUT_YEARS = list(range(min(int(p[0]) for p in OUT_SPANS), max(int(p[1]) for p in OUT_SPANS) + 1))
 
 
 rule sim_multiple_cause_year:
@@ -1452,6 +1456,8 @@ rule outcome_observed_expected:
     output:
         observed_expected="data/outcome_observed_expected.tsv",
         adjusters="data/outcome_adjusters.tsv",
+        annual="data/outcome_observed_expected_annual.tsv.gz",
+        registry="data/outcome_ill_defined_annual.tsv.gz",
         summary="results/outcome_summary.tsv",
         rates="results/outcome_national_rates.tsv",
     log:
@@ -1505,3 +1511,39 @@ rule plot_outcomes:
         "envs/report.yaml"
     script:
         "scripts/outcomes/plot_outcomes.py"
+
+
+rule exwas_outcomes_change:
+    """Exposome vs change of the outcomes: two periods (binomial) and annual trend (conditional Poisson)."""
+    input:
+        observed_expected="data/outcome_observed_expected.tsv",
+        annual="data/outcome_observed_expected_annual.tsv.gz",
+        registry="data/outcome_ill_defined_annual.tsv.gz",
+        exposome="results/exposome_long.tsv",
+        coordinates="data/municipality_coordinates.tsv",
+        variables="scripts/exposome/map_variables.py",
+    output:
+        "results/exwas_outcomes_change.tsv",
+    log:
+        "logs/exwas_outcomes_change.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/outcomes/exwas_outcomes_change.py"
+
+
+rule plot_outcomes_change:
+    """Heatmaps of the change (two periods) and trend (annual) ExWAS."""
+    input:
+        table="results/exwas_outcomes_change.tsv",
+        variables="scripts/exposome/map_variables.py",
+        style="scripts/mortality/plot_style.py",
+    output:
+        change="plots/exwas_outcomes_change.png",
+        trend="plots/exwas_outcomes_trend.png",
+    log:
+        "logs/plot_outcomes_change.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/outcomes/plot_outcomes_change.py"

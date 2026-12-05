@@ -738,6 +738,17 @@ outcomes:
       any: [F01, F02, F03, G310, G311, G318]
       exclude_any: [G30, F00]
       adjust: [ill_defined_pct]
+  # Change and trend designs (user request 2026-12-05: "avaliamos a mudança ao invés do estado final, mitigando efeitos
+  # regionais"). Approach 1 (change): deaths of the final period / both periods, offset log(E_final / E_initial), so
+  # exp(beta) = ratio of SMR_final / SMR_initial per SD of the exposure. Approach 2 (trend): annual deaths 2000-2024,
+  # conditional Poisson with municipality fixed effects and state-specific trends, exp(beta) = ratio of the SMR change
+  # over `trend_unit` years per SD (exposure x year interaction). Expected deaths from the national rates of each
+  # period / year (change relative to Brazil, not the national growth of dementia registration). Both with and without
+  # the initial level (log EB SMR of the initial period, z) as adjuster.
+  change:
+    periods: [[2000, 2010], [2015, 2024]]
+    annual: [2000, 2024]
+    trend_unit: 10
   ill_defined_prefix: R   # R00-R99: % of all deaths of the municipality in the period = registration quality (adjuster)
   exwas:
     # One negative binomial (NB2) model per outcome x exposome year x exposure: observed deaths, offset log(expected),

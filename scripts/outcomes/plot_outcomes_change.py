@@ -1,0 +1,126 @@
+"""Heatmaps of the change and trend ExWAS (Snakemake script; table from scripts/outcomes/exwas_outcomes_change.py).
+
+plots/exwas_outcomes_change.png (approach 1, change between the two periods of config `outcomes.change.periods`) and
+plots/exwas_outcomes_trend.png (approach 2, annual trend): rows = the mapped exposures grouped by map set, columns =
+outcome x exposome year x initial-level adjustment (without / with); colour = log RR per SD (diverging, symmetric around
+1, one scale per figure), text = RR; * = q < alpha and RR beyond the mark threshold (bold); grey = not available.
+"""
+import os
+import sys
+import textwrap
+
+import numpy as np
+import pandas as pd
+from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
+
+sm = snakemake  # noqa: F821
+sys.stderr = open(sm.log[0], "w")
+sys.path.insert(0, os.path.join(sm.scriptdir, "..", "mortality"))
+sys.path.insert(0, os.path.join(sm.scriptdir, "..", "exposome"))
+import plot_style as ps  # noqa: E402
+from map_variables import map_variables  # noqa: E402
+import matplotlib.pyplot as plt  # noqa: E402
+
+ps.apply()
+ocfg = sm.config["outcomes"]
+ecfg, ccfg = ocfg["exwas"], ocfg["change"]
+defs = ocfg["definitions"]
+DIV = LinearSegmentedColormap.from_list("div", ps.HEATMAP)
+res = pd.read_csv(sm.input.table, sep="\t")
+mapped, group_of, short = map_variables(sm.config)
+names = list(defs)
+years = [int(y) for y in ecfg["exposome_years"]]
+(p1a, p1b), (p2a, p2b) = ccfg["periods"]
+y0, y1 = ccfg["annual"]
+TEXT = {
+    "change": ("Exposome of earlier census years and the CHANGE of mortality between two periods",
+               f"Ratio of SMR {p2a}-{p2b} / SMR {p1a}-{p1b} per 1 SD of the exposure (binomial model of the deaths of the "
+               f"final period out of both, offset log(E final / E initial); each period's expected deaths from its own "
+               f"national sex x age rates, so the change is relative to Brazil; adjusted for the change in % ill-defined "
+               f"causes and state; cluster-robust SE by state)."),
+    "trend": ("Exposome of earlier census years and the annual TREND of mortality",
+              f"Ratio of the SMR change over {ccfg['trend_unit']} years per 1 SD of the exposure (annual deaths {y0}-{y1}, "
+              f"conditional Poisson with municipality fixed effects and state-specific trends; each year's expected "
+              f"deaths from that year's national sex x age rates; adjusted for the annual % ill-defined causes; "
+              f"cluster-robust SE by state)."),
+}
+
+
+def heatmap(approach, path):
+    r = res[res["approach"] == approach]
+    cols = [(o, y, b) for o in names for y in years for b in ["no", "yes"]]
+    order = [v for v in mapped if v in set(r["exposure"])]
+    R = r.pivot_table(index="exposure", columns=["outcome", "exposome_year", "baseline"], values="rr").reindex(
+        index=order, columns=pd.MultiIndex.from_tuples(cols))
+    M = r.assign(m=r["marked"].astype(int)).pivot_table(index="exposure", columns=["outcome", "exposome_year",
+        "baseline"], values="m", aggfunc="max").reindex(index=order, columns=pd.MultiIndex.from_tuples(cols)).fillna(
+        0).astype(bool)
+    L = np.log(R.to_numpy())
+    lim = np.nanmax(np.abs(L))
+    norm = TwoSlopeNorm(vcenter=0, vmin=-lim, vmax=lim)
+    n, m = len(order), len(cols)
+    cell, cw = 0.3, 0.55
+    left, top, bottom = 3.4, 2.9, 0.4
+    fig = plt.figure(figsize=(left + m * cw + 0.3, top + n * cell + bottom))
+    W, H = fig.get_size_inches()
+    ax = fig.add_axes([left / W, bottom / H, m * cw / W, n * cell / H])
+    img = DIV(norm(np.nan_to_num(L)))
+    img[np.isnan(L)] = (0.85, 0.85, 0.85, 1)
+    ax.imshow(img, aspect="auto", interpolation="nearest")
+    for i in range(n):
+        for j in range(m):
+            if not np.isnan(L[i, j]):
+                ax.text(j, i, f"{R.iat[i, j]:.2f}" + ("*" if M.iat[i, j] else ""), ha="center", va="center",
+                        fontsize=6.3, color="white" if abs(L[i, j]) > 0.6 * lim else ps.TEXT,
+                        fontweight="bold" if M.iat[i, j] else "normal")
+    per = len(years) * 2
+    for j in range(per, m, per):
+        ax.axvline(j - 0.5, color="white", lw=3)
+    for j in range(2, m, 2):
+        if j % per:
+            ax.axvline(j - 0.5, color="white", lw=1.2)
+    ax.set_yticks(range(n), [short[v] for v in order], fontsize=8)
+    ax.set_xticks(range(m), ["–" if b == "no" else "+ level" for _, _, b in cols], fontsize=6.5)
+    ax.xaxis.tick_top()
+    ax.tick_params(length=0)
+    ax.grid(False)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    for k in range(0, m, 2):
+        ax.text(k + 0.5, -1.25, str(cols[k][1]), ha="center", va="bottom", fontsize=7.5, color=ps.TEXT2)
+    for b, o in enumerate(names):
+        ax.text(b * per + (per - 1) / 2, -2.2, textwrap.fill(defs[o]["label"], 22), ha="center", va="bottom",
+                fontsize=8, fontweight="bold", color=ps.TEXT, linespacing=1.2)
+    trans = ax.get_yaxis_transform()
+    start = 0
+    for dname in dict.fromkeys(group_of[v] for v in order):
+        k = sum(group_of[v] == dname for v in order)
+        end = start + k - 1
+        x = -2.6 / (m * cw)
+        ax.plot([x, x], [start - 0.4, end + 0.4], transform=trans, color=ps.TEXT2, lw=0.7, clip_on=False)
+        ax.text(x - 0.05 / (m * cw), (start + end) / 2, textwrap.fill(dname, max(8, int(k * cell / 0.07)),
+                break_long_words=False), transform=trans, rotation=90, ha="right", va="center", ma="center",
+                fontsize=8, color=ps.TEXT, fontweight="bold")
+        if start > 0:
+            ax.axhline(start - 0.5, color="white", lw=1.4)
+        start = end + 1
+    title, sub = TEXT[approach]
+    fig.text(0.012, 1 - 0.15 / H, title, fontsize=12.5, fontweight="bold", color=ps.TEXT, va="top")
+    fig.text(0.012, 1 - 0.45 / H, textwrap.fill(
+        sub + f" Columns: exposome census year; '–' without and '+ level' with the initial level (log empirical-Bayes "
+        f"SMR {p1a}-{p1b}) as adjuster. * = Benjamini-Hochberg q < {ecfg['alpha']} and RR >= {ecfg['mark_min_rr']} or "
+        f"<= 1/{ecfg['mark_min_rr']}. Without the initial level, change mostly reflects convergence (municipalities "
+        f"that started low rose most, largely registration catching up); with it, regression to the mean is possible.",
+        int(W * 17)), fontsize=7.2, color=ps.TEXT2, va="top", linespacing=1.35)
+    fig.savefig(path, dpi=ps.DPI)
+    plt.close(fig)
+    print(f"{approach}: {n} exposures x {m} columns; |log RR| max {lim:.2f}", file=sys.stderr)
+
+
+# <figure name="exwas_outcomes_change">
+heatmap("change", sm.output.change)
+# </figure>
+
+# <figure name="exwas_outcomes_trend">
+heatmap("trend", sm.output.trend)
+# </figure>
