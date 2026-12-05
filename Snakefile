@@ -1482,7 +1482,7 @@ rule exwas_outcomes:
 
 
 rule plot_outcomes:
-    """SMR maps (empirical Bayes) of the outcomes and ExWAS heatmap."""
+    """SMR quintile maps (empirical Bayes) of the outcomes by period and ExWAS heatmap."""
     input:
         observed_expected="data/outcome_observed_expected.tsv",
         summary="results/outcome_summary.tsv",
@@ -1493,9 +1493,11 @@ rule plot_outcomes:
         states="cache/ibge_states.geojson",
         mesh="scripts/geo/mesh.py",
         outline="scripts/geo/outline.py",
+        classes="scripts/exposome/grid_classes.py",
         style="scripts/mortality/plot_style.py",
     output:
         smr_map="plots/outcome_smr_map.png",
+        quintiles="results/outcome_smr_quintiles.tsv",
         exwas="plots/exwas_outcomes.png",
     log:
         "logs/plot_outcomes.log",
