@@ -524,7 +524,7 @@ maps:
     # asterisk = spatially significant (q < exposome.alpha) AND Cohen effect size in this list (small |rho| 0.1-0.3,
     # moderate 0.3-0.5, large >= 0.5; negligible < 0.1 is never marked). User request 2026-12-05: small included.
     mark_effect: [small, moderate, large]
-    group_labels: {climate: Climate, socioeconomic: Socioeconomic, demography: Demography, health: Health care,
+    group_labels: {climate: Climate, socioeconomic: Socioeconomic, education: Education, demography: Demography, health: Health care,
                    health_access: Health-care access, land_use: Land use, air: "Air, fire and pesticides"}
     short_labels:
       altitude_mean: Mean altitude
@@ -534,6 +534,8 @@ maps:
       rainfall: Rainfall
       income_per_capita: Income per capita
       poverty: Poverty
+      illiteracy: Illiteracy, 15+
+      higher_education: Higher education, 25+
       primary_education: Primary education, 25+
       garbage_collection: Garbage collection
       inadequate_water_sewage: Inadequate water and sewage
@@ -564,31 +566,24 @@ maps:
       no2: NO2
       fire_hotspots: Fire hotspots
       pesticide_poisoning: Pesticide poisoning
-  # Weighted PCA of the mapped variables (same variables, groups and short labels as `correlation`), one per census
-  # year, in three weightings of the municipalities (user request 2026-12-05): none (each municipality counts once),
-  # square root of the population (compromise) and population (each resident counts once). Variables enter as weighted
-  # mid-percentile ranks (Spearman-type PCA; the weights of the version also rank), standardised with the same weights.
-  pca:
-    weights: {none: Unweighted, sqrt_population: Square root of population, population: Population}
-    components: 3              # components kept in the tables and figures
-    min_coverage: 0.5          # a variable enters a year's PCA if it has values for at least this share of municipalities
-    max_missing: 0.5           # municipalities missing more than this share of the active variables are left out
-    impute_components: 4       # iterative (EM) PCA imputation of missing values, with the weights of the version
-    max_iter: 500
-    tol: 1.0e-6
-    # brown is almost the complement of the other colour-or-race shares (they sum to ~100%): it would double the weight
-    # of the white-brown axis; it is projected as a supplementary variable (correlations only, not used to build PCs).
-    supplementary: [race_brown]
-    reference: {year: 2010, weight: none}   # signs: PCs oriented by congruence with this version (largest loading +)
-    map_components: [1, 2]     # one map figure per component: rows = census years, columns = weightings
-    view_3d: [22, -55]         # elevation, azimuth of the 3D score plots (plots/maps_pca_scores_3d_<year>.png)
   # Multiple factor analysis (MFA, Escofier & Pages) of the mapped variables (user request 2026-12-05, after the PCA):
   # each map set is a group, its variables weighted by 1 / first eigenvalue of the group's own PCA, so every group
   # weighs the same on the first axis whatever its number of (redundant) variables. Same variables, ranks, coverage,
-  # imputation, supplementary variables and sign reference as `pca`. Decomposed by state: total, between states (each
+  # imputation, supplementary variables and sign reference as the former PCA (removed 2026-12-05, user request: "remova
+  # as análises de PCA e deixe só MFA"). Decomposed by state: total, between states (each
   # municipality replaced by its state's weighted mean) and within states (deviation from it), same column weights.
   mfa:
-    weight: sqrt_population    # one of pca.weights
+    weights: {none: Unweighted, sqrt_population: Square root of population, population: Population}
+    weight: sqrt_population    # one of weights
+    min_coverage: 0.5          # a variable enters a year's MFA if it has values for at least this share of municipalities
+    max_missing: 0.5           # municipalities missing more than this share of the active variables are left out
+    impute_components: 4       # iterative (EM) PCA imputation of missing values, with the weights
+    max_iter: 500
+    tol: 1.0e-6
+    # brown is almost the complement of the other colour-or-race shares (they sum to ~100%): it would double the weight
+    # of the white-brown axis; it is projected as a supplementary variable (correlations only, not used to build axes).
+    supplementary: [race_brown]
+    reference: {year: 2010, weight: none}   # signs: axes oriented by congruence with the reference year's total MFA
     rename_groups: {Altitude: Climate and altitude, Climate: Climate and altitude}   # a 1-variable group would weigh
                                                                                     # as much as a whole domain
     components: 3
@@ -608,14 +603,26 @@ maps:
       variables:
         - {variable: income_per_capita, quantiles: 5}     # R$ of August 2010 in every year (2022 deflated by IPCA)
         - {variable: poverty, quantiles: 5}
-        - {variable: primary_education, quantiles: 5}
         - {variable: garbage_collection, quantiles: 5}   # definition differs in 2022 (all vs urban households): pooled cut points mix both
         - {variable: inadequate_water_sewage, quantiles: 5}   # Atlas only: 2000 and 2010 (2022 has separate water and sewage variables)
       rows: year
-      title: "Income, poverty, education and sanitation by municipality, Brazil, census years"
+      title: "Income, poverty and sanitation by municipality, Brazil, census years"
       note: "2000 and 2010: Atlas of Human Development (census microdata) · 2022: Census 2022 tables (SIDRA); poverty
         line slightly higher in 2022 · garbage collection: Atlas = urban households (2000, 2010), Census 2022 = all
         households · inadequate water supply and sewage: Atlas joint indicator, no 2022 equivalent"
+    education:
+      # user request 2026-12-05: own map set (primary education moved here from `socioeconomic`)
+      layer: socioeconomic
+      years: [2000, 2010, 2022]
+      variables:
+        - {variable: illiteracy, quantiles: 5}
+        - {variable: primary_education, quantiles: 5}
+        - {variable: higher_education, quantiles: 5}
+      rows: year
+      title: "Education by municipality, Brazil, census years"
+      note: "Illiteracy: persons aged 15+ who cannot read and write a simple note · primary and higher education
+        completed: persons aged 25+ · 2000 and 2010: Atlas of Human Development (census microdata) · 2022: Census 2022
+        tables (SIDRA)"
     demography:
       layer: socioeconomic
       years: [2000, 2010, 2022]
@@ -744,11 +751,13 @@ outcomes:
   # conditional Poisson with municipality fixed effects and state-specific trends, exp(beta) = ratio of the SMR change
   # over `trend_unit` years per SD (exposure x year interaction). Expected deaths from the national rates of each
   # period / year (change relative to Brazil, not the national growth of dementia registration). Both with and without
-  # the initial level (log EB SMR of the initial period, z) as adjuster.
+  # the initial level (log EB SMR of the initial period, z) as adjuster; user decision 2026-12-05: from now on only
+  # WITHOUT the initial level (`baseline: [no]`).
   change:
     periods: [[2000, 2010], [2015, 2024]]
     annual: [2000, 2024]
     trend_unit: 10
+    baseline: [no]          # [no, yes] to add the version adjusted for the initial level
   ill_defined_prefix: R   # R00-R99: % of all deaths of the municipality in the period = registration quality (adjuster)
   exwas:
     # One negative binomial (NB2) model per outcome x exposome year x exposure: observed deaths, offset log(expected),

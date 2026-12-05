@@ -1,10 +1,10 @@
 """Multiple factor analysis (MFA) of the variables drawn on the maps, one per census year, decomposed into the
 variation between and within states (Snakemake script).
 
-Data preparation as in scripts/exposome/maps_pca.py (shared helpers in weighted_pca.py): variables of the maps
-(map_variables.py) with values for at least `maps.pca.min_coverage` of the municipalities, weighted mid-percentile
+Data preparation (shared helpers in weighted_pca.py; the former PCA, removed 2026-12-05, used the same): variables of the maps
+(map_variables.py) with values for at least `maps.mfa.min_coverage` of the municipalities, weighted mid-percentile
 ranks with the row weights of config `maps.mfa.weight`, weighted z-scores, iterative weighted PCA imputation, z-scores
-again; `maps.pca.supplementary` (brown share) projected only. Groups = map sets (config `maps.correlation.group_labels`,
+again; `maps.mfa.supplementary` (brown share) projected only. Groups = map sets (config `maps.correlation.group_labels`,
 renamed/merged with `maps.mfa.rename_groups`: altitude joins climate).
 
 MFA (Escofier & Pages 1994): the PCA of each group gives its first eigenvalue lambda1_g; every variable of group g gets
@@ -19,7 +19,7 @@ For each analysis: eigenvalues; loadings = weighted correlation of each variable
 the component scores; variable contribution = squared eigenvector x 100 and group contribution = sum over its
 variables; component scores standardised to weighted SD 1 (between scores are the state's value for every
 municipality); RV coefficients between groups (similarity of the configurations of municipalities each group
-induces, 0-1). Signs: the reference year's (`maps.pca.reference`) total analysis has each component oriented with its
+induces, 0-1). Signs: the reference year's (`maps.mfa.reference`) total analysis has each component oriented with its
 largest loading positive; every other analysis is oriented by its most similar reference component (Tucker
 congruence on common variables); the most similar total component of the same year and its congruence are reported.
 Outputs: results/maps_mfa_{eigenvalues,groups,loadings,rv,scores}.tsv.
@@ -35,7 +35,7 @@ sys.path.insert(0, sm.scriptdir)
 from map_variables import map_variables  # noqa: E402
 from weighted_pca import congruence, eig, impute, standardise, wcorr, weighted_rank  # noqa: E402
 
-pcfg = sm.config["maps"]["pca"]
+pcfg = sm.config["maps"]["mfa"]
 cfg = sm.config["maps"]["mfa"]
 years = [int(y) for y in sm.params.years]
 order, group_of, short = map_variables(sm.config)

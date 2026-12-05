@@ -46,7 +46,7 @@ rvt = pd.read_csv(sm.input.rv, sep="\t")
 scores = pd.read_csv(sm.input.scores, sep="\t", dtype={"mun": str})
 DIV = LinearSegmentedColormap.from_list("div", ps.HEATMAP)
 BLUES = LinearSegmentedColormap.from_list("blues", ["#FFFFFF", "#08519C"])
-wlabel = sm.config["maps"]["pca"]["weights"][cfg["weight"]]
+wlabel = sm.config["maps"]["mfa"]["weights"][cfg["weight"]]
 
 
 def brackets(ax, present, group_of, width_in):
@@ -122,7 +122,7 @@ for year, out in zip(years, sm.output.loadings):
            f"municipalities weighted by the {wlabel.lower()}; variables as weighted ranks. Loading = correlation "
            f"between the variable and the component. Between states: each municipality replaced by its state's mean; "
            f"within states: deviation from it (total inertia = between + within). ~Dimk = most similar total "
-           f"component and its Tucker congruence. Signs oriented like the total {sm.config['maps']['pca']['reference']['year']} "
+           f"component and its Tucker congruence. Signs oriented like the total {sm.config['maps']['mfa']['reference']['year']} "
            f"analysis. Supplementary (italic): correlation only.")
     fig.text(0.02, 1 - 0.62 / H, textwrap.fill(sub, int(W * 15)), fontsize=8, color=ps.TEXT2, va="top",
              linespacing=1.4)

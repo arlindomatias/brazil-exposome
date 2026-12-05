@@ -70,16 +70,11 @@ rule all:
         expand("plots/maps_correlation_{year}.png", year=YEARS),
         "results/maps_correlation.tsv",
         "results/maps_correlation.xlsx",
-        "results/maps_pca_variance.tsv",
-        expand("plots/maps_pca_loadings_{year}.png", year=YEARS),
-        expand("plots/maps_pca_scores_pc{k}.png", k=config["maps"]["pca"]["map_components"]),
-        expand("plots/maps_pca_scores_3d_{year}.png", year=YEARS),
-        expand("plots/maps_pca_scores_2d_{year}.png", year=YEARS),
         "results/maps_mfa_eigenvalues.tsv",
         expand("plots/maps_mfa_loadings_{year}.png", year=YEARS),
         "plots/maps_mfa_groups.png",
         "plots/maps_mfa_scores.png",
-        expand("plots/maps_mfa_scores_2d_{year}.png", year=YEARS),
+        "plots/maps_mfa_scores_2d.png",
         "results/exwas_outcomes.tsv",
         "plots/outcome_smr_map.png",
         "plots/exwas_outcomes.png",
@@ -1244,92 +1239,6 @@ rule maps_correlation_excel:
         "scripts/exposome/maps_correlation_excel.py"
 
 
-rule maps_pca:
-    """Weighted PCA of the mapped variables per census year: unweighted, square root of population, population."""
-    input:
-        exposome="results/exposome_long.tsv",
-        population="data/population_municipality_sex_age.tsv.gz",
-        variables="scripts/exposome/map_variables.py",
-        helpers="scripts/exposome/weighted_pca.py",
-    output:
-        variance="results/maps_pca_variance.tsv",
-        loadings="results/maps_pca_loadings.tsv",
-        scores="results/maps_pca_scores.tsv",
-    params:
-        years=YEARS,
-    log:
-        "logs/maps_pca.log",
-    conda:
-        "envs/timeseries.yaml"
-    script:
-        "scripts/exposome/maps_pca.py"
-
-
-rule plot_maps_pca:
-    """Loadings heatmap per census year and municipal score maps of the weighted PCA of the mapped variables."""
-    input:
-        variance="results/maps_pca_variance.tsv",
-        loadings="results/maps_pca_loadings.tsv",
-        scores="results/maps_pca_scores.tsv",
-        municipalities="cache/ibge_municipalities.geojson",
-        states="cache/ibge_states.geojson",
-        mesh="scripts/geo/mesh.py",
-        outline="scripts/geo/outline.py",
-        variables="scripts/exposome/map_variables.py",
-        style="scripts/mortality/plot_style.py",
-    output:
-        loadings=expand("plots/maps_pca_loadings_{year}.png", year=YEARS),
-        scores=expand("plots/maps_pca_scores_pc{k}.png", k=config["maps"]["pca"]["map_components"]),
-    params:
-        years=YEARS,
-    log:
-        "logs/plot_maps_pca.log",
-    conda:
-        "envs/report.yaml"
-    script:
-        "scripts/exposome/plot_maps_pca.py"
-
-
-rule plot_maps_pca_3d:
-    """3D scatter of the municipal scores on PC1-PC3, one figure per census year, one panel per weighting."""
-    input:
-        variance="results/maps_pca_variance.tsv",
-        loadings="results/maps_pca_loadings.tsv",
-        scores="results/maps_pca_scores.tsv",
-        regions="data/uf_regions.tsv",
-        style="scripts/mortality/plot_style.py",
-    output:
-        expand("plots/maps_pca_scores_3d_{year}.png", year=YEARS),
-    params:
-        years=YEARS,
-    log:
-        "logs/plot_maps_pca_3d.log",
-    conda:
-        "envs/report.yaml"
-    script:
-        "scripts/exposome/plot_maps_pca_3d.py"
-
-
-rule plot_maps_pca_2d:
-    """Scatter plots of the municipal scores on PC1-PC3 in pairs: rows = weightings, one figure per census year."""
-    input:
-        variance="results/maps_pca_variance.tsv",
-        loadings="results/maps_pca_loadings.tsv",
-        scores="results/maps_pca_scores.tsv",
-        regions="data/uf_regions.tsv",
-        style="scripts/mortality/plot_style.py",
-    output:
-        expand("plots/maps_pca_scores_2d_{year}.png", year=YEARS),
-    params:
-        years=YEARS,
-    log:
-        "logs/plot_maps_pca_2d.log",
-    conda:
-        "envs/report.yaml"
-    script:
-        "scripts/exposome/plot_maps_pca_2d.py"
-
-
 rule maps_mfa:
     """Multiple factor analysis of the mapped variables per census year (map sets = groups), total / between /
     within states."""
@@ -1383,8 +1292,8 @@ rule plot_maps_mfa:
 
 
 rule plot_maps_mfa_2d:
-    """Scatter plots of the municipal MFA scores on Dim1-Dim3 in pairs: rows = total / between / within states, one
-    figure per census year."""
+    """Scatter plots of the municipal MFA scores on Dim 1 x Dim 2: rows = census years, columns = total / between /
+    within states (one 3 x 3 figure)."""
     input:
         eigenvalues="results/maps_mfa_eigenvalues.tsv",
         loadings="results/maps_mfa_loadings.tsv",
@@ -1392,7 +1301,7 @@ rule plot_maps_mfa_2d:
         regions="data/uf_regions.tsv",
         style="scripts/mortality/plot_style.py",
     output:
-        expand("plots/maps_mfa_scores_2d_{year}.png", year=YEARS),
+        "plots/maps_mfa_scores_2d.png",
     params:
         years=YEARS,
     log:

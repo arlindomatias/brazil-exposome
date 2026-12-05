@@ -2,7 +2,7 @@
 
 plots/exwas_outcomes_change.png (approach 1, change between the two periods of config `outcomes.change.periods`) and
 plots/exwas_outcomes_trend.png (approach 2, annual trend): rows = the mapped exposures grouped by map set, columns =
-outcome x exposome year x initial-level adjustment (without / with); colour = log RR per SD (diverging, symmetric around
+outcome x exposome year (x initial-level adjustment, config `outcomes.change.baseline`); colour = log RR per SD (diverging, symmetric around
 1, one scale per figure), text = RR; * = q < alpha and RR beyond the mark threshold (bold); grey = not available.
 """
 import os
@@ -48,7 +48,9 @@ TEXT = {
 
 def heatmap(approach, path):
     r = res[res["approach"] == approach]
-    cols = [(o, y, b) for o in names for y in years for b in ["no", "yes"]]
+    bases = list(ccfg.get("baseline", ["no", "yes"]))
+    nb = len(bases)
+    cols = [(o, y, b) for o in names for y in years for b in bases]
     order = [v for v in mapped if v in set(r["exposure"])]
     R = r.pivot_table(index="exposure", columns=["outcome", "exposome_year", "baseline"], values="rr").reindex(
         index=order, columns=pd.MultiIndex.from_tuples(cols))
@@ -59,7 +61,7 @@ def heatmap(approach, path):
     lim = np.nanmax(np.abs(L))
     norm = TwoSlopeNorm(vcenter=0, vmin=-lim, vmax=lim)
     n, m = len(order), len(cols)
-    cell, cw = 0.3, 0.55
+    cell, cw = 0.3, 0.55 if nb > 1 else 0.7
     left, top, bottom = 3.4, 2.9, 0.4
     fig = plt.figure(figsize=(left + m * cw + 0.3, top + n * cell + bottom))
     W, H = fig.get_size_inches()
@@ -73,21 +75,25 @@ def heatmap(approach, path):
                 ax.text(j, i, f"{R.iat[i, j]:.2f}" + ("*" if M.iat[i, j] else ""), ha="center", va="center",
                         fontsize=6.3, color="white" if abs(L[i, j]) > 0.6 * lim else ps.TEXT,
                         fontweight="bold" if M.iat[i, j] else "normal")
-    per = len(years) * 2
+    per = len(years) * nb
     for j in range(per, m, per):
         ax.axvline(j - 0.5, color="white", lw=3)
-    for j in range(2, m, 2):
+    for j in range(nb, m, nb):
         if j % per:
             ax.axvline(j - 0.5, color="white", lw=1.2)
     ax.set_yticks(range(n), [short[v] for v in order], fontsize=8)
-    ax.set_xticks(range(m), ["–" if b == "no" else "+ level" for _, _, b in cols], fontsize=6.5)
+    if nb > 1:
+        ax.set_xticks(range(m), ["–" if b == "no" else "+ level" for _, _, b in cols], fontsize=6.5)
+    else:
+        ax.set_xticks([])
     ax.xaxis.tick_top()
     ax.tick_params(length=0)
     ax.grid(False)
     for sp in ax.spines.values():
         sp.set_visible(False)
-    for k in range(0, m, 2):
-        ax.text(k + 0.5, -1.25, str(cols[k][1]), ha="center", va="bottom", fontsize=7.5, color=ps.TEXT2)
+    for k in range(0, m, nb):
+        ax.text(k + (nb - 1) / 2, -1.25 if nb > 1 else -0.7, str(cols[k][1]), ha="center", va="bottom",
+                fontsize=7.5, color=ps.TEXT2)
     for b, o in enumerate(names):
         ax.text(b * per + (per - 1) / 2, -2.2, textwrap.fill(defs[o]["label"], 22), ha="center", va="bottom",
                 fontsize=8, fontweight="bold", color=ps.TEXT, linespacing=1.2)
@@ -107,10 +113,12 @@ def heatmap(approach, path):
     title, sub = TEXT[approach]
     fig.text(0.012, 1 - 0.15 / H, title, fontsize=12.5, fontweight="bold", color=ps.TEXT, va="top")
     fig.text(0.012, 1 - 0.45 / H, textwrap.fill(
-        sub + f" Columns: exposome census year; '–' without and '+ level' with the initial level (log empirical-Bayes "
-        f"SMR {p1a}-{p1b}) as adjuster. * = Benjamini-Hochberg q < {ecfg['alpha']} and RR >= {ecfg['mark_min_rr']} or "
-        f"<= 1/{ecfg['mark_min_rr']}. Without the initial level, change mostly reflects convergence (municipalities "
-        f"that started low rose most, largely registration catching up); with it, regression to the mean is possible.",
+        sub + (f" Columns: exposome census year; '–' without and '+ level' with the initial level (log empirical-Bayes "
+               f"SMR {p1a}-{p1b}) as adjuster." if nb > 1 else
+               " Columns: exposome census year; not adjusted for the initial level.")
+        + f" * = Benjamini-Hochberg q < {ecfg['alpha']} and RR >= {ecfg['mark_min_rr']} or <= 1/{ecfg['mark_min_rr']}. "
+        "Change mostly reflects convergence: municipalities that started low rose most, largely registration catching "
+        "up.",
         int(W * 17)), fontsize=7.2, color=ps.TEXT2, va="top", linespacing=1.35)
     fig.savefig(path, dpi=ps.DPI)
     plt.close(fig)

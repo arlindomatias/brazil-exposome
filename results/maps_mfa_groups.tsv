@@ -1,172 +1,199 @@
 year	analysis	component	group	contribution_pct	n_variables	variables	first_eigenvalue	column_weight	between_share_pct
-2000	total	1	Climate and altitude	12.424	5	altitude_mean,temperature,humidity,radiation,rainfall	2.50385	0.399384	66.0416
-2000	total	1	Socioeconomic	24.4185	5	income_per_capita,poverty,primary_education,garbage_collection,inadequate_water_sewage	4.05197	0.246794	56.2024
-2000	total	1	Demography	23.9144	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.83662	0.352532	37.479
-2000	total	1	Land use	18.6521	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.82687	0.547383	34.8051
-2000	total	1	Air, fire and pesticides	20.5909	2	pm25,no2	1.36727	0.731387	64.1752
-2000	total	2	Climate and altitude	41.6974	5	altitude_mean,temperature,humidity,radiation,rainfall	2.50385	0.399384	66.0416
-2000	total	2	Socioeconomic	1.76195	5	income_per_capita,poverty,primary_education,garbage_collection,inadequate_water_sewage	4.05197	0.246794	56.2024
-2000	total	2	Demography	14.7069	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.83662	0.352532	37.479
-2000	total	2	Land use	22.9899	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.82687	0.547383	34.8051
-2000	total	2	Air, fire and pesticides	18.8438	2	pm25,no2	1.36727	0.731387	64.1752
-2000	total	3	Climate and altitude	17.1753	5	altitude_mean,temperature,humidity,radiation,rainfall	2.50385	0.399384	66.0416
-2000	total	3	Socioeconomic	2.61635	5	income_per_capita,poverty,primary_education,garbage_collection,inadequate_water_sewage	4.05197	0.246794	56.2024
-2000	total	3	Demography	38.7603	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.83662	0.352532	37.479
-2000	total	3	Land use	33.1954	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.82687	0.547383	34.8051
-2000	total	3	Air, fire and pesticides	8.25267	2	pm25,no2	1.36727	0.731387	64.1752
-2000	between	1	Climate and altitude	20.7734	5	altitude_mean,temperature,humidity,radiation,rainfall	2.50385	0.399384	66.0416
-2000	between	1	Socioeconomic	22.5514	5	income_per_capita,poverty,primary_education,garbage_collection,inadequate_water_sewage	4.05197	0.246794	56.2024
-2000	between	1	Demography	20.7101	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.83662	0.352532	37.479
-2000	between	1	Land use	16.1887	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.82687	0.547383	34.8051
-2000	between	1	Air, fire and pesticides	19.7764	2	pm25,no2	1.36727	0.731387	64.1752
-2000	between	2	Climate and altitude	48.2962	5	altitude_mean,temperature,humidity,radiation,rainfall	2.50385	0.399384	66.0416
-2000	between	2	Socioeconomic	1.90692	5	income_per_capita,poverty,primary_education,garbage_collection,inadequate_water_sewage	4.05197	0.246794	56.2024
-2000	between	2	Demography	12.4254	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.83662	0.352532	37.479
-2000	between	2	Land use	12.6914	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.82687	0.547383	34.8051
-2000	between	2	Air, fire and pesticides	24.68	2	pm25,no2	1.36727	0.731387	64.1752
-2000	between	3	Climate and altitude	16.9165	5	altitude_mean,temperature,humidity,radiation,rainfall	2.50385	0.399384	66.0416
-2000	between	3	Socioeconomic	2.09712	5	income_per_capita,poverty,primary_education,garbage_collection,inadequate_water_sewage	4.05197	0.246794	56.2024
-2000	between	3	Demography	33.8068	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.83662	0.352532	37.479
-2000	between	3	Land use	19.9069	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.82687	0.547383	34.8051
-2000	between	3	Air, fire and pesticides	27.2726	2	pm25,no2	1.36727	0.731387	64.1752
-2000	within	1	Climate and altitude	2.77572	5	altitude_mean,temperature,humidity,radiation,rainfall	2.50385	0.399384	66.0416
-2000	within	1	Socioeconomic	16.5991	5	income_per_capita,poverty,primary_education,garbage_collection,inadequate_water_sewage	4.05197	0.246794	56.2024
-2000	within	1	Demography	39.0287	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.83662	0.352532	37.479
-2000	within	1	Land use	28.8816	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.82687	0.547383	34.8051
-2000	within	1	Air, fire and pesticides	12.7149	2	pm25,no2	1.36727	0.731387	64.1752
-2000	within	2	Climate and altitude	3.09832	5	altitude_mean,temperature,humidity,radiation,rainfall	2.50385	0.399384	66.0416
-2000	within	2	Socioeconomic	2.12421	5	income_per_capita,poverty,primary_education,garbage_collection,inadequate_water_sewage	4.05197	0.246794	56.2024
-2000	within	2	Demography	14.0471	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.83662	0.352532	37.479
-2000	within	2	Land use	73.9267	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.82687	0.547383	34.8051
-2000	within	2	Air, fire and pesticides	6.80369	2	pm25,no2	1.36727	0.731387	64.1752
-2000	within	3	Climate and altitude	14.172	5	altitude_mean,temperature,humidity,radiation,rainfall	2.50385	0.399384	66.0416
-2000	within	3	Socioeconomic	2.03703	5	income_per_capita,poverty,primary_education,garbage_collection,inadequate_water_sewage	4.05197	0.246794	56.2024
-2000	within	3	Demography	24.1907	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.83662	0.352532	37.479
-2000	within	3	Land use	54.7345	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.82687	0.547383	34.8051
-2000	within	3	Air, fire and pesticides	4.86585	2	pm25,no2	1.36727	0.731387	64.1752
-2010	total	1	Climate and altitude	8.81218	5	altitude_mean,temperature,humidity,radiation,rainfall	2.45421	0.407463	62.3717
-2010	total	1	Socioeconomic	17.2969	5	income_per_capita,poverty,primary_education,garbage_collection,inadequate_water_sewage	3.96144	0.252434	56.3188
-2010	total	1	Demography	18.1528	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.71226	0.368696	38.8388
-2010	total	1	Health care	13.9339	5	hospital_beds,vaccination_coverage,obesity_adults,pap_smear_ratio,mammography_ratio	1.57167	0.636265	26.9481
-2010	total	1	Health-care access	14.8122	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	3.17609	0.314852	33.5818
-2010	total	1	Land use	13.8687	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.70636	0.586044	33.5037
-2010	total	1	Air, fire and pesticides	13.1232	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.45988	0.684988	44.7793
-2010	total	2	Climate and altitude	11.4889	5	altitude_mean,temperature,humidity,radiation,rainfall	2.45421	0.407463	62.3717
-2010	total	2	Socioeconomic	4.46587	5	income_per_capita,poverty,primary_education,garbage_collection,inadequate_water_sewage	3.96144	0.252434	56.3188
-2010	total	2	Demography	30.0394	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.71226	0.368696	38.8388
-2010	total	2	Health care	22.736	5	hospital_beds,vaccination_coverage,obesity_adults,pap_smear_ratio,mammography_ratio	1.57167	0.636265	26.9481
-2010	total	2	Health-care access	3.25457	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	3.17609	0.314852	33.5818
-2010	total	2	Land use	24.7537	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.70636	0.586044	33.5037
-2010	total	2	Air, fire and pesticides	3.26156	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.45988	0.684988	44.7793
-2010	total	3	Climate and altitude	33.0441	5	altitude_mean,temperature,humidity,radiation,rainfall	2.45421	0.407463	62.3717
-2010	total	3	Socioeconomic	0.70386	5	income_per_capita,poverty,primary_education,garbage_collection,inadequate_water_sewage	3.96144	0.252434	56.3188
-2010	total	3	Demography	13.8594	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.71226	0.368696	38.8388
-2010	total	3	Health care	3.45625	5	hospital_beds,vaccination_coverage,obesity_adults,pap_smear_ratio,mammography_ratio	1.57167	0.636265	26.9481
-2010	total	3	Health-care access	4.08271	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	3.17609	0.314852	33.5818
-2010	total	3	Land use	16.3492	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.70636	0.586044	33.5037
-2010	total	3	Air, fire and pesticides	28.5045	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.45988	0.684988	44.7793
-2010	between	1	Climate and altitude	15.9725	5	altitude_mean,temperature,humidity,radiation,rainfall	2.45421	0.407463	62.3717
-2010	between	1	Socioeconomic	17.7389	5	income_per_capita,poverty,primary_education,garbage_collection,inadequate_water_sewage	3.96144	0.252434	56.3188
-2010	between	1	Demography	18.6012	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.71226	0.368696	38.8388
-2010	between	1	Health care	14.6099	5	hospital_beds,vaccination_coverage,obesity_adults,pap_smear_ratio,mammography_ratio	1.57167	0.636265	26.9481
-2010	between	1	Health-care access	9.05777	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	3.17609	0.314852	33.5818
-2010	between	1	Land use	12.4	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.70636	0.586044	33.5037
-2010	between	1	Air, fire and pesticides	11.6197	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.45988	0.684988	44.7793
-2010	between	2	Climate and altitude	36.3369	5	altitude_mean,temperature,humidity,radiation,rainfall	2.45421	0.407463	62.3717
-2010	between	2	Socioeconomic	1.68169	5	income_per_capita,poverty,primary_education,garbage_collection,inadequate_water_sewage	3.96144	0.252434	56.3188
-2010	between	2	Demography	10.4458	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.71226	0.368696	38.8388
-2010	between	2	Health care	5.979	5	hospital_beds,vaccination_coverage,obesity_adults,pap_smear_ratio,mammography_ratio	1.57167	0.636265	26.9481
-2010	between	2	Health-care access	2.33219	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	3.17609	0.314852	33.5818
-2010	between	2	Land use	8.0157	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.70636	0.586044	33.5037
-2010	between	2	Air, fire and pesticides	35.2087	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.45988	0.684988	44.7793
-2010	between	3	Climate and altitude	19.3541	5	altitude_mean,temperature,humidity,radiation,rainfall	2.45421	0.407463	62.3717
-2010	between	3	Socioeconomic	1.695	5	income_per_capita,poverty,primary_education,garbage_collection,inadequate_water_sewage	3.96144	0.252434	56.3188
-2010	between	3	Demography	21.2491	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.71226	0.368696	38.8388
-2010	between	3	Health care	4.65292	5	hospital_beds,vaccination_coverage,obesity_adults,pap_smear_ratio,mammography_ratio	1.57167	0.636265	26.9481
-2010	between	3	Health-care access	0.436617	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	3.17609	0.314852	33.5818
-2010	between	3	Land use	20.6383	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.70636	0.586044	33.5037
-2010	between	3	Air, fire and pesticides	31.9739	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.45988	0.684988	44.7793
-2010	within	1	Climate and altitude	2.36134	5	altitude_mean,temperature,humidity,radiation,rainfall	2.45421	0.407463	62.3717
-2010	within	1	Socioeconomic	11.2095	5	income_per_capita,poverty,primary_education,garbage_collection,inadequate_water_sewage	3.96144	0.252434	56.3188
-2010	within	1	Demography	25.4462	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.71226	0.368696	38.8388
-2010	within	1	Health care	12.4364	5	hospital_beds,vaccination_coverage,obesity_adults,pap_smear_ratio,mammography_ratio	1.57167	0.636265	26.9481
-2010	within	1	Health-care access	19.8096	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	3.17609	0.314852	33.5818
-2010	within	1	Land use	19.2748	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.70636	0.586044	33.5037
-2010	within	1	Air, fire and pesticides	9.46219	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.45988	0.684988	44.7793
-2010	within	2	Climate and altitude	2.05622	5	altitude_mean,temperature,humidity,radiation,rainfall	2.45421	0.407463	62.3717
-2010	within	2	Socioeconomic	3.25368	5	income_per_capita,poverty,primary_education,garbage_collection,inadequate_water_sewage	3.96144	0.252434	56.3188
-2010	within	2	Demography	14.6101	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.71226	0.368696	38.8388
-2010	within	2	Health care	28.0368	5	hospital_beds,vaccination_coverage,obesity_adults,pap_smear_ratio,mammography_ratio	1.57167	0.636265	26.9481
-2010	within	2	Health-care access	0.965064	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	3.17609	0.314852	33.5818
-2010	within	2	Land use	41.5347	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.70636	0.586044	33.5037
-2010	within	2	Air, fire and pesticides	9.54338	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.45988	0.684988	44.7793
-2010	within	3	Climate and altitude	8.26487	5	altitude_mean,temperature,humidity,radiation,rainfall	2.45421	0.407463	62.3717
-2010	within	3	Socioeconomic	0.264375	5	income_per_capita,poverty,primary_education,garbage_collection,inadequate_water_sewage	3.96144	0.252434	56.3188
-2010	within	3	Demography	3.56935	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.71226	0.368696	38.8388
-2010	within	3	Health care	74.8624	5	hospital_beds,vaccination_coverage,obesity_adults,pap_smear_ratio,mammography_ratio	1.57167	0.636265	26.9481
-2010	within	3	Health-care access	2.23855	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	3.17609	0.314852	33.5818
-2010	within	3	Land use	5.36207	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.70636	0.586044	33.5037
-2010	within	3	Air, fire and pesticides	5.43843	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.45988	0.684988	44.7793
-2022	total	1	Climate and altitude	8.08712	5	altitude_mean,temperature,humidity,radiation,rainfall	2.24679	0.445078	60.6752
-2022	total	1	Socioeconomic	18.7197	4	income_per_capita,poverty,primary_education,garbage_collection	3.21192	0.31134	53.998
-2022	total	1	Demography	17.904	7	aged_65_plus,population_density,formal_work,race_white,race_black,race_indigenous,race_asian	2.5696	0.389166	46.9816
-2022	total	1	Health care	10.9507	4	hospital_beds,obesity_adults,pap_smear_ratio,mammography_ratio	1.55505	0.643065	28.8663
-2022	total	1	Health-care access	15.0064	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	2.97	0.3367	26.8309
-2022	total	1	Land use	15.0525	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.66061	0.602188	32.1133
-2022	total	1	Air, fire and pesticides	14.2796	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.28041	0.781002	45.0125
-2022	total	2	Climate and altitude	12.2727	5	altitude_mean,temperature,humidity,radiation,rainfall	2.24679	0.445078	60.6752
-2022	total	2	Socioeconomic	5.71166	4	income_per_capita,poverty,primary_education,garbage_collection	3.21192	0.31134	53.998
-2022	total	2	Demography	25.2503	7	aged_65_plus,population_density,formal_work,race_white,race_black,race_indigenous,race_asian	2.5696	0.389166	46.9816
-2022	total	2	Health care	19.3673	4	hospital_beds,obesity_adults,pap_smear_ratio,mammography_ratio	1.55505	0.643065	28.8663
-2022	total	2	Health-care access	7.92242	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	2.97	0.3367	26.8309
-2022	total	2	Land use	26.0086	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.66061	0.602188	32.1133
-2022	total	2	Air, fire and pesticides	3.46698	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.28041	0.781002	45.0125
-2022	total	3	Climate and altitude	34.8112	5	altitude_mean,temperature,humidity,radiation,rainfall	2.24679	0.445078	60.6752
-2022	total	3	Socioeconomic	1.44149	4	income_per_capita,poverty,primary_education,garbage_collection	3.21192	0.31134	53.998
-2022	total	3	Demography	9.36873	7	aged_65_plus,population_density,formal_work,race_white,race_black,race_indigenous,race_asian	2.5696	0.389166	46.9816
-2022	total	3	Health care	2.42098	4	hospital_beds,obesity_adults,pap_smear_ratio,mammography_ratio	1.55505	0.643065	28.8663
-2022	total	3	Health-care access	2.08392	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	2.97	0.3367	26.8309
-2022	total	3	Land use	16.9646	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.66061	0.602188	32.1133
-2022	total	3	Air, fire and pesticides	32.9091	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.28041	0.781002	45.0125
-2022	between	1	Climate and altitude	14.9605	5	altitude_mean,temperature,humidity,radiation,rainfall	2.24679	0.445078	60.6752
-2022	between	1	Socioeconomic	16.6392	4	income_per_capita,poverty,primary_education,garbage_collection	3.21192	0.31134	53.998
-2022	between	1	Demography	21.9498	7	aged_65_plus,population_density,formal_work,race_white,race_black,race_indigenous,race_asian	2.5696	0.389166	46.9816
-2022	between	1	Health care	12.9673	4	hospital_beds,obesity_adults,pap_smear_ratio,mammography_ratio	1.55505	0.643065	28.8663
-2022	between	1	Health-care access	7.98837	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	2.97	0.3367	26.8309
-2022	between	1	Land use	12.6746	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.66061	0.602188	32.1133
-2022	between	1	Air, fire and pesticides	12.8203	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.28041	0.781002	45.0125
-2022	between	2	Climate and altitude	34.0611	5	altitude_mean,temperature,humidity,radiation,rainfall	2.24679	0.445078	60.6752
-2022	between	2	Socioeconomic	1.83223	4	income_per_capita,poverty,primary_education,garbage_collection	3.21192	0.31134	53.998
-2022	between	2	Demography	9.45818	7	aged_65_plus,population_density,formal_work,race_white,race_black,race_indigenous,race_asian	2.5696	0.389166	46.9816
-2022	between	2	Health care	3.70702	4	hospital_beds,obesity_adults,pap_smear_ratio,mammography_ratio	1.55505	0.643065	28.8663
-2022	between	2	Health-care access	1.64459	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	2.97	0.3367	26.8309
-2022	between	2	Land use	9.28668	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.66061	0.602188	32.1133
-2022	between	2	Air, fire and pesticides	40.0102	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.28041	0.781002	45.0125
-2022	between	3	Climate and altitude	29.1864	5	altitude_mean,temperature,humidity,radiation,rainfall	2.24679	0.445078	60.6752
-2022	between	3	Socioeconomic	1.64587	4	income_per_capita,poverty,primary_education,garbage_collection	3.21192	0.31134	53.998
-2022	between	3	Demography	16.6268	7	aged_65_plus,population_density,formal_work,race_white,race_black,race_indigenous,race_asian	2.5696	0.389166	46.9816
-2022	between	3	Health care	5.93391	4	hospital_beds,obesity_adults,pap_smear_ratio,mammography_ratio	1.55505	0.643065	28.8663
-2022	between	3	Health-care access	0.540975	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	2.97	0.3367	26.8309
-2022	between	3	Land use	6.65108	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.66061	0.602188	32.1133
-2022	between	3	Air, fire and pesticides	39.4149	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.28041	0.781002	45.0125
-2022	within	1	Climate and altitude	2.94486	5	altitude_mean,temperature,humidity,radiation,rainfall	2.24679	0.445078	60.6752
-2022	within	1	Socioeconomic	15.8415	4	income_per_capita,poverty,primary_education,garbage_collection	3.21192	0.31134	53.998
-2022	within	1	Demography	17.5202	7	aged_65_plus,population_density,formal_work,race_white,race_black,race_indigenous,race_asian	2.5696	0.389166	46.9816
-2022	within	1	Health care	8.99835	4	hospital_beds,obesity_adults,pap_smear_ratio,mammography_ratio	1.55505	0.643065	28.8663
-2022	within	1	Health-care access	24.3979	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	2.97	0.3367	26.8309
-2022	within	1	Land use	21.219	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.66061	0.602188	32.1133
-2022	within	1	Air, fire and pesticides	9.07818	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.28041	0.781002	45.0125
-2022	within	2	Climate and altitude	9.65483	5	altitude_mean,temperature,humidity,radiation,rainfall	2.24679	0.445078	60.6752
-2022	within	2	Socioeconomic	2.77429	4	income_per_capita,poverty,primary_education,garbage_collection	3.21192	0.31134	53.998
-2022	within	2	Demography	9.44086	7	aged_65_plus,population_density,formal_work,race_white,race_black,race_indigenous,race_asian	2.5696	0.389166	46.9816
-2022	within	2	Health care	33.9709	4	hospital_beds,obesity_adults,pap_smear_ratio,mammography_ratio	1.55505	0.643065	28.8663
-2022	within	2	Health-care access	1.99773	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	2.97	0.3367	26.8309
-2022	within	2	Land use	30.9746	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.66061	0.602188	32.1133
-2022	within	2	Air, fire and pesticides	11.1867	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.28041	0.781002	45.0125
-2022	within	3	Climate and altitude	9.57151	5	altitude_mean,temperature,humidity,radiation,rainfall	2.24679	0.445078	60.6752
-2022	within	3	Socioeconomic	0.208005	4	income_per_capita,poverty,primary_education,garbage_collection	3.21192	0.31134	53.998
-2022	within	3	Demography	3.44615	7	aged_65_plus,population_density,formal_work,race_white,race_black,race_indigenous,race_asian	2.5696	0.389166	46.9816
-2022	within	3	Health care	8.83046	4	hospital_beds,obesity_adults,pap_smear_ratio,mammography_ratio	1.55505	0.643065	28.8663
-2022	within	3	Health-care access	1.3172	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	2.97	0.3367	26.8309
-2022	within	3	Land use	28.1272	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.66061	0.602188	32.1133
-2022	within	3	Air, fire and pesticides	48.4994	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.28041	0.781002	45.0125
+2000	total	1	Climate and altitude	9.91379	5	altitude_mean,temperature,humidity,radiation,rainfall	2.50385	0.399384	66.0416
+2000	total	1	Socioeconomic	20.0515	4	income_per_capita,poverty,garbage_collection,inadequate_water_sewage	3.34119	0.299294	61.1632
+2000	total	1	Education	19.3024	3	illiteracy,primary_education,higher_education	2.66256	0.375578	48.3957
+2000	total	1	Demography	19.7201	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.83649	0.352549	37.4785
+2000	total	1	Land use	14.7136	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.82688	0.547383	34.805
+2000	total	1	Air, fire and pesticides	16.2986	2	pm25,no2	1.36727	0.731387	64.1752
+2000	total	2	Climate and altitude	39.3464	5	altitude_mean,temperature,humidity,radiation,rainfall	2.50385	0.399384	66.0416
+2000	total	2	Socioeconomic	2.083	4	income_per_capita,poverty,garbage_collection,inadequate_water_sewage	3.34119	0.299294	61.1632
+2000	total	2	Education	1.73723	3	illiteracy,primary_education,higher_education	2.66256	0.375578	48.3957
+2000	total	2	Demography	14.9175	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.83649	0.352549	37.4785
+2000	total	2	Land use	24.0746	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.82688	0.547383	34.805
+2000	total	2	Air, fire and pesticides	17.8413	2	pm25,no2	1.36727	0.731387	64.1752
+2000	total	3	Climate and altitude	18.8961	5	altitude_mean,temperature,humidity,radiation,rainfall	2.50385	0.399384	66.0416
+2000	total	3	Socioeconomic	0.808464	4	income_per_capita,poverty,garbage_collection,inadequate_water_sewage	3.34119	0.299294	61.1632
+2000	total	3	Education	3.51298	3	illiteracy,primary_education,higher_education	2.66256	0.375578	48.3957
+2000	total	3	Demography	36.7814	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.83649	0.352549	37.4785
+2000	total	3	Land use	31.3231	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.82688	0.547383	34.805
+2000	total	3	Air, fire and pesticides	8.67798	2	pm25,no2	1.36727	0.731387	64.1752
+2000	between	1	Climate and altitude	17.4968	5	altitude_mean,temperature,humidity,radiation,rainfall	2.50385	0.399384	66.0416
+2000	between	1	Socioeconomic	20.1965	4	income_per_capita,poverty,garbage_collection,inadequate_water_sewage	3.34119	0.299294	61.1632
+2000	between	1	Education	14.989	3	illiteracy,primary_education,higher_education	2.66256	0.375578	48.3957
+2000	between	1	Demography	17.3139	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.83649	0.352549	37.4785
+2000	between	1	Land use	13.3052	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.82688	0.547383	34.805
+2000	between	1	Air, fire and pesticides	16.6985	2	pm25,no2	1.36727	0.731387	64.1752
+2000	between	2	Climate and altitude	47.0733	5	altitude_mean,temperature,humidity,radiation,rainfall	2.50385	0.399384	66.0416
+2000	between	2	Socioeconomic	2.3783	4	income_per_capita,poverty,garbage_collection,inadequate_water_sewage	3.34119	0.299294	61.1632
+2000	between	2	Education	1.48552	3	illiteracy,primary_education,higher_education	2.66256	0.375578	48.3957
+2000	between	2	Demography	12.3044	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.83649	0.352549	37.4785
+2000	between	2	Land use	12.6925	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.82688	0.547383	34.805
+2000	between	2	Air, fire and pesticides	24.0659	2	pm25,no2	1.36727	0.731387	64.1752
+2000	between	3	Climate and altitude	18.0652	5	altitude_mean,temperature,humidity,radiation,rainfall	2.50385	0.399384	66.0416
+2000	between	3	Socioeconomic	1.19058	4	income_per_capita,poverty,garbage_collection,inadequate_water_sewage	3.34119	0.299294	61.1632
+2000	between	3	Education	2.29307	3	illiteracy,primary_education,higher_education	2.66256	0.375578	48.3957
+2000	between	3	Demography	33.0119	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.83649	0.352549	37.4785
+2000	between	3	Land use	19.4486	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.82688	0.547383	34.805
+2000	between	3	Air, fire and pesticides	25.9907	2	pm25,no2	1.36727	0.731387	64.1752
+2000	within	1	Climate and altitude	2.01771	5	altitude_mean,temperature,humidity,radiation,rainfall	2.50385	0.399384	66.0416
+2000	within	1	Socioeconomic	10.8333	4	income_per_capita,poverty,garbage_collection,inadequate_water_sewage	3.34119	0.299294	61.1632
+2000	within	1	Education	21.7606	3	illiteracy,primary_education,higher_education	2.66256	0.375578	48.3957
+2000	within	1	Demography	31.9762	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.83649	0.352549	37.4785
+2000	within	1	Land use	23.2323	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.82688	0.547383	34.805
+2000	within	1	Air, fire and pesticides	10.1799	2	pm25,no2	1.36727	0.731387	64.1752
+2000	within	2	Climate and altitude	3.12107	5	altitude_mean,temperature,humidity,radiation,rainfall	2.50385	0.399384	66.0416
+2000	within	2	Socioeconomic	2.68684	4	income_per_capita,poverty,garbage_collection,inadequate_water_sewage	3.34119	0.299294	61.1632
+2000	within	2	Education	0.640225	3	illiteracy,primary_education,higher_education	2.66256	0.375578	48.3957
+2000	within	2	Demography	15.4296	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.83649	0.352549	37.4785
+2000	within	2	Land use	72.5191	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.82688	0.547383	34.805
+2000	within	2	Air, fire and pesticides	5.60324	2	pm25,no2	1.36727	0.731387	64.1752
+2000	within	3	Climate and altitude	20.8293	5	altitude_mean,temperature,humidity,radiation,rainfall	2.50385	0.399384	66.0416
+2000	within	3	Socioeconomic	4.50293	4	income_per_capita,poverty,garbage_collection,inadequate_water_sewage	3.34119	0.299294	61.1632
+2000	within	3	Education	0.896859	3	illiteracy,primary_education,higher_education	2.66256	0.375578	48.3957
+2000	within	3	Demography	28.3911	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.83649	0.352549	37.4785
+2000	within	3	Land use	41.9371	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.82688	0.547383	34.805
+2000	within	3	Air, fire and pesticides	3.44268	2	pm25,no2	1.36727	0.731387	64.1752
+2010	total	1	Climate and altitude	7.68972	5	altitude_mean,temperature,humidity,radiation,rainfall	2.45421	0.407463	62.3717
+2010	total	1	Socioeconomic	14.821	4	income_per_capita,poverty,garbage_collection,inadequate_water_sewage	3.33489	0.29986	61.5668
+2010	total	1	Education	14.0655	3	illiteracy,primary_education,higher_education	2.65389	0.376806	46.1941
+2010	total	1	Demography	15.8155	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.71219	0.368706	38.8379
+2010	total	1	Health care	11.9861	5	hospital_beds,vaccination_coverage,obesity_adults,pap_smear_ratio,mammography_ratio	1.57166	0.636271	26.9508
+2010	total	1	Health-care access	12.6834	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	3.17609	0.314852	33.5818
+2010	total	1	Land use	11.7421	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.70636	0.586043	33.5037
+2010	total	1	Air, fire and pesticides	11.1967	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.45988	0.684988	44.7793
+2010	total	2	Climate and altitude	11.6348	5	altitude_mean,temperature,humidity,radiation,rainfall	2.45421	0.407463	62.3717
+2010	total	2	Socioeconomic	3.29533	4	income_per_capita,poverty,garbage_collection,inadequate_water_sewage	3.33489	0.29986	61.5668
+2010	total	2	Education	3.38457	3	illiteracy,primary_education,higher_education	2.65389	0.376806	46.1941
+2010	total	2	Demography	29.1564	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.71219	0.368706	38.8379
+2010	total	2	Health care	22.5047	5	hospital_beds,vaccination_coverage,obesity_adults,pap_smear_ratio,mammography_ratio	1.57166	0.636271	26.9508
+2010	total	2	Health-care access	2.42668	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	3.17609	0.314852	33.5818
+2010	total	2	Land use	24.1447	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.70636	0.586043	33.5037
+2010	total	2	Air, fire and pesticides	3.45278	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.45988	0.684988	44.7793
+2010	total	3	Climate and altitude	29.6516	5	altitude_mean,temperature,humidity,radiation,rainfall	2.45421	0.407463	62.3717
+2010	total	3	Socioeconomic	0.660371	4	income_per_capita,poverty,garbage_collection,inadequate_water_sewage	3.33489	0.29986	61.5668
+2010	total	3	Education	1.79755	3	illiteracy,primary_education,higher_education	2.65389	0.376806	46.1941
+2010	total	3	Demography	14.1422	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.71219	0.368706	38.8379
+2010	total	3	Health care	3.04804	5	hospital_beds,vaccination_coverage,obesity_adults,pap_smear_ratio,mammography_ratio	1.57166	0.636271	26.9508
+2010	total	3	Health-care access	5.27132	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	3.17609	0.314852	33.5818
+2010	total	3	Land use	16.8368	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.70636	0.586043	33.5037
+2010	total	3	Air, fire and pesticides	28.5921	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.45988	0.684988	44.7793
+2010	between	1	Climate and altitude	14.3611	5	altitude_mean,temperature,humidity,radiation,rainfall	2.45421	0.407463	62.3717
+2010	between	1	Socioeconomic	16.904	4	income_per_capita,poverty,garbage_collection,inadequate_water_sewage	3.33489	0.29986	61.5668
+2010	between	1	Education	10.7145	3	illiteracy,primary_education,higher_education	2.65389	0.376806	46.1941
+2010	between	1	Demography	16.3002	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.71219	0.368706	38.8379
+2010	between	1	Health care	12.7859	5	hospital_beds,vaccination_coverage,obesity_adults,pap_smear_ratio,mammography_ratio	1.57166	0.636271	26.9508
+2010	between	1	Health-care access	7.80541	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	3.17609	0.314852	33.5818
+2010	between	1	Land use	10.7469	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.70636	0.586043	33.5037
+2010	between	1	Air, fire and pesticides	10.382	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.45988	0.684988	44.7793
+2010	between	2	Climate and altitude	33.645	5	altitude_mean,temperature,humidity,radiation,rainfall	2.45421	0.407463	62.3717
+2010	between	2	Socioeconomic	1.01909	4	income_per_capita,poverty,garbage_collection,inadequate_water_sewage	3.33489	0.29986	61.5668
+2010	between	2	Education	3.49822	3	illiteracy,primary_education,higher_education	2.65389	0.376806	46.1941
+2010	between	2	Demography	10.2951	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.71219	0.368706	38.8379
+2010	between	2	Health care	6.35287	5	hospital_beds,vaccination_coverage,obesity_adults,pap_smear_ratio,mammography_ratio	1.57166	0.636271	26.9508
+2010	between	2	Health-care access	2.9472	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	3.17609	0.314852	33.5818
+2010	between	2	Land use	7.99026	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.70636	0.586043	33.5037
+2010	between	2	Air, fire and pesticides	34.2522	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.45988	0.684988	44.7793
+2010	between	3	Climate and altitude	20.7899	5	altitude_mean,temperature,humidity,radiation,rainfall	2.45421	0.407463	62.3717
+2010	between	3	Socioeconomic	0.665429	4	income_per_capita,poverty,garbage_collection,inadequate_water_sewage	3.33489	0.29986	61.5668
+2010	between	3	Education	2.81513	3	illiteracy,primary_education,higher_education	2.65389	0.376806	46.1941
+2010	between	3	Demography	21.2743	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.71219	0.368706	38.8379
+2010	between	3	Health care	4.73466	5	hospital_beds,vaccination_coverage,obesity_adults,pap_smear_ratio,mammography_ratio	1.57166	0.636271	26.9508
+2010	between	3	Health-care access	0.528197	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	3.17609	0.314852	33.5818
+2010	between	3	Land use	20.1503	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.70636	0.586043	33.5037
+2010	between	3	Air, fire and pesticides	29.0421	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.45988	0.684988	44.7793
+2010	within	1	Climate and altitude	1.86746	5	altitude_mean,temperature,humidity,radiation,rainfall	2.45421	0.407463	62.3717
+2010	within	1	Socioeconomic	6.65836	4	income_per_capita,poverty,garbage_collection,inadequate_water_sewage	3.33489	0.29986	61.5668
+2010	within	1	Education	16.0464	3	illiteracy,primary_education,higher_education	2.65389	0.376806	46.1941
+2010	within	1	Demography	22.2704	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.71219	0.368706	38.8379
+2010	within	1	Health care	11.0712	5	hospital_beds,vaccination_coverage,obesity_adults,pap_smear_ratio,mammography_ratio	1.57166	0.636271	26.9508
+2010	within	1	Health-care access	17.3774	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	3.17609	0.314852	33.5818
+2010	within	1	Land use	16.5816	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.70636	0.586043	33.5037
+2010	within	1	Air, fire and pesticides	8.12723	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.45988	0.684988	44.7793
+2010	within	2	Climate and altitude	2.71746	5	altitude_mean,temperature,humidity,radiation,rainfall	2.45421	0.407463	62.3717
+2010	within	2	Socioeconomic	3.86159	4	income_per_capita,poverty,garbage_collection,inadequate_water_sewage	3.33489	0.29986	61.5668
+2010	within	2	Education	1.06012	3	illiteracy,primary_education,higher_education	2.65389	0.376806	46.1941
+2010	within	2	Demography	15.4237	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.71219	0.368706	38.8379
+2010	within	2	Health care	29.4016	5	hospital_beds,vaccination_coverage,obesity_adults,pap_smear_ratio,mammography_ratio	1.57166	0.636271	26.9508
+2010	within	2	Health-care access	0.909781	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	3.17609	0.314852	33.5818
+2010	within	2	Land use	38.8751	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.70636	0.586043	33.5037
+2010	within	2	Air, fire and pesticides	7.7507	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.45988	0.684988	44.7793
+2010	within	3	Climate and altitude	8.53589	5	altitude_mean,temperature,humidity,radiation,rainfall	2.45421	0.407463	62.3717
+2010	within	3	Socioeconomic	0.33462	4	income_per_capita,poverty,garbage_collection,inadequate_water_sewage	3.33489	0.29986	61.5668
+2010	within	3	Education	2.28741	3	illiteracy,primary_education,higher_education	2.65389	0.376806	46.1941
+2010	within	3	Demography	3.81388	8	aged_65_plus,population_density,formal_work,urban_population,race_white,race_black,race_indigenous,race_asian	2.71219	0.368706	38.8379
+2010	within	3	Health care	66.7561	5	hospital_beds,vaccination_coverage,obesity_adults,pap_smear_ratio,mammography_ratio	1.57166	0.636271	26.9508
+2010	within	3	Health-care access	2.59579	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	3.17609	0.314852	33.5818
+2010	within	3	Land use	8.39588	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.70636	0.586043	33.5037
+2010	within	3	Air, fire and pesticides	7.28047	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.45988	0.684988	44.7793
+2022	total	1	Climate and altitude	6.98218	5	altitude_mean,temperature,humidity,radiation,rainfall	2.24679	0.445078	60.6752
+2022	total	1	Socioeconomic	16.4127	3	income_per_capita,poverty,garbage_collection	2.51158	0.398155	60.1145
+2022	total	1	Education	14.9864	3	illiteracy,primary_education,higher_education	2.66259	0.375574	44.7263
+2022	total	1	Demography	15.1538	7	aged_65_plus,population_density,formal_work,race_white,race_black,race_indigenous,race_asian	2.5696	0.389166	46.9816
+2022	total	1	Health care	9.05765	4	hospital_beds,obesity_adults,pap_smear_ratio,mammography_ratio	1.55508	0.643053	28.8669
+2022	total	1	Health-care access	12.9042	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	2.97	0.3367	26.8309
+2022	total	1	Land use	12.5319	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.66061	0.602188	32.1131
+2022	total	1	Air, fire and pesticides	11.9712	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.28041	0.781002	45.0125
+2022	total	2	Climate and altitude	12.4263	5	altitude_mean,temperature,humidity,radiation,rainfall	2.24679	0.445078	60.6752
+2022	total	2	Socioeconomic	3.77562	3	income_per_capita,poverty,garbage_collection	2.51158	0.398155	60.1145
+2022	total	2	Education	3.79419	3	illiteracy,primary_education,higher_education	2.66259	0.375574	44.7263
+2022	total	2	Demography	24.9869	7	aged_65_plus,population_density,formal_work,race_white,race_black,race_indigenous,race_asian	2.5696	0.389166	46.9816
+2022	total	2	Health care	19.7291	4	hospital_beds,obesity_adults,pap_smear_ratio,mammography_ratio	1.55508	0.643053	28.8669
+2022	total	2	Health-care access	6.6388	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	2.97	0.3367	26.8309
+2022	total	2	Land use	25.2278	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.66061	0.602188	32.1131
+2022	total	2	Air, fire and pesticides	3.42137	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.28041	0.781002	45.0125
+2022	total	3	Climate and altitude	30.8659	5	altitude_mean,temperature,humidity,radiation,rainfall	2.24679	0.445078	60.6752
+2022	total	3	Socioeconomic	1.54309	3	income_per_capita,poverty,garbage_collection	2.51158	0.398155	60.1145
+2022	total	3	Education	1.85157	3	illiteracy,primary_education,higher_education	2.66259	0.375574	44.7263
+2022	total	3	Demography	9.54551	7	aged_65_plus,population_density,formal_work,race_white,race_black,race_indigenous,race_asian	2.5696	0.389166	46.9816
+2022	total	3	Health care	2.57241	4	hospital_beds,obesity_adults,pap_smear_ratio,mammography_ratio	1.55508	0.643053	28.8669
+2022	total	3	Health-care access	3.08116	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	2.97	0.3367	26.8309
+2022	total	3	Land use	17.379	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.66061	0.602188	32.1131
+2022	total	3	Air, fire and pesticides	33.1613	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.28041	0.781002	45.0125
+2022	between	1	Climate and altitude	13.3891	5	altitude_mean,temperature,humidity,radiation,rainfall	2.24679	0.445078	60.6752
+2022	between	1	Socioeconomic	16.4438	3	income_per_capita,poverty,garbage_collection	2.51158	0.398155	60.1145
+2022	between	1	Education	10.786	3	illiteracy,primary_education,higher_education	2.66259	0.375574	44.7263
+2022	between	1	Demography	19.1084	7	aged_65_plus,population_density,formal_work,race_white,race_black,race_indigenous,race_asian	2.5696	0.389166	46.9816
+2022	between	1	Health care	11.0768	4	hospital_beds,obesity_adults,pap_smear_ratio,mammography_ratio	1.55508	0.643053	28.8669
+2022	between	1	Health-care access	6.88898	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	2.97	0.3367	26.8309
+2022	between	1	Land use	10.9	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.66061	0.602188	32.1131
+2022	between	1	Air, fire and pesticides	11.4069	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.28041	0.781002	45.0125
+2022	between	2	Climate and altitude	32.2957	5	altitude_mean,temperature,humidity,radiation,rainfall	2.24679	0.445078	60.6752
+2022	between	2	Socioeconomic	1.09678	3	income_per_capita,poverty,garbage_collection	2.51158	0.398155	60.1145
+2022	between	2	Education	2.78836	3	illiteracy,primary_education,higher_education	2.66259	0.375574	44.7263
+2022	between	2	Demography	9.23132	7	aged_65_plus,population_density,formal_work,race_white,race_black,race_indigenous,race_asian	2.5696	0.389166	46.9816
+2022	between	2	Health care	4.41829	4	hospital_beds,obesity_adults,pap_smear_ratio,mammography_ratio	1.55508	0.643053	28.8669
+2022	between	2	Health-care access	2.13415	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	2.97	0.3367	26.8309
+2022	between	2	Land use	9.2457	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.66061	0.602188	32.1131
+2022	between	2	Air, fire and pesticides	38.7897	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.28041	0.781002	45.0125
+2022	between	3	Climate and altitude	29.9775	5	altitude_mean,temperature,humidity,radiation,rainfall	2.24679	0.445078	60.6752
+2022	between	3	Socioeconomic	0.289248	3	income_per_capita,poverty,garbage_collection	2.51158	0.398155	60.1145
+2022	between	3	Education	2.56022	3	illiteracy,primary_education,higher_education	2.66259	0.375574	44.7263
+2022	between	3	Demography	16.5943	7	aged_65_plus,population_density,formal_work,race_white,race_black,race_indigenous,race_asian	2.5696	0.389166	46.9816
+2022	between	3	Health care	6.15283	4	hospital_beds,obesity_adults,pap_smear_ratio,mammography_ratio	1.55508	0.643053	28.8669
+2022	between	3	Health-care access	0.581122	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	2.97	0.3367	26.8309
+2022	between	3	Land use	6.94197	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.66061	0.602188	32.1131
+2022	between	3	Air, fire and pesticides	36.9028	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.28041	0.781002	45.0125
+2022	within	1	Climate and altitude	2.27323	5	altitude_mean,temperature,humidity,radiation,rainfall	2.24679	0.445078	60.6752
+2022	within	1	Socioeconomic	10.4682	3	income_per_capita,poverty,garbage_collection	2.51158	0.398155	60.1145
+2022	within	1	Education	17.5296	3	illiteracy,primary_education,higher_education	2.66259	0.375574	44.7263
+2022	within	1	Demography	14.9152	7	aged_65_plus,population_density,formal_work,race_white,race_black,race_indigenous,race_asian	2.5696	0.389166	46.9816
+2022	within	1	Health care	7.95728	4	hospital_beds,obesity_adults,pap_smear_ratio,mammography_ratio	1.55508	0.643053	28.8669
+2022	within	1	Health-care access	21.2277	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	2.97	0.3367	26.8309
+2022	within	1	Land use	17.8944	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.66061	0.602188	32.1131
+2022	within	1	Air, fire and pesticides	7.7344	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.28041	0.781002	45.0125
+2022	within	2	Climate and altitude	10.5838	5	altitude_mean,temperature,humidity,radiation,rainfall	2.24679	0.445078	60.6752
+2022	within	2	Socioeconomic	3.58409	3	income_per_capita,poverty,garbage_collection	2.51158	0.398155	60.1145
+2022	within	2	Education	1.34684	3	illiteracy,primary_education,higher_education	2.66259	0.375574	44.7263
+2022	within	2	Demography	10.3212	7	aged_65_plus,population_density,formal_work,race_white,race_black,race_indigenous,race_asian	2.5696	0.389166	46.9816
+2022	within	2	Health care	33.9837	4	hospital_beds,obesity_adults,pap_smear_ratio,mammography_ratio	1.55508	0.643053	28.8669
+2022	within	2	Health-care access	1.80417	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	2.97	0.3367	26.8309
+2022	within	2	Land use	28.9214	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.66061	0.602188	32.1131
+2022	within	2	Air, fire and pesticides	9.45486	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.28041	0.781002	45.0125
+2022	within	3	Climate and altitude	9.56602	5	altitude_mean,temperature,humidity,radiation,rainfall	2.24679	0.445078	60.6752
+2022	within	3	Socioeconomic	0.323159	3	income_per_capita,poverty,garbage_collection	2.51158	0.398155	60.1145
+2022	within	3	Education	0.289695	3	illiteracy,primary_education,higher_education	2.66259	0.375574	44.7263
+2022	within	3	Demography	3.51038	7	aged_65_plus,population_density,formal_work,race_white,race_black,race_indigenous,race_asian	2.5696	0.389166	46.9816
+2022	within	3	Health care	9.78488	4	hospital_beds,obesity_adults,pap_smear_ratio,mammography_ratio	1.55508	0.643053	28.8669
+2022	within	3	Health-care access	1.29356	4	doctors,distance_icu_km,distance_ct_km,distance_oncology_km	2.97	0.3367	26.8309
+2022	within	3	Land use	29.9472	5	agriculture,pasture,natural_forest,urban_area,mining_area	1.66061	0.602188	32.1131
+2022	within	3	Air, fire and pesticides	45.2851	4	pm25,no2,fire_hotspots,pesticide_poisoning	1.28041	0.781002	45.0125

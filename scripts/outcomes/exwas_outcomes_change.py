@@ -5,7 +5,8 @@ config `outcomes.change`; exposures = the mapped variables (scripts/exposome/map
 `outcomes.exwas.exposome_years` with coverage >= `min_coverage`, log1p when |skewness| > `skew_log` and min >= 0, then
 z-scored (same as scripts/outcomes/exwas_outcomes.py). Every model has a `baseline` version: without (no) and with
 (yes) the initial level = log of the empirical-Bayes SMR of the initial change period (z), which absorbs the expected
-convergence (registration catching up where the SMR started low) but carries regression to the mean.
+convergence (registration catching up where the SMR started low) but carries regression to the mean. Config
+`outcomes.change.baseline` lists the versions fitted (user decision 2026-12-05: only `no`).
 
 1. change: deaths of the final period O2 out of O1 + O2 (binomial GLM, municipalities with O1 + O2 > 0), offset
    log(E2 / E1), so exp(beta) = ratio of SMR_final / SMR_initial per SD of the exposure (E of each period from that
@@ -155,7 +156,7 @@ for name in ocfg["definitions"]:
           f"{np.log(b['smr_eb'] / a['smr_eb']).corr(level, method='spearman'):.2f}", file=sys.stderr)
     for year in [int(y) for y in ecfg["exposome_years"]]:
         for e, (x, tr) in exposures(year).items():
-            for baseline in ["no", "yes"]:
+            for baseline in ccfg.get("baseline", ["no", "yes"]):
                 # approach 1: change between the two periods
                 idx = muns[base1 & x.notna()]
                 X = pd.DataFrame({"exposure": x[idx], "d_ill": z(d_ill[idx])})
