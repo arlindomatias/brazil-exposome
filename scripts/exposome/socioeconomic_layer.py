@@ -7,7 +7,8 @@ Per municipality (6-digit IBGE code, current division from data/municipality_coo
   100 x sum(numerator categories) / sum(denominator categories) of classification `vary` (100 minus that with
   `complement`); income deflated to R$ of August 2010 with the IPCA index (cache/ipca.json, config
   `socioeconomic.deflator`);
-- population density = POPSVS population of each census year / mesh area (inhabitants per km2);
+- population density = POPSVS population of each census year / official IBGE area (data/municipality_area.tsv;
+  inhabitants per km2);
 - demography from the same POPSVS file (single ages, 80 = 80+): % aged 65+, dependency ratio = 100 x (ages 0-14 +
   65+) / ages 15-64, sex ratio = men per 100 women (config `population.sex`).
 SIDRA "-" means zero; "X", "..", "..." (suppressed or not available) are missing.
@@ -37,7 +38,7 @@ atlas_years = [int(y) for y in cfg["atlas_years"]]
 
 coords = pd.read_csv(sm.input.coordinates, sep="\t", dtype={"mun": str})
 muns = pd.Index(sorted(coords["mun"]), name="mun")
-area = coords.set_index("mun")["area_km2"]
+area = pd.read_csv(sm.input.area, sep="\t", dtype={"mun": str}).set_index("mun")["area_km2"]
 
 
 def atlas_series(code):
@@ -142,7 +143,7 @@ for y in years:
     vals = pop / area.reindex(pop.index)
     dens.loc[pd.MultiIndex.from_product([vals.index, [y]])] = vals.values
     meta.append(dict(variable="population_density", domain="Urbanisation", label="Population density (per km²)",
-                     year=y, source=f"DATASUS POPSVS {y} / IBGE mesh area", note=""))
+                     year=y, source=f"DATASUS POPSVS {y} / IBGE official area", note=""))
     # demography
     raw["mun"] = raw["COD_MUN"].str[:6]
     raw["age"] = raw["IDADE"].astype(int)

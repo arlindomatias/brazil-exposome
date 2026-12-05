@@ -6,7 +6,7 @@ Each agricultural census is assigned to a census year (`year`): 2006 -> 2010, 20
 
 Variables per municipality (current division, data/municipality_coordinates.tsv) and census year:
 - pesticide_establishments: % of farm establishments that used pesticides;
-- pesticide_establishment_density: farm establishments that used pesticides per 100 km² of municipal area;
+- pesticide_establishment_density: farm establishments that used pesticides per 100 km² of official IBGE area (data/municipality_area.tsv);
 - pesticide_poisoning_agricultural, pesticide_poisoning (config `pesticide_poisoning.agents`): confirmed SINAN
   poisonings per 100,000 person-years over +- `pesticide_poisoning.window` years of the census year
   (data/municipality_pesticide_poisoning.tsv; population = sum of the yearly totals of
@@ -29,6 +29,7 @@ cfg = sm.config["agro_census"]
 years = [int(y) for y in sm.params.years]
 coords = pd.read_csv(sm.input.coordinates, sep="\t", dtype={"mun": str}).set_index("mun").sort_index()
 muns = coords.index
+area = pd.read_csv(sm.input.area, sep="\t", dtype={"mun": str}).set_index("mun")["area_km2"]
 
 
 def value(x):
@@ -62,7 +63,7 @@ for census, path in zip(sm.params.censuses, sm.input.census):
     idx = pd.MultiIndex.from_product([t.index, [y]])
     pct = (100 * used / total).where(total > 0)
     layer.loc[idx, "pesticide_establishments"] = pct.to_numpy()
-    layer.loc[idx, "pesticide_establishment_density"] = (100 * used / coords["area_km2"].reindex(t.index)).to_numpy()
+    layer.loc[idx, "pesticide_establishment_density"] = (100 * used / area.reindex(t.index)).to_numpy()
     sources[y] = f"IBGE Censo Agropecuário {census} (SIDRA table {c['table']})"
     print(f"census {census} -> {y}: {len(t)} municipalities, establishments {total.sum():,.0f}, used pesticides "
           f"{used.sum():,.0f} ({100 * used.sum() / total.sum():.1f}%); suppressed: total {total.isna().sum()}, "

@@ -5,8 +5,8 @@ Per municipality (6-digit IBGE code, current division from data/municipality_coo
   +- config `pm25.window` of the census year;
 - NO2 (data/municipality_no2.tsv, annual municipal means of the Anenberg et al. 1 km grids): mean of the years of
   config `no2.census_years` for each census year (2000; 2008-2012; 2018-2020, the last files available);
-- fire hotspots (data/municipality_fire.tsv, INPE reference satellite): mean annual hotspots per 100 km2 (mesh area
-  of data/municipality_coordinates.tsv) over the years within +- config `fire.window` of the census year; a census
+- fire hotspots (data/municipality_fire.tsv, INPE reference satellite): mean annual hotspots per 100 km2 (official
+  IBGE area, data/municipality_area.tsv) over the years within +- config `fire.window` of the census year; a census
   year whose window has no data (2000: the reference series starts in 2003) is left empty;
 - land cover (data/municipality_land_cover.tsv, MapBiomas, % of the mapped area per group): the census year itself;
   MapBiomas codes outside the IBGE mesh (lagoons 430000, 510183) are dropped.
@@ -66,7 +66,7 @@ for y in years:
                      source="Anenberg et al. 2022, global surface NO2 1 km (figshare 12968114)", note=note))
 
 fire = pd.read_csv(sm.input.fire, sep="\t", dtype={"mun": str})
-area = pd.read_csv(sm.input.coordinates, sep="\t", dtype={"mun": str}).set_index("mun")["area_km2"]
+area = pd.read_csv(sm.input.area, sep="\t", dtype={"mun": str}).set_index("mun")["area_km2"]
 w = int(cfg["fire"]["window"])
 for y in years:
     span = list(range(y - w, y + w + 1))
@@ -80,7 +80,7 @@ for y in years:
         m = fire[fire["year"].isin(span)].groupby("mun")["hotspots"].mean()
         dens = 100 * m / area.reindex(m.index)
         layer.loc[pd.MultiIndex.from_product([dens.index, [y]]), "fire_hotspots"] = dens.to_numpy()
-        note = f"Mean annual hotspots {span[0]}-{span[-1]} per 100 km² of mesh area"
+        note = f"Mean annual hotspots {span[0]}-{span[-1]} per 100 km² of official IBGE area"
     meta.append(dict(variable="fire_hotspots", domain="Air pollution", label="Fire hotspots per 100 km² per year",
                      year=y, source="INPE BDQueimadas, reference satellite (AQUA afternoon)", note=note))
 

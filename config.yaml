@@ -13,6 +13,11 @@ geo:
     # IBGE mesh API (GeoJSON, current boundaries), saved in cache/ (not versioned)
     url: "https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo%2Bjson&qualidade={quality}&intrarregiao={level}"
     quality: minima
+  # Official territorial area of each municipality (IBGE mesh metadata API, all municipalities in one response),
+  # used for every per-area variable (density, hotspots, establishments per km²). The `minima` mesh above is too
+  # simplified for small municipalities (Taboão da Serra 0.6 km² in the mesh vs 20.4 official), so its area is not
+  # used for densities (user decision 2026-12-05).
+  area_url: "https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR/metadados?intrarregiao=municipio"
   # Queen-contiguity neighbour graph: snap tolerance (degrees) for the small gaps of the coarse mesh
   snap: 0.001
 
@@ -524,3 +529,22 @@ maps:
       title: "Income, poverty, education and work by municipality, Brazil, census years"
       note: "2000 and 2010: Atlas of Human Development (census microdata) · 2022: Census 2022 tables (SIDRA); poverty
         line and formal-work definition differ slightly in 2022 (see the dictionary)"
+    demography:
+      layer: socioeconomic
+      years: [2000, 2010, 2022]
+      variables:
+        - aged_65_plus
+        - {variable: population_density, scale: log, weight: area}
+        - garbage_collection
+        # predominant colour or race: the category with the largest share (user request 2026-12-05); colours in the
+        # fixed categorical order of plot_style.PALETTE, list order
+        - layer: ethnicity
+          predominant: [race_brown, race_white, race_black, race_indigenous, race_asian]
+          label: "Predominant colour or race (IBGE)"
+          labels: {race_brown: "Brown (parda)", race_white: "White", race_black: "Black (preta)",
+                   race_indigenous: "Indigenous", race_asian: "Asian (amarela)"}
+      rows: year
+      title: "Ageing, density, garbage collection and colour or race by municipality, Brazil, census years"
+      note: "POPSVS population (65+, density over the official IBGE area) · garbage collection: Atlas = urban
+        households (2000, 2010), Census 2022 = all households · colour or race: Census 2000 sample, 2010 and 2022
+        universe"

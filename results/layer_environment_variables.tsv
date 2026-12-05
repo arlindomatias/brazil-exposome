@@ -6,8 +6,8 @@ no2	Air pollution	NO2 at the surface, annual mean (ppb)	2000	Anenberg et al. 202
 no2	Air pollution	NO2 at the surface, annual mean (ppb)	2010	Anenberg et al. 2022, global surface NO2 1 km (figshare 12968114)	Mean of 2008-2012; the 2011 file has ~45% of the values >= 5 ppb rounded to whole numbers	5570	0	2.222	1.418	0.6232	2.055	4.164	0.9857
 no2	Air pollution	NO2 at the surface, annual mean (ppb)	2022	Anenberg et al. 2022, global surface NO2 1 km (figshare 12968114)	Mean of 2018-2020	5570	0	2.278	1.314	0.6384	2.102	4.425	0.9889
 fire_hotspots	Air pollution	Fire hotspots per 100 km² per year	2000	INPE BDQueimadas, reference satellite (AQUA afternoon)	No reference-satellite data for 1998-2002 (series starts in 2003)	0	5570						
-fire_hotspots	Air pollution	Fire hotspots per 100 km² per year	2010	INPE BDQueimadas, reference satellite (AQUA afternoon)	Mean annual hotspots 2008-2012 per 100 km² of mesh area	5570	0	2.17	2.566	0.05673	1.355	7.518	
-fire_hotspots	Air pollution	Fire hotspots per 100 km² per year	2022	INPE BDQueimadas, reference satellite (AQUA afternoon)	Mean annual hotspots 2020-2024 per 100 km² of mesh area	5570	0	1.953	2.19	0	1.236	6.475	0.7794
+fire_hotspots	Air pollution	Fire hotspots per 100 km² per year	2010	INPE BDQueimadas, reference satellite (AQUA afternoon)	Mean annual hotspots 2008-2012 per 100 km² of official IBGE area	5570	0	2.173	2.571	0.0559	1.359	7.515	
+fire_hotspots	Air pollution	Fire hotspots per 100 km² per year	2022	INPE BDQueimadas, reference satellite (AQUA afternoon)	Mean annual hotspots 2020-2024 per 100 km² of official IBGE area	5570	0	1.955	2.194	0	1.236	6.481	0.7805
 agriculture	Land use	Agriculture (% of area)	2000	MapBiomas Collection 11	2000 land cover; class 0 (not observed) excluded	5569	1	10.85	19.17	0	0.7312	58.73	
 agriculture	Land use	Agriculture (% of area)	2010	MapBiomas Collection 11	2010 land cover; class 0 (not observed) excluded	5569	1	13.18	20.67	0	1.635	63.33	0.9572
 agriculture	Land use	Agriculture (% of area)	2022	MapBiomas Collection 11	2022 land cover; class 0 (not observed) excluded	5569	1	14.94	21.38	0	3.232	64.97	0.968

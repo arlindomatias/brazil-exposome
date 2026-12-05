@@ -91,6 +91,35 @@ rule download_municipality_mesh:
         "scripts/geo/download_ibge_mesh.py"
 
 
+rule download_municipality_area:
+    """IBGE mesh metadata of every municipality (official territorial area, km²) into cache/."""
+    output:
+        "cache/ibge_municipality_area.json",
+    params:
+        url=config["geo"]["area_url"],
+    log:
+        "logs/download_municipality_area.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_ipeadata.py"
+
+
+rule municipality_area:
+    """Official area of each municipality (km²), compared with the area of the simplified mesh."""
+    input:
+        metadata="cache/ibge_municipality_area.json",
+        coordinates="data/municipality_coordinates.tsv",
+    output:
+        "data/municipality_area.tsv",
+    log:
+        "logs/municipality_area.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/geo/municipality_area.py"
+
+
 rule municipality_centroids:
     """Centroid (lat, lon) and area of each municipality from its IBGE boundary polygon."""
     input:
@@ -181,6 +210,7 @@ rule socioeconomic_layer:
         reader="scripts/population/popsvs.py",
         summary="scripts/exposome/layer_summary.py",
         coordinates="data/municipality_coordinates.tsv",
+        area="data/municipality_area.tsv",
     output:
         layer="results/layer_socioeconomic.tsv",
         variables="results/layer_socioeconomic_variables.tsv",
@@ -383,6 +413,7 @@ rule environment_layer:
         no2="data/municipality_no2.tsv",
         land_cover="data/municipality_land_cover.tsv",
         coordinates="data/municipality_coordinates.tsv",
+        area="data/municipality_area.tsv",
         summary="scripts/exposome/layer_summary.py",
     output:
         layer="results/layer_environment.tsv",
@@ -659,6 +690,7 @@ rule pesticide_layer:
         poisoning="data/municipality_pesticide_poisoning.tsv",
         population="data/population_municipality_sex_age.tsv.gz",
         coordinates="data/municipality_coordinates.tsv",
+        area="data/municipality_area.tsv",
         summary="scripts/exposome/layer_summary.py",
     output:
         layer="results/layer_pesticides.tsv",
@@ -1089,14 +1121,21 @@ rule plot_altitude_map:
         "scripts/geo/plot_altitude_map.py"
 
 
+def grid_layers(grid):
+    """Exposome layers read by a map grid: its default layer plus the `layer` of any column."""
+    g = config["maps"]["grids"][grid]
+    return sorted({g["layer"]} | {c["layer"] for c in g["variables"] if isinstance(c, dict) and "layer" in c})
+
+
 rule plot_grid_map:
     """Grid of municipal maps: census years (rows) x variables of one exposome layer (columns), config maps.grids."""
     wildcard_constraints:
         grid="|".join(config["maps"]["grids"]),
     input:
-        layer=lambda w: f"results/layer_{config['maps']['grids'][w.grid]['layer']}.tsv",
-        dictionary=lambda w: f"results/layer_{config['maps']['grids'][w.grid]['layer']}_variables.tsv",
+        layers=lambda w: [f"results/layer_{name}.tsv" for name in grid_layers(w.grid)],
+        dictionaries=lambda w: [f"results/layer_{name}_variables.tsv" for name in grid_layers(w.grid)],
         population="data/population_municipality_sex_age.tsv.gz",
+        area="data/municipality_area.tsv",
         municipalities="cache/ibge_municipalities.geojson",
         states="cache/ibge_states.geojson",
         mesh="scripts/geo/mesh.py",

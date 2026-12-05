@@ -1,14 +1,21 @@
-"""Grid of municipal maps: census years (rows) x variables of one exposome layer (columns) (Snakemake script).
+"""Grid of municipal maps: census years (rows) x exposome variables (columns) (Snakemake script).
 
-Config `maps.grids.<grid>` (the `grid` wildcard): `layer` (reads results/layer_<layer>.tsv and its dictionary),
-`years` (rows), `variables` (columns), `rows` (row label: `window` = the climate window from the dictionary note, or
-`year`), `title`, `note`. Same palette as the cancer project's INMET climate figure: diverging heatmap palette of
-plot_style. One scale per column (variable), shared by its rows so the census years compare directly: blue = lowest
-municipality in any row, white = Brazil's population-weighted mean over all rows (each census year weighted by its
-own population, data/population_municipality_sex_age.tsv.gz), red = highest; each arm scaled to its own extreme.
-Each panel prints that year's Brazil mean and range. Municipalities without a value are grey (plot_style.HEATMAP_NA)
-and left out of the means and the range. Outlines from scripts/geo/outline.py (no municipal borders, white states,
-thin black country outline).
+Config `maps.grids.<grid>` (the `grid` wildcard): `layer` (default layer: results/layer_<layer>.tsv and its
+dictionary), `years` (rows), `rows` (row label: `window` = the climate window from the dictionary note, or `year`),
+`title`, `note`, and `variables` (columns). A column is either a variable name of the default layer or a mapping:
+- `variable` (+ optional `layer`, `scale: log`, `weight: area`): continuous column. Same palette as the cancer
+  project's INMET climate figure (diverging heatmap palette of plot_style). One scale per column, shared by its rows
+  so the census years compare directly: blue = lowest municipality in any row, white = Brazil's mean over all rows,
+  red = highest; each arm scaled to its own extreme. Brazil's mean weights municipalities by their population in each
+  census year (data/population_municipality_sex_age.tsv.gz), or by their official area with `weight: area` (for a
+  per-km² variable this is Brazil's own value: total / total area; data/municipality_area.tsv). `scale: log` colours
+  log10 of the value (for very skewed positive variables such as density); ticks stay in the original units.
+- `predominant` (list of share columns, + optional `layer`, `label`, `labels`): categorical column; each municipality
+  takes the colour of the column with the largest share, colours in the fixed order of plot_style.PALETTE (list
+  order); a legend with the counts replaces the colour bar.
+Each panel prints that year's Brazil mean and range (continuous) or the count per category. Municipalities without a
+value are grey (plot_style.HEATMAP_NA) and left out of the means and the range. Outlines from scripts/geo/outline.py
+(no municipal borders, white states, thin black country outline).
 """
 import os
 import sys
@@ -30,31 +37,54 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 ps.apply()
 cfg = sm.config["maps"]["grids"][sm.wildcards.grid]
-years, variables = [int(y) for y in cfg["years"]], list(cfg["variables"])
-layer = pd.read_csv(sm.input.layer, sep="\t", dtype={"mun": str})
-meta = pd.read_csv(sm.input.dictionary, sep="\t")
+years = [int(y) for y in cfg["years"]]
+columns = [c if isinstance(c, dict) else {"variable": c} for c in cfg["variables"]]
+for c in columns:
+    c.setdefault("layer", cfg["layer"])
+layer_files = {os.path.basename(f)[len("layer_"):-len(".tsv")]: f for f in sm.input.layers}
+dict_files = {os.path.basename(f)[len("layer_"):-len("_variables.tsv")]: f for f in sm.input.dictionaries}
+layers = {name: pd.read_csv(f, sep="\t", dtype={"mun": str}) for name, f in layer_files.items()}
+meta = pd.concat([pd.read_csv(f, sep="\t") for f in dict_files.values()])
+labels = meta.drop_duplicates("variable").set_index("variable")["label"]
 pop = pd.read_csv(sm.input.population, sep="\t", dtype={"mun": str}, usecols=["mun", "year", "population"])
 pop = pop[pop["year"].isin(years)].groupby(["year", "mun"])["population"].sum()
+area = pd.read_csv(sm.input.area, sep="\t", dtype={"mun": str}).set_index("mun")["area_km2"]
 codes, shapes, state_lines = load_mesh(sm.input.municipalities, sm.input.states)
-missing_vars = set(variables) - set(layer.columns)
-if missing_vars:
-    raise ValueError(f"not in {sm.input.layer}: {sorted(missing_vars)}")
 
-values, weights, row_label = {}, {}, {}
+
+def column_values(c, y):
+    """Values of column `c` in census year `y`, indexed by the mesh codes (category names for `predominant`)."""
+    t = layers[c["layer"]]
+    t = t[t["year"] == y].set_index("mun").reindex(codes)
+    if "predominant" in c:
+        shares = t[c["predominant"]]
+        complete = shares.notna().all(axis=1)
+        out = pd.Series(np.nan, index=shares.index, dtype=object)
+        out[complete] = shares[complete].idxmax(axis=1)   # ties: the first column in the list
+        return out
+    return t[c["variable"]]
+
+
+for c in columns:
+    needed = c["predominant"] if "predominant" in c else [c["variable"]]
+    missing = set(needed) - set(layers[c["layer"]].columns)
+    if missing:
+        raise ValueError(f"not in layer {c['layer']}: {sorted(missing)}")
+values = {(y, j): column_values(c, y) for y in years for j, c in enumerate(columns)}
+weights = {}
 for y in years:
-    ly = layer[layer["year"] == y].set_index("mun").reindex(codes)
     w = pop.loc[y].reindex(codes)
-    if w.isna().any():
-        raise ValueError(f"{y}: mesh municipalities without population")
-    for var in variables:
-        values[y, var] = ly[var]
-    weights[y] = w
+    if w.isna().any() or area.reindex(codes).isna().any():
+        raise ValueError(f"{y}: mesh municipalities without population or area")
+    weights[y, "population"], weights[y, "area"] = w, area.reindex(codes)
+row_label = {}
+for y in years:
     if cfg["rows"] == "window":
-        note = meta[(meta["year"] == y) & (meta["variable"] == variables[0])]["note"].iloc[0]
+        first = next(c["variable"] for c in columns if "variable" in c)
+        note = meta[(meta["year"] == y) & (meta["variable"] == first)]["note"].iloc[0]
         row_label[y] = note.split(";")[0].replace("Mean of ", "").replace("-", "–")
     else:
         row_label[y] = str(y)
-labels = meta.drop_duplicates("variable").set_index("variable")["label"]
 
 
 def wmean(v, w):
@@ -62,59 +92,94 @@ def wmean(v, w):
     return float(np.average(v[ok], weights=w[ok]))
 
 
+def number(x):
+    return f"{x:,.0f}" if abs(x) >= 100 else f"{x:.1f}"
+
+
 # <figure name="grid_municipality_map">
 cmap = LinearSegmentedColormap.from_list("div", ps.HEATMAP)
-fig, axes = plt.subplots(len(years), len(variables), figsize=(4.3 * len(variables), 4.6 * len(years) + 1.2))
+fig, axes = plt.subplots(len(years), len(columns), figsize=(4.3 * len(columns), 4.6 * len(years) + 1.2))
 axes = np.atleast_2d(axes)
 fig.subplots_adjust(left=0.04, right=0.99, top=0.895, bottom=0.075, wspace=0.03, hspace=0.06)
 border, any_missing = None, False
-for j, var in enumerate(variables):
-    allv = pd.concat([values[y, var] for y in years])
-    allw = pd.concat([weights[y] for y in years])
-    centre = wmean(allv, allw)
-    lo, hi = allv.min(), allv.max()
-    norm = TwoSlopeNorm(vcenter=centre, vmin=lo, vmax=hi)
-    fmt = ".0f" if max(abs(lo), abs(hi)) >= 100 else ".1f"
+for j, c in enumerate(columns):
+    categorical = "predominant" in c
+    if categorical:
+        cats = list(c["predominant"])
+        if len(cats) > len(ps.PALETTE):
+            raise ValueError(f"{len(cats)} categories, the categorical palette has {len(ps.PALETTE)} slots")
+        cat_colour = dict(zip(cats, ps.PALETTE))
+        cat_label = {k: c.get("labels", {}).get(k, labels.get(k, k)) for k in cats}
+        title = c.get("label", "Predominant category")
+    else:
+        log = c.get("scale") == "log"
+        wkey = c.get("weight", "population")
+        allv = pd.concat([values[y, j] for y in years])
+        if log and (allv <= 0).any():
+            raise ValueError(f"{c['variable']}: log scale needs positive values")
+        centre = wmean(allv, pd.concat([weights[y, wkey] for y in years]))
+        lo, hi = allv.min(), allv.max()
+        tf = np.log10 if log else (lambda x: x)
+        norm = TwoSlopeNorm(vcenter=tf(centre), vmin=tf(lo), vmax=tf(hi))
+        title = labels[c["variable"]] + (", log scale" if log else "")
     for i, y in enumerate(years):
-        ax, v = axes[i, j], values[y, var]
+        ax, v = axes[i, j], values[y, j]
         if v.isna().all():
-            raise ValueError(f"{var} has no value in {y}")
-        br = wmean(v, weights[y])
+            raise ValueError(f"column {j + 1} has no value in {y}")
         polys, colours = [], []
         for code, rs in zip(codes, shapes):
             x = v[code]
             polys += rs
-            colours += [ps.HEATMAP_NA if pd.isna(x) else cmap(norm(x))] * len(rs)
+            if pd.isna(x):
+                colours += [ps.HEATMAP_NA] * len(rs)
+            else:
+                colours += [cat_colour[x] if categorical else cmap(norm(tf(x)))] * len(rs)
         border = outline.draw(ax, polys, colours, state_lines, border)
         ax.autoscale_view()
         ax.set_aspect(1 / np.cos(np.radians(15)))
         ax.axis("off")
         n_na = int(v.isna().sum())
         any_missing |= n_na > 0
-        ax.text(0.02, 0.02, f"Brazil {br:{fmt}}\n{v.min():{fmt}} to {v.max():{fmt}}"
-                + (f"\n{n_na} without value" if n_na else ""), transform=ax.transAxes, fontsize=8.5,
-                color=ps.TEXT2, va="bottom")
+        if categorical:
+            counts = v.value_counts()
+            text = "\n".join(f"{cat_label[k]} {counts.get(k, 0):,}" for k in cats if counts.get(k, 0))
+            print(f"{y} predominant: {counts.to_dict()}, missing {n_na}", file=sys.stderr)
+        else:
+            br = wmean(v, weights[y, wkey])
+            text = f"Brazil {number(br)}\n{number(v.min())} to {number(v.max())}"
+            print(f"{y} {c['variable']}: Brazil {br:.2f}, min {v.min():.2f} ({v.idxmin()}), max {v.max():.2f} "
+                  f"({v.idxmax()}), missing {n_na}", file=sys.stderr)
+        ax.text(0.02, 0.02, text + (f"\n{n_na} without value" if n_na else ""), transform=ax.transAxes,
+                fontsize=8.5, color=ps.TEXT2, va="bottom")
         if i == 0:
-            ax.set_title(textwrap.fill(labels[var], 40), fontsize=11, fontweight="bold", color=ps.TEXT, pad=10,
-                         loc="left")
+            ax.set_title(textwrap.fill(title, 40), fontsize=11, fontweight="bold", color=ps.TEXT, pad=10, loc="left")
         if j == 0:
             ax.text(-0.04, 0.5, row_label[y], transform=ax.transAxes, rotation=90, ha="right", va="center",
                     fontsize=12, fontweight="bold", color=ps.TEXT)
-        print(f"{y} {var}: Brazil {br:.2f}, min {v.min():.2f} ({v.idxmin()}), max {v.max():.2f} ({v.idxmax()}), "
-              f"missing {n_na}", file=sys.stderr)
-    pos = axes[-1, j].get_position()   # colour bar in its own axis under the column
-    cax = fig.add_axes([pos.x0 + 0.1 * pos.width, pos.y0 - 0.03, 0.8 * pos.width, 0.011])
-    cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax, orientation="horizontal")
-    cb.set_ticks([lo, centre, hi], labels=[f"{lo:{fmt}}", f"Brazil {centre:{fmt}}", f"{hi:{fmt}}"])
-    cb.ax.tick_params(labelsize=9, colors=ps.TEXT2, length=0)
-    cb.outline.set_visible(False)
-    print(f"{var}: scale {lo:.2f} – centre {centre:.2f} – {hi:.2f}", file=sys.stderr)
+    pos = axes[-1, j].get_position()   # colour bar or legend in its own space under the column
+    if categorical:
+        present = [k for k in cats if any((values[y, j] == k).any() for y in years)]
+        fig.legend(handles=[Patch(facecolor=cat_colour[k], label=cat_label[k]) for k in present],
+                   loc="upper center", bbox_to_anchor=(pos.x0 + pos.width / 2, pos.y0 - 0.012),
+                   ncol=min(3, len(present)), frameon=False, fontsize=9, labelcolor=ps.TEXT, handlelength=1.2,
+                   columnspacing=1.0)
+    else:
+        cax = fig.add_axes([pos.x0 + 0.1 * pos.width, pos.y0 - 0.03, 0.8 * pos.width, 0.011])
+        cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax, orientation="horizontal")
+        cb.set_ticks([tf(lo), tf(centre), tf(hi)], labels=[number(lo), f"Brazil {number(centre)}", number(hi)])
+        cb.ax.tick_params(labelsize=9, colors=ps.TEXT2, length=0)
+        cb.outline.set_visible(False)
+        print(f"{c['variable']}: scale {lo:.2f} – centre {centre:.2f} ({wkey}-weighted) – {hi:.2f}"
+              + (" (log)" if log else ""), file=sys.stderr)
 if any_missing:
     fig.legend(handles=[Patch(facecolor=ps.HEATMAP_NA, label="no value")], loc="lower left",
                bbox_to_anchor=(0.01, 0.005), frameon=False, fontsize=9, labelcolor=ps.TEXT2)
 fig.suptitle(cfg["title"], x=0.02, y=0.99, ha="left", fontsize=15, fontweight="bold", color=ps.TEXT)
+by_area = any(c.get("weight") == "area" for c in columns)
 header = (" ".join(cfg["note"].split()) + " · one colour scale per column: white = Brazil's mean over the "
-          f"{len(years)} rows (municipalities weighted by population), blue below, red above")
+          f"{len(years)} rows (municipalities weighted by population"
+          + ("; by area for per-km² variables, i.e. Brazil's total / area" if by_area else "")
+          + "), blue below, red above")
 fig.text(0.02, 0.966, textwrap.fill(header, 190), fontsize=9.5, color=ps.TEXT2, va="top")
 fig.savefig(sm.output[0], dpi=ps.DPI)
 plt.close(fig)
