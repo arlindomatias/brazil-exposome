@@ -537,7 +537,7 @@ maps:
       years: [2000, 2010, 2022]
       variables:
         - aged_65_plus
-        - {variable: population_density, scale: log, weight: area}
+        - {variable: population_density, weight: area, quantiles: 5}   # very skewed (0.1 to 13,820 per km²): quintiles pooled over the census years
         - garbage_collection
         # predominant colour or race: the category with the largest share (user request 2026-12-05); colours in the
         # fixed categorical order of plot_style.PALETTE, list order
