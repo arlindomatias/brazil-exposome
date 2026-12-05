@@ -214,7 +214,7 @@ header = (" ".join(cfg["note"].split()) + " · one colour scale per column: whit
           + ("; by area for per-km² variables, i.e. Brazil's total / area" if by_area else "")
           + "), blue below, red above"
           + ("; classed columns: quantile classes with cut points pooled over the rows" if any("quantiles" in c for c in columns) else ""))
-fig.text(0.02, 1 - 0.51 / H, textwrap.fill(header, 190), fontsize=9.5, color=ps.TEXT2, va="top")
+fig.text(0.02, 1 - 0.51 / H, textwrap.fill(header, int(46 * len(columns))), fontsize=9.5, color=ps.TEXT2, va="top")
 fig.savefig(sm.output[0], dpi=ps.DPI)
 plt.close(fig)
 # </figure>

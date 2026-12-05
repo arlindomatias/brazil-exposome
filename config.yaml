@@ -568,3 +568,15 @@ maps:
         SISVAN adults 20-59 assessed (coverage grew from 6% to 17%) · Pap smears and mammograms: SUS exams by place of
         residence (SIA), mean of 2008-2012 and 2020-2024 per woman of the target age · Brazil's means weight
         municipalities by their whole population"
+    air:
+      layer: environment
+      years: [2000, 2010, 2022]
+      variables:
+        - pm25
+        - no2
+        - {variable: fire_hotspots, weight: area}   # 2000 empty: the INPE reference-satellite series starts in 2003
+      rows: year
+      title: "Air pollution and fires by municipality, Brazil, census years"
+      note: "PM2.5: ACAG SatPM V6.GL.03, mean of the census year ± 2 · NO2: Anenberg et al. 1 km surface NO2, 2000,
+        mean of 2008-2012 and of 2018-2020 · fire hotspots: INPE reference satellite, mean per year of 2008-2012 and
+        2020-2024 per 100 km²"
