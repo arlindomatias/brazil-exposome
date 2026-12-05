@@ -555,7 +555,9 @@ maps:
       layer: health_supply
       years: [2010, 2022]          # no CNES, SISVAN or SIA data around 2000
       variables:
-        - hospital_beds
+        # quintiles of the municipalities with beds (2010 and 2022 pooled) + a class for municipalities without any
+        # (34-36%); the workbook keeps the original values next to the class
+        - {variable: hospital_beds, quantiles: 5, zero_class: true, zero_label: "0 (no hospital beds)"}
         - vaccination_coverage     # 2010 only (SI-PNI coverage files end in 2019)
         - {layer: nutrition, variable: obesity_adults}
         - pap_smear_ratio

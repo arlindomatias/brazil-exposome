@@ -22,6 +22,9 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 sm = snakemake  # noqa: F821
+sys.path.insert(0, sm.scriptdir)
+import grid_classes  # noqa: E402
+
 sys.stderr = open(sm.log[0], "w")
 grids = sm.config["maps"]["grids"]
 years = sorted({int(y) for g in grids.values() for y in g["years"]})
@@ -46,7 +49,7 @@ if ids.isna().any().any():
 ids = ids[["municipality", "uf", "state", "region"]]
 
 # columns in map order: (grid, layer, variable or derived column, kind)
-cols, legend = [], {}
+cols, legend, classes = [], {}, {}
 for gname, g in grids.items():
     for c in g["variables"]:
         c = c if isinstance(c, dict) else {"variable": c}
@@ -62,6 +65,19 @@ for gname, g in grids.items():
                             f"labels {', '.join(names.get(v, v) for v in c['predominant'])}")
         else:
             cols.append((gname, lay, c["variable"], "value"))
+            if "quantiles" in c:   # class drawn on the map, next to the original value
+                zc, zl = bool(c.get("zero_class")), c.get("zero_label", "0")
+                t = layers[lay]
+                cuts = grid_classes.cut_points([t.loc[t["year"] == int(y), c["variable"]] for y in g["years"]],
+                                               int(c["quantiles"]), zc)
+                name = c["variable"] + "_class"
+                classes[name] = (lay, c["variable"], cuts, zc, zl, [int(y) for y in g["years"]])
+                cols.append((gname, lay, name, "class"))
+                legend[name] = (f"Class of {c['variable']} drawn on {gname} map: {c['quantiles']} quantiles of the "
+                                + ("positive " if zc else "") + "values of census years "
+                                + ", ".join(str(y) for y in g["years"]) + " pooled"
+                                + (f", plus '{zl}'" if zc else "") + "; classes (lower, upper]: "
+                                + "; ".join(grid_classes.labels(cuts, zc, zl)))
             extra = []
             if c.get("scale") == "log":
                 extra.append("drawn on a log scale")
@@ -85,7 +101,10 @@ def census_sheet(y):
     for gname, lay, v, kind in cols:
         t = layers[lay]
         t = t[t["year"] == y].set_index("mun").reindex(muns)
-        if kind == "predominant":
+        if kind == "class":
+            lay2, var, cuts, zc, zl, gyears = classes[v]
+            out[v] = grid_classes.classify(t[var], cuts, zc, zl) if y in gyears else pd.NA
+        elif kind == "predominant":
             shares = t[[c for g2, l2, c, k in cols if g2 == gname and l2 == lay and k == "share"]]
             complete = shares.notna().all(axis=1)
             names = next((c.get("labels", {}) for c in grids[gname]["variables"]
@@ -141,7 +160,7 @@ for i, (text, font) in enumerate(lines, start=1):
 ws.column_dimensions["A"].width = 150
 
 ws = wb.create_sheet("Variables")
-vtab = meta[meta["variable"].isin([v for _, _, v, k in cols if k != "predominant"])]
+vtab = meta[meta["variable"].isin([v for _, _, v, k in cols if k in ("value", "share")])]
 vtab = vtab[vtab["year"].isin(years)][["variable", "layer", "domain", "label", "year", "source", "note"]]
 order = {v: i for i, (_, _, v, _) in enumerate(cols)}
 vtab = vtab.sort_values(["variable", "year"], key=lambda s: s.map(order) if s.name == "variable" else s)

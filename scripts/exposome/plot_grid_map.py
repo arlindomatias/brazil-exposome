@@ -30,9 +30,11 @@ sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
 sys.path.insert(0, os.path.join(sm.scriptdir, "..", "mortality"))
 sys.path.insert(0, os.path.join(sm.scriptdir, "..", "geo"))
+sys.path.insert(0, sm.scriptdir)
 import plot_style as ps  # noqa: E402
 from mesh import load_mesh  # noqa: E402
 import outline  # noqa: E402
+import grid_classes  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
 ps.apply()
@@ -71,6 +73,15 @@ for c in columns:
     if missing:
         raise ValueError(f"not in layer {c['layer']}: {sorted(missing)}")
 values = {(y, j): column_values(c, y) for y in years for j, c in enumerate(columns)}
+raw = dict(values)   # numeric values, kept for the panel text of classed columns
+for j, c in enumerate(columns):   # quantile classes: cut points pooled over the rows (grid_classes.py)
+    if "quantiles" in c:
+        zc, zl = bool(c.get("zero_class")), c.get("zero_label", "0")
+        c["cuts"] = grid_classes.cut_points([values[y, j] for y in years], int(c["quantiles"]), zc)
+        c["classes"] = grid_classes.labels(c["cuts"], zc, zl)
+        for y in years:
+            values[y, j] = grid_classes.classify(raw[y, j], c["cuts"], zc, zl)
+        print(f"{c['variable']}: cut points {np.round(c['cuts'], 3).tolist()}", file=sys.stderr)
 weights = {}
 for y in years:
     w = pop.loc[y].reindex(codes)
@@ -97,6 +108,7 @@ def number(x):
 
 
 # <figure name="grid_municipality_map">
+SEQUENTIAL = ["#eff3ff", "#c6dbef", "#9ecae1", "#6baed6", "#3182bd", "#08519c"]   # ColorBrewer Blues, 6 steps
 cmap = LinearSegmentedColormap.from_list("div", ps.HEATMAP)
 H = 4.6 * len(years) + 1.2   # figure height (in); header, colour bars and legends are placed in inches
 fig, axes = plt.subplots(len(years), len(columns), figsize=(4.3 * len(columns), H))
@@ -104,8 +116,16 @@ axes = np.atleast_2d(axes)
 fig.subplots_adjust(left=0.04, right=0.99, top=1 - 1.575 / H, bottom=1.125 / H, wspace=0.03, hspace=0.06)
 border, any_missing = None, False
 for j, c in enumerate(columns):
-    categorical = "predominant" in c
-    if categorical:
+    categorical = "predominant" in c or "quantiles" in c
+    classed = "quantiles" in c
+    if classed:   # ordered classes: one sequential hue, light to dark (zero class the lightest)
+        cats = c["classes"]
+        if len(cats) > len(SEQUENTIAL):
+            raise ValueError(f"{len(cats)} classes, the sequential ramp has {len(SEQUENTIAL)} steps")
+        cat_colour = dict(zip(cats, SEQUENTIAL[len(SEQUENTIAL) - len(cats):]))
+        cat_label = {k: k for k in cats}
+        title = f"{labels[c['variable']]}, {'quintiles' if int(c['quantiles']) == 5 else 'quantile classes'}"
+    elif categorical:
         cats = list(c["predominant"])
         if len(cats) > len(ps.PALETTE):
             raise ValueError(f"{len(cats)} categories, the categorical palette has {len(ps.PALETTE)} slots")
@@ -147,6 +167,12 @@ for j, c in enumerate(columns):
                     fontsize=11, color=ps.TEXT, fontweight="bold")
             text, n_na = "", 0
             print(f"{y} column {j + 1}: not available", file=sys.stderr)
+        elif classed:
+            counts = v.value_counts()
+            br = wmean(raw[y, j], weights[y, c.get("weight", "population")])
+            text = f"Brazil {number(br)}\n" + "\n".join(f"{k.split(' ')[0]} {counts.get(k, 0):,}" for k in cats)
+            print(f"{y} {c['variable']} classes: {counts.reindex(cats).fillna(0).astype(int).to_dict()}, "
+                  f"Brazil {br:.2f}", file=sys.stderr)
         elif categorical:
             counts = v.value_counts()
             text = "\n".join(f"{cat_label[k]} {counts.get(k, 0):,}" for k in cats if counts.get(k, 0))
@@ -168,7 +194,7 @@ for j, c in enumerate(columns):
         present = [k for k in cats if any((values[y, j] == k).any() for y in years)]
         fig.legend(handles=[Patch(facecolor=cat_colour[k], label=cat_label[k]) for k in present],
                    loc="upper center", bbox_to_anchor=(pos.x0 + pos.width / 2, pos.y0 - 0.18 / H),
-                   ncol=min(3, len(present)), frameon=False, fontsize=9, labelcolor=ps.TEXT, handlelength=1.2,
+                   ncol=2 if classed else min(3, len(present)), frameon=False, fontsize=9, labelcolor=ps.TEXT, handlelength=1.2,
                    columnspacing=1.0)
     else:
         cax = fig.add_axes([pos.x0 + 0.1 * pos.width, pos.y0 - 0.45 / H, 0.8 * pos.width, 0.165 / H])
@@ -186,7 +212,8 @@ by_area = any(c.get("weight") == "area" for c in columns)
 header = (" ".join(cfg["note"].split()) + " · one colour scale per column: white = Brazil's mean over the "
           f"{len(years)} rows (municipalities weighted by population"
           + ("; by area for per-km² variables, i.e. Brazil's total / area" if by_area else "")
-          + "), blue below, red above")
+          + "), blue below, red above"
+          + ("; classed columns: quantile classes with cut points pooled over the rows" if any("quantiles" in c for c in columns) else ""))
 fig.text(0.02, 1 - 0.51 / H, textwrap.fill(header, 190), fontsize=9.5, color=ps.TEXT2, va="top")
 fig.savefig(sm.output[0], dpi=ps.DPI)
 plt.close(fig)

@@ -1171,6 +1171,7 @@ rule plot_grid_map:
         states="cache/ibge_states.geojson",
         mesh="scripts/geo/mesh.py",
         outline="scripts/geo/outline.py",
+        classes="scripts/exposome/grid_classes.py",
         style="scripts/mortality/plot_style.py",
     output:
         "plots/{grid}_municipality_map.png",
@@ -1191,6 +1192,7 @@ rule maps_data_excel:
         area="data/municipality_area.tsv",
         elevation="data/municipality_elevation.tsv",
         names="data/municipality_names.tsv",
+        classes="scripts/exposome/grid_classes.py",
     output:
         "results/maps_data.xlsx",
     log:
