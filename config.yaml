@@ -338,6 +338,10 @@ sisvan:
   dataset: datasus_sisvan
   url: "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISVAN/estado_nutricional/sisvan_estado_nutricional_{year}.zip"
   years: [2010, 2022]
+  bmi_min: 10
+  bmi_max: 70
+  ages: [20, 59]          # SISVAN adult phase; coverage denominator (POPSVS of the year)
+  min_assessed: 30        # fewer adults assessed: obesity prevalence left empty
 
 pesticide_poisoning:
   # SINAN exogenous intoxication notifications (IEXO), national files on the DATASUS FTP (finals 2007-2026; checked
@@ -424,7 +428,7 @@ exposome:
   # only; time-invariant variables repeated in every census year, as in the layers) and the variable dictionary
   # results/exposome_dictionary.tsv (one row per variable) + results/exposome_dictionary_years.tsv (variable x year
   # statistics, the layer `_variables.tsv` files stacked). Layers in this order; variables keep the layer order.
-  layers: [physical, socioeconomic, ethnicity, ivs, ibp, health_supply, environment, pesticides, hazards]
+  layers: [physical, socioeconomic, ethnicity, ivs, ibp, health_supply, nutrition, environment, pesticides, hazards]
   # unit -> variables; a `<variable>_normal` takes the unit of <variable>. The script fails if a variable has no unit.
   units:
     "decimal degrees": [latitude, longitude]
@@ -448,6 +452,8 @@ exposome:
     "per 100,000 inhabitants": [icu_beds, ct_scanners, mri_scanners, mammographs]
     "exams per woman of the target age per year": [mammography_ratio, pap_smear_ratio]
     "% of the target population": [vaccination_coverage]
+    "% of adults assessed": [obesity_adults]
+    "% of the adult population": [sisvan_coverage_adults]
     "km": [distance_icu_km, distance_ct_km, distance_oncology_km]
     "µg/m³": [pm25]
     "hotspots per 100 km² per year": [fire_hotspots]

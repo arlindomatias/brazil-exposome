@@ -504,6 +504,43 @@ rule download_sisvan:
         "scripts/development/download_http.py"
 
 
+rule sisvan_by_municipality:
+    """Adults assessed and adults with obesity per municipality (SISVAN records of the census years; aggregates only)."""
+    input:
+        files=[str(DATA / SISVAN["dataset"] / f"sisvan_estado_nutricional_{y}.zip") for y in SISVAN["years"]],
+        coordinates="data/municipality_coordinates.tsv",
+    output:
+        "data/municipality_sisvan.tsv",
+    params:
+        years=SISVAN["years"],
+    log:
+        "logs/sisvan_by_municipality.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/nutrition/sisvan_by_municipality.py"
+
+
+rule nutrition_layer:
+    """Adult obesity prevalence and SISVAN coverage per municipality and census year."""
+    input:
+        sisvan="data/municipality_sisvan.tsv",
+        population="data/population_municipality_sex_age.tsv.gz",
+        coordinates="data/municipality_coordinates.tsv",
+        summary="scripts/exposome/layer_summary.py",
+    output:
+        layer="results/layer_nutrition.tsv",
+        variables="results/layer_nutrition_variables.tsv",
+    params:
+        years=YEARS,
+    log:
+        "logs/nutrition_layer.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/nutrition_layer.py"
+
+
 rule health_supply_layer:
     """Rates per population (POPSVS of the census year), ESF coverage and distance to the nearest service."""
     input:
