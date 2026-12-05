@@ -1,13 +1,13 @@
-"""Maps of the climate per municipality, one census-year window (Snakemake script).
+"""Maps of the climate per municipality: census-year windows (rows) x variables (columns) (Snakemake script).
 
-Same layout as the cancer project's INMET figure (scripts/climate/plot_climate_map.py): 2 x 2 maps (config
-`maps.climate.variables`, exactly 4), municipalities coloured with the diverging heatmap palette of plot_style
-(blue = lowest municipality, white = Brazil's population-weighted mean, red = highest; each arm scaled to its own
-extreme); outlines from scripts/geo/outline.py (white state lines, thin black country outline). Values =
-physical-layer columns of the census year in the `year` wildcard (config `maps.climate.years`; BR-DWGD 0.1° grid,
-area-weighted mean over each municipality, mean of the complete years in the +- climate.window years around it);
-no station dots (gridded data). Brazil's mean weights
-municipalities by their population in that year (data/population_municipality_sex_age.tsv.gz).
+Same palette as the cancer project's INMET figure (scripts/climate/plot_climate_map.py): diverging heatmap palette of
+plot_style. One scale per column (variable), shared by its rows so the census years compare directly: blue = lowest
+municipality in any row, white = Brazil's population-weighted mean over all rows (each census year weighted by its
+own population), red = highest; each arm scaled to its own extreme. Each panel's subtitle gives that year's Brazil
+mean. Values = physical-layer columns of the census years in config `maps.climate.years` (BR-DWGD 0.1° grid,
+area-weighted mean over each municipality, mean of the complete years within +- climate.window years); no station
+dots (gridded data). Population from data/population_municipality_sex_age.tsv.gz. Outlines from
+scripts/geo/outline.py (no municipal borders, white states, thin black country outline).
 """
 import os
 import sys
@@ -27,53 +27,70 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 ps.apply()
 cfg = sm.config["maps"]["climate"]
-year, variables = int(sm.wildcards.year), list(cfg["variables"])
-if year not in [int(y) for y in cfg["years"]]:
-    raise ValueError(f"{year} is not in config maps.climate.years")
-if len(variables) != 4:
-    raise ValueError(f"the 2 x 2 climate map needs exactly 4 variables, got {len(variables)}")
+years, variables = [int(y) for y in cfg["years"]], list(cfg["variables"])
 phys = pd.read_csv(sm.input.physical, sep="\t", dtype={"mun": str})
-phys = phys[phys["year"] == year].set_index("mun")
 meta = pd.read_csv(sm.input.dictionary, sep="\t")
-meta = meta[meta["year"] == year].set_index("variable")
 pop = pd.read_csv(sm.input.population, sep="\t", dtype={"mun": str}, usecols=["mun", "year", "population"])
-pop = pop[pop["year"] == year].groupby("mun")["population"].sum()
+pop = pop[pop["year"].isin(years)].groupby(["year", "mun"])["population"].sum()
 codes, shapes, state_lines = load_mesh(sm.input.municipalities, sm.input.states)
-missing = set(codes) - set(phys.index) | set(codes) - set(pop.index)
-if missing:
-    raise ValueError(f"{len(missing)} mesh municipalities without climate or population in {year}")
 
-border = None
-window = meta.loc[variables[0], "note"].split(";")[0].replace("Mean of ", "").replace("-", "–")
+values, weights, window = {}, {}, {}
+for y in years:
+    py = phys[phys["year"] == y].set_index("mun").reindex(codes)
+    w = pop.loc[y].reindex(codes)
+    if py[variables].isna().any().any() or w.isna().any():
+        raise ValueError(f"{y}: mesh municipalities without climate or population")
+    for var in variables:
+        values[y, var] = py[var]
+    weights[y] = w
+    note = meta[(meta["year"] == y) & (meta["variable"] == variables[0])]["note"].iloc[0]
+    window[y] = note.split(";")[0].replace("Mean of ", "").replace("-", "–")
+labels = meta.drop_duplicates("variable").set_index("variable")["label"]
 
 # <figure name="climate_municipality_map">
 cmap = LinearSegmentedColormap.from_list("div", ps.HEATMAP)
-fig, axes = plt.subplots(2, 2, figsize=(12, 13.2))
-for ax, var in zip(axes.flat, variables):
-    v = phys[var].reindex(codes)
-    br = float(np.average(v, weights=pop.reindex(codes)))
-    norm = TwoSlopeNorm(vcenter=br, vmin=v.min(), vmax=v.max())
-    polys, colours = [], []
-    for code, rs in zip(codes, shapes):
-        polys += rs
-        colours += [cmap(norm(v[code]))] * len(rs)
-    border = outline.draw(ax, polys, colours, state_lines, border)
-    ax.autoscale_view()
-    ax.set_aspect(1 / np.cos(np.radians(15)))
-    ax.axis("off")
-    ps.title(ax, meta.loc[var, "label"], f"Brazil {br:.1f} · municipalities {v.min():.1f} to {v.max():.1f}")
-    cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), ax=ax, orientation="horizontal",
-                      fraction=0.045, pad=0.02, shrink=0.8)
-    cb.set_ticks([v.min(), br, v.max()], labels=[f"{v.min():.1f}", f"Brazil {br:.1f}", f"{v.max():.1f}"])
+fig, axes = plt.subplots(len(years), len(variables), figsize=(4.3 * len(variables), 4.6 * len(years) + 1.2))
+axes = np.atleast_2d(axes)
+fig.subplots_adjust(left=0.04, right=0.99, top=0.915, bottom=0.075, wspace=0.03, hspace=0.06)
+border = None
+for j, var in enumerate(variables):
+    allv = pd.concat([values[y, var] for y in years])
+    centre = float(np.average(allv, weights=pd.concat([weights[y] for y in years])))
+    norm = TwoSlopeNorm(vcenter=centre, vmin=allv.min(), vmax=allv.max())
+    for i, y in enumerate(years):
+        ax, v = axes[i, j], values[y, var]
+        br = float(np.average(v, weights=weights[y]))
+        polys, colours = [], []
+        for code, rs in zip(codes, shapes):
+            polys += rs
+            colours += [cmap(norm(v[code]))] * len(rs)
+        border = outline.draw(ax, polys, colours, state_lines, border)
+        ax.autoscale_view()
+        ax.set_aspect(1 / np.cos(np.radians(15)))
+        ax.axis("off")
+        ax.text(0.02, 0.02, f"Brazil {br:.1f}\n{v.min():.1f} to {v.max():.1f}", transform=ax.transAxes,
+                fontsize=8.5, color=ps.TEXT2, va="bottom")
+        if i == 0:
+            ax.set_title(labels[var], fontsize=11, fontweight="bold", color=ps.TEXT, pad=10)
+        if j == 0:
+            ax.text(-0.04, 0.5, window[y], transform=ax.transAxes, rotation=90, ha="right", va="center",
+                    fontsize=12, fontweight="bold", color=ps.TEXT)
+        print(f"{y} {var}: Brazil {br:.2f}, min {v.min():.2f} ({v.idxmin()}), max {v.max():.2f} ({v.idxmax()})",
+              file=sys.stderr)
+    pos = axes[-1, j].get_position()   # colour bar in its own axis under the column
+    cax = fig.add_axes([pos.x0 + 0.1 * pos.width, pos.y0 - 0.03, 0.8 * pos.width, 0.011])
+    cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax, orientation="horizontal")
+    cb.set_ticks([allv.min(), centre, allv.max()],
+                 labels=[f"{allv.min():.1f}", f"Brazil {centre:.1f}", f"{allv.max():.1f}"])
     cb.ax.tick_params(labelsize=9, colors=ps.TEXT2, length=0)
     cb.outline.set_visible(False)
-    print(f"{var}: Brazil {br:.2f}, min {v.min():.2f} ({v.idxmin()}), max {v.max():.2f} ({v.idxmax()})",
-          file=sys.stderr)
-fig.suptitle(f"Climate by municipality, Brazil, mean of {window} (BR-DWGD gridded data)", x=0.02, ha="left",
-             fontsize=14, fontweight="bold", color=ps.TEXT)
-fig.text(0.02, 0.957, "0.1° grid, area-weighted mean over each municipality · white = Brazil's mean (municipalities "
-         f"weighted by {year} population) · blue below, red above", fontsize=9.5, color=ps.TEXT2)
-fig.tight_layout(rect=(0, 0, 1, 0.95), h_pad=3)
+    print(f"{var}: scale {allv.min():.2f} – centre {centre:.2f} – {allv.max():.2f}", file=sys.stderr)
+fig.suptitle("Climate by municipality, Brazil, census years (BR-DWGD gridded data)", x=0.02, y=0.99, ha="left",
+             fontsize=15, fontweight="bold", color=ps.TEXT)
+fig.text(0.02, 0.958, f"Mean of the years within ±{sm.config['climate']['window']} of each census year · 0.1° grid, "
+         "area-weighted mean over each municipality · one colour scale per column: white = Brazil's mean over the "
+         "three periods (municipalities weighted by population), blue below, red above", fontsize=9.5,
+         color=ps.TEXT2)
 fig.savefig(sm.output[0], dpi=ps.DPI)
 plt.close(fig)
 # </figure>
