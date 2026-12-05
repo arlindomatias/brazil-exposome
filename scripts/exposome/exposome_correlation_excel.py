@@ -7,7 +7,7 @@ results/exposome_dictionary.tsv. Sheets:
 - "Pairs <year>": one row per pair of variables, sorted by |rho| (largest first), with the effect size, 95% CI,
   naive and spatially corrected p and Benjamini-Hochberg q values; rho coloured on the diverging heatmap palette
   (blue negative, white 0, red positive), spatial q < alpha in bold;
-- "Matrix <year>": square matrix of rho in the figure order (lower and upper triangles filled).
+- "Matrix <year>": square matrix of rho in the domain order (lower and upper triangles filled).
 Values are written as numbers (no formulas: the workbook is a copy of the TSV, which stays the reference table).
 Arial throughout; header row frozen, auto-filter on the pair sheets.
 """
@@ -130,7 +130,7 @@ for y in [int(v) for v in sm.params.years]:
         end_type="num", end_value=1, end_color=RED))
     ws.auto_filter.ref = f"A1:{get_column_letter(len(cols))}{last}"
 
-    # square matrix in the figure order
+    # square matrix in the domain order
     order = list(dict.fromkeys([g.sort_index()["var2"].iloc[0]] + g.sort_index()["var1"].tolist()))
     M = pd.DataFrame(np.nan, index=order, columns=order)
     for v1, v2, r in g[["var1", "var2", "rho"]].itertuples(index=False):

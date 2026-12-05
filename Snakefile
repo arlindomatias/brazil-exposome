@@ -64,7 +64,6 @@ rule all:
         "results/layer_hazards.tsv",
         "results/exposome_long.tsv",
         "results/exposome_dictionary.tsv",
-        expand("plots/exposome_correlation_{year}.png", year=YEARS),
         "results/exposome_correlation_matrix.xlsx",
         "plots/altitude_municipality_map.png",
         "data/population_municipality_sex_age.tsv.gz",
@@ -1051,24 +1050,6 @@ rule exposome_correlation_matrix:
         "envs/timeseries.yaml"
     script:
         "scripts/exposome/exposome_correlation_matrix.py"
-
-
-rule plot_exposome_correlation_matrix:
-    """Correlation-matrix heatmap of the exposome, one figure per census year."""
-    input:
-        table="results/exposome_correlation_matrix.tsv",
-        dictionary="results/exposome_dictionary.tsv",
-        style="scripts/mortality/plot_style.py",
-    output:
-        expand("plots/exposome_correlation_{year}.png", year=YEARS),
-    params:
-        years=YEARS,
-    log:
-        "logs/plot_exposome_correlation_matrix.log",
-    conda:
-        "envs/report.yaml"
-    script:
-        "scripts/exposome/plot_exposome_correlation_matrix.py"
 
 
 rule exposome_correlation_excel:
