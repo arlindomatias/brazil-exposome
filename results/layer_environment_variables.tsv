@@ -23,15 +23,3 @@ urban_area	Land use	Urban area (% of area)	2022	MapBiomas Collection 11	2022 lan
 mining_area	Land use	Mining area (% of area)	2000	MapBiomas Collection 11	2000 land cover; class 0 (not observed) excluded	5569	1	0.03342	0.2571	0	0	0.07558	
 mining_area	Land use	Mining area (% of area)	2010	MapBiomas Collection 11	2010 land cover; class 0 (not observed) excluded	5569	1	0.04111	0.2953	0	0	0.1105	0.9614
 mining_area	Land use	Mining area (% of area)	2022	MapBiomas Collection 11	2022 land cover; class 0 (not observed) excluded	5569	1	0.06069	0.4007	0	0	0.176	0.9566
-temperature	Climate	Mean temperature (°C)	2000	BR-DWGD v3.2.4 (Xavier et al.; 0.1° grid, area-weighted)	Mean of 1998-2002; (Tmax + Tmin) / 2, about 1 °C above the mean of hourly readings	5570	0	23.87	2.908	18.74	24.32	27.91	
-temperature	Climate	Mean temperature (°C)	2010	BR-DWGD v3.2.4 (Xavier et al.; 0.1° grid, area-weighted)	Mean of 2008-2012; (Tmax + Tmin) / 2, about 1 °C above the mean of hourly readings	5570	0	23.76	2.98	18.58	24.07	28.02	0.9916
-temperature	Climate	Mean temperature (°C)	2022	BR-DWGD v3.2.4 (Xavier et al.; 0.1° grid, area-weighted)	Mean of 2020-2024; (Tmax + Tmin) / 2, about 1 °C above the mean of hourly readings	5570	0	24.23	2.923	19	24.6	28.27	0.9942
-humidity	Climate	Relative humidity (%)	2000	BR-DWGD v3.2.4 (Xavier et al.; 0.1° grid, area-weighted)	Mean of 1998-2002	5570	0	73.14	6.02	61.69	74.48	82.49	
-humidity	Climate	Relative humidity (%)	2010	BR-DWGD v3.2.4 (Xavier et al.; 0.1° grid, area-weighted)	Mean of 2008-2012	5570	0	72.83	5.953	62.32	73.64	81.74	0.9232
-humidity	Climate	Relative humidity (%)	2022	BR-DWGD v3.2.4 (Xavier et al.; 0.1° grid, area-weighted)	Mean of 2020-2024	5570	0	72.41	5.994	63.15	72.81	81.54	0.9298
-radiation	Climate	Global solar radiation (MJ/m² per day)	2000	BR-DWGD v3.2.4 (Xavier et al.; 0.1° grid, area-weighted)	Mean of 1998-2002	5570	0	17.87	1.798	15.08	17.9	20.8	
-radiation	Climate	Global solar radiation (MJ/m² per day)	2010	BR-DWGD v3.2.4 (Xavier et al.; 0.1° grid, area-weighted)	Mean of 2008-2012	5570	0	17.94	1.622	15.49	17.87	20.91	0.9566
-radiation	Climate	Global solar radiation (MJ/m² per day)	2022	BR-DWGD v3.2.4 (Xavier et al.; 0.1° grid, area-weighted)	Mean of 2020-2024	5570	0	17.76	1.484	15.3	17.77	20.22	0.954
-rainfall	Climate	Rainfall (mm per day)	2000	BR-DWGD v3.2.4 (Xavier et al.; 0.1° grid, area-weighted)	Mean of 1998-2002	5570	0	3.751	1.324	1.571	3.747	5.812	
-rainfall	Climate	Rainfall (mm per day)	2010	BR-DWGD v3.2.4 (Xavier et al.; 0.1° grid, area-weighted)	Mean of 2008-2012	5570	0	3.857	1.239	1.706	3.983	5.664	0.9275
-rainfall	Climate	Rainfall (mm per day)	2022	BR-DWGD v3.2.4 (Xavier et al.; 0.1° grid, area-weighted)	Mean of 2020-2024	5570	0	3.796	1.246	1.905	3.682	5.749	0.9083

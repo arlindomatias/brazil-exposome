@@ -4,9 +4,9 @@ Per municipality (6-digit IBGE code, current division from data/municipality_coo
 - PM2.5 (data/municipality_pm25.tsv, annual municipal means of the ACAG SatPM grids): mean of the years within
   +- config `pm25.window` of the census year;
 - land cover (data/municipality_land_cover.tsv, MapBiomas, % of the mapped area per group): the census year itself;
-  MapBiomas codes outside the IBGE mesh (lagoons 430000, 510183) are dropped;
-- climate (data/municipality_climate.tsv, BR-DWGD annual values): mean of the years within +- `climate.window`.
-A census year needs every year of its window (fails otherwise).
+  MapBiomas codes outside the IBGE mesh (lagoons 430000, 510183) are dropped.
+A census year needs every year of its window (fails otherwise). Climate moved to the physical layer
+(scripts/exposome/physical_layer.py, user decision 2026-12-05).
 
 Outputs:
 - results/layer_environment.tsv: mun, year, one column per variable;
@@ -59,17 +59,6 @@ for name, g in cfg["land_cover"]["groups"].items():
         layer.loc[pd.MultiIndex.from_product([s.index, [y]]), name] = s.values
         meta.append(dict(variable=name, domain="Land use", label=g["label"], year=y,
                          source="MapBiomas Collection 11", note=f"{y} land cover; class 0 (not observed) excluded"))
-
-cl = pd.read_csv(sm.input.climate, sep="\t", dtype={"mun": str})
-cvars = list(cfg["climate"]["variables"])
-notes = window_mean(cl, cvars, int(cfg["climate"]["window"]), "climate", "Mean of {first}-{last}")
-for name in cvars:
-    for y in years:
-        note = notes[y]
-        if name == "temperature":
-            note += "; (Tmax + Tmin) / 2, about 1 °C above the mean of hourly readings"
-        meta.append(dict(variable=name, domain="Climate", label=cfg["climate"]["variables"][name]["label"], year=y,
-                         source="BR-DWGD v3.2.4 (Xavier et al.; 0.1° grid, area-weighted)", note=note))
 
 meta = summarise(layer, pd.DataFrame(meta), years)
 layer.reset_index().to_csv(sm.output.layer, sep="\t", index=False, float_format="%.4g")

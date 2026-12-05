@@ -174,6 +174,17 @@ climate:
   # municipality = sub-points inside the polygon (an area-weighted zonal mean on the coarse grid). A municipality with
   # no sub-point inside takes the nearest valid cell to its centroid.
   subdivide: 10
+  # Climate normal per municipality (user decision 2026-12-05): mean of the annual values of these years (WMO
+  # standard period), time-invariant, reported in the physical layer next to the census-year windows.
+  normal: [1991, 2020]
+
+elevation:
+  # Altitude per municipality (user decision 2026-12-05): WorldClim 2.1 elevation at 30 arc-seconds (~1 km, derived
+  # from SRTM), one global GeoTIFF in a zip (~340 MB) in $DATA/<dataset>/. Mean and SD of the cells whose centre is
+  # inside the municipality polygon (nearest cell to the centroid when none is).
+  dataset: worldclim
+  url: "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_30s_elev.zip"
+  file: wc2.1_30s_elev.zip
 
 ivs:
   # Índice de Vulnerabilidade Social (IPEA, Atlas da Vulnerabilidade Social), census years 2000 and 2010 (the 2022

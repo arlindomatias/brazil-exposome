@@ -30,6 +30,9 @@ AGRO_DIR = DATA / AGRO["dataset"]
 SISAGUA = config["sisagua"]
 SISAGUA_DIR = DATA / SISAGUA["dataset"]
 CLIMATE_YEARS = sorted({y + d for y in YEARS for d in range(-CLIMATE["window"], CLIMATE["window"] + 1)})
+NORMAL_YEARS = list(range(CLIMATE["normal"][0], CLIMATE["normal"][1] + 1))
+CLIMATE_GRID_YEARS = sorted(set(CLIMATE_YEARS) | set(NORMAL_YEARS))
+ELEVATION_ZIP = DATA / config["elevation"]["dataset"] / config["elevation"]["file"]
 
 
 def census2022_url(name):
@@ -49,6 +52,7 @@ rule all:
         "data/municipality_neighbours.tsv",
         "results/layer_socioeconomic.tsv",
         "results/layer_environment.tsv",
+        "results/layer_physical.tsv",
         "results/layer_ivs.tsv",
         "results/layer_health_supply.tsv",
         "results/layer_pesticides.tsv",
@@ -263,7 +267,7 @@ rule download_climate:
 
 
 rule climate_by_municipality:
-    """Annual climate per municipality (area-weighted mean of the BR-DWGD cells), for the census-year windows."""
+    """Annual climate per municipality (area-weighted mean of the BR-DWGD cells): census-year windows and normal."""
     input:
         grids=CLIMATE_ZIP,
         municipalities="cache/ibge_municipalities.geojson",
@@ -273,7 +277,7 @@ rule climate_by_municipality:
     output:
         "data/municipality_climate.tsv",
     params:
-        years=CLIMATE_YEARS,
+        years=CLIMATE_GRID_YEARS,
         geo="scripts/geo",
     log:
         "logs/climate_by_municipality.log",
@@ -284,11 +288,10 @@ rule climate_by_municipality:
 
 
 rule environment_layer:
-    """PM2.5, land use and climate per municipality and census year (window means where the source is annual)."""
+    """PM2.5 and land use per municipality and census year (window mean for PM2.5); climate is in the physical layer."""
     input:
         pm25="data/municipality_pm25.tsv",
         land_cover="data/municipality_land_cover.tsv",
-        climate="data/municipality_climate.tsv",
         coordinates="data/municipality_coordinates.tsv",
         summary="scripts/exposome/layer_summary.py",
     output:
@@ -498,3 +501,62 @@ rule ibp_layer:
         "envs/timeseries.yaml"
     script:
         "scripts/exposome/ibp_layer.py"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Physical layer: latitude, longitude, altitude (WorldClim 30") and climate (BR-DWGD census-year windows + normal)
+# ---------------------------------------------------------------------------------------------------------------
+
+rule download_elevation:
+    """WorldClim 2.1 elevation, 30 arc-seconds (global GeoTIFF in a zip), size checked."""
+    output:
+        ELEVATION_ZIP,
+    params:
+        url=config["elevation"]["url"],
+    log:
+        "logs/download_elevation.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_http.py"
+
+
+rule elevation_by_municipality:
+    """Mean and SD of the elevation cells whose centre is inside each municipality polygon."""
+    input:
+        grid=ELEVATION_ZIP,
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+        coordinates="data/municipality_coordinates.tsv",
+        mesh="scripts/geo/mesh.py",
+    output:
+        "data/municipality_elevation.tsv",
+    params:
+        geo="scripts/geo",
+    log:
+        "logs/elevation_by_municipality.log",
+    conda:
+        "envs/raster.yaml"
+    script:
+        "scripts/geo/elevation_by_municipality.py"
+
+
+rule physical_layer:
+    """Latitude, longitude, altitude, climate of each census year (window mean) and climate normal."""
+    input:
+        coordinates="data/municipality_coordinates.tsv",
+        elevation="data/municipality_elevation.tsv",
+        climate="data/municipality_climate.tsv",
+        summary="scripts/exposome/layer_summary.py",
+    output:
+        layer="results/layer_physical.tsv",
+        variables="results/layer_physical_variables.tsv",
+    params:
+        years=YEARS,
+        normal=NORMAL_YEARS,
+    log:
+        "logs/physical_layer.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/physical_layer.py"
