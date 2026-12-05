@@ -58,6 +58,8 @@ rule all:
         "results/layer_pesticides.tsv",
         "results/layer_ibp.tsv",
         "results/layer_ethnicity.tsv",
+        "data/population_municipality_sex_age.tsv.gz",
+        "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
 
 
@@ -603,3 +605,60 @@ rule ethnicity_layer:
         "envs/timeseries.yaml"
     script:
         "scripts/exposome/ethnicity_layer.py"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Analysis copies of population and deaths (user decision 2026-12-05: analyses read data/ on the SSD, never $DATA)
+# ---------------------------------------------------------------------------------------------------------------
+
+POP_YEARS = list(range(config["population"]["years"][0], config["population"]["years"][1] + 1))
+SIM = config["sim"]
+SIM_YEARS = list(range(SIM["years"][0], SIM["years"][1] + 1))
+
+
+rule population_by_municipality:
+    """POPSVS population by municipality x year x sex x 5-year age group, every year."""
+    input:
+        popsvs=[POPSVS / f"POPSBR{y % 100:02d}.zip" for y in POP_YEARS],
+        reader="scripts/population/popsvs.py",
+        coordinates="data/municipality_coordinates.tsv",
+    output:
+        "data/population_municipality_sex_age.tsv.gz",
+    params:
+        years=POP_YEARS,
+        popdir=str(Path(workflow.basedir) / "scripts" / "population"),
+    log:
+        "logs/population_by_municipality.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/population/population_by_municipality.py"
+
+
+rule sim_deaths_year:
+    """Deaths of one SIM year by municipality of residence x sex x 5-year age group x 3-character ICD-10 cause."""
+    input:
+        dbc=str(DATA / SIM["dataset"] / SIM["file"].replace("{year}", "{year}")),
+    output:
+        temp("data/sim_deaths/{year}.tsv.gz"),
+    log:
+        "logs/sim_deaths/{year}.log",
+    conda:
+        "envs/dbc.yaml"
+    script:
+        "scripts/mortality/sim_deaths_by_municipality.py"
+
+
+rule sim_deaths:
+    """All SIM years in one table; codes outside the IBGE mesh are reported (kept, not dropped)."""
+    input:
+        years=expand("data/sim_deaths/{year}.tsv.gz", year=SIM_YEARS),
+        coordinates="data/municipality_coordinates.tsv",
+    output:
+        "data/deaths_municipality_sex_age_cause.tsv.gz",
+    log:
+        "logs/sim_deaths.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/mortality/merge_sim_deaths.py"

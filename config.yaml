@@ -22,6 +22,21 @@ population:
   # 2 female). Demography added 2026-12-05 (user request): % aged 65+, dependency ratio, sex ratio.
   dataset: datasus_pop
   sex: {male: "1", female: "2"}
+  # Analysis copy (user decision 2026-12-05: analyses read the repository, on the SSD, not $DATA on the HD):
+  # data/population_municipality_sex_age.tsv.gz, every year, 5-year age groups (lower bound; `top` = open group).
+  years: [2000, 2024]
+  age_groups: {width: 5, top: 80}
+
+sim:
+  # DATASUS SIM national death files (all causes), aggregated once into data/deaths_municipality_sex_age_cause.tsv.gz
+  # (user decision 2026-12-05): deaths by year x municipality of residence x sex x 5-year age group (same groups as
+  # `population.age_groups`) x underlying cause (3-character ICD-10 category). Any outcome is derived from this table.
+  dataset: datasus_sim
+  file: "DORES/DOBR{year}.dbc"
+  years: [1996, 2024]
+  # Municipality code prefixes recoded to one municipality: in 1996-1998 the residents of Rio de Janeiro city are
+  # coded by its 30 administrative regions (334501-334530; ~50,000 deaths a year, 6% of Brazil) instead of 330455.
+  recode_prefix: {"3345": "330455"}
 
 socioeconomic:
   # Socioeconomic, urbanisation, housing and occupation layer (user decisions 2026-12-05, see CLAUDE.md):
