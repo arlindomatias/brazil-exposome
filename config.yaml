@@ -503,3 +503,4 @@ disasters:
 maps:
   # Fixed class breaks of the municipal maps (fixed, not quantiles, so maps of different years compare)
   altitude_breaks: [100, 200, 400, 600, 800, 1000]     # m; 7 classes
+  graticule_step: 10                                   # degrees between latitude / longitude lines

@@ -3,9 +3,9 @@
 Reads data/municipality_elevation.tsv (mean of the WorldClim 2.1 30-arc-second elevation cells whose centre is inside
 the municipality; scripts/geo/elevation_by_municipality.py) and the IBGE meshes in cache/ (scripts/geo/mesh.py).
 Fixed classes from config `maps.altitude_breaks` (m), one sequential ramp (ColorBrewer YlOrBr, light = low, dark =
-high); thin white municipal borders, thin black outline of the states and the country. Municipal means smooth
-the relief: peaks and valleys inside a municipality are averaged (the altitude SD of the physical layer
-measures that).
+high); thin white municipal borders, thin black outline of the states and the country; latitude and longitude
+lines every config `maps.graticule_step` degrees. Municipal means smooth the relief: peaks and valleys inside a
+municipality are averaged (the altitude SD of the physical layer measures that).
 """
 import os
 import sys
@@ -46,7 +46,19 @@ ax.add_collection(PolyCollection(polys, facecolors=colours, edgecolors="white", 
 ax.add_collection(PolyCollection(state_lines, facecolors="none", edgecolors="black", linewidths=0.25))
 ax.autoscale_view()
 ax.set_aspect(1 / np.cos(np.radians(15)))
-ax.axis("off")
+# graticule: latitude and longitude lines every `maps.graticule_step` degrees, thin dashed grey over the map
+step = float(sm.config["maps"]["graticule_step"])
+x0, x1 = ax.get_xlim()
+y0, y1 = ax.get_ylim()
+ax.set_xticks(np.arange(np.ceil(x0 / step) * step, x1, step))
+ax.set_yticks(np.arange(np.ceil(y0 / step) * step, y1, step))
+ax.xaxis.set_major_formatter(lambda v, _: f"{abs(v):g}°{'W' if v < 0 else 'E' if v > 0 else ''}")
+ax.yaxis.set_major_formatter(lambda v, _: f"{abs(v):g}°{'S' if v < 0 else 'N' if v > 0 else ''}")
+ax.grid(True, axis="both", color=ps.TEXT2, linewidth=0.3, linestyle=(0, (4, 3)), alpha=0.6)
+ax.set_axisbelow(False)
+ax.tick_params(length=0, labelsize=8, labelcolor=ps.TEXT2)
+for side in ax.spines.values():
+    side.set_visible(False)
 top = v.idxmax()
 ps.title(ax, "Mean altitude of each municipality, Brazil",
          f"{v.notna().sum():,} municipalities · median {v.median():.0f} m · 5th–95th percentile "
@@ -55,7 +67,8 @@ labels = [f"< {breaks[0]:g}"] + [f"{a:g}–{b:g}" for a, b in zip(breaks, breaks
 counts = np.bincount(np.digitize(v.dropna().to_numpy(), breaks), minlength=len(RAMP))
 ax.legend(handles=[Patch(facecolor=c, edgecolor="#bdbdbd", linewidth=0.4, label=f"{lab}  ({n:,})")
                    for c, lab, n in zip(RAMP, labels, counts)],
-          title="Altitude (m) · municipalities", title_fontsize=9, loc="lower left", frameon=False, fontsize=8.5,
+          title="Altitude (m) · municipalities", title_fontsize=9, loc="lower left", fontsize=8.5,
+          frameon=True, facecolor="white", edgecolor="none", framealpha=1,   # hides the graticule behind it
           labelcolor=ps.TEXT, handlelength=1.4)
 fig.text(0.02, 0.015, "Source: WorldClim 2.1 elevation, 30 arc-seconds (SRTM-derived); mean of the ~1 km cells inside "
          "each municipality. IBGE municipality mesh.", fontsize=8, color=ps.TEXT2)
