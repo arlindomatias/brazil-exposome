@@ -527,18 +527,25 @@ maps:
     socioeconomic:
       layer: socioeconomic
       years: [2000, 2010, 2022]
-      variables: [income_per_capita, poverty, primary_education, formal_work]
+      variables:
+        - income_per_capita
+        - poverty
+        - primary_education
+        - {variable: garbage_collection, quantiles: 5}   # definition differs in 2022 (all vs urban households): pooled cut points mix both
+        - inadequate_water_sewage                         # Atlas only: 2000 and 2010 (2022 has separate water and sewage variables)
       rows: year
-      title: "Income, poverty, education and work by municipality, Brazil, census years"
+      title: "Income, poverty, education and sanitation by municipality, Brazil, census years"
       note: "2000 and 2010: Atlas of Human Development (census microdata) · 2022: Census 2022 tables (SIDRA); poverty
-        line and formal-work definition differ slightly in 2022 (see the dictionary)"
+        line slightly higher in 2022 · garbage collection: Atlas = urban households (2000, 2010), Census 2022 = all
+        households · inadequate water supply and sewage: Atlas joint indicator, no 2022 equivalent"
     demography:
       layer: socioeconomic
       years: [2000, 2010, 2022]
       variables:
         - {variable: aged_65_plus, quantiles: 5}
         - {variable: population_density, weight: area, quantiles: 5}   # very skewed (0.1 to 13,820 per km²): quintiles pooled over the census years
-        - {variable: garbage_collection, quantiles: 5}   # definition differs in 2022 (all vs urban households): pooled cut points mix both
+        - formal_work
+        - urban_population                                # Atlas only: 2000 and 2010 (no municipal table for 2022)
         # predominant colour or race: the category with the largest share (user request 2026-12-05); colours in the
         # fixed categorical order of plot_style.PALETTE, list order
         - layer: ethnicity
@@ -547,10 +554,10 @@ maps:
           labels: {race_brown: "Brown (parda)", race_white: "White", race_black: "Black (preta)",
                    race_indigenous: "Indigenous", race_asian: "Asian (amarela)"}
       rows: year
-      title: "Ageing, density, garbage collection and colour or race by municipality, Brazil, census years"
-      note: "POPSVS population (65+, density over the official IBGE area) · garbage collection: Atlas = urban
-        households (2000, 2010), Census 2022 = all households · colour or race: Census 2000 sample, 2010 and 2022
-        universe"
+      title: "Ageing, density, formal work, urbanisation and colour or race by municipality, Brazil, census years"
+      note: "POPSVS population (65+, density over the official IBGE area) · formal work: Atlas = employed 18+ with a
+        formal job, Census 2022 = employed contributing to official social security · urban population: Atlas only ·
+        colour or race: Census 2000 sample, 2010 and 2022 universe"
     health:
       layer: health_supply
       years: [2010, 2022]          # no CNES, SISVAN or SIA data around 2000
