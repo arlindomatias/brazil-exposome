@@ -20,7 +20,7 @@ sys.stderr = open(sm.log[0], "w")
 sys.path.insert(0, sm.params.geo)
 from mesh import load_mesh  # noqa: E402
 
-years = list(sm.config["pm25"]["years"])
+years = [int(y) for y in sm.params.years]  # one grid per year, same order as input.grids
 codes, shapes, _ = load_mesh(sm.input.municipalities, sm.input.states)
 coords = pd.read_csv(sm.input.coordinates, sep="\t", dtype={"mun": str}).set_index("mun")
 

@@ -16,6 +16,10 @@ SOC_VARS = SOC["variables"]
 ATLAS_CODES = sorted({c for v in SOC_VARS.values() for c in v.get("atlas_ratio", [v.get("atlas")]) if c})
 CENSUS2022_VARS = [k for k, v in SOC_VARS.items() if "census2022" in v]
 
+PM25 = config["pm25"]
+PM25_YEARS = sorted({y + d for y in YEARS for d in range(-PM25["window"], PM25["window"] + 1)})
+LAND_COVER_ZIP = DATA / config["land_cover"]["dataset"] / config["land_cover"]["file"]
+
 
 def census2022_url(name):
     """SIDRA API query of one Census 2022 variable (all municipalities; fixed + varying categories)."""
@@ -33,6 +37,8 @@ rule all:
         "data/municipality_coordinates.tsv",
         "data/municipality_neighbours.tsv",
         "results/layer_socioeconomic.tsv",
+        "data/municipality_pm25.tsv",
+        "data/municipality_land_cover.tsv",
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -158,3 +164,66 @@ rule socioeconomic_layer:
         "envs/timeseries.yaml"
     script:
         "scripts/exposome/socioeconomic_layer.py"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Environment layer: PM2.5 (satellite), land use (MapBiomas), climate (BR-DWGD)
+# ---------------------------------------------------------------------------------------------------------------
+
+rule download_pm25:
+    """One annual satellite PM2.5 grid (ACAG SatPM V6.GL.03, 0.01 degree, South America; heavy: stored under $DATA)."""
+    output:
+        str(DATA / PM25["dataset"] / PM25["file"].replace("{year}", "{year,[0-9]+}", 1)),
+    log:
+        "logs/download_pm25/{year}.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/download_pm25.py"
+
+
+rule pm25_by_municipality:
+    """Mean annual PM2.5 of the grid cells inside each municipality, for every year of the census-year windows."""
+    input:
+        grids=[DATA / PM25["dataset"] / PM25["file"].format(year=y) for y in PM25_YEARS],
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+        coordinates="data/municipality_coordinates.tsv",
+        mesh="scripts/geo/mesh.py",
+    output:
+        "data/municipality_pm25.tsv",
+    params:
+        years=PM25_YEARS,
+        geo="scripts/geo",
+    log:
+        "logs/pm25_by_municipality.log",
+    conda:
+        "envs/spatial.yaml"
+    script:
+        "scripts/exposome/pm25_by_municipality.py"
+
+
+rule download_mapbiomas:
+    """MapBiomas Collection 11 land cover statistics per municipality (zip with one .xlsx; stored under $DATA)."""
+    output:
+        LAND_COVER_ZIP,
+    log:
+        "logs/download_mapbiomas.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/download_mapbiomas.py"
+
+
+rule land_cover_by_municipality:
+    """Share of each municipality's mapped area in the configured land cover groups, per census year."""
+    input:
+        LAND_COVER_ZIP,
+    output:
+        "data/municipality_land_cover.tsv",
+    log:
+        "logs/land_cover_by_municipality.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/land_cover_by_municipality.py"
