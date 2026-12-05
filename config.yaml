@@ -575,8 +575,13 @@ maps:
         - pm25
         - no2
         - {variable: fire_hotspots, weight: area}   # 2000 empty: the INPE reference-satellite series starts in 2003
+        # confirmed SINAN pesticide poisonings (agricultural, domestic, public health, rodenticide); very skewed (max
+        # 285, P99 36) and 33-49% zeros → zero class + quintiles of the positive values (2010 and 2022 pooled)
+        - {layer: pesticides, variable: pesticide_poisoning, quantiles: 5, zero_class: true,
+           zero_label: "0 (no confirmed case)", label: "Confirmed pesticide poisonings per 100,000 per year"}
       rows: year
-      title: "Air pollution and fires by municipality, Brazil, census years"
+      title: "Air pollution, fires and pesticide poisoning by municipality, Brazil, census years"
       note: "PM2.5: ACAG SatPM V6.GL.03, mean of the census year ± 2 · NO2: Anenberg et al. 1 km surface NO2, 2000,
         mean of 2008-2012 and of 2018-2020 · fire hotspots: INPE reference satellite, mean per year of 2008-2012 and
-        2020-2024 per 100 km²"
+        2020-2024 per 100 km² · pesticide poisoning: SINAN confirmed cases by residence, 2008-2012 and 2020-2024
+        (2023-2024 preliminary), per 100,000 person-years"

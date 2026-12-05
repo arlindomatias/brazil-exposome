@@ -13,8 +13,13 @@ dictionary), `years` (rows), `rows` (row label: `window` = the climate window fr
 - `predominant` (list of share columns, + optional `layer`, `label`, `labels`): categorical column; each municipality
   takes the colour of the column with the largest share, colours in the fixed order of plot_style.PALETTE (list
   order); a legend with the counts replaces the colour bar.
-Each panel prints that year's Brazil mean and range (continuous) or the count per category. Municipalities without a
-value are grey (plot_style.HEATMAP_NA) and left out of the means and the range. Outlines from scripts/geo/outline.py
+- `quantiles: k` (+ optional `zero_class`, `zero_label`) on a `variable` column: k quantile classes with cut points
+  pooled over the rows (scripts/exposome/grid_classes.py), zeros as a class of their own with `zero_class`; one
+  sequential hue (ColorBrewer Blues), a legend with the class limits replaces the colour bar.
+- `label` on any column: a shorter title than the dictionary label.
+Each panel prints that year's Brazil mean and range (continuous), the Brazil mean and count per class (classed) or the
+count per category. A row whose year has no value for a column gets a grey "not available" panel. Municipalities
+without a value are grey (plot_style.HEATMAP_NA) and left out of the means and the range. Outlines from scripts/geo/outline.py
 (no municipal borders, white states, thin black country outline).
 """
 import os
@@ -124,7 +129,7 @@ for j, c in enumerate(columns):
             raise ValueError(f"{len(cats)} classes, the sequential ramp has {len(SEQUENTIAL)} steps")
         cat_colour = dict(zip(cats, SEQUENTIAL[len(SEQUENTIAL) - len(cats):]))
         cat_label = {k: k for k in cats}
-        title = f"{labels[c['variable']]}, {'quintiles' if int(c['quantiles']) == 5 else 'quantile classes'}"
+        title = f"{c.get('label', labels[c['variable']])}, {'quintiles' if int(c['quantiles']) == 5 else 'quantile classes'}"
     elif categorical:
         cats = list(c["predominant"])
         if len(cats) > len(ps.PALETTE):
@@ -144,7 +149,7 @@ for j, c in enumerate(columns):
         lo, hi = allv.min(), allv.max()
         tf = np.log10 if log else (lambda x: x)
         norm = TwoSlopeNorm(vcenter=tf(centre), vmin=tf(lo), vmax=tf(hi))
-        title = labels[c["variable"]] + (", log scale" if log else "")
+        title = c.get("label", labels[c["variable"]]) + (", log scale" if log else "")
     for i, y in enumerate(years):
         ax, v = axes[i, j], values[y, j]
         empty = bool(v.isna().all())   # variable not available in this census year: grey panel with a note
