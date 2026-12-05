@@ -44,8 +44,8 @@ codes, shapes, state_lines = mesh.load_mesh(sm.input.municipalities, sm.input.st
 border = None
 norm = TwoSlopeNorm(vcenter=0, vmin=np.log(0.5), vmax=np.log(2))
 names = list(defs)
-pw, ph = 4.6, 4.9
-fig = plt.figure(figsize=(pw * len(names) + 0.4, ph + 2.2))
+pw, ph = 4.3, 4.9
+fig = plt.figure(figsize=(pw * len(names) + 0.4, ph + 2.6))
 W, H = fig.get_size_inches()
 for j, name in enumerate(names):
     ax = fig.add_axes([(0.2 + j * pw) / W, 1.05 / H, pw / W, (ph - 0.2) / H])
@@ -62,9 +62,19 @@ for j, name in enumerate(names):
     s = summ.loc[name]
     reg = t.assign(region=t.index.str[:2].map(regions)).groupby("region")[["observed", "expected"]].sum()
     reg = (reg["observed"] / reg["expected"]).sort_values(ascending=False)
-    ax.set_title(f"{defs[name]['label']}", fontsize=11.5, fontweight="bold", color=ps.TEXT, loc="left", pad=18)
-    ax.text(0, 1.0, f"{', '.join(defs[name]['codes'])}; {int(s.deaths_used):,} deaths {s.period}",
-            transform=ax.transAxes, fontsize=8, color=ps.TEXT2, va="bottom")
+    src = defs[name].get("source", "underlying")
+    if src == "census2022":
+        sub = (f"Census 2022, a lot of difficulty or cannot; {int(s.count_used):,} persons aged 2+ "
+               f"({s.national_prevalence_pct:.2f}%); crude ratio, not age-standardised")
+    elif src == "any_mention":
+        sub = (f"any line of the certificate: {', '.join(defs[name]['any'])}; deaths with "
+               f"{', '.join(defs[name]['exclude_any'])} left out; {int(s.count_used):,} deaths {s.period}")
+    else:
+        sub = f"underlying cause {', '.join(defs[name]['codes'])}; {int(s.count_used):,} deaths {s.period}"
+    ax.set_title(textwrap.fill(defs[name]["label"], 34), fontsize=11, fontweight="bold", color=ps.TEXT, loc="left",
+                 pad=34)
+    ax.text(0, 1.0, textwrap.fill(sub, 58), transform=ax.transAxes, fontsize=7.5, color=ps.TEXT2, va="bottom",
+            linespacing=1.3)
     ax.text(0.0, 0.0, "SMR by region\n" + "\n".join(f"{r} {v:.2f}" for r, v in reg.items()), transform=ax.transAxes,
             fontsize=8, color=ps.TEXT2, va="bottom", linespacing=1.35)
     print(f"{name}: EB SMR P5 {t['smr_eb'].quantile(.05):.2f}, P95 {t['smr_eb'].quantile(.95):.2f}; median EB weight "
@@ -75,14 +85,16 @@ ticks = [0.5, 0.67, 0.8, 1, 1.25, 1.5, 2]
 cb.set_ticks(np.log(ticks), labels=["≤ 0.5", "0.67", "0.8", "1", "1.25", "1.5", "≥ 2"])
 cb.ax.tick_params(labelsize=8.5, colors=ps.TEXT2, length=0)
 cb.outline.set_visible(False)
-cb.set_label("Standardised mortality ratio (1 = national level for the same age and sex), empirical Bayes",
+cb.set_label("Observed / expected (1 = national level; deaths: for the same age and sex), empirical Bayes",
              fontsize=9, color=ps.TEXT2)
-fig.text(0.012, 1 - 0.2 / H, "Mortality above or below the level expected for the age and sex structure", fontsize=14,
+fig.text(0.012, 1 - 0.2 / H, "Neurodegenerative mortality and mental-function difficulty above or below the expected level", fontsize=14,
          fontweight="bold", color=ps.TEXT, va="top")
 fig.text(0.012, 1 - 0.55 / H, textwrap.fill(
-    "SIM, underlying cause, municipality of residence. Expected deaths from the national rates by sex and 5-year age "
-    "group (80+ open) of the period; SMR shrunk towards 1 by Poisson-gamma empirical Bayes (small municipalities move "
-    "most). Region values: observed / expected deaths summed over the region (not smoothed).", int(W * 16)),
+    "SIM deaths by municipality of residence: expected deaths from the national rates by sex and 5-year age group (80+ "
+    "open) of the period. Census 2022: expected persons = persons aged 2+ x national prevalence (the census publishes "
+    "this item without age, so the ratio is not age-standardised). Ratios shrunk towards 1 by Poisson-gamma empirical "
+    "Bayes (small municipalities move most). Region values: observed / expected summed over the region (not smoothed).",
+    int(W * 16)),
     fontsize=8.5, color=ps.TEXT2, va="top", linespacing=1.4)
 fig.savefig(sm.output.smr_map, dpi=ps.DPI)
 plt.close(fig)
@@ -103,7 +115,7 @@ lim = np.nanmax(np.abs(L))
 rnorm = TwoSlopeNorm(vcenter=0, vmin=-lim, vmax=lim)
 n, m = len(order), len(cols)
 cell, cw = 0.3, 0.7
-left, top, bottom = 3.4, 2.2, 0.4
+left, top, bottom = 3.4, 2.5, 0.4
 fig = plt.figure(figsize=(left + m * cw + 0.3, top + n * cell + bottom))
 W, H = fig.get_size_inches()
 ax = fig.add_axes([left / W, bottom / H, m * cw / W, n * cell / H])
@@ -127,7 +139,7 @@ for sp in ax.spines.values():
     sp.set_visible(False)
 ny = len(ecfg["exposome_years"])
 for b, o in enumerate(names):
-    ax.text(b * ny + (ny - 1) / 2, -2.2, textwrap.fill(defs[o]["label"], 18), ha="center", va="bottom", fontsize=8,
+    ax.text(b * ny + (ny - 1) / 2, -2.2, textwrap.fill(defs[o]["label"], 16), ha="center", va="bottom", fontsize=8,
             fontweight="bold", color=ps.TEXT, linespacing=1.2)
 trans = ax.get_yaxis_transform()
 start = 0
@@ -142,11 +154,13 @@ for dname in dict.fromkeys(domain[v] for v in order):
     if start > 0:
         ax.axhline(start - 0.5, color="white", lw=1.4)
     start = end + 1
-fig.text(0.012, 1 - 0.15 / H, "Exposome of earlier census years and mortality above the age-expected level",
+fig.text(0.012, 1 - 0.15 / H, "Exposome of earlier census years and outcomes above the expected level",
          fontsize=12.5, fontweight="bold", color=ps.TEXT, va="top")
 fig.text(0.012, 1 - 0.45 / H, textwrap.fill(
-    f"Rate ratio of the SMR per 1 SD of the exposure (negative binomial, offset = expected deaths from national sex x "
-    f"age rates; adjusted for % ill-defined causes and state; cluster-robust SE by state). * = Benjamini-Hochberg "
+    f"Ratio of the observed/expected ratio per 1 SD of the exposure (negative binomial, offset = expected count: deaths "
+    f"from national sex x age rates, adjusted for % ill-defined causes; Census 2022 persons from the national "
+    f"prevalence, adjusted for the age structure; all with state fixed effects and cluster-robust SE by state). "
+    f"* = Benjamini-Hochberg "
     f"q < {ecfg['alpha']} and RR >= {ecfg['mark_min_rr']} or <= 1/{ecfg['mark_min_rr']}. Grey = not available in that "
     "year or not converged. Associations with socioeconomic level and health-care access largely reflect diagnosis and "
     "certification, not only risk.", int(W * 17)), fontsize=7.2, color=ps.TEXT2, va="top", linespacing=1.35)

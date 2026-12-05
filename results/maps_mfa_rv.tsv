@@ -75,218 +75,296 @@ year	analysis	group1	group2	rv
 2000	within	Air, fire and pesticides	Land use	0.221925
 2000	within	Air, fire and pesticides	Air, fire and pesticides	1
 2010	total	Climate and altitude	Climate and altitude	1
-2010	total	Climate and altitude	Socioeconomic	0.330424
-2010	total	Climate and altitude	Demography	0.285704
-2010	total	Climate and altitude	Health care	0.195882
-2010	total	Climate and altitude	Land use	0.13606
+2010	total	Climate and altitude	Socioeconomic	0.330324
+2010	total	Climate and altitude	Demography	0.285658
+2010	total	Climate and altitude	Health care	0.196137
+2010	total	Climate and altitude	Health-care access	0.175998
+2010	total	Climate and altitude	Land use	0.136088
 2010	total	Climate and altitude	Air, fire and pesticides	0.205252
-2010	total	Socioeconomic	Climate and altitude	0.330424
+2010	total	Socioeconomic	Climate and altitude	0.330324
 2010	total	Socioeconomic	Socioeconomic	1
-2010	total	Socioeconomic	Demography	0.617182
-2010	total	Socioeconomic	Health care	0.398752
-2010	total	Socioeconomic	Land use	0.382815
-2010	total	Socioeconomic	Air, fire and pesticides	0.36632
-2010	total	Demography	Climate and altitude	0.285704
-2010	total	Demography	Socioeconomic	0.617182
+2010	total	Socioeconomic	Demography	0.617127
+2010	total	Socioeconomic	Health care	0.398843
+2010	total	Socioeconomic	Health-care access	0.539823
+2010	total	Socioeconomic	Land use	0.382642
+2010	total	Socioeconomic	Air, fire and pesticides	0.366299
+2010	total	Demography	Climate and altitude	0.285658
+2010	total	Demography	Socioeconomic	0.617127
 2010	total	Demography	Demography	1
-2010	total	Demography	Health care	0.315991
-2010	total	Demography	Land use	0.422489
-2010	total	Demography	Air, fire and pesticides	0.322193
-2010	total	Health care	Climate and altitude	0.195882
-2010	total	Health care	Socioeconomic	0.398752
-2010	total	Health care	Demography	0.315991
+2010	total	Demography	Health care	0.315782
+2010	total	Demography	Health-care access	0.51616
+2010	total	Demography	Land use	0.422408
+2010	total	Demography	Air, fire and pesticides	0.322185
+2010	total	Health care	Climate and altitude	0.196137
+2010	total	Health care	Socioeconomic	0.398843
+2010	total	Health care	Demography	0.315782
 2010	total	Health care	Health care	1
-2010	total	Health care	Land use	0.215042
-2010	total	Health care	Air, fire and pesticides	0.182946
-2010	total	Land use	Climate and altitude	0.13606
-2010	total	Land use	Socioeconomic	0.382815
-2010	total	Land use	Demography	0.422489
-2010	total	Land use	Health care	0.215042
+2010	total	Health care	Health-care access	0.310161
+2010	total	Health care	Land use	0.214717
+2010	total	Health care	Air, fire and pesticides	0.182752
+2010	total	Health-care access	Climate and altitude	0.175998
+2010	total	Health-care access	Socioeconomic	0.539823
+2010	total	Health-care access	Demography	0.51616
+2010	total	Health-care access	Health care	0.310161
+2010	total	Health-care access	Health-care access	1
+2010	total	Health-care access	Land use	0.373319
+2010	total	Health-care access	Air, fire and pesticides	0.303022
+2010	total	Land use	Climate and altitude	0.136088
+2010	total	Land use	Socioeconomic	0.382642
+2010	total	Land use	Demography	0.422408
+2010	total	Land use	Health care	0.214717
+2010	total	Land use	Health-care access	0.373319
 2010	total	Land use	Land use	1
-2010	total	Land use	Air, fire and pesticides	0.243136
+2010	total	Land use	Air, fire and pesticides	0.243126
 2010	total	Air, fire and pesticides	Climate and altitude	0.205252
-2010	total	Air, fire and pesticides	Socioeconomic	0.36632
-2010	total	Air, fire and pesticides	Demography	0.322193
-2010	total	Air, fire and pesticides	Health care	0.182946
-2010	total	Air, fire and pesticides	Land use	0.243136
+2010	total	Air, fire and pesticides	Socioeconomic	0.366299
+2010	total	Air, fire and pesticides	Demography	0.322185
+2010	total	Air, fire and pesticides	Health care	0.182752
+2010	total	Air, fire and pesticides	Health-care access	0.303022
+2010	total	Air, fire and pesticides	Land use	0.243126
 2010	total	Air, fire and pesticides	Air, fire and pesticides	1
 2010	between	Climate and altitude	Climate and altitude	1
-2010	between	Climate and altitude	Socioeconomic	0.689457
-2010	between	Climate and altitude	Demography	0.644807
-2010	between	Climate and altitude	Health care	0.685126
-2010	between	Climate and altitude	Land use	0.478833
+2010	between	Climate and altitude	Socioeconomic	0.689367
+2010	between	Climate and altitude	Demography	0.644752
+2010	between	Climate and altitude	Health care	0.685557
+2010	between	Climate and altitude	Health-care access	0.448825
+2010	between	Climate and altitude	Land use	0.478879
 2010	between	Climate and altitude	Air, fire and pesticides	0.503288
-2010	between	Socioeconomic	Climate and altitude	0.689457
+2010	between	Socioeconomic	Climate and altitude	0.689367
 2010	between	Socioeconomic	Socioeconomic	1
-2010	between	Socioeconomic	Demography	0.832255
-2010	between	Socioeconomic	Health care	0.830556
-2010	between	Socioeconomic	Land use	0.672217
-2010	between	Socioeconomic	Air, fire and pesticides	0.573004
-2010	between	Demography	Climate and altitude	0.644807
-2010	between	Demography	Socioeconomic	0.832255
+2010	between	Socioeconomic	Demography	0.832145
+2010	between	Socioeconomic	Health care	0.831034
+2010	between	Socioeconomic	Health-care access	0.673556
+2010	between	Socioeconomic	Land use	0.672386
+2010	between	Socioeconomic	Air, fire and pesticides	0.573126
+2010	between	Demography	Climate and altitude	0.644752
+2010	between	Demography	Socioeconomic	0.832145
 2010	between	Demography	Demography	1
-2010	between	Demography	Health care	0.822677
-2010	between	Demography	Land use	0.760108
-2010	between	Demography	Air, fire and pesticides	0.577475
-2010	between	Health care	Climate and altitude	0.685126
-2010	between	Health care	Socioeconomic	0.830556
-2010	between	Health care	Demography	0.822677
+2010	between	Demography	Health care	0.822827
+2010	between	Demography	Health-care access	0.783761
+2010	between	Demography	Land use	0.76019
+2010	between	Demography	Air, fire and pesticides	0.577519
+2010	between	Health care	Climate and altitude	0.685557
+2010	between	Health care	Socioeconomic	0.831034
+2010	between	Health care	Demography	0.822827
 2010	between	Health care	Health care	1
-2010	between	Health care	Land use	0.665209
-2010	between	Health care	Air, fire and pesticides	0.498957
-2010	between	Land use	Climate and altitude	0.478833
-2010	between	Land use	Socioeconomic	0.672217
-2010	between	Land use	Demography	0.760108
-2010	between	Land use	Health care	0.665209
+2010	between	Health care	Health-care access	0.712787
+2010	between	Health care	Land use	0.665145
+2010	between	Health care	Air, fire and pesticides	0.499196
+2010	between	Health-care access	Climate and altitude	0.448825
+2010	between	Health-care access	Socioeconomic	0.673556
+2010	between	Health-care access	Demography	0.783761
+2010	between	Health-care access	Health care	0.712787
+2010	between	Health-care access	Health-care access	1
+2010	between	Health-care access	Land use	0.630946
+2010	between	Health-care access	Air, fire and pesticides	0.507975
+2010	between	Land use	Climate and altitude	0.478879
+2010	between	Land use	Socioeconomic	0.672386
+2010	between	Land use	Demography	0.76019
+2010	between	Land use	Health care	0.665145
+2010	between	Land use	Health-care access	0.630946
 2010	between	Land use	Land use	1
-2010	between	Land use	Air, fire and pesticides	0.486717
+2010	between	Land use	Air, fire and pesticides	0.486715
 2010	between	Air, fire and pesticides	Climate and altitude	0.503288
-2010	between	Air, fire and pesticides	Socioeconomic	0.573004
-2010	between	Air, fire and pesticides	Demography	0.577475
-2010	between	Air, fire and pesticides	Health care	0.498957
-2010	between	Air, fire and pesticides	Land use	0.486717
+2010	between	Air, fire and pesticides	Socioeconomic	0.573126
+2010	between	Air, fire and pesticides	Demography	0.577519
+2010	between	Air, fire and pesticides	Health care	0.499196
+2010	between	Air, fire and pesticides	Health-care access	0.507975
+2010	between	Air, fire and pesticides	Land use	0.486715
 2010	between	Air, fire and pesticides	Air, fire and pesticides	1
 2010	within	Climate and altitude	Climate and altitude	1
-2010	within	Climate and altitude	Socioeconomic	0.042478
-2010	within	Climate and altitude	Demography	0.103439
-2010	within	Climate and altitude	Health care	0.0264741
-2010	within	Climate and altitude	Land use	0.0871537
+2010	within	Climate and altitude	Socioeconomic	0.0424251
+2010	within	Climate and altitude	Demography	0.103397
+2010	within	Climate and altitude	Health care	0.026318
+2010	within	Climate and altitude	Health-care access	0.100768
+2010	within	Climate and altitude	Land use	0.0871276
 2010	within	Climate and altitude	Air, fire and pesticides	0.0491359
-2010	within	Socioeconomic	Climate and altitude	0.042478
+2010	within	Socioeconomic	Climate and altitude	0.0424251
 2010	within	Socioeconomic	Socioeconomic	1
-2010	within	Socioeconomic	Demography	0.484308
-2010	within	Socioeconomic	Health care	0.184863
-2010	within	Socioeconomic	Land use	0.286666
-2010	within	Socioeconomic	Air, fire and pesticides	0.174664
-2010	within	Demography	Climate and altitude	0.103439
-2010	within	Demography	Socioeconomic	0.484308
+2010	within	Socioeconomic	Demography	0.48433
+2010	within	Socioeconomic	Health care	0.184691
+2010	within	Socioeconomic	Health-care access	0.49947
+2010	within	Socioeconomic	Land use	0.286229
+2010	within	Socioeconomic	Air, fire and pesticides	0.174554
+2010	within	Demography	Climate and altitude	0.103397
+2010	within	Demography	Socioeconomic	0.48433
 2010	within	Demography	Demography	1
-2010	within	Demography	Health care	0.14216
-2010	within	Demography	Land use	0.359445
-2010	within	Demography	Air, fire and pesticides	0.15025
-2010	within	Health care	Climate and altitude	0.0264741
-2010	within	Health care	Socioeconomic	0.184863
-2010	within	Health care	Demography	0.14216
+2010	within	Demography	Health care	0.141822
+2010	within	Demography	Health-care access	0.423989
+2010	within	Demography	Land use	0.359348
+2010	within	Demography	Air, fire and pesticides	0.150232
+2010	within	Health care	Climate and altitude	0.026318
+2010	within	Health care	Socioeconomic	0.184691
+2010	within	Health care	Demography	0.141822
 2010	within	Health care	Health care	1
-2010	within	Health care	Land use	0.0825801
-2010	within	Health care	Air, fire and pesticides	0.0517621
-2010	within	Land use	Climate and altitude	0.0871537
-2010	within	Land use	Socioeconomic	0.286666
-2010	within	Land use	Demography	0.359445
-2010	within	Land use	Health care	0.0825801
+2010	within	Health care	Health-care access	0.167489
+2010	within	Health care	Land use	0.0823096
+2010	within	Health care	Air, fire and pesticides	0.0515944
+2010	within	Health-care access	Climate and altitude	0.100768
+2010	within	Health-care access	Socioeconomic	0.49947
+2010	within	Health-care access	Demography	0.423989
+2010	within	Health-care access	Health care	0.167489
+2010	within	Health-care access	Health-care access	1
+2010	within	Health-care access	Land use	0.300084
+2010	within	Health-care access	Air, fire and pesticides	0.161019
+2010	within	Land use	Climate and altitude	0.0871276
+2010	within	Land use	Socioeconomic	0.286229
+2010	within	Land use	Demography	0.359348
+2010	within	Land use	Health care	0.0823096
+2010	within	Land use	Health-care access	0.300084
 2010	within	Land use	Land use	1
-2010	within	Land use	Air, fire and pesticides	0.137204
+2010	within	Land use	Air, fire and pesticides	0.137188
 2010	within	Air, fire and pesticides	Climate and altitude	0.0491359
-2010	within	Air, fire and pesticides	Socioeconomic	0.174664
-2010	within	Air, fire and pesticides	Demography	0.15025
-2010	within	Air, fire and pesticides	Health care	0.0517621
-2010	within	Air, fire and pesticides	Land use	0.137204
+2010	within	Air, fire and pesticides	Socioeconomic	0.174554
+2010	within	Air, fire and pesticides	Demography	0.150232
+2010	within	Air, fire and pesticides	Health care	0.0515944
+2010	within	Air, fire and pesticides	Health-care access	0.161019
+2010	within	Air, fire and pesticides	Land use	0.137188
 2010	within	Air, fire and pesticides	Air, fire and pesticides	1
 2022	total	Climate and altitude	Climate and altitude	1
 2022	total	Climate and altitude	Socioeconomic	0.262492
 2022	total	Climate and altitude	Demography	0.273307
-2022	total	Climate and altitude	Health care	0.103989
-2022	total	Climate and altitude	Land use	0.121223
+2022	total	Climate and altitude	Health care	0.10401
+2022	total	Climate and altitude	Health-care access	0.128387
+2022	total	Climate and altitude	Land use	0.121252
 2022	total	Climate and altitude	Air, fire and pesticides	0.186366
 2022	total	Socioeconomic	Climate and altitude	0.262492
 2022	total	Socioeconomic	Socioeconomic	1
 2022	total	Socioeconomic	Demography	0.584301
-2022	total	Socioeconomic	Health care	0.297297
-2022	total	Socioeconomic	Land use	0.392196
+2022	total	Socioeconomic	Health care	0.297275
+2022	total	Socioeconomic	Health-care access	0.581546
+2022	total	Socioeconomic	Land use	0.39214
 2022	total	Socioeconomic	Air, fire and pesticides	0.327353
 2022	total	Demography	Climate and altitude	0.273307
 2022	total	Demography	Socioeconomic	0.584301
 2022	total	Demography	Demography	1
 2022	total	Demography	Health care	0.276101
-2022	total	Demography	Land use	0.384042
+2022	total	Demography	Health-care access	0.434986
+2022	total	Demography	Land use	0.384056
 2022	total	Demography	Air, fire and pesticides	0.29219
-2022	total	Health care	Climate and altitude	0.103989
-2022	total	Health care	Socioeconomic	0.297297
+2022	total	Health care	Climate and altitude	0.10401
+2022	total	Health care	Socioeconomic	0.297275
 2022	total	Health care	Demography	0.276101
 2022	total	Health care	Health care	1
-2022	total	Health care	Land use	0.185623
-2022	total	Health care	Air, fire and pesticides	0.133197
-2022	total	Land use	Climate and altitude	0.121223
-2022	total	Land use	Socioeconomic	0.392196
-2022	total	Land use	Demography	0.384042
-2022	total	Land use	Health care	0.185623
+2022	total	Health care	Health-care access	0.21992
+2022	total	Health care	Land use	0.185578
+2022	total	Health care	Air, fire and pesticides	0.133158
+2022	total	Health-care access	Climate and altitude	0.128387
+2022	total	Health-care access	Socioeconomic	0.581546
+2022	total	Health-care access	Demography	0.434986
+2022	total	Health-care access	Health care	0.21992
+2022	total	Health-care access	Health-care access	1
+2022	total	Health-care access	Land use	0.356444
+2022	total	Health-care access	Air, fire and pesticides	0.234351
+2022	total	Land use	Climate and altitude	0.121252
+2022	total	Land use	Socioeconomic	0.39214
+2022	total	Land use	Demography	0.384056
+2022	total	Land use	Health care	0.185578
+2022	total	Land use	Health-care access	0.356444
 2022	total	Land use	Land use	1
-2022	total	Land use	Air, fire and pesticides	0.230257
+2022	total	Land use	Air, fire and pesticides	0.230233
 2022	total	Air, fire and pesticides	Climate and altitude	0.186366
 2022	total	Air, fire and pesticides	Socioeconomic	0.327353
 2022	total	Air, fire and pesticides	Demography	0.29219
-2022	total	Air, fire and pesticides	Health care	0.133197
-2022	total	Air, fire and pesticides	Land use	0.230257
+2022	total	Air, fire and pesticides	Health care	0.133158
+2022	total	Air, fire and pesticides	Health-care access	0.234351
+2022	total	Air, fire and pesticides	Land use	0.230233
 2022	total	Air, fire and pesticides	Air, fire and pesticides	1
 2022	between	Climate and altitude	Climate and altitude	1
 2022	between	Climate and altitude	Socioeconomic	0.615031
 2022	between	Climate and altitude	Demography	0.571229
-2022	between	Climate and altitude	Health care	0.430345
-2022	between	Climate and altitude	Land use	0.442255
+2022	between	Climate and altitude	Health care	0.430366
+2022	between	Climate and altitude	Health-care access	0.451632
+2022	between	Climate and altitude	Land use	0.442299
 2022	between	Climate and altitude	Air, fire and pesticides	0.466101
 2022	between	Socioeconomic	Climate and altitude	0.615031
 2022	between	Socioeconomic	Socioeconomic	1
 2022	between	Socioeconomic	Demography	0.804641
-2022	between	Socioeconomic	Health care	0.637256
-2022	between	Socioeconomic	Land use	0.642994
+2022	between	Socioeconomic	Health care	0.637244
+2022	between	Socioeconomic	Health-care access	0.683984
+2022	between	Socioeconomic	Land use	0.643096
 2022	between	Socioeconomic	Air, fire and pesticides	0.529933
 2022	between	Demography	Climate and altitude	0.571229
 2022	between	Demography	Socioeconomic	0.804641
 2022	between	Demography	Demography	1
-2022	between	Demography	Health care	0.724507
-2022	between	Demography	Land use	0.743799
+2022	between	Demography	Health care	0.724515
+2022	between	Demography	Health-care access	0.740515
+2022	between	Demography	Land use	0.743852
 2022	between	Demography	Air, fire and pesticides	0.528598
-2022	between	Health care	Climate and altitude	0.430345
-2022	between	Health care	Socioeconomic	0.637256
-2022	between	Health care	Demography	0.724507
+2022	between	Health care	Climate and altitude	0.430366
+2022	between	Health care	Socioeconomic	0.637244
+2022	between	Health care	Demography	0.724515
 2022	between	Health care	Health care	1
-2022	between	Health care	Land use	0.687226
-2022	between	Health care	Air, fire and pesticides	0.423282
-2022	between	Land use	Climate and altitude	0.442255
-2022	between	Land use	Socioeconomic	0.642994
-2022	between	Land use	Demography	0.743799
-2022	between	Land use	Health care	0.687226
+2022	between	Health care	Health-care access	0.641118
+2022	between	Health care	Land use	0.687278
+2022	between	Health care	Air, fire and pesticides	0.423209
+2022	between	Health-care access	Climate and altitude	0.451632
+2022	between	Health-care access	Socioeconomic	0.683984
+2022	between	Health-care access	Demography	0.740515
+2022	between	Health-care access	Health care	0.641118
+2022	between	Health-care access	Health-care access	1
+2022	between	Health-care access	Land use	0.634102
+2022	between	Health-care access	Air, fire and pesticides	0.439749
+2022	between	Land use	Climate and altitude	0.442299
+2022	between	Land use	Socioeconomic	0.643096
+2022	between	Land use	Demography	0.743852
+2022	between	Land use	Health care	0.687278
+2022	between	Land use	Health-care access	0.634102
 2022	between	Land use	Land use	1
-2022	between	Land use	Air, fire and pesticides	0.479941
+2022	between	Land use	Air, fire and pesticides	0.479942
 2022	between	Air, fire and pesticides	Climate and altitude	0.466101
 2022	between	Air, fire and pesticides	Socioeconomic	0.529933
 2022	between	Air, fire and pesticides	Demography	0.528598
-2022	between	Air, fire and pesticides	Health care	0.423282
-2022	between	Air, fire and pesticides	Land use	0.479941
+2022	between	Air, fire and pesticides	Health care	0.423209
+2022	between	Air, fire and pesticides	Health-care access	0.439749
+2022	between	Air, fire and pesticides	Land use	0.479942
 2022	between	Air, fire and pesticides	Air, fire and pesticides	1
 2022	within	Climate and altitude	Climate and altitude	1
 2022	within	Climate and altitude	Socioeconomic	0.0713483
 2022	within	Climate and altitude	Demography	0.108782
-2022	within	Climate and altitude	Health care	0.0277415
-2022	within	Climate and altitude	Land use	0.110657
+2022	within	Climate and altitude	Health care	0.027734
+2022	within	Climate and altitude	Health-care access	0.0715725
+2022	within	Climate and altitude	Land use	0.11063
 2022	within	Climate and altitude	Air, fire and pesticides	0.0493685
 2022	within	Socioeconomic	Climate and altitude	0.0713483
 2022	within	Socioeconomic	Socioeconomic	1
 2022	within	Socioeconomic	Demography	0.467448
-2022	within	Socioeconomic	Health care	0.162603
-2022	within	Socioeconomic	Land use	0.350568
+2022	within	Socioeconomic	Health care	0.162577
+2022	within	Socioeconomic	Health-care access	0.578772
+2022	within	Socioeconomic	Land use	0.350311
 2022	within	Socioeconomic	Air, fire and pesticides	0.153952
 2022	within	Demography	Climate and altitude	0.108782
 2022	within	Demography	Socioeconomic	0.467448
 2022	within	Demography	Demography	1
-2022	within	Demography	Health care	0.0972166
-2022	within	Demography	Land use	0.323918
+2022	within	Demography	Health care	0.0971959
+2022	within	Demography	Health-care access	0.391466
+2022	within	Demography	Land use	0.323889
 2022	within	Demography	Air, fire and pesticides	0.113213
-2022	within	Health care	Climate and altitude	0.0277415
-2022	within	Health care	Socioeconomic	0.162603
-2022	within	Health care	Demography	0.0972166
+2022	within	Health care	Climate and altitude	0.027734
+2022	within	Health care	Socioeconomic	0.162577
+2022	within	Health care	Demography	0.0971959
 2022	within	Health care	Health care	1
-2022	within	Health care	Land use	0.0594357
-2022	within	Health care	Air, fire and pesticides	0.0304909
-2022	within	Land use	Climate and altitude	0.110657
-2022	within	Land use	Socioeconomic	0.350568
-2022	within	Land use	Demography	0.323918
-2022	within	Land use	Health care	0.0594357
+2022	within	Health care	Health-care access	0.143384
+2022	within	Health care	Land use	0.0593623
+2022	within	Health care	Air, fire and pesticides	0.0304818
+2022	within	Health-care access	Climate and altitude	0.0715725
+2022	within	Health-care access	Socioeconomic	0.578772
+2022	within	Health-care access	Demography	0.391466
+2022	within	Health-care access	Health care	0.143384
+2022	within	Health-care access	Health-care access	1
+2022	within	Health-care access	Land use	0.296848
+2022	within	Health-care access	Air, fire and pesticides	0.12464
+2022	within	Land use	Climate and altitude	0.11063
+2022	within	Land use	Socioeconomic	0.350311
+2022	within	Land use	Demography	0.323889
+2022	within	Land use	Health care	0.0593623
+2022	within	Land use	Health-care access	0.296848
 2022	within	Land use	Land use	1
-2022	within	Land use	Air, fire and pesticides	0.122434
+2022	within	Land use	Air, fire and pesticides	0.12239
 2022	within	Air, fire and pesticides	Climate and altitude	0.0493685
 2022	within	Air, fire and pesticides	Socioeconomic	0.153952
 2022	within	Air, fire and pesticides	Demography	0.113213
-2022	within	Air, fire and pesticides	Health care	0.0304909
-2022	within	Air, fire and pesticides	Land use	0.122434
+2022	within	Air, fire and pesticides	Health care	0.0304818
+2022	within	Air, fire and pesticides	Health-care access	0.12464
+2022	within	Air, fire and pesticides	Land use	0.12239
 2022	within	Air, fire and pesticides	Air, fire and pesticides	1

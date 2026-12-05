@@ -1,21 +1,23 @@
 """Exposome-wide association study of the outcomes of config `outcomes.definitions` with the exposome of earlier
 census years (Snakemake script).
 
-Outcome: observed deaths per municipality in the period, offset log(expected deaths) from national sex x age rates
-(scripts/outcomes/observed_expected.py), so exp(beta) is a ratio of SMRs: mortality above or below the level expected
-for the municipality's age and sex structure. Exposures: the variables of results/exposome_long.tsv with values for at
+Outcome: observed count per municipality (deaths of the period, or persons for a census outcome), offset log(expected)
+(scripts/outcomes/observed_expected.py: national sex x age rates for deaths, national crude prevalence for the census),
+so exp(beta) is a ratio of SMRs: above or below the level expected for the municipality's age and sex structure (census:
+crude ratio, age structure adjusted in the model). Exposures: the variables of results/exposome_long.tsv with values for at
 least `outcomes.exwas.min_coverage` of the municipalities in each census year of `outcomes.exwas.exposome_years` (years
 before the outcome period: lagged exposome); only the variables drawn on the municipal maps
 (scripts/exposome/map_variables.py; user decision 2026-12-05), labelled and grouped as in the map figures; log1p when |skewness| > `skew_log` and all values >= 0; z-score, so RR is
 per 1 SD of that year's municipal distribution.
 
-Model: negative binomial NB2 (statsmodels), one exposure at a time, adjusted for the % of all deaths with ill-defined
-causes in the period (registration quality, z) and state fixed effects; cluster-robust SE by state. Municipalities with
-expected > 0 and the exposure observed. Benjamini-Hochberg within outcome x exposome year; marked = q < alpha and RR
+Model: negative binomial NB2 (statsmodels), one exposure at a time, adjusted for the outcome's `adjust` columns of
+data/outcome_adjusters.tsv (z-scores: % ill-defined causes for the SIM outcomes = registration quality; age structure
+for the census outcome, whose expected count is not age-standardised) and state fixed effects; cluster-robust SE by state. Municipalities with
+expected > 0, the outcome, the adjusters and the exposure observed. Benjamini-Hochberg within outcome x exposome year; marked = q < alpha and RR
 beyond `mark_min_rr` (either direction). Moran's I of the Pearson residuals of the null model (adjusters only), k
 nearest centroids, permutation p value: residual spatial structure means the CIs are too narrow.
 
-Outputs: results/exwas_outcomes.tsv (outcome, exposome_year, exposure, label, group (map set), transform, n, deaths, rr, rr_lo,
+Outputs: results/exwas_outcomes.tsv (outcome, exposome_year, exposure, label, group (map set), transform, n, cases (deaths or persons), rr, rr_lo,
 rr_hi, p, q_bh, marked, alpha, converged) and results/exwas_outcomes_moran.tsv.
 """
 import os
@@ -40,7 +42,7 @@ cfg = sm.config["outcomes"]["exwas"]
 rng = np.random.default_rng(int(cfg["seed"]))
 
 oe = pd.read_csv(sm.input.observed_expected, sep="\t", dtype={"mun": str})
-ill = pd.read_csv(sm.input.ill_defined, sep="\t", dtype={"mun": str}).set_index("mun")["ill_defined_pct"]
+adjusters = pd.read_csv(sm.input.adjusters, sep="\t", dtype={"mun": str}).set_index("mun")
 long = pd.read_csv(sm.input.exposome, sep="\t", dtype={"mun": str})
 mapped, group_of, short = map_variables(sm.config)
 coords = pd.read_csv(sm.input.coordinates, sep="\t", dtype={"mun": str}).set_index("mun")
@@ -96,15 +98,17 @@ for year in [int(y) for y in cfg["exposome_years"]]:
           file=sys.stderr)
     for name, g in oe.groupby("outcome", sort=False):
         g = g.set_index("mun").reindex(muns)
-        base_ok = (g["expected"] > 0) & ill.reindex(muns).notna()
+        adj_cols = list(sm.config["outcomes"]["definitions"][name].get("adjust", []))
+        A = adjusters.reindex(muns)[adj_cols]
+        base_ok = (g["expected"] > 0) & g["observed"].notna() & A.notna().all(axis=1)
         for e in [None] + exposures:
             ok = base_ok & (wide[e].notna() if e else True)
             idx = muns[ok]
-            a = ill.reindex(idx)
-            B = pd.DataFrame({"ill_defined": (a - a.mean()) / a.std()}, index=idx)
+            a = A.loc[idx]
+            B = (a - a.mean()) / a.std()
             B = pd.concat([B, pd.get_dummies(uf[idx], prefix="uf", drop_first=True, dtype=float)], axis=1)
             B = B.loc[:, B.std() > 0]          # a state with no municipality left leaves an all-zero dummy
-            y, off = g.loc[idx, "observed"].to_numpy(), np.log(g.loc[idx, "expected"].to_numpy())
+            y, off = g.loc[idx, "observed"].to_numpy().astype(float), np.log(g.loc[idx, "expected"].to_numpy())
             groups = pd.factorize(uf[idx])[0]
             if e is None:
                 r = fit(y, off, B, groups)
@@ -112,8 +116,9 @@ for year in [int(y) for y in cfg["exposome_years"]]:
                 al = r.params["alpha"]
                 resid = pd.Series((y - mu) / np.sqrt(mu + al * mu ** 2), index=idx)
                 i_obs, p_perm = moran(resid)
-                morans.append(dict(outcome=name, exposome_year=year, n=len(idx), deaths=int(y.sum()),
-                                   alpha=al, ill_defined_rr=np.exp(r.params["ill_defined"]), moran_i=i_obs,
+                morans.append(dict(outcome=name, exposome_year=year, n=len(idx), cases=int(y.sum()),
+                                   alpha=al, adjusters="; ".join(f"{c} RR {np.exp(r.params[c]):.3f}"
+                                                                 for c in adj_cols), moran_i=i_obs,
                                    p_perm=p_perm))
                 continue
             x = wide.loc[idx, e].astype(float)
@@ -130,13 +135,13 @@ for year in [int(y) for y in cfg["exposome_years"]]:
                 continue
             b, se = r.params["exposure"], r.bse["exposure"]
             rows.append(dict(outcome=name, exposome_year=year, exposure=e, label=short[e],
-                             group=group_of[e], transform=transform, n=len(idx), deaths=int(y.sum()),
+                             group=group_of[e], transform=transform, n=len(idx), cases=int(y.sum()),
                              rr=np.exp(b), rr_lo=np.exp(b - 1.96 * se), rr_hi=np.exp(b + 1.96 * se),
                              p=r.pvalues["exposure"], alpha=r.params["alpha"],
                              converged=bool(r.mle_retvals.get("converged", True))))
         m = morans[-1]
-        print(f"  {name} x {year}: {m['deaths']:,} deaths, {m['n']} municipalities; alpha {m['alpha']:.3f}; "
-              f"ill-defined RR per SD {m['ill_defined_rr']:.3f}; Moran I {m['moran_i']:.3f} (p {m['p_perm']:.3f})",
+        print(f"  {name} x {year}: {m['cases']:,} cases, {m['n']} municipalities; alpha {m['alpha']:.3f}; "
+              f"adjusters per SD: {m['adjusters']}; Moran I {m['moran_i']:.3f} (p {m['p_perm']:.3f})",
               file=sys.stderr)
 
 res = pd.DataFrame(rows)
@@ -148,7 +153,7 @@ res["marked"] = (res["q_bh"] < float(cfg["alpha"])) & ((res["rr"] >= thr) | (res
 if not res["converged"].all():
     print("NOT CONVERGED:\n" + res.loc[~res["converged"], ["outcome", "exposome_year", "exposure"]].to_string(),
           file=sys.stderr)
-cols = ["outcome", "exposome_year", "exposure", "label", "group", "transform", "n", "deaths", "rr", "rr_lo", "rr_hi",
+cols = ["outcome", "exposome_year", "exposure", "label", "group", "transform", "n", "cases", "rr", "rr_lo", "rr_hi",
         "p", "q_bh", "marked", "alpha", "converged"]
 res[cols].to_csv(sm.output.table, sep="\t", index=False, float_format="%.5g")
 pd.DataFrame(morans).to_csv(sm.output.moran, sep="\t", index=False, float_format="%.4g")

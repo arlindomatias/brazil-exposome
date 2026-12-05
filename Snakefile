@@ -1404,17 +1404,91 @@ rule plot_maps_mfa_2d:
 # Outcomes: SIM mortality (neurodegenerative diseases) and the lagged exposome
 # ---------------------------------------------------------------------------------------------------------------
 
+OUT = config["outcomes"]
+OUT_YEARS = list(range(int(OUT["period"][0]), int(OUT["period"][1]) + 1))
+CENSUS_OUTCOMES = [n for n, o in OUT["definitions"].items() if o.get("source") == "census2022"]
+
+
+def census_outcome_url(name):
+    """SIDRA API query of a Census 2022 outcome (all municipalities)."""
+    o = OUT["definitions"][name]
+    url = SOC["census2022_url"].format(table=o["table"], variable=o["variable"], classification=o["classification"])
+    return urllib.parse.quote(url, safe=":/?=&,()'")
+
+
+rule sim_multiple_cause_year:
+    """Deaths of one SIM year with an outcome anywhere on the certificate (config outcomes, source any_mention), by
+    municipality of residence x sex x 5-year age group."""
+    wildcard_constraints:
+        year="|".join(str(y) for y in OUT_YEARS),
+    input:
+        dbc=str(DATA / SIM["dataset"] / SIM["file"].replace("{year}", "{year}")),
+        reader="scripts/development/dbc_reader.py",
+    output:
+        temp("data/sim_multiple_cause/{year}.tsv.gz"),
+    log:
+        "logs/sim_multiple_cause/{year}.log",
+    conda:
+        "envs/dbc.yaml"
+    script:
+        "scripts/mortality/sim_multiple_cause_by_municipality.py"
+
+
+rule sim_multiple_cause:
+    """All years of the multiple-cause outcome counts in one table."""
+    input:
+        expand("data/sim_multiple_cause/{year}.tsv.gz", year=OUT_YEARS),
+    output:
+        "data/deaths_multiple_cause.tsv.gz",
+    log:
+        "logs/sim_multiple_cause.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/mortality/merge_multiple_cause.py"
+
+
+rule download_census_outcome:
+    """Census 2022 counts of a census outcome for all municipalities (IBGE SIDRA API)."""
+    output:
+        "cache/census2022_outcomes/{outcome}.json",
+    params:
+        url=lambda w: census_outcome_url(w.outcome),
+    log:
+        "logs/download_census_outcome/{outcome}.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_ipeadata.py"
+
+
+rule census_outcome:
+    """Persons with a functional difficulty by degree per municipality (Census 2022)."""
+    input:
+        "cache/census2022_outcomes/{outcome}.json",
+    output:
+        "data/census2022_{outcome}.tsv",
+    log:
+        "logs/census_outcome/{outcome}.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/outcomes/census_functional_difficulty.py"
+
+
 rule outcome_observed_expected:
-    """Observed and expected (national sex x age rates) deaths per municipality for config `outcomes.definitions`;
-    % ill-defined causes of all deaths (registration quality)."""
+    """Observed and expected counts per municipality for config `outcomes.definitions` (SIM underlying cause, SIM any
+    mention, Census 2022); adjusters: % ill-defined causes of all deaths and age structure."""
     input:
         deaths="data/deaths_municipality_sex_age_cause.tsv.gz",
+        multiple="data/deaths_multiple_cause.tsv.gz",
+        census=expand("data/census2022_{outcome}.tsv", outcome=CENSUS_OUTCOMES),
         population="data/population_municipality_sex_age.tsv.gz",
         coordinates="data/municipality_coordinates.tsv",
         regions="data/uf_regions.tsv",
     output:
         observed_expected="data/outcome_observed_expected.tsv",
-        ill_defined="data/municipality_ill_defined.tsv",
+        adjusters="data/outcome_adjusters.tsv",
         summary="results/outcome_summary.tsv",
         rates="results/outcome_national_rates.tsv",
     log:
@@ -1429,7 +1503,7 @@ rule exwas_outcomes:
     """ExWAS (NB2, offset log expected) of each outcome with the exposome of earlier census years."""
     input:
         observed_expected="data/outcome_observed_expected.tsv",
-        ill_defined="data/municipality_ill_defined.tsv",
+        adjusters="data/outcome_adjusters.tsv",
         exposome="results/exposome_long.tsv",
         coordinates="data/municipality_coordinates.tsv",
         variables="scripts/exposome/map_variables.py",

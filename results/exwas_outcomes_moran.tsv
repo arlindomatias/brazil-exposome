@@ -1,7 +1,11 @@
-outcome	exposome_year	n	deaths	alpha	ill_defined_rr	moran_i	p_perm
-dementia	2000	5570	303713	0.1306	0.7977	0.1873	0.005
-alzheimer	2000	5570	238958	0.14	0.7893	0.1821	0.005
-parkinson	2000	5570	46975	0.1421	0.8004	0.09092	0.005
-dementia	2010	5570	303713	0.1306	0.7977	0.1873	0.005
-alzheimer	2010	5570	238958	0.14	0.7893	0.1821	0.005
-parkinson	2010	5570	46975	0.1421	0.8004	0.09092	0.005
+outcome	exposome_year	n	cases	alpha	adjusters	moran_i	p_perm
+dementia	2000	5570	303713	0.1306	ill_defined_pct RR 0.798	0.1873	0.005
+alzheimer	2000	5570	238958	0.14	ill_defined_pct RR 0.789	0.1821	0.005
+parkinson	2000	5570	46975	0.1421	ill_defined_pct RR 0.800	0.09092	0.005
+dementia_any_mention	2000	5570	131747	0.386	ill_defined_pct RR 0.786	0.2246	0.005
+mental_function_difficulty	2000	5570	2689643	0.1193	age_0_14_pct RR 1.018; age_60_69_pct RR 1.010; age_70_79_pct RR 1.035; age_80_plus_pct RR 1.073	0.0636	0.005
+dementia	2010	5570	303713	0.1306	ill_defined_pct RR 0.798	0.1873	0.005
+alzheimer	2010	5570	238958	0.14	ill_defined_pct RR 0.789	0.1821	0.005
+parkinson	2010	5570	46975	0.1421	ill_defined_pct RR 0.800	0.09092	0.005
+dementia_any_mention	2010	5570	131747	0.386	ill_defined_pct RR 0.786	0.2246	0.005
+mental_function_difficulty	2010	5570	2689643	0.1193	age_0_14_pct RR 1.018; age_60_69_pct RR 1.010; age_70_79_pct RR 1.035; age_80_plus_pct RR 1.073	0.0636	0.005

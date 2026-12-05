@@ -525,7 +525,7 @@ maps:
     # moderate 0.3-0.5, large >= 0.5; negligible < 0.1 is never marked). User request 2026-12-05: small included.
     mark_effect: [small, moderate, large]
     group_labels: {climate: Climate, socioeconomic: Socioeconomic, demography: Demography, health: Health care,
-                   land_use: Land use, air: "Air, fire and pesticides"}
+                   health_access: Health-care access, land_use: Land use, air: "Air, fire and pesticides"}
     short_labels:
       altitude_mean: Mean altitude
       temperature: Mean temperature
@@ -551,6 +551,10 @@ maps:
       obesity_adults: Adult obesity
       pap_smear_ratio: Pap smears (SUS)
       mammography_ratio: Mammograms (SUS)
+      doctors: Doctors
+      distance_icu_km: Distance to ICU beds
+      distance_ct_km: Distance to a CT scanner
+      distance_oncology_km: Distance to an oncology centre
       agriculture: Agriculture
       pasture: Pasture
       natural_forest: Natural forest and savanna
@@ -649,6 +653,23 @@ maps:
         SISVAN adults 20-59 assessed (coverage grew from 6% to 17%) · Pap smears and mammograms: SUS exams by place of
         residence (SIA), mean of 2008-2012 and 2020-2024 per woman of the target age · Brazil's means weight
         municipalities by their whole population"
+    health_access:
+      # user request 2026-12-05: doctors and distances added to the mapped variables (they are also the health-care
+      # access adjusters of the outcome analyses). Distances: 9-19% of municipalities have the service themselves
+      # (distance 0) -> own class + quintiles of the positive distances.
+      layer: health_supply
+      years: [2010, 2022]
+      variables:
+        - {variable: doctors, quantiles: 5}
+        - {variable: distance_icu_km, quantiles: 5, zero_class: true, zero_label: "0 (ICU beds in the municipality)", label: "Distance to ICU beds (km)"}
+        - {variable: distance_ct_km, quantiles: 5, zero_class: true, zero_label: "0 (CT scanner in the municipality)", label: "Distance to a CT scanner (km)"}
+        - {variable: distance_oncology_km, quantiles: 5, zero_class: true, zero_label: "0 (oncology centre in the municipality)", label: "Distance to an oncology centre (km)"}
+      rows: year
+      title: "Access to health care by municipality, Brazil, 2010 and 2022"
+      note: "CNES, July of the census year · doctors: distinct doctors working in the municipality per 1,000
+        inhabitants · distances: great-circle distance from the municipality's centroid to the nearest municipality with
+        ICU beds, a CT scanner or a CACON/UNACON oncology centre · Brazil's means weight municipalities by their whole
+        population"
     land_use:
       layer: environment
       years: [2000, 2010, 2022]
@@ -691,12 +712,42 @@ outcomes:
   # (municipalities of the mesh) x the municipality's population of each year (data/population_municipality_sex_age.tsv.gz),
   # so SMR 1 = the national level for that age and sex structure.
   period: [2015, 2024]
+  # source: underlying (default; `codes` = 3-character underlying causes), any_mention (SIM multiple causes, `any` /
+  # `exclude_any` = code prefixes searched in the underlying cause and every line of part I and II of the certificate)
+  # or census2022 (SIDRA counts of persons; expected = persons 2+ x national crude prevalence, NOT age-standardised:
+  # the census publishes the functional-difficulty types without age, so the age structure enters the model as
+  # adjusters). `adjust`: columns of data/outcome_adjusters.tsv used as adjusters in the ExWAS (z-scores).
   definitions:
     # GBD-like "Alzheimer disease and other dementias"; G31 at 3 characters also holds G31.2 (alcohol-related
     # degeneration) and G31.0 frontotemporal / G31.8 Lewy body; F00 and F02 are asterisk codes (never underlying).
-    dementia: {label: "Alzheimer disease and other dementias", codes: [F00, F01, F02, F03, G30, G31]}
-    alzheimer: {label: "Alzheimer disease", codes: [G30]}
-    parkinson: {label: "Parkinson disease", codes: [G20]}
+    dementia: {label: "Alzheimer disease and other dementias", codes: [F00, F01, F02, F03, G30, G31], adjust: [ill_defined_pct]}
+    alzheimer: {label: "Alzheimer disease", codes: [G30], adjust: [ill_defined_pct]}
+    parkinson: {label: "Parkinson disease", codes: [G20], adjust: [ill_defined_pct]}
+    # user request 2026-12-05: dementia counted on any line of the certificate, except the confirmed Alzheimer cases
+    # (deaths with G30 or F00 anywhere are left out: they are Alzheimer). F02 = dementia in other diseases (e.g. F02.3
+    # Parkinson); G31.0 frontotemporal, G31.1 senile degeneration, G31.8 Lewy body (G31.2 alcohol-related and G31.9
+    # unspecified excluded).
+    dementia_any_mention:
+      label: "Non-Alzheimer dementia, any mention"
+      source: any_mention
+      any: [F01, F02, F03, G310, G311, G318]
+      exclude_any: [G30, F00]
+      adjust: [ill_defined_pct]
+    # Census 2022 (user request 2026-12-05: "resultados relacionados à perda de memória ... no censo 2022"): the census
+    # has NO memory item (that is the PNAD); its mental-function item is "permanent difficulty to communicate, take care
+    # of oneself, work or study because of a limitation of mental functions" (table 10133, all ages 2+: includes
+    # intellectual disability, mental illness, autism and dementia). Degrees "a lot" + "cannot at all" = IBGE's
+    # disability criterion.
+    mental_function_difficulty:
+      label: "Mental-function difficulty (Census 2022)"
+      source: census2022
+      table: 10133
+      variable: 11852
+      classification: "1509[73790]|623[56918,60004,56921,56920]"
+      total: 56918
+      cases: [60004, 56921]
+      adjust: [age_0_14_pct, age_60_69_pct, age_70_79_pct, age_80_plus_pct]
+  adjusters_year: 2022   # population year of the age-structure adjusters (POPSVS)
   ill_defined_prefix: R   # R00-R99: % of all deaths of the municipality in the period = registration quality (adjuster)
   exwas:
     # One negative binomial (NB2) model per outcome x exposome year x exposure: observed deaths, offset log(expected),
