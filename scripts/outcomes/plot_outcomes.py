@@ -5,7 +5,7 @@ exwas_outcomes.py).
   (columns), empirical-Bayes smoothed towards the national level (Poisson-gamma, global prior), diverging log scale
   centred on 1 (plot_style.HEATMAP; ends 0.5 and 2, beyond them the end colour); each panel gives the deaths, the
   period and the SMR of each region (raw: observed / expected summed over the region).
-- plots/exwas_outcomes.png: ExWAS heatmap, rows = exposures grouped by domain (dictionary order), columns = outcome x
+- plots/exwas_outcomes.png: ExWAS heatmap, rows = the mapped exposures grouped by map set (as in the map figures), columns = outcome x
   exposome year; colour = log RR per SD (diverging, symmetric around RR 1), text = RR; * = q < alpha and RR beyond the
   mark threshold; grey = not in that census year or not converged.
 """
@@ -21,9 +21,11 @@ sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
 sys.path.insert(0, os.path.join(sm.scriptdir, "..", "mortality"))
 sys.path.insert(0, os.path.join(sm.scriptdir, "..", "geo"))
+sys.path.insert(0, os.path.join(sm.scriptdir, "..", "exposome"))
 import plot_style as ps  # noqa: E402
 import mesh  # noqa: E402
 import outline  # noqa: E402
+from map_variables import map_variables  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
 ps.apply()
@@ -34,7 +36,7 @@ DIV = LinearSegmentedColormap.from_list("div", ps.HEATMAP)
 oe = pd.read_csv(sm.input.observed_expected, sep="\t", dtype={"mun": str})
 summ = pd.read_csv(sm.input.summary, sep="\t").set_index("outcome")
 ex = pd.read_csv(sm.input.exwas, sep="\t")
-dic = pd.read_csv(sm.input.dictionary, sep="\t")
+mapped, group_of, short = map_variables(sm.config)
 regions = pd.read_csv(sm.input.regions, sep="\t", dtype={"uf": str}).set_index("uf")["region"]
 
 # <figure name="outcome_smr_map">
@@ -88,9 +90,9 @@ plt.close(fig)
 
 # <figure name="exwas_outcomes">
 cols = [(o, int(y)) for o in names for y in ecfg["exposome_years"]]
-order = [v for v in dic["variable"] if v in set(ex["exposure"])]
-domain = dic.set_index("variable")["domain"]
-label = dic.set_index("variable")["label"]
+order = [v for v in mapped if v in set(ex["exposure"])]
+domain = group_of
+label = short
 ok = ex[ex["converged"]]
 R = ok.pivot_table(index="exposure", columns=["outcome", "exposome_year"], values="rr").reindex(
     index=order, columns=pd.MultiIndex.from_tuples(cols))
@@ -100,8 +102,8 @@ L = np.log(R.to_numpy())
 lim = np.nanmax(np.abs(L))
 rnorm = TwoSlopeNorm(vcenter=0, vmin=-lim, vmax=lim)
 n, m = len(order), len(cols)
-cell, cw = 0.24, 0.62
-left, top, bottom = 5.0, 2.0, 0.4
+cell, cw = 0.3, 0.7
+left, top, bottom = 3.4, 2.2, 0.4
 fig = plt.figure(figsize=(left + m * cw + 0.3, top + n * cell + bottom))
 W, H = fig.get_size_inches()
 ax = fig.add_axes([left / W, bottom / H, m * cw / W, n * cell / H])
@@ -112,11 +114,11 @@ for i in range(n):
     for j in range(m):
         if not np.isnan(L[i, j]):
             ax.text(j, i, f"{R.iat[i, j]:.2f}" + ("*" if M.iat[i, j] else ""), ha="center", va="center",
-                    fontsize=5.8, color="white" if abs(L[i, j]) > 0.6 * lim else ps.TEXT,
+                    fontsize=7, color="white" if abs(L[i, j]) > 0.6 * lim else ps.TEXT,
                     fontweight="bold" if M.iat[i, j] else "normal")
 for j in range(len(ecfg["exposome_years"]), m, len(ecfg["exposome_years"])):
     ax.axvline(j - 0.5, color="white", lw=3)
-ax.set_yticks(range(n), [textwrap.shorten(label[v], 58, placeholder="…") for v in order], fontsize=6.3)
+ax.set_yticks(range(n), [label[v] for v in order], fontsize=8)
 ax.set_xticks(range(m), [str(y) for _, y in cols], fontsize=7.5)
 ax.xaxis.tick_top()
 ax.tick_params(length=0)
@@ -132,11 +134,11 @@ start = 0
 for dname in dict.fromkeys(domain[v] for v in order):
     k = sum(domain[v] == dname for v in order)
     end = start + k - 1
-    x = -4.45 / (m * cw)
+    x = -2.6 / (m * cw)
     ax.plot([x, x], [start - 0.4, end + 0.4], transform=trans, color=ps.TEXT2, lw=0.7, clip_on=False)
     ax.text(x - 0.05 / (m * cw), (start + end) / 2, textwrap.fill(dname, max(8, int(k * cell / 0.07)),
             break_long_words=False), transform=trans, rotation=90, ha="right", va="center", ma="center",
-            fontsize=6.5, color=ps.TEXT, fontweight="bold")
+            fontsize=8, color=ps.TEXT, fontweight="bold")
     if start > 0:
         ax.axhline(start - 0.5, color="white", lw=1.4)
     start = end + 1

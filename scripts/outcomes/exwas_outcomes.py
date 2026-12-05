@@ -3,9 +3,10 @@ census years (Snakemake script).
 
 Outcome: observed deaths per municipality in the period, offset log(expected deaths) from national sex x age rates
 (scripts/outcomes/observed_expected.py), so exp(beta) is a ratio of SMRs: mortality above or below the level expected
-for the municipality's age and sex structure. Exposures: every variable of results/exposome_long.tsv with values for at
+for the municipality's age and sex structure. Exposures: the variables of results/exposome_long.tsv with values for at
 least `outcomes.exwas.min_coverage` of the municipalities in each census year of `outcomes.exwas.exposome_years` (years
-before the outcome period: lagged exposome); log1p when |skewness| > `skew_log` and all values >= 0; z-score, so RR is
+before the outcome period: lagged exposome); only the variables drawn on the municipal maps
+(scripts/exposome/map_variables.py; user decision 2026-12-05), labelled and grouped as in the map figures; log1p when |skewness| > `skew_log` and all values >= 0; z-score, so RR is
 per 1 SD of that year's municipal distribution.
 
 Model: negative binomial NB2 (statsmodels), one exposure at a time, adjusted for the % of all deaths with ill-defined
@@ -14,9 +15,10 @@ expected > 0 and the exposure observed. Benjamini-Hochberg within outcome x expo
 beyond `mark_min_rr` (either direction). Moran's I of the Pearson residuals of the null model (adjusters only), k
 nearest centroids, permutation p value: residual spatial structure means the CIs are too narrow.
 
-Outputs: results/exwas_outcomes.tsv (outcome, exposome_year, exposure, label, domain, transform, n, deaths, rr, rr_lo,
+Outputs: results/exwas_outcomes.tsv (outcome, exposome_year, exposure, label, group (map set), transform, n, deaths, rr, rr_lo,
 rr_hi, p, q_bh, marked, alpha, converged) and results/exwas_outcomes_moran.tsv.
 """
+import os
 import sys
 import warnings
 
@@ -30,6 +32,9 @@ from statsmodels.stats.multitest import multipletests
 
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
+sys.path.insert(0, os.path.join(sm.scriptdir, "..", "exposome"))
+from map_variables import map_variables  # noqa: E402
+
 warnings.simplefilter("ignore")
 cfg = sm.config["outcomes"]["exwas"]
 rng = np.random.default_rng(int(cfg["seed"]))
@@ -37,7 +42,7 @@ rng = np.random.default_rng(int(cfg["seed"]))
 oe = pd.read_csv(sm.input.observed_expected, sep="\t", dtype={"mun": str})
 ill = pd.read_csv(sm.input.ill_defined, sep="\t", dtype={"mun": str}).set_index("mun")["ill_defined_pct"]
 long = pd.read_csv(sm.input.exposome, sep="\t", dtype={"mun": str})
-dic = pd.read_csv(sm.input.dictionary, sep="\t").set_index("variable")
+mapped, group_of, short = map_variables(sm.config)
 coords = pd.read_csv(sm.input.coordinates, sep="\t", dtype={"mun": str}).set_index("mun")
 muns = coords.index
 uf = pd.Series(muns.str[:2], index=muns)
@@ -85,8 +90,8 @@ rows, morans = [], []
 for year in [int(y) for y in cfg["exposome_years"]]:
     wide = long[long["year"] == year].pivot(index="mun", columns="variable", values="value").reindex(muns)
     cover = wide.notna().mean()
-    exposures = [v for v in dic.index if v in wide.columns and cover[v] >= float(cfg["min_coverage"])]
-    dropped = [v for v in dic.index if v in wide.columns and v not in exposures]
+    exposures = [v for v in mapped if v in wide.columns and cover[v] >= float(cfg["min_coverage"])]
+    dropped = [v for v in mapped if v not in exposures]
     print(f"exposome {year}: {len(exposures)} exposures (coverage < {cfg['min_coverage']}: {', '.join(dropped)})",
           file=sys.stderr)
     for name, g in oe.groupby("outcome", sort=False):
@@ -124,8 +129,8 @@ for year in [int(y) for y in cfg["exposome_years"]]:
                 print(f"  {name} x {year} x {e}: singular (not estimable)", file=sys.stderr)
                 continue
             b, se = r.params["exposure"], r.bse["exposure"]
-            rows.append(dict(outcome=name, exposome_year=year, exposure=e, label=dic.loc[e, "label"],
-                             domain=dic.loc[e, "domain"], transform=transform, n=len(idx), deaths=int(y.sum()),
+            rows.append(dict(outcome=name, exposome_year=year, exposure=e, label=short[e],
+                             group=group_of[e], transform=transform, n=len(idx), deaths=int(y.sum()),
                              rr=np.exp(b), rr_lo=np.exp(b - 1.96 * se), rr_hi=np.exp(b + 1.96 * se),
                              p=r.pvalues["exposure"], alpha=r.params["alpha"],
                              converged=bool(r.mle_retvals.get("converged", True))))
@@ -143,7 +148,7 @@ res["marked"] = (res["q_bh"] < float(cfg["alpha"])) & ((res["rr"] >= thr) | (res
 if not res["converged"].all():
     print("NOT CONVERGED:\n" + res.loc[~res["converged"], ["outcome", "exposome_year", "exposure"]].to_string(),
           file=sys.stderr)
-cols = ["outcome", "exposome_year", "exposure", "label", "domain", "transform", "n", "deaths", "rr", "rr_lo", "rr_hi",
+cols = ["outcome", "exposome_year", "exposure", "label", "group", "transform", "n", "deaths", "rr", "rr_lo", "rr_hi",
         "p", "q_bh", "marked", "alpha", "converged"]
 res[cols].to_csv(sm.output.table, sep="\t", index=False, float_format="%.5g")
 pd.DataFrame(morans).to_csv(sm.output.moran, sep="\t", index=False, float_format="%.4g")

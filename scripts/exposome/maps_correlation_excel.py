@@ -1,10 +1,10 @@
 """Excel workbook of the exposome correlation results (Snakemake script).
 
-Input: results/exposome_correlation_matrix.tsv (scripts/exposome/exposome_correlation_matrix.py) and
+Input: results/maps_correlation_matrix.tsv (scripts/exposome/maps_correlation_matrix.py) and
 results/exposome_dictionary.tsv. Optional input `subset` (results/maps_correlation.tsv, scripts/exposome/
 plot_maps_correlation.py): the workbook then holds only those pairs (the variables drawn on the maps), with the
 number, short label and map set of each variable as in plots/maps_correlation_<year>.png and the asterisk of the
-figure (column `marked`); every statistic still comes from the full table (nothing is recomputed). Sheets:
+figure (column `marked`); every statistic comes from the correlation table (nothing is recomputed). Sheets:
 - "Notes": what each column means, methods, counts per census year (computed from the table);
 - "Variables": the variable dictionary (name, layer, domain, label, unit, years; with a subset also the map set,
   short label and number of the variable in each year's figure);
@@ -98,7 +98,7 @@ ws.title = "Notes"
 if subset is None:
     lines = [
         ("Brazil municipal exposome: correlation between variables", BOLD),
-        ("Source tables: results/exposome_correlation_matrix.tsv and results/exposome_dictionary.tsv "
+        ("Source tables: results/maps_correlation_matrix.tsv and results/exposome_dictionary.tsv "
          "(github.com/arlindomatias/brazil-exposome).", FONT),
         ("Unit of analysis: municipality (current IBGE division); one analysis per census year (2000, 2010, 2022) with "
          "the variables that have values in that year.", FONT)]
@@ -106,16 +106,16 @@ else:
     lines = [
         ("Brazil municipal exposome: correlation between the variables drawn on the maps", BOLD),
         ("Source tables: results/maps_correlation.tsv (selected pairs, figure numbers, map sets, asterisks), "
-         "results/exposome_correlation_matrix.tsv (all statistics) and results/exposome_dictionary.tsv "
+         "results/maps_correlation_matrix.tsv (all statistics) and results/exposome_dictionary.tsv "
          "(github.com/arlindomatias/brazil-exposome). Figures: plots/maps_correlation_<year>.png.", FONT),
         ("Variables: those of the municipal maps (climate, socioeconomic, demography, health care, land use, air, fire "
          "and pesticides; config maps.grids) plus mean altitude. A variable without values in a census year is left out "
          "of that year (e.g. health care in 2000, vaccination in 2022).", FONT),
         ("Unit of analysis: municipality (current IBGE division); one analysis per census year (2000, 2010, 2022).",
          FONT),
-        ("The q values are adjusted over ALL pairs of the full exposome of the same census year ("
+        ("The q values are adjusted (Benjamini-Hochberg) over all pairs of the mapped variables of the same census year ("
          + ", ".join(f"{y}: {n} variables" for y, n in full_vars.items())
-         + "), exactly as in the figures; they are not re-adjusted within the mapped variables.", FONT)]
+         + "), exactly as in the figures.", FONT)]
 lines += [
     ("Main adjusted p value: q_spatial. Municipalities are spatially autocorrelated (neighbours are alike), so the "
      "naive p values treat ~5,570 municipalities as independent and are far too small; Dutilleul's test replaces n "

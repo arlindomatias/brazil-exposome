@@ -1,9 +1,11 @@
-"""Spearman correlation between all exposome variables per census year, with effect sizes and tests (Snakemake script).
+"""Spearman correlation between the variables drawn on the municipal maps per census year, with effect sizes and tests
+(Snakemake script). User decision 2026-12-05: analyses use only the mapped variables (scripts/exposome/map_variables.py),
+not the whole exposome.
 
 Input: results/exposome_long.tsv (mun, year, variable, value), results/exposome_dictionary.tsv (variable order,
-domain) and data/municipality_coordinates.tsv (centroids). For each census year: the variables with values in that
-year (time-invariant ones included in every year), in dictionary order grouped by domain (domains in order of first
-appearance); Spearman correlation across municipalities with pairwise-complete observations (at least config
+domain) and data/municipality_coordinates.tsv (centroids). For each census year: the mapped variables with values in
+that year (time-invariant ones included in every year), in dictionary order grouped by domain (domains in order of
+first appearance); Spearman correlation across municipalities with pairwise-complete observations (at least config
 `exposome.correlation_min_n` municipalities, otherwise empty).
 
 Effect size: rho itself, r^2 and Cohen's class of |rho| (< 0.1 negligible, 0.1-0.3 small, 0.3-0.5 moderate,
@@ -19,7 +21,7 @@ Effect size: rho itself, r^2 and Cohen's class of |rho| (< 0.1 negligible, 0.1-0
 95% confidence interval of rho: Fisher z with the Bonett-Wright standard error for Spearman,
 sqrt((1 + rho^2 / 2) / (n_eff - 3)), using n_eff (so it matches the spatial test).
 
-Output results/exposome_correlation_matrix.tsv: year, var1, var2 (lower triangle, var1 after var2 in the order),
+Output results/maps_correlation_matrix.tsv: year, var1, var2 (lower triangle, var1 after var2 in the order),
 domain1, domain2, rho, ci_low, ci_high, r2, effect_size, n, p_naive, q_naive, n_eff, p_spatial, q_spatial.
 """
 import sys
@@ -31,11 +33,17 @@ from statsmodels.stats.multitest import multipletests
 
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
+sys.path.insert(0, sm.scriptdir)
+from map_variables import map_variables  # noqa: E402
+
 cfg = sm.config["exposome"]
 dic = pd.read_csv(sm.input.dictionary, sep="\t")
 dom_order = list(dict.fromkeys(dic["domain"]))
 dic["dom_rank"] = dic["domain"].map({d: k for k, d in enumerate(dom_order)})
-order = dic.sort_values("dom_rank", kind="stable")["variable"].tolist()
+mapped = set(map_variables(sm.config)[0])
+order = [v for v in dic.sort_values("dom_rank", kind="stable")["variable"] if v in mapped]
+if mapped - set(order):
+    raise ValueError(f"mapped variables missing from the dictionary: {sorted(mapped - set(order))}")
 domain = dic.set_index("variable")["domain"]
 long = pd.read_csv(sm.input.long, sep="\t", dtype={"mun": str})
 coords = pd.read_csv(sm.input.coordinates, sep="\t", dtype={"mun": str}).set_index("mun").sort_index()

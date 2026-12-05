@@ -2,8 +2,9 @@
 
 Variables: every column of config `maps.grids` (a variable, or the share columns of a `predominant` column) plus
 config `maps.correlation.extra` (mean altitude of the altitude map), grouped by map set in config order. Values come
-from results/exposome_correlation_matrix.tsv (Spearman rho, pairwise complete municipalities, Dutilleul spatially
-corrected q; scripts/exposome/exposome_correlation_matrix.py), nothing is recomputed. A variable without values in a
+from results/maps_correlation_matrix.tsv (Spearman rho, pairwise complete municipalities, Dutilleul spatially
+corrected q adjusted over the mapped pairs of the year; scripts/exposome/maps_correlation_matrix.py), nothing is
+recomputed. A variable without values in a
 census year (e.g. vaccination 2022, fire hotspots 2000) is left out of that year's matrix.
 Outputs: results/maps_correlation.tsv (year, both variables with their number in that year's figure, group and
 label, rho, effect_size, n, n_eff, q_spatial, marked) and

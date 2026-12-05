@@ -64,7 +64,6 @@ rule all:
         "results/layer_hazards.tsv",
         "results/exposome_long.tsv",
         "results/exposome_dictionary.tsv",
-        "results/exposome_correlation_matrix.xlsx",
         "plots/altitude_municipality_map.png",
         expand("plots/{grid}_municipality_map.png", grid=config["maps"]["grids"]),
         "results/maps_data.xlsx",
@@ -1114,39 +1113,23 @@ rule hazards_layer:
         "scripts/exposome/hazards_layer.py"
 
 
-rule exposome_correlation_matrix:
-    """Spearman correlation between all exposome variables per census year: effect sizes, naive and spatial tests."""
+rule maps_correlation_matrix:
+    """Spearman correlation between the mapped variables per census year: effect sizes, naive and spatial tests."""
     input:
         long="results/exposome_long.tsv",
         dictionary="results/exposome_dictionary.tsv",
         coordinates="data/municipality_coordinates.tsv",
+        variables="scripts/exposome/map_variables.py",
     output:
-        "results/exposome_correlation_matrix.tsv",
+        "results/maps_correlation_matrix.tsv",
     params:
         years=YEARS,
     log:
-        "logs/exposome_correlation_matrix.log",
+        "logs/maps_correlation_matrix.log",
     conda:
         "envs/timeseries.yaml"
     script:
-        "scripts/exposome/exposome_correlation_matrix.py"
-
-
-rule exposome_correlation_excel:
-    """Excel workbook of the exposome correlations: notes, one sheet of pairs per census year, rho matrices."""
-    input:
-        table="results/exposome_correlation_matrix.tsv",
-        dictionary="results/exposome_dictionary.tsv",
-    output:
-        "results/exposome_correlation_matrix.xlsx",
-    params:
-        years=YEARS,
-    log:
-        "logs/exposome_correlation_excel.log",
-    conda:
-        "envs/excel.yaml"
-    script:
-        "scripts/exposome/exposome_correlation_excel.py"
+        "scripts/exposome/maps_correlation_matrix.py"
 
 
 rule plot_altitude_map:
@@ -1220,10 +1203,9 @@ rule maps_data_excel:
 
 
 rule plot_maps_correlation:
-    """Spearman correlation matrix of the variables drawn on the maps, one figure per census year (subset of the
-    exposome correlation table)."""
+    """Spearman correlation matrix of the variables drawn on the maps, one figure per census year."""
     input:
-        table="results/exposome_correlation_matrix.tsv",
+        table="results/maps_correlation_matrix.tsv",
         dictionary="results/exposome_dictionary.tsv",
         style="scripts/mortality/plot_style.py",
         variables="scripts/exposome/map_variables.py",
@@ -1241,10 +1223,10 @@ rule plot_maps_correlation:
 
 
 rule maps_correlation_excel:
-    """Excel workbook of the correlations between the mapped variables (subset of the exposome correlation table,
-    same numbers, labels and asterisks as plots/maps_correlation_<year>.png)."""
+    """Excel workbook of the correlations between the mapped variables (same numbers, labels and asterisks as
+    plots/maps_correlation_<year>.png)."""
     input:
-        table="results/exposome_correlation_matrix.tsv",
+        table="results/maps_correlation_matrix.tsv",
         dictionary="results/exposome_dictionary.tsv",
         subset="results/maps_correlation.tsv",
     output:
@@ -1256,7 +1238,7 @@ rule maps_correlation_excel:
     conda:
         "envs/excel.yaml"
     script:
-        "scripts/exposome/exposome_correlation_excel.py"
+        "scripts/exposome/maps_correlation_excel.py"
 
 
 rule maps_pca:
@@ -1449,8 +1431,8 @@ rule exwas_outcomes:
         observed_expected="data/outcome_observed_expected.tsv",
         ill_defined="data/municipality_ill_defined.tsv",
         exposome="results/exposome_long.tsv",
-        dictionary="results/exposome_dictionary.tsv",
         coordinates="data/municipality_coordinates.tsv",
+        variables="scripts/exposome/map_variables.py",
     output:
         table="results/exwas_outcomes.tsv",
         moran="results/exwas_outcomes_moran.tsv",
@@ -1468,7 +1450,7 @@ rule plot_outcomes:
         observed_expected="data/outcome_observed_expected.tsv",
         summary="results/outcome_summary.tsv",
         exwas="results/exwas_outcomes.tsv",
-        dictionary="results/exposome_dictionary.tsv",
+        variables="scripts/exposome/map_variables.py",
         regions="data/uf_regions.tsv",
         municipalities="cache/ibge_municipalities.geojson",
         states="cache/ibge_states.geojson",
