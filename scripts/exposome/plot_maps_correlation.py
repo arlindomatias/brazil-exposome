@@ -5,13 +5,17 @@ config `maps.correlation.extra` (mean altitude of the altitude map), grouped by 
 from results/exposome_correlation_matrix.tsv (Spearman rho, pairwise complete municipalities, Dutilleul spatially
 corrected q; scripts/exposome/exposome_correlation_matrix.py), nothing is recomputed. A variable without values in a
 census year (e.g. vaccination 2022, fire hotspots 2000) is left out of that year's matrix.
-Outputs: results/maps_correlation.tsv (year, group and label of both variables, rho, n, n_eff, q_spatial) and
+Outputs: results/maps_correlation.tsv (year, group and label of both variables, rho, effect_size, n, n_eff,
+q_spatial, marked) and
 plots/maps_correlation_<year>.png: lower triangle, rho written in every cell, bold when the spatially corrected
-q < config `exposome.alpha`; diverging heatmap palette of plot_style on a fixed -1 to 1 scale (blue negative, white
+q < config `exposome.alpha`, with an asterisk when it is also of a Cohen effect size listed in config
+`maps.correlation.mark_effect` (moderate |rho| 0.3-0.5, large >= 0.5; column `effect_size` of the input table);
+diverging heatmap palette of plot_style on a fixed -1 to 1 scale (blue negative, white
 0, red positive), so the three years compare directly; rows "n. label", columns numbered; brackets name the map sets.
 """
 import os
 import sys
+import textwrap
 
 import numpy as np
 import pandas as pd
@@ -25,6 +29,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 ps.apply()
 alpha = float(sm.config["exposome"]["alpha"])
+mark_effect = set(sm.config["maps"]["correlation"]["mark_effect"])
 mcfg = sm.config["maps"]
 ccfg = mcfg["correlation"]
 groups = {name: list(vs) for name, vs in ccfg.get("extra", {}).items()}
@@ -59,7 +64,8 @@ rows = []
 for r in sub.itertuples():
     rows.append({"year": r.year, "var1": r.var1, "var2": r.var2, "group1": group_of[r.var1],
                  "group2": group_of[r.var2], "label1": short[r.var1], "label2": short[r.var2], "rho": r.rho,
-                 "n": r.n, "n_eff": r.n_eff, "q_spatial": r.q_spatial})
+                 "effect_size": r.effect_size, "n": r.n, "n_eff": r.n_eff, "q_spatial": r.q_spatial,
+                 "marked": bool(r.q_spatial < alpha and r.effect_size in mark_effect)})
 table = pd.DataFrame(rows)
 table["key"] = table["var1"].map(order.index) * 1000 + table["var2"].map(order.index)
 table = table.sort_values(["year", "key"]).drop(columns="key")
@@ -75,10 +81,12 @@ for year, out in zip(sm.params.years, sm.output.plots):
     idx = {v: i for i, v in enumerate(present)}
     rho = np.full((k, k), np.nan)
     sig = np.zeros((k, k), dtype=bool)
+    mark = np.zeros((k, k), dtype=bool)
     for r in t.itertuples():
         i, j = sorted((idx[r.var1], idx[r.var2]), reverse=True)   # lower triangle: row > column
         rho[i, j] = r.rho
         sig[i, j] = r.q_spatial < alpha
+        mark[i, j] = r.marked
     cell = 0.34
     left, top, bottom, right = 3.6, 1.35, 0.95, 0.3
     fig = plt.figure(figsize=(left + k * cell + right, top + k * cell + bottom))
@@ -93,7 +101,7 @@ for year, out in zip(sm.params.years, sm.output.plots):
         for j in range(i):
             if np.isnan(rho[i, j]):
                 continue
-            txt = f"{rho[i, j]:.2f}".replace("0.", ".").replace("-.00", ".00")
+            txt = f"{rho[i, j]:.2f}".replace("0.", ".").replace("-.00", ".00") + ("*" if mark[i, j] else "")
             ax.text(j, i, txt, ha="center", va="center", fontsize=5.6,
                     fontweight="bold" if sig[i, j] else "normal",
                     color="white" if abs(rho[i, j]) > 0.6 else ps.TEXT)
@@ -115,8 +123,9 @@ for year, out in zip(sm.params.years, sm.output.plots):
         ax.plot([x, x], [start - 0.4, end + 0.4], transform=trans, color=ps.TEXT2, lw=0.8, clip_on=False)
         for yy in (start - 0.4, end + 0.4):
             ax.plot([x, x + 0.06 / (k * cell)], [yy, yy], transform=trans, color=ps.TEXT2, lw=0.8, clip_on=False)
-        ax.text(x - 0.08 / (k * cell), (start + end) / 2, gl, transform=trans, rotation=90, ha="right",
-                va="center", fontsize=8.5, color=ps.TEXT, fontweight="bold")
+        fit = max(6, int(n_g * cell / 0.075))   # ~0.075 in per bold 8.5 pt character: wrap to the bracket height
+        ax.text(x - 0.08 / (k * cell), (start + end) / 2, textwrap.fill(gl, fit, break_long_words=False), transform=trans, rotation=90,
+                ha="right", va="center", ma="center", fontsize=8.5, color=ps.TEXT, fontweight="bold")
         if start > 0:
             ax.plot([-0.5, start - 0.5], [start - 0.5, start - 0.5], color="white", lw=1.6)
             ax.plot([start - 0.5, start - 0.5], [start - 0.5, k - 0.5], color="white", lw=1.6)
@@ -131,12 +140,13 @@ for year, out in zip(sm.params.years, sm.output.plots):
     fig.text(0.02, 1 - 0.3 / H, f"Correlation between the mapped variables, {year}", fontsize=14,
              fontweight="bold", color=ps.TEXT, va="top")
     fig.text(0.02, 1 - 0.72 / H,
-             f"Spearman rho over municipalities (pairwise complete, median n {n_med:,}); bold = spatially corrected "
-             f"q < {alpha:g} (Dutilleul effective sample size, Benjamini-Hochberg); {k} variables with values in "
-             f"{year}", fontsize=8.5, color=ps.TEXT2, va="top", wrap=True)
+             f"Spearman rho over municipalities (pairwise complete, median n {n_med:,}); {k} variables with values "
+             f"in {year}\nbold = spatially corrected q < {alpha:g} (Dutilleul effective sample size, "
+             f"Benjamini-Hochberg); * = bold and |rho| >= 0.3 (moderate or large effect, Cohen)",
+             fontsize=8.5, color=ps.TEXT2, va="top", linespacing=1.5)
     fig.savefig(out, dpi=ps.DPI)
     plt.close(fig)
     tri = t.assign(a=t["rho"].abs())
     print(f"{year}: {k} variables, {len(t)} pairs, |rho| > 0.7: {(tri['a'] > 0.7).sum()}, spatial q < {alpha}: "
-          f"{(t['q_spatial'] < alpha).sum()}", file=sys.stderr)
+          f"{(t['q_spatial'] < alpha).sum()}, marked (*): {int(t['marked'].sum())}", file=sys.stderr)
 # </figure>

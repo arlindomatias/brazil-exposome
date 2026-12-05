@@ -521,6 +521,8 @@ maps:
   # Short labels for the rows (the dictionary labels are too long for a matrix).
   correlation:
     extra: {Altitude: [altitude_mean]}
+    # asterisk = spatially significant (q < exposome.alpha) AND Cohen effect size in this list (|rho| >= 0.3)
+    mark_effect: [moderate, large]
     group_labels: {climate: Climate, socioeconomic: Socioeconomic, demography: Demography, health: Health care,
                    land_use: Land use, air: "Air, fire and pesticides"}
     short_labels:
