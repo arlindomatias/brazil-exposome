@@ -265,6 +265,14 @@ replication:
   min_regions: 2
   threads: 2              # INLA threads per region x site job
 
+variance_explained:
+  # Analysis 3 of Patel et al., Nat Med 2026, adapted (user decision 2026-12-04): share of the between-municipality
+  # variation of mortality (NB2 over-dispersion, beyond Poisson noise) explained by single exposures, domains, the
+  # whole exposome, state and death-certificate indicators; cross-validated to avoid over-fitting.
+  schemes: [in_sample, random, leave_one_state_out]
+  folds: 10
+  seed: 20261205
+
 bkmr:
   # Bayesian kernel machine regression of the mixture (user request 2026-12-04; R package bkmr 0.2.2 from CRAN,
   # env envs/bkmr.yaml + post-deploy). Gaussian outcome = log SMR 2015-2024; same exposures, orientation and

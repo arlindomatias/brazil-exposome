@@ -695,6 +695,58 @@ rule plot_exwas_bym2:
         "../scripts/exposome/plot_exwas_bym2.py"
 
 
+rule plot_exwas_replication:
+    """Replication across regions: heatmap of replicated associations and forest plot of the marked ones."""
+    input:
+        replication="results/exwas_replication.tsv",
+        regions="results/exwas_region.tsv",
+        variables="results/exposome_variables.tsv",
+        style=f"{S}/plot_style.py",
+    output:
+        heatmap="plots/exwas_replication_heatmap.png",
+        forest="plots/exwas_replication_forest.png",
+    log:
+        "logs/plot_exwas_replication.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/plot_exwas_replication.py"
+
+
+rule variance_explained:
+    """Share of municipal mortality variation explained by exposures, the exposome, state and certificate (NB2, CV)."""
+    input:
+        observed="data/municipality_site_observed_expected.tsv",
+        matrix="results/exposome_matrix.tsv",
+        variables="results/exposome_variables.tsv",
+    output:
+        table="results/variance_explained.tsv",
+    log:
+        "logs/variance_explained.log",
+    threads: 6
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/variance_explained.py"
+
+
+rule plot_variance_explained:
+    """Variance explained: predictor sets and domains per site; heatmap of single exposures."""
+    input:
+        table="results/variance_explained.tsv",
+        variables="results/exposome_variables.tsv",
+        style=f"{S}/plot_style.py",
+    output:
+        overview="plots/variance_explained.png",
+        single="plots/variance_explained_single.png",
+    log:
+        "logs/plot_variance_explained.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "../scripts/exposome/plot_variance_explained.py"
+
+
 REGION_SLUG = {_re.sub(r"[^a-z0-9]+", "_", r.lower()).strip("_"): r for r in config["replication"]["regions"]}
 
 
@@ -1329,6 +1381,10 @@ rule report:
         exwas_bym2="results/exwas_bym2.tsv",
         neighbours="data/municipality_neighbours.tsv",
         plot_exwas_bym2=["plots/exwas_bym2_heatmap.png", "plots/exwas_bym2_vs_nb.png"],
+        exwas_replication=["results/exwas_region.tsv", "results/exwas_replication.tsv"],
+        plot_exwas_replication=["plots/exwas_replication_heatmap.png", "plots/exwas_replication_forest.png"],
+        variance_explained="results/variance_explained.tsv",
+        plot_variance_explained=["plots/variance_explained.png", "plots/variance_explained_single.png"],
         plot_smr=["plots/smr_municipality_map.png", "plots/smr_municipality_map_eb.png"],
         plot_bkmr=["plots/bkmr_overall_pip.png", "plots/bkmr_single_variable.png", "plots/bkmr_univariate.png"],
         age_table="data/deaths_year_sex_age_site.tsv",
