@@ -21,6 +21,7 @@ PM25_YEARS = sorted({y + d for y in YEARS for d in range(-PM25["window"], PM25["
 LAND_COVER_ZIP = DATA / config["land_cover"]["dataset"] / config["land_cover"]["file"]
 CLIMATE = config["climate"]
 CLIMATE_ZIP = DATA / CLIMATE["dataset"] / CLIMATE["file"]
+IVS_ZIP = DATA / config["ivs"]["dataset"] / config["ivs"]["file"]
 CLIMATE_YEARS = sorted({y + d for y in YEARS for d in range(-CLIMATE["window"], CLIMATE["window"] + 1)})
 
 
@@ -41,6 +42,7 @@ rule all:
         "data/municipality_neighbours.tsv",
         "results/layer_socioeconomic.tsv",
         "results/layer_environment.tsv",
+        "results/layer_ivs.tsv",
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -289,3 +291,27 @@ rule environment_layer:
         "envs/timeseries.yaml"
     script:
         "scripts/exposome/environment_layer.py"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Social vulnerability layer: IVS (IPEA), census years 2000 and 2010; database downloaded by hand into $DATA
+# ---------------------------------------------------------------------------------------------------------------
+
+rule ivs_layer:
+    """IVS and its three dimensions per municipality (IPEA database, total of colour, sex and urban/rural)."""
+    input:
+        ivs=IVS_ZIP,
+        coordinates="data/municipality_coordinates.tsv",
+        socioeconomic="results/layer_socioeconomic.tsv",
+        summary="scripts/exposome/layer_summary.py",
+    output:
+        layer="results/layer_ivs.tsv",
+        variables="results/layer_ivs_variables.tsv",
+    params:
+        years=YEARS,
+    log:
+        "logs/ivs_layer.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/ivs_layer.py"

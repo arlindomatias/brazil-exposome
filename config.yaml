@@ -174,3 +174,21 @@ climate:
   # municipality = sub-points inside the polygon (an area-weighted zonal mean on the coarse grid). A municipality with
   # no sub-point inside takes the nearest valid cell to its centroid.
   subdivide: 10
+
+ivs:
+  # Índice de Vulnerabilidade Social (IPEA, Atlas da Vulnerabilidade Social), census years 2000 and 2010 (the 2022
+  # IVS uses the PNAD Contínua and has no municipal values). The full municipal database is downloaded by hand
+  # (user, 2026-12-05) from https://ivs.ipea.gov.br/ ("Base de dados e shapes") into $DATA/<dataset>/: a zip with
+  # atlasivs_dadosbrutos_pt_v2.xlsx (long table: level x year x colour x sex x urban/rural, 103 columns).
+  dataset: ipea_ivs
+  file: basecompletamunicipal.zip
+  years: [2000, 2010]
+  level: "regiao,uf,rm,municipio"
+  breakdown: {label_cor: "Total Cor", label_sexo: "Total Sexo", label_sit_dom: "Total Situação de Domicílio"}
+  variables:
+    ivs: {label: "Social Vulnerability Index (0 = lowest, 1 = highest)"}
+    ivs_infraestrutura_urbana: {name: ivs_urban_infrastructure, label: "IVS urban infrastructure dimension"}
+    ivs_capital_humano: {name: ivs_human_capital, label: "IVS human capital dimension"}
+    ivs_renda_e_trabalho: {name: ivs_income_work, label: "IVS income and work dimension"}
+  # consistency checks against the socioeconomic layer (same Atlas DH census microdata): IVS column -> layer variable
+  checks: {t_analf_15m: illiteracy, t_sem_agua_esgoto: inadequate_water_sewage, t_densidadem2: crowding}
