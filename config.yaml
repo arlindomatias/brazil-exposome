@@ -499,3 +499,7 @@ disasters:
   # people made homeless or displaced (DH_DESABRIGADOS + DH_DESALOJADOS), all disaster types, per 1,000 inhabitants
   # (population of the census year, data/population_municipality_sex_age.tsv.gz)
   displaced: [DH_DESABRIGADOS, DH_DESALOJADOS]
+
+maps:
+  # Fixed class breaks of the municipal maps (fixed, not quantiles, so maps of different years compare)
+  altitude_breaks: [100, 200, 400, 600, 800, 1000]     # m; 7 classes

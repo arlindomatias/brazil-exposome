@@ -16,8 +16,8 @@ HEATMAP = ["#1207A3", "#FFFEFE", "#BB0103"]
 HEATMAP_NA = "#d9d9d9"   # cells without a value (not white: white means 0)
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
-# Resolution of every saved figure (PNG)
-DPI = 600
+# Resolution of every saved figure (PNG); project default 300 dpi (user decision 2026-12-05, was 600)
+DPI = 300
 
 THOUSANDS = FuncFormatter(lambda v, _: f"{v:,.0f}")
 
