@@ -26,6 +26,7 @@ HEALTH = config["health_supply"]
 UFS = [l.split("\t")[1] for l in open("data/uf_regions.tsv").read().splitlines()[1:]]
 CNES_DIR = DATA / HEALTH["dataset"]
 AGRO = config["agro_census"]
+AGRO_DIR = DATA / AGRO["dataset"]
 SISAGUA = config["sisagua"]
 SISAGUA_DIR = DATA / SISAGUA["dataset"]
 CLIMATE_YEARS = sorted({y + d for y in YEARS for d in range(-CLIMATE["window"], CLIMATE["window"] + 1)})
@@ -394,9 +395,9 @@ rule health_supply_layer:
 # ---------------------------------------------------------------------------------------------------------------
 
 rule download_agro_census:
-    """Farm establishments, total and that used pesticides, per municipality (IBGE SIDRA), cached in cache/."""
+    """Farm establishments, total and that used pesticides, per municipality (IBGE SIDRA), kept in $DATA."""
     output:
-        "cache/agro_census/pesticides_{census}.json",
+        str(AGRO_DIR / "pesticides_{census}.json"),
     params:
         url=lambda w: AGRO["url"].format(period=w.census, **AGRO["censuses"][w.census]),
     log:
@@ -410,7 +411,7 @@ rule download_agro_census:
 rule pesticide_layer:
     """Share and density of farm establishments that used pesticides (Censo Agro 2006 -> 2010, 2017 -> 2022)."""
     input:
-        census=expand("cache/agro_census/pesticides_{census}.json", census=list(AGRO["censuses"])),
+        census=expand(str(AGRO_DIR / "pesticides_{census}.json"), census=list(AGRO["censuses"])),
         coordinates="data/municipality_coordinates.tsv",
         summary="scripts/exposome/layer_summary.py",
     output:

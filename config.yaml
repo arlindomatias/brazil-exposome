@@ -231,6 +231,8 @@ agro_census:
   # Pesticide use on farms, IBGE Censo Agropecuário (SIDRA): share of farm establishments that used pesticides in the
   # census reference year. 2006 census -> census year 2010, 2017 census -> 2022 (2000 empty: no municipal table of
   # the 1995-96 census on SIDRA). Unspecified classifications default to their total. "-" = 0, "X" = suppressed.
+  # The SIDRA JSON responses are kept in $DATA/<dataset>/ (moved from cache/ on 2026-12-05, user request).
+  dataset: ibge_censo_agro
   url: "https://servicodados.ibge.gov.br/api/v3/agregados/{table}/periodos/{period}/variaveis/183?localidades=N6[all]&classificacao={classification}"
   censuses:
     "2006": {year: 2010, table: 1459, classification: "222[110087]|12521[0,111611]|12595[0]", total: 0, used: 111611}
