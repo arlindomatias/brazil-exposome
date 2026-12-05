@@ -3,6 +3,8 @@
 Per municipality (6-digit IBGE code, current division from data/municipality_coordinates.tsv) and census year:
 - PM2.5 (data/municipality_pm25.tsv, annual municipal means of the ACAG SatPM grids): mean of the years within
   +- config `pm25.window` of the census year;
+- NO2 (data/municipality_no2.tsv, annual municipal means of the Anenberg et al. 1 km grids): mean of the years of
+  config `no2.census_years` for each census year (2000; 2008-2012; 2018-2020, the last files available);
 - fire hotspots (data/municipality_fire.tsv, INPE reference satellite): mean annual hotspots per 100 km2 (mesh area
   of data/municipality_coordinates.tsv) over the years within +- config `fire.window` of the census year; a census
   year whose window has no data (2000: the reference series starts in 2003) is left empty;
@@ -49,6 +51,19 @@ notes = window_mean(pm, ["pm25"], int(cfg["pm25"]["window"]), "PM2.5", "Mean of 
 for y in years:
     meta.append(dict(variable="pm25", domain="Air pollution", label="PM2.5, annual mean (µg/m³)", year=y,
                      source="ACAG/WashU SatPM V6.GL.03 (0.01° grid)", note=notes[y]))
+
+no2 = pd.read_csv(sm.input.no2, sep="\t", dtype={"mun": str})
+for y in years:
+    span = [int(v) for v in cfg["no2"]["census_years"][y]]
+    if set(span) - set(no2["year"]):
+        raise ValueError(f"NO2: years {sorted(set(span) - set(no2['year']))} missing for the census year {y}")
+    m = no2[no2["year"].isin(span)].groupby("mun")["no2"].mean()
+    layer.loc[pd.MultiIndex.from_product([m.index, [y]]), "no2"] = m.to_numpy()
+    yrs = f"{span[0]}-{span[-1]}" if len(span) > 1 else str(span[0])
+    note = f"Mean of {yrs}" + ("; no file after 2020" if y > span[-1] + 2 else "") + (
+        "; the 2011 file has ~45% of the values >= 5 ppb rounded to whole numbers" if 2011 in span else "")
+    meta.append(dict(variable="no2", domain="Air pollution", label="NO2 at the surface, annual mean (ppb)", year=y,
+                     source="Anenberg et al. 2022, global surface NO2 1 km (figshare 12968114)", note=note))
 
 fire = pd.read_csv(sm.input.fire, sep="\t", dtype={"mun": str})
 area = pd.read_csv(sm.input.coordinates, sep="\t", dtype={"mun": str}).set_index("mun")["area_km2"]

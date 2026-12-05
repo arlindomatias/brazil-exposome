@@ -347,11 +347,37 @@ rule fire_by_municipality:
         "scripts/geo/fire_by_municipality.py"
 
 
+NO2 = config["no2"]
+NO2_YEARS = sorted({y for ys in NO2["census_years"].values() for y in ys})
+
+
+rule no2_by_municipality:
+    """Annual surface NO2 per municipality (mean of the 1 km cells whose centre is inside the polygon)."""
+    input:
+        grids=[str(DATA / NO2["dataset"] / NO2["file"].format(year=y)) for y in NO2_YEARS],
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+        coordinates="data/municipality_coordinates.tsv",
+        mesh="scripts/geo/mesh.py",
+    output:
+        "data/municipality_no2.tsv",
+    params:
+        geo="scripts/geo",
+        years=NO2_YEARS,
+    log:
+        "logs/no2_by_municipality.log",
+    conda:
+        "envs/raster.yaml"
+    script:
+        "scripts/geo/no2_by_municipality.py"
+
+
 rule environment_layer:
-    """PM2.5, fire hotspots and land use per municipality and census year; climate is in the physical layer."""
+    """PM2.5, NO2, fire hotspots and land use per municipality and census year; climate is in the physical layer."""
     input:
         pm25="data/municipality_pm25.tsv",
         fire="data/municipality_fire.tsv",
+        no2="data/municipality_no2.tsv",
         land_cover="data/municipality_land_cover.tsv",
         coordinates="data/municipality_coordinates.tsv",
         summary="scripts/exposome/layer_summary.py",
