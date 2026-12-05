@@ -3,16 +3,16 @@
 Reads data/municipality_elevation.tsv (mean of the WorldClim 2.1 30-arc-second elevation cells whose centre is inside
 the municipality; scripts/geo/elevation_by_municipality.py) and the IBGE meshes in cache/ (scripts/geo/mesh.py).
 Fixed classes from config `maps.altitude_breaks` (m), one sequential ramp (ColorBrewer YlOrBr, light = low, dark =
-high); thin white municipal borders, thin black outline of the states and the country; latitude and longitude
-lines every config `maps.graticule_step` degrees. Municipal means smooth the relief: peaks and valleys inside a
-municipality are averaged (the altitude SD of the physical layer measures that).
+high); outlines as the climate map (scripts/geo/outline.py: no municipal borders, white states, thin black
+country outline); latitude and longitude lines every config `maps.graticule_step` degrees. Municipal means smooth
+the relief: peaks and valleys inside a municipality are averaged (the altitude SD of the physical layer measures
+that).
 """
 import os
 import sys
 
 import numpy as np
 import pandas as pd
-from matplotlib.collections import PolyCollection
 from matplotlib.patches import Patch
 
 sm = snakemake  # noqa: F821
@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.join(sm.scriptdir, "..", "mortality"))
 sys.path.insert(0, sm.scriptdir)
 import plot_style as ps  # noqa: E402
 from mesh import load_mesh  # noqa: E402
+import outline  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
 ps.apply()
@@ -40,10 +41,7 @@ for code, rs in zip(codes, shapes):
     polys += rs
     colours += [colour[code]] * len(rs)
 fig, ax = plt.subplots(figsize=(9, 9.6))
-# thin white municipal borders (user request 2026-12-05), under the black state outline
-ax.add_collection(PolyCollection(polys, facecolors=colours, edgecolors="white", linewidths=0.04))
-# thin black outline of the states (their outer edges form the country border); no municipal borders
-ax.add_collection(PolyCollection(state_lines, facecolors="none", edgecolors="black", linewidths=0.25))
+outline.draw(ax, polys, colours, state_lines)   # no municipal borders, white states, black country
 ax.autoscale_view()
 ax.set_aspect(1 / np.cos(np.radians(15)))
 # graticule: latitude and longitude lines every `maps.graticule_step` degrees, thin dashed grey over the map

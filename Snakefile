@@ -1077,6 +1077,7 @@ rule plot_altitude_map:
         municipalities="cache/ibge_municipalities.geojson",
         states="cache/ibge_states.geojson",
         mesh="scripts/geo/mesh.py",
+        outline="scripts/geo/outline.py",
         style="scripts/mortality/plot_style.py",
     output:
         "plots/altitude_municipality_map.png",
@@ -1097,6 +1098,7 @@ rule plot_climate_map:
         municipalities="cache/ibge_municipalities.geojson",
         states="cache/ibge_states.geojson",
         mesh="scripts/geo/mesh.py",
+        outline="scripts/geo/outline.py",
         style="scripts/mortality/plot_style.py",
     output:
         "plots/climate_municipality_map.png",
