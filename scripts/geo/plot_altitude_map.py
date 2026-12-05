@@ -41,9 +41,9 @@ for code, rs in zip(codes, shapes):
     colours += [colour[code]] * len(rs)
 fig, ax = plt.subplots(figsize=(9, 9.6))
 # thin white municipal borders (user request 2026-12-05), under the black state outline
-ax.add_collection(PolyCollection(polys, facecolors=colours, edgecolors="white", linewidths=0.1))
+ax.add_collection(PolyCollection(polys, facecolors=colours, edgecolors="white", linewidths=0.04))
 # thin black outline of the states (their outer edges form the country border); no municipal borders
-ax.add_collection(PolyCollection(state_lines, facecolors="none", edgecolors="black", linewidths=0.4))
+ax.add_collection(PolyCollection(state_lines, facecolors="none", edgecolors="black", linewidths=0.25))
 ax.autoscale_view()
 ax.set_aspect(1 / np.cos(np.radians(15)))
 ax.axis("off")
