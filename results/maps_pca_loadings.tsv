@@ -1,0 +1,802 @@
+year	weighting	component	variable	group	label	role	loading	contribution_pct
+2000	none	1	altitude_mean	Altitude	Mean altitude	active	-0.373522	1.56459
+2000	none	1	temperature	Climate	Mean temperature	active	0.703481	5.54974
+2000	none	1	humidity	Climate	Relative humidity	active	-0.160849	0.290136
+2000	none	1	radiation	Climate	Solar radiation	active	0.679556	5.17868
+2000	none	1	rainfall	Climate	Rainfall	active	-0.394509	1.74535
+2000	none	1	income_per_capita	Socioeconomic	Income per capita	active	-0.909905	9.28454
+2000	none	1	poverty	Socioeconomic	Poverty	active	0.929839	9.6958
+2000	none	1	primary_education	Socioeconomic	Primary education, 25+	active	-0.805254	7.27167
+2000	none	1	garbage_collection	Socioeconomic	Garbage collection	active	-0.782328	6.8635
+2000	none	1	inadequate_water_sewage	Socioeconomic	Inadequate water and sewage	active	0.741087	6.15894
+2000	none	1	aged_65_plus	Demography	Population aged 65+	active	-0.177879	0.354827
+2000	none	1	population_density	Demography	Population density	active	-0.411731	1.90106
+2000	none	1	formal_work	Demography	Formal work	active	-0.8433	7.97504
+2000	none	1	urban_population	Demography	Urban population	active	-0.576535	3.72751
+2000	none	1	race_brown	Demography	Brown (parda)	supplementary	0.790679	
+2000	none	1	race_white	Demography	White	active	-0.80891	7.33785
+2000	none	1	race_black	Demography	Black (preta)	active	0.339085	1.28939
+2000	none	1	race_indigenous	Demography	Indigenous	active	-0.0320674	0.0115318
+2000	none	1	race_asian	Demography	Asian (amarela)	active	-0.188345	0.39781
+2000	none	1	agriculture	Land use	Agriculture	active	-0.67567	5.11962
+2000	none	1	pasture	Land use	Pasture	active	-0.130738	0.191677
+2000	none	1	natural_forest	Land use	Natural forest and savanna	active	0.64641	4.6858
+2000	none	1	urban_area	Land use	Urban area	active	-0.601097	4.05188
+2000	none	1	mining_area	Land use	Mining area	active	-0.0779887	0.0682074
+2000	none	1	pm25	Air, fire and pesticides	PM2.5	active	-0.685891	5.27568
+2000	none	1	no2	Air, fire and pesticides	NO2	active	-0.59792	4.00917
+2000	none	2	altitude_mean	Altitude	Mean altitude	active	-0.146076	0.716043
+2000	none	2	temperature	Climate	Mean temperature	active	-0.217104	1.58167
+2000	none	2	humidity	Climate	Relative humidity	active	0.653983	14.352
+2000	none	2	radiation	Climate	Solar radiation	active	-0.578675	11.237
+2000	none	2	rainfall	Climate	Rainfall	active	0.771384	19.9674
+2000	none	2	income_per_capita	Socioeconomic	Income per capita	active	0.118111	0.468121
+2000	none	2	poverty	Socioeconomic	Poverty	active	-0.0509	0.0869392
+2000	none	2	primary_education	Socioeconomic	Primary education, 25+	active	-0.0482987	0.0782802
+2000	none	2	garbage_collection	Socioeconomic	Garbage collection	active	-0.184875	1.14693
+2000	none	2	inadequate_water_sewage	Socioeconomic	Inadequate water and sewage	active	0.168777	0.955884
+2000	none	2	aged_65_plus	Demography	Population aged 65+	active	-0.405484	5.51731
+2000	none	2	population_density	Demography	Population density	active	-0.413987	5.75114
+2000	none	2	formal_work	Demography	Formal work	active	-0.0277672	0.0258729
+2000	none	2	urban_population	Demography	Urban population	active	-0.312679	3.28079
+2000	none	2	race_brown	Demography	Brown (parda)	supplementary	-0.160747	
+2000	none	2	race_white	Demography	White	active	0.1241	0.516804
+2000	none	2	race_black	Demography	Black (preta)	active	-0.136201	0.622499
+2000	none	2	race_indigenous	Demography	Indigenous	active	0.266342	2.38046
+2000	none	2	race_asian	Demography	Asian (amarela)	active	-0.0516301	0.0894511
+2000	none	2	agriculture	Land use	Agriculture	active	0.120742	0.489211
+2000	none	2	pasture	Land use	Pasture	active	-0.476625	7.62315
+2000	none	2	natural_forest	Land use	Natural forest and savanna	active	0.261023	2.28633
+2000	none	2	urban_area	Land use	Urban area	active	-0.356643	4.26822
+2000	none	2	mining_area	Land use	Mining area	active	0.0841966	0.237887
+2000	none	2	pm25	Air, fire and pesticides	PM2.5	active	0.380039	4.8466
+2000	none	2	no2	Air, fire and pesticides	NO2	active	-0.584744	11.4739
+2000	none	3	altitude_mean	Altitude	Mean altitude	active	0.437472	7.81643
+2000	none	3	temperature	Climate	Mean temperature	active	-0.404895	6.69567
+2000	none	3	humidity	Climate	Relative humidity	active	-0.211798	1.83212
+2000	none	3	radiation	Climate	Solar radiation	active	-0.12361	0.624045
+2000	none	3	rainfall	Climate	Rainfall	active	-0.090263	0.332757
+2000	none	3	income_per_capita	Socioeconomic	Income per capita	active	-0.0763504	0.238085
+2000	none	3	poverty	Socioeconomic	Poverty	active	-0.00384911	0.000605101
+2000	none	3	primary_education	Socioeconomic	Primary education, 25+	active	-0.356904	5.20248
+2000	none	3	garbage_collection	Socioeconomic	Garbage collection	active	0.0904236	0.333942
+2000	none	3	inadequate_water_sewage	Socioeconomic	Inadequate water and sewage	active	-0.153968	0.968206
+2000	none	3	aged_65_plus	Demography	Population aged 65+	active	0.544546	12.1109
+2000	none	3	population_density	Demography	Population density	active	-0.299673	3.66779
+2000	none	3	formal_work	Demography	Formal work	active	-0.21869	1.95328
+2000	none	3	urban_population	Demography	Urban population	active	-0.547428	12.2395
+2000	none	3	race_brown	Demography	Brown (parda)	supplementary	-0.34157	
+2000	none	3	race_white	Demography	White	active	0.39385	6.33534
+2000	none	3	race_black	Demography	Black (preta)	active	-0.339787	4.71543
+2000	none	3	race_indigenous	Demography	Indigenous	active	-0.566911	13.1261
+2000	none	3	race_asian	Demography	Asian (amarela)	active	-0.466235	8.87805
+2000	none	3	agriculture	Land use	Agriculture	active	0.244552	2.44258
+2000	none	3	pasture	Land use	Pasture	active	0.0841551	0.289247
+2000	none	3	natural_forest	Land use	Natural forest and savanna	active	-0.0650749	0.172956
+2000	none	3	urban_area	Land use	Urban area	active	-0.390812	6.23799
+2000	none	3	mining_area	Land use	Mining area	active	-0.298202	3.63187
+2000	none	3	pm25	Air, fire and pesticides	PM2.5	active	-0.040755	0.0678375
+2000	none	3	no2	Air, fire and pesticides	NO2	active	-0.0460853	0.0867428
+2000	sqrt_population	1	altitude_mean	Altitude	Mean altitude	active	-0.332645	1.15425
+2000	sqrt_population	1	temperature	Climate	Mean temperature	active	0.674559	4.74656
+2000	sqrt_population	1	humidity	Climate	Relative humidity	active	-0.12287	0.157481
+2000	sqrt_population	1	radiation	Climate	Solar radiation	active	0.669977	4.68229
+2000	sqrt_population	1	rainfall	Climate	Rainfall	active	-0.359201	1.34591
+2000	sqrt_population	1	income_per_capita	Socioeconomic	Income per capita	active	-0.927589	8.97531
+2000	sqrt_population	1	poverty	Socioeconomic	Poverty	active	0.945586	9.32697
+2000	sqrt_population	1	primary_education	Socioeconomic	Primary education, 25+	active	-0.851223	7.55832
+2000	sqrt_population	1	garbage_collection	Socioeconomic	Garbage collection	active	-0.818656	6.99103
+2000	sqrt_population	1	inadequate_water_sewage	Socioeconomic	Inadequate water and sewage	active	0.798342	6.64839
+2000	sqrt_population	1	aged_65_plus	Demography	Population aged 65+	active	-0.0237789	0.00589824
+2000	sqrt_population	1	population_density	Demography	Population density	active	-0.589078	3.6198
+2000	sqrt_population	1	formal_work	Demography	Formal work	active	-0.898903	8.42876
+2000	sqrt_population	1	urban_population	Demography	Urban population	active	-0.735669	5.64551
+2000	sqrt_population	1	race_brown	Demography	Brown (parda)	supplementary	0.763643	
+2000	sqrt_population	1	race_white	Demography	White	active	-0.770226	6.18836
+2000	sqrt_population	1	race_black	Demography	Black (preta)	active	0.257578	0.692079
+2000	sqrt_population	1	race_indigenous	Demography	Indigenous	active	-0.145079	0.219556
+2000	sqrt_population	1	race_asian	Demography	Asian (amarela)	active	-0.361019	1.35956
+2000	sqrt_population	1	agriculture	Land use	Agriculture	active	-0.525999	2.88609
+2000	sqrt_population	1	pasture	Land use	Pasture	active	0.0117875	0.00144938
+2000	sqrt_population	1	natural_forest	Land use	Natural forest and savanna	active	0.589062	3.6196
+2000	sqrt_population	1	urban_area	Land use	Urban area	active	-0.723784	5.46458
+2000	sqrt_population	1	mining_area	Land use	Mining area	active	-0.195981	0.400652
+2000	sqrt_population	1	pm25	Air, fire and pesticides	PM2.5	active	-0.69331	5.01411
+2000	sqrt_population	1	no2	Air, fire and pesticides	NO2	active	-0.683099	4.8675
+2000	sqrt_population	2	altitude_mean	Altitude	Mean altitude	active	0.520944	9.01328
+2000	sqrt_population	2	temperature	Climate	Mean temperature	active	-0.322881	3.46247
+2000	sqrt_population	2	humidity	Climate	Relative humidity	active	-0.537181	9.58389
+2000	sqrt_population	2	radiation	Climate	Solar radiation	active	0.115249	0.441138
+2000	sqrt_population	2	rainfall	Climate	Rainfall	active	-0.46687	7.23922
+2000	sqrt_population	2	income_per_capita	Socioeconomic	Income per capita	active	-0.0844915	0.237097
+2000	sqrt_population	2	poverty	Socioeconomic	Poverty	active	-0.0264819	0.0232916
+2000	sqrt_population	2	primary_education	Socioeconomic	Primary education, 25+	active	-0.284617	2.69043
+2000	sqrt_population	2	garbage_collection	Socioeconomic	Garbage collection	active	0.231098	1.77375
+2000	sqrt_population	2	inadequate_water_sewage	Socioeconomic	Inadequate water and sewage	active	-0.240942	1.92807
+2000	sqrt_population	2	aged_65_plus	Demography	Population aged 65+	active	0.689364	15.7833
+2000	sqrt_population	2	population_density	Demography	Population density	active	-0.210092	1.46594
+2000	sqrt_population	2	formal_work	Demography	Formal work	active	-0.118219	0.464167
+2000	sqrt_population	2	urban_population	Demography	Urban population	active	-0.31698	3.33706
+2000	sqrt_population	2	race_brown	Demography	Brown (parda)	supplementary	-0.316656	
+2000	sqrt_population	2	race_white	Demography	White	active	0.369519	4.53495
+2000	sqrt_population	2	race_black	Demography	Black (preta)	active	-0.261009	2.26262
+2000	sqrt_population	2	race_indigenous	Demography	Indigenous	active	-0.600936	11.9938
+2000	sqrt_population	2	race_asian	Demography	Asian (amarela)	active	-0.285273	2.70285
+2000	sqrt_population	2	agriculture	Land use	Agriculture	active	0.34949	4.05668
+2000	sqrt_population	2	pasture	Land use	Pasture	active	0.430795	6.16371
+2000	sqrt_population	2	natural_forest	Land use	Natural forest and savanna	active	-0.294514	2.88079
+2000	sqrt_population	2	urban_area	Land use	Urban area	active	-0.252443	2.11654
+2000	sqrt_population	2	mining_area	Land use	Mining area	active	-0.358868	4.2773
+2000	sqrt_population	2	pm25	Air, fire and pesticides	PM2.5	active	-0.137282	0.625936
+2000	sqrt_population	2	no2	Air, fire and pesticides	NO2	active	0.16839	0.941748
+2000	sqrt_population	3	altitude_mean	Altitude	Mean altitude	active	0.0491994	0.0909218
+2000	sqrt_population	3	temperature	Climate	Mean temperature	active	-0.364353	4.98647
+2000	sqrt_population	3	humidity	Climate	Relative humidity	active	0.509927	9.76706
+2000	sqrt_population	3	radiation	Climate	Solar radiation	active	-0.583878	12.8054
+2000	sqrt_population	3	rainfall	Climate	Rainfall	active	0.644373	15.5964
+2000	sqrt_population	3	income_per_capita	Socioeconomic	Income per capita	active	0.0329351	0.0407442
+2000	sqrt_population	3	poverty	Socioeconomic	Poverty	active	-0.0475275	0.0848472
+2000	sqrt_population	3	primary_education	Socioeconomic	Primary education, 25+	active	-0.1982	1.47555
+2000	sqrt_population	3	garbage_collection	Socioeconomic	Garbage collection	active	-0.031274	0.0367379
+2000	sqrt_population	3	inadequate_water_sewage	Socioeconomic	Inadequate water and sewage	active	0.0754833	0.214018
+2000	sqrt_population	3	aged_65_plus	Demography	Population aged 65+	active	-0.0821823	0.253691
+2000	sqrt_population	3	population_density	Demography	Population density	active	-0.49997	9.38935
+2000	sqrt_population	3	formal_work	Demography	Formal work	active	-0.0947213	0.337011
+2000	sqrt_population	3	urban_population	Demography	Urban population	active	-0.417878	6.55914
+2000	sqrt_population	3	race_brown	Demography	Brown (parda)	supplementary	-0.333059	
+2000	sqrt_population	3	race_white	Demography	White	active	0.33154	4.12877
+2000	sqrt_population	3	race_black	Demography	Black (preta)	active	-0.350872	4.6243
+2000	sqrt_population	3	race_indigenous	Demography	Indigenous	active	-0.0268158	0.0270103
+2000	sqrt_population	3	race_asian	Demography	Asian (amarela)	active	-0.203519	1.55581
+2000	sqrt_population	3	agriculture	Land use	Agriculture	active	0.29667	3.30594
+2000	sqrt_population	3	pasture	Land use	Pasture	active	-0.255794	2.45769
+2000	sqrt_population	3	natural_forest	Land use	Natural forest and savanna	active	0.124405	0.581327
+2000	sqrt_population	3	urban_area	Land use	Urban area	active	-0.442996	7.37135
+2000	sqrt_population	3	mining_area	Land use	Mining area	active	-0.141238	0.749291
+2000	sqrt_population	3	pm25	Air, fire and pesticides	PM2.5	active	0.354889	4.73078
+2000	sqrt_population	3	no2	Air, fire and pesticides	NO2	active	-0.484861	8.83043
+2000	population	1	altitude_mean	Altitude	Mean altitude	active	-0.314168	0.969819
+2000	population	1	temperature	Climate	Mean temperature	active	0.627223	3.86555
+2000	population	1	humidity	Climate	Relative humidity	active	-0.058937	0.0341306
+2000	population	1	radiation	Climate	Solar radiation	active	0.664648	4.34061
+2000	population	1	rainfall	Climate	Rainfall	active	-0.318131	0.994444
+2000	population	1	income_per_capita	Socioeconomic	Income per capita	active	-0.934074	8.57294
+2000	population	1	poverty	Socioeconomic	Poverty	active	0.942025	8.71951
+2000	population	1	primary_education	Socioeconomic	Primary education, 25+	active	-0.843383	6.98903
+2000	population	1	garbage_collection	Socioeconomic	Garbage collection	active	-0.859535	7.25929
+2000	population	1	inadequate_water_sewage	Socioeconomic	Inadequate water and sewage	active	0.859565	7.2598
+2000	population	1	aged_65_plus	Demography	Population aged 65+	active	-0.0709591	0.0494747
+2000	population	1	population_density	Demography	Population density	active	-0.774776	5.8982
+2000	population	1	formal_work	Demography	Formal work	active	-0.911257	8.15923
+2000	population	1	urban_population	Demography	Urban population	active	-0.744797	5.45059
+2000	population	1	race_brown	Demography	Brown (parda)	supplementary	0.700398	
+2000	population	1	race_white	Demography	White	active	-0.688542	4.6583
+2000	population	1	race_black	Demography	Black (preta)	active	0.0997399	0.0977474
+2000	population	1	race_indigenous	Demography	Indigenous	active	-0.147034	0.212423
+2000	population	1	race_asian	Demography	Asian (amarela)	active	-0.590812	3.42977
+2000	population	1	agriculture	Land use	Agriculture	active	-0.215532	0.456447
+2000	population	1	pasture	Land use	Pasture	active	0.336714	1.11401
+2000	population	1	natural_forest	Land use	Natural forest and savanna	active	0.451688	2.00468
+2000	population	1	urban_area	Land use	Urban area	active	-0.822036	6.63971
+2000	population	1	mining_area	Land use	Mining area	active	-0.363804	1.30048
+2000	population	1	pm25	Air, fire and pesticides	PM2.5	active	-0.719662	5.08891
+2000	population	1	no2	Air, fire and pesticides	NO2	active	-0.809258	6.4349
+2000	population	2	altitude_mean	Altitude	Mean altitude	active	0.567165	9.13825
+2000	population	2	temperature	Climate	Mean temperature	active	-0.52176	7.73365
+2000	population	2	humidity	Climate	Relative humidity	active	-0.32854	3.06634
+2000	population	2	radiation	Climate	Solar radiation	active	-0.210494	1.2587
+2000	population	2	rainfall	Climate	Rainfall	active	-0.252633	1.8131
+2000	population	2	income_per_capita	Socioeconomic	Income per capita	active	-0.044681	0.0567139
+2000	population	2	poverty	Socioeconomic	Poverty	active	-0.161525	0.741175
+2000	population	2	primary_education	Socioeconomic	Primary education, 25+	active	-0.367231	3.83108
+2000	population	2	garbage_collection	Socioeconomic	Garbage collection	active	0.27557	2.15728
+2000	population	2	inadequate_water_sewage	Socioeconomic	Inadequate water and sewage	active	-0.251369	1.79501
+2000	population	2	aged_65_plus	Demography	Population aged 65+	active	0.443166	5.57926
+2000	population	2	population_density	Demography	Population density	active	-0.43264	5.31737
+2000	population	2	formal_work	Demography	Formal work	active	0.00179242	9.12693e-05
+2000	population	2	urban_population	Demography	Urban population	active	-0.465738	6.16208
+2000	population	2	race_brown	Demography	Brown (parda)	supplementary	-0.546953	
+2000	population	2	race_white	Demography	White	active	0.592365	9.96832
+2000	population	2	race_black	Demography	Black (preta)	active	-0.422269	5.06549
+2000	population	2	race_indigenous	Demography	Indigenous	active	-0.548072	8.53335
+2000	population	2	race_asian	Demography	Asian (amarela)	active	-0.0913879	0.237258
+2000	population	2	agriculture	Land use	Agriculture	active	0.644434	11.7978
+2000	population	2	pasture	Land use	Pasture	active	0.396139	4.45799
+2000	population	2	natural_forest	Land use	Natural forest and savanna	active	-0.178229	0.902407
+2000	population	2	urban_area	Land use	Urban area	active	-0.410199	4.78005
+2000	population	2	mining_area	Land use	Mining area	active	-0.410798	4.79404
+2000	population	2	pm25	Air, fire and pesticides	PM2.5	active	0.0782999	0.174167
+2000	population	2	no2	Air, fire and pesticides	NO2	active	-0.149984	0.639051
+2000	population	3	altitude_mean	Altitude	Mean altitude	active	-0.141569	0.837197
+2000	population	3	temperature	Climate	Mean temperature	active	-0.217142	1.96961
+2000	population	3	humidity	Climate	Relative humidity	active	0.738991	22.8124
+2000	population	3	radiation	Climate	Solar radiation	active	-0.552571	12.7547
+2000	population	3	rainfall	Climate	Rainfall	active	0.760328	24.1488
+2000	population	3	income_per_capita	Socioeconomic	Income per capita	active	-0.0223246	0.020819
+2000	population	3	poverty	Socioeconomic	Poverty	active	-0.00526933	0.00115986
+2000	population	3	primary_education	Socioeconomic	Primary education, 25+	active	-0.0874333	0.319336
+2000	population	3	garbage_collection	Socioeconomic	Garbage collection	active	-0.0565538	0.133603
+2000	population	3	inadequate_water_sewage	Socioeconomic	Inadequate water and sewage	active	0.129716	0.702877
+2000	population	3	aged_65_plus	Demography	Population aged 65+	active	-0.342718	4.90644
+2000	population	3	population_density	Demography	Population density	active	-0.243234	2.4714
+2000	population	3	formal_work	Demography	Formal work	active	-0.0345433	0.0498448
+2000	population	3	urban_population	Demography	Urban population	active	-0.201819	1.70144
+2000	population	3	race_brown	Demography	Brown (parda)	supplementary	-0.192474	
+2000	population	3	race_white	Demography	White	active	0.199265	1.65865
+2000	population	3	race_black	Demography	Black (preta)	active	-0.304115	3.86341
+2000	population	3	race_indigenous	Demography	Indigenous	active	0.184344	1.41955
+2000	population	3	race_asian	Demography	Asian (amarela)	active	-0.033044	0.0456121
+2000	population	3	agriculture	Land use	Agriculture	active	0.132156	0.729574
+2000	population	3	pasture	Land use	Pasture	active	-0.323979	4.38458
+2000	population	3	natural_forest	Land use	Natural forest and savanna	active	0.289304	3.49624
+2000	population	3	urban_area	Land use	Urban area	active	-0.207904	1.80559
+2000	population	3	mining_area	Land use	Mining area	active	-0.0843833	0.297445
+2000	population	3	pm25	Air, fire and pesticides	PM2.5	active	0.302008	3.81004
+2000	population	3	no2	Air, fire and pesticides	NO2	active	-0.368085	5.65967
+2010	none	1	altitude_mean	Altitude	Mean altitude	active	-0.373313	1.3932
+2010	none	1	temperature	Climate	Mean temperature	active	0.744744	5.54474
+2010	none	1	humidity	Climate	Relative humidity	active	-0.180353	0.325174
+2010	none	1	radiation	Climate	Solar radiation	active	0.666238	4.43738
+2010	none	1	rainfall	Climate	Rainfall	active	-0.421759	1.77826
+2010	none	1	income_per_capita	Socioeconomic	Income per capita	active	-0.910022	8.27888
+2010	none	1	poverty	Socioeconomic	Poverty	active	0.932398	8.69101
+2010	none	1	primary_education	Socioeconomic	Primary education, 25+	active	-0.722387	5.21684
+2010	none	1	garbage_collection	Socioeconomic	Garbage collection	active	-0.72667	5.27889
+2010	none	1	inadequate_water_sewage	Socioeconomic	Inadequate water and sewage	active	0.839158	7.03972
+2010	none	1	aged_65_plus	Demography	Population aged 65+	active	-0.272571	0.742725
+2010	none	1	population_density	Demography	Population density	active	-0.383941	1.47366
+2010	none	1	formal_work	Demography	Formal work	active	-0.852872	7.2717
+2010	none	1	urban_population	Demography	Urban population	active	-0.551943	3.04548
+2010	none	1	race_brown	Demography	Brown (parda)	supplementary	0.836953	
+2010	none	1	race_white	Demography	White	active	-0.841548	7.07988
+2010	none	1	race_black	Demography	Black (preta)	active	0.371882	1.38254
+2010	none	1	race_indigenous	Demography	Indigenous	active	-0.0434258	0.0188523
+2010	none	1	race_asian	Demography	Asian (amarela)	active	0.349503	1.22115
+2010	none	1	hospital_beds	Health care	Hospital beds	active	-0.138944	0.192996
+2010	none	1	vaccination_coverage	Health care	Infant vaccination	active	-0.031298	0.00979264
+2010	none	1	obesity_adults	Health care	Adult obesity	active	-0.730522	5.33501
+2010	none	1	pap_smear_ratio	Health care	Pap smears (SUS)	active	-0.155629	0.242131
+2010	none	1	mammography_ratio	Health care	Mammograms (SUS)	active	-0.678111	4.59695
+2010	none	1	agriculture	Land use	Agriculture	active	-0.64876	4.20762
+2010	none	1	pasture	Land use	Pasture	active	0.0260733	0.00679608
+2010	none	1	natural_forest	Land use	Natural forest and savanna	active	0.632591	4.0005
+2010	none	1	urban_area	Land use	Urban area	active	-0.57257	3.27737
+2010	none	1	mining_area	Land use	Mining area	active	-0.0514001	0.0264116
+2010	none	1	pm25	Air, fire and pesticides	PM2.5	active	-0.535033	2.86173
+2010	none	1	no2	Air, fire and pesticides	NO2	active	-0.563103	3.16988
+2010	none	1	fire_hotspots	Air, fire and pesticides	Fire hotspots	active	0.323409	1.04562
+2010	none	1	pesticide_poisoning	Air, fire and pesticides	Pesticide poisoning	active	-0.284141	0.807115
+2010	none	2	altitude_mean	Altitude	Mean altitude	active	0.341682	3.91114
+2010	none	2	temperature	Climate	Mean temperature	active	-0.326226	3.5653
+2010	none	2	humidity	Climate	Relative humidity	active	-0.199835	1.33784
+2010	none	2	radiation	Climate	Solar radiation	active	0.0329735	0.0364242
+2010	none	2	rainfall	Climate	Rainfall	active	-0.219916	1.62022
+2010	none	2	income_per_capita	Socioeconomic	Income per capita	active	-0.105787	0.374906
+2010	none	2	poverty	Socioeconomic	Poverty	active	0.030901	0.0319893
+2010	none	2	primary_education	Socioeconomic	Primary education, 25+	active	-0.491951	8.10778
+2010	none	2	garbage_collection	Socioeconomic	Garbage collection	active	0.160041	0.858066
+2010	none	2	inadequate_water_sewage	Socioeconomic	Inadequate water and sewage	active	-0.126941	0.539837
+2010	none	2	aged_65_plus	Demography	Population aged 65+	active	0.646684	14.0101
+2010	none	2	population_density	Demography	Population density	active	-0.299898	3.01304
+2010	none	2	formal_work	Demography	Formal work	active	-0.271751	2.474
+2010	none	2	urban_population	Demography	Urban population	active	-0.552618	10.2308
+2010	none	2	race_brown	Demography	Brown (parda)	supplementary	-0.252309	
+2010	none	2	race_white	Demography	White	active	0.318793	3.40467
+2010	none	2	race_black	Demography	Black (preta)	active	-0.405685	5.51362
+2010	none	2	race_indigenous	Demography	Indigenous	active	-0.530761	9.43749
+2010	none	2	race_asian	Demography	Asian (amarela)	active	-0.326905	3.58015
+2010	none	2	hospital_beds	Health care	Hospital beds	active	-0.24278	1.97463
+2010	none	2	vaccination_coverage	Health care	Infant vaccination	active	0.158601	0.842691
+2010	none	2	obesity_adults	Health care	Adult obesity	active	-0.0331428	0.0367991
+2010	none	2	pap_smear_ratio	Health care	Pap smears (SUS)	active	0.528604	9.36096
+2010	none	2	mammography_ratio	Health care	Mammograms (SUS)	active	0.265033	2.35319
+2010	none	2	agriculture	Land use	Agriculture	active	0.153264	0.786938
+2010	none	2	pasture	Land use	Pasture	active	0.0808551	0.219015
+2010	none	2	natural_forest	Land use	Natural forest and savanna	active	-0.0433416	0.0629315
+2010	none	2	urban_area	Land use	Urban area	active	-0.365591	4.47764
+2010	none	2	mining_area	Land use	Mining area	active	-0.31202	3.26156
+2010	none	2	pm25	Air, fire and pesticides	PM2.5	active	-0.228752	1.75303
+2010	none	2	no2	Air, fire and pesticides	NO2	active	-0.0748952	0.187917
+2010	none	2	fire_hotspots	Air, fire and pesticides	Fire hotspots	active	-0.264801	2.34907
+2010	none	2	pesticide_poisoning	Air, fire and pesticides	Pesticide poisoning	active	-0.0924295	0.286207
+2010	none	3	altitude_mean	Altitude	Mean altitude	active	-0.107568	0.425081
+2010	none	3	temperature	Climate	Mean temperature	active	-0.20887	1.6027
+2010	none	3	humidity	Climate	Relative humidity	active	0.542722	10.8208
+2010	none	3	radiation	Climate	Solar radiation	active	-0.543239	10.8414
+2010	none	3	rainfall	Climate	Rainfall	active	0.702302	18.1197
+2010	none	3	income_per_capita	Socioeconomic	Income per capita	active	0.0762959	0.213848
+2010	none	3	poverty	Socioeconomic	Poverty	active	0.010744	0.00424066
+2010	none	3	primary_education	Socioeconomic	Primary education, 25+	active	-0.0572305	0.120325
+2010	none	3	garbage_collection	Socioeconomic	Garbage collection	active	-0.108939	0.435981
+2010	none	3	inadequate_water_sewage	Socioeconomic	Inadequate water and sewage	active	0.0814871	0.243938
+2010	none	3	aged_65_plus	Demography	Population aged 65+	active	-0.256798	2.42262
+2010	none	3	population_density	Demography	Population density	active	-0.424904	6.6326
+2010	none	3	formal_work	Demography	Formal work	active	-0.0340577	0.0426121
+2010	none	3	urban_population	Demography	Urban population	active	-0.348034	4.44986
+2010	none	3	race_brown	Demography	Brown (parda)	supplementary	-0.157332	
+2010	none	3	race_white	Demography	White	active	0.127396	0.596226
+2010	none	3	race_black	Demography	Black (preta)	active	-0.231938	1.97627
+2010	none	3	race_indigenous	Demography	Indigenous	active	0.179079	1.17812
+2010	none	3	race_asian	Demography	Asian (amarela)	active	-0.258389	2.45274
+2010	none	3	hospital_beds	Health care	Hospital beds	active	-0.0952639	0.333395
+2010	none	3	vaccination_coverage	Health care	Infant vaccination	active	-0.052575	0.101546
+2010	none	3	obesity_adults	Health care	Adult obesity	active	0.108269	0.430637
+2010	none	3	pap_smear_ratio	Health care	Pap smears (SUS)	active	-0.0434963	0.0695035
+2010	none	3	mammography_ratio	Health care	Mammograms (SUS)	active	-0.131966	0.639774
+2010	none	3	agriculture	Land use	Agriculture	active	0.0811242	0.241771
+2010	none	3	pasture	Land use	Pasture	active	-0.452713	7.52919
+2010	none	3	natural_forest	Land use	Natural forest and savanna	active	0.302111	3.35302
+2010	none	3	urban_area	Land use	Urban area	active	-0.391133	5.62018
+2010	none	3	mining_area	Land use	Mining area	active	0.0638532	0.149785
+2010	none	3	pm25	Air, fire and pesticides	PM2.5	active	0.37941	5.28834
+2010	none	3	no2	Air, fire and pesticides	NO2	active	-0.585686	12.6018
+2010	none	3	fire_hotspots	Air, fire and pesticides	Fire hotspots	active	0.13552	0.674696
+2010	none	3	pesticide_poisoning	Air, fire and pesticides	Pesticide poisoning	active	-0.102695	0.387438
+2010	sqrt_population	1	altitude_mean	Altitude	Mean altitude	active	-0.338469	1.09356
+2010	sqrt_population	1	temperature	Climate	Mean temperature	active	0.71461	4.87465
+2010	sqrt_population	1	humidity	Climate	Relative humidity	active	-0.154638	0.228263
+2010	sqrt_population	1	radiation	Climate	Solar radiation	active	0.663641	4.20409
+2010	sqrt_population	1	rainfall	Climate	Rainfall	active	-0.377987	1.36383
+2010	sqrt_population	1	income_per_capita	Socioeconomic	Income per capita	active	-0.920632	8.09055
+2010	sqrt_population	1	poverty	Socioeconomic	Poverty	active	0.937408	8.38809
+2010	sqrt_population	1	primary_education	Socioeconomic	Primary education, 25+	active	-0.802508	6.14758
+2010	sqrt_population	1	garbage_collection	Socioeconomic	Garbage collection	active	-0.761191	5.53087
+2010	sqrt_population	1	inadequate_water_sewage	Socioeconomic	Inadequate water and sewage	active	0.852045	6.92997
+2010	sqrt_population	1	aged_65_plus	Demography	Population aged 65+	active	-0.122344	0.142881
+2010	sqrt_population	1	population_density	Demography	Population density	active	-0.579082	3.201
+2010	sqrt_population	1	formal_work	Demography	Formal work	active	-0.90454	7.81018
+2010	sqrt_population	1	urban_population	Demography	Urban population	active	-0.728403	5.06465
+2010	sqrt_population	1	race_brown	Demography	Brown (parda)	supplementary	0.819245	
+2010	sqrt_population	1	race_white	Demography	White	active	-0.804468	6.17765
+2010	sqrt_population	1	race_black	Demography	Black (preta)	active	0.239673	0.548331
+2010	sqrt_population	1	race_indigenous	Demography	Indigenous	active	-0.107597	0.11051
+2010	sqrt_population	1	race_asian	Demography	Asian (amarela)	active	0.22787	0.495656
+2010	sqrt_population	1	hospital_beds	Health care	Hospital beds	active	-0.251719	0.604835
+2010	sqrt_population	1	vaccination_coverage	Health care	Infant vaccination	active	0.0813485	0.0631691
+2010	sqrt_population	1	obesity_adults	Health care	Adult obesity	active	-0.756443	5.46208
+2010	sqrt_population	1	pap_smear_ratio	Health care	Pap smears (SUS)	active	0.00781657	0.000583228
+2010	sqrt_population	1	mammography_ratio	Health care	Mammograms (SUS)	active	-0.65806	4.13367
+2010	sqrt_population	1	agriculture	Land use	Agriculture	active	-0.481571	2.21374
+2010	sqrt_population	1	pasture	Land use	Pasture	active	0.137986	0.18175
+2010	sqrt_population	1	natural_forest	Land use	Natural forest and savanna	active	0.581635	3.22929
+2010	sqrt_population	1	urban_area	Land use	Urban area	active	-0.705579	4.75222
+2010	sqrt_population	1	mining_area	Land use	Mining area	active	-0.169707	0.274921
+2010	sqrt_population	1	pm25	Air, fire and pesticides	PM2.5	active	-0.533681	2.71874
+2010	sqrt_population	1	no2	Air, fire and pesticides	NO2	active	-0.668358	4.26406
+2010	sqrt_population	1	fire_hotspots	Air, fire and pesticides	Fire hotspots	active	0.292771	0.818206
+2010	sqrt_population	1	pesticide_poisoning	Air, fire and pesticides	Pesticide poisoning	active	-0.303697	0.880413
+2010	sqrt_population	2	altitude_mean	Altitude	Mean altitude	active	0.439679	5.33546
+2010	sqrt_population	2	temperature	Climate	Mean temperature	active	-0.378555	3.95512
+2010	sqrt_population	2	humidity	Climate	Relative humidity	active	-0.337032	3.13504
+2010	sqrt_population	2	radiation	Climate	Solar radiation	active	0.0582699	0.0937109
+2010	sqrt_population	2	rainfall	Climate	Rainfall	active	-0.282137	2.19695
+2010	sqrt_population	2	income_per_capita	Socioeconomic	Income per capita	active	-0.0896647	0.221893
+2010	sqrt_population	2	poverty	Socioeconomic	Poverty	active	-0.0611975	0.103364
+2010	sqrt_population	2	primary_education	Socioeconomic	Primary education, 25+	active	-0.438264	5.30117
+2010	sqrt_population	2	garbage_collection	Socioeconomic	Garbage collection	active	0.254471	1.78723
+2010	sqrt_population	2	inadequate_water_sewage	Socioeconomic	Inadequate water and sewage	active	-0.217941	1.31093
+2010	sqrt_population	2	aged_65_plus	Demography	Population aged 65+	active	0.669295	12.3634
+2010	sqrt_population	2	population_density	Demography	Population density	active	-0.41038	4.64808
+2010	sqrt_population	2	formal_work	Demography	Formal work	active	-0.166421	0.764395
+2010	sqrt_population	2	urban_population	Demography	Urban population	active	-0.457366	5.77338
+2010	sqrt_population	2	race_brown	Demography	Brown (parda)	supplementary	-0.331308	
+2010	sqrt_population	2	race_white	Demography	White	active	0.410918	4.66027
+2010	sqrt_population	2	race_black	Demography	Black (preta)	active	-0.480376	6.3689
+2010	sqrt_population	2	race_indigenous	Demography	Indigenous	active	-0.524826	7.60207
+2010	sqrt_population	2	race_asian	Demography	Asian (amarela)	active	-0.346909	3.32148
+2010	sqrt_population	2	hospital_beds	Health care	Hospital beds	active	-0.102055	0.287455
+2010	sqrt_population	2	vaccination_coverage	Health care	Infant vaccination	active	0.286032	2.25804
+2010	sqrt_population	2	obesity_adults	Health care	Adult obesity	active	0.00135255	5.049e-05
+2010	sqrt_population	2	pap_smear_ratio	Health care	Pap smears (SUS)	active	0.562046	8.71857
+2010	sqrt_population	2	mammography_ratio	Health care	Mammograms (SUS)	active	0.231811	1.4831
+2010	sqrt_population	2	agriculture	Land use	Agriculture	active	0.408386	4.60301
+2010	sqrt_population	2	pasture	Land use	Pasture	active	0.251879	1.751
+2010	sqrt_population	2	natural_forest	Land use	Natural forest and savanna	active	-0.200485	1.10934
+2010	sqrt_population	2	urban_area	Land use	Urban area	active	-0.405419	4.53638
+2010	sqrt_population	2	mining_area	Land use	Mining area	active	-0.402984	4.48206
+2010	sqrt_population	2	pm25	Air, fire and pesticides	PM2.5	active	-0.150358	0.623955
+2010	sqrt_population	2	no2	Air, fire and pesticides	NO2	active	-0.0903426	0.225261
+2010	sqrt_population	2	fire_hotspots	Air, fire and pesticides	Fire hotspots	active	-0.186215	0.957044
+2010	sqrt_population	2	pesticide_poisoning	Air, fire and pesticides	Pesticide poisoning	active	0.0281825	0.021921
+2010	sqrt_population	3	altitude_mean	Altitude	Mean altitude	active	-0.144128	0.806873
+2010	sqrt_population	3	temperature	Climate	Mean temperature	active	-0.21238	1.752
+2010	sqrt_population	3	humidity	Climate	Relative humidity	active	0.605815	14.2557
+2010	sqrt_population	3	radiation	Climate	Solar radiation	active	-0.561115	12.2296
+2010	sqrt_population	3	rainfall	Climate	Rainfall	active	0.68452	18.2004
+2010	sqrt_population	3	income_per_capita	Socioeconomic	Income per capita	active	0.0130088	0.00657326
+2010	sqrt_population	3	poverty	Socioeconomic	Poverty	active	0.00635142	0.00156693
+2010	sqrt_population	3	primary_education	Socioeconomic	Primary education, 25+	active	-0.0988835	0.3798
+2010	sqrt_population	3	garbage_collection	Socioeconomic	Garbage collection	active	-0.0345718	0.046425
+2010	sqrt_population	3	inadequate_water_sewage	Socioeconomic	Inadequate water and sewage	active	0.0881427	0.301773
+2010	sqrt_population	3	aged_65_plus	Demography	Population aged 65+	active	-0.215129	1.79766
+2010	sqrt_population	3	population_density	Demography	Population density	active	-0.337346	4.42037
+2010	sqrt_population	3	formal_work	Demography	Formal work	active	-0.0458704	0.0817283
+2010	sqrt_population	3	urban_population	Demography	Urban population	active	-0.280275	3.05125
+2010	sqrt_population	3	race_brown	Demography	Brown (parda)	supplementary	-0.181041	
+2010	sqrt_population	3	race_white	Demography	White	active	0.180185	1.26109
+2010	sqrt_population	3	race_black	Demography	Black (preta)	active	-0.340253	4.49688
+2010	sqrt_population	3	race_indigenous	Demography	Indigenous	active	0.0983567	0.375764
+2010	sqrt_population	3	race_asian	Demography	Asian (amarela)	active	-0.403197	6.31454
+2010	sqrt_population	3	hospital_beds	Health care	Hospital beds	active	-0.149295	0.865756
+2010	sqrt_population	3	vaccination_coverage	Health care	Infant vaccination	active	-0.0216568	0.0182178
+2010	sqrt_population	3	obesity_adults	Health care	Adult obesity	active	0.0853416	0.282898
+2010	sqrt_population	3	pap_smear_ratio	Health care	Pap smears (SUS)	active	-0.04968	0.0958676
+2010	sqrt_population	3	mammography_ratio	Health care	Mammograms (SUS)	active	-0.151011	0.885778
+2010	sqrt_population	3	agriculture	Land use	Agriculture	active	0.0854285	0.283474
+2010	sqrt_population	3	pasture	Land use	Pasture	active	-0.3807	5.62956
+2010	sqrt_population	3	natural_forest	Land use	Natural forest and savanna	active	0.258318	2.5919
+2010	sqrt_population	3	urban_area	Land use	Urban area	active	-0.304415	3.59949
+2010	sqrt_population	3	mining_area	Land use	Mining area	active	-0.0240143	0.0224
+2010	sqrt_population	3	pm25	Air, fire and pesticides	PM2.5	active	0.389064	5.87964
+2010	sqrt_population	3	no2	Air, fire and pesticides	NO2	active	-0.472178	8.66002
+2010	sqrt_population	3	fire_hotspots	Air, fire and pesticides	Fire hotspots	active	0.0115881	0.0052159
+2010	sqrt_population	3	pesticide_poisoning	Air, fire and pesticides	Pesticide poisoning	active	-0.189839	1.39985
+2010	population	1	altitude_mean	Altitude	Mean altitude	active	-0.302256	0.854003
+2010	population	1	temperature	Climate	Mean temperature	active	0.641597	3.84798
+2010	population	1	humidity	Climate	Relative humidity	active	-0.110732	0.114619
+2010	population	1	radiation	Climate	Solar radiation	active	0.680355	4.32692
+2010	population	1	rainfall	Climate	Rainfall	active	-0.338366	1.07024
+2010	population	1	income_per_capita	Socioeconomic	Income per capita	active	-0.911503	7.76648
+2010	population	1	poverty	Socioeconomic	Poverty	active	0.884921	7.32011
+2010	population	1	primary_education	Socioeconomic	Primary education, 25+	active	-0.837022	6.5491
+2010	population	1	garbage_collection	Socioeconomic	Garbage collection	active	-0.76876	5.52446
+2010	population	1	inadequate_water_sewage	Socioeconomic	Inadequate water and sewage	active	0.822327	6.32117
+2010	population	1	aged_65_plus	Demography	Population aged 65+	active	-0.159241	0.237039
+2010	population	1	population_density	Demography	Population density	active	-0.777711	5.65385
+2010	population	1	formal_work	Demography	Formal work	active	-0.902146	7.60784
+2010	population	1	urban_population	Demography	Urban population	active	-0.805336	6.06266
+2010	population	1	race_brown	Demography	Brown (parda)	supplementary	0.745004	
+2010	population	1	race_white	Demography	White	active	-0.704962	4.64557
+2010	population	1	race_black	Demography	Black (preta)	active	0.0524736	0.0257389
+2010	population	1	race_indigenous	Demography	Indigenous	active	-0.0862864	0.0695975
+2010	population	1	race_asian	Demography	Asian (amarela)	active	-0.0515751	0.024865
+2010	population	1	hospital_beds	Health care	Hospital beds	active	-0.343014	1.09984
+2010	population	1	vaccination_coverage	Health care	Infant vaccination	active	0.270162	0.68227
+2010	population	1	obesity_adults	Health care	Adult obesity	active	-0.763773	5.45301
+2010	population	1	pap_smear_ratio	Health care	Pap smears (SUS)	active	0.200553	0.37598
+2010	population	1	mammography_ratio	Health care	Mammograms (SUS)	active	-0.539842	2.72421
+2010	population	1	agriculture	Land use	Agriculture	active	-0.0926254	0.0801989
+2010	population	1	pasture	Land use	Pasture	active	0.423865	1.67944
+2010	population	1	natural_forest	Land use	Natural forest and savanna	active	0.458769	1.96741
+2010	population	1	urban_area	Land use	Urban area	active	-0.820125	6.28736
+2010	population	1	mining_area	Land use	Mining area	active	-0.334324	1.04482
+2010	population	1	pm25	Air, fire and pesticides	PM2.5	active	-0.571276	3.0507
+2010	population	1	no2	Air, fire and pesticides	NO2	active	-0.803784	6.03931
+2010	population	1	fire_hotspots	Air, fire and pesticides	Fire hotspots	active	0.344858	1.1117
+2010	population	1	pesticide_poisoning	Air, fire and pesticides	Pesticide poisoning	active	-0.202015	0.381484
+2010	population	2	altitude_mean	Altitude	Mean altitude	active	0.523405	6.41555
+2010	population	2	temperature	Climate	Mean temperature	active	-0.517603	6.27411
+2010	population	2	humidity	Climate	Relative humidity	active	-0.335908	2.6424
+2010	population	2	radiation	Climate	Solar radiation	active	-0.0776661	0.141261
+2010	population	2	rainfall	Climate	Rainfall	active	-0.185804	0.808481
+2010	population	2	income_per_capita	Socioeconomic	Income per capita	active	-0.0692525	0.112313
+2010	population	2	poverty	Socioeconomic	Poverty	active	-0.283308	1.87964
+2010	population	2	primary_education	Socioeconomic	Primary education, 25+	active	-0.389312	3.54939
+2010	population	2	garbage_collection	Socioeconomic	Garbage collection	active	0.400896	3.76375
+2010	population	2	inadequate_water_sewage	Socioeconomic	Inadequate water and sewage	active	-0.316121	2.34026
+2010	population	2	aged_65_plus	Demography	Population aged 65+	active	0.410085	3.93828
+2010	population	2	population_density	Demography	Population density	active	-0.448063	4.70151
+2010	population	2	formal_work	Demography	Formal work	active	0.0877301	0.180242
+2010	population	2	urban_population	Demography	Urban population	active	-0.434617	4.42356
+2010	population	2	race_brown	Demography	Brown (parda)	supplementary	-0.506676	
+2010	population	2	race_white	Demography	White	active	0.58224	7.93892
+2010	population	2	race_black	Demography	Black (preta)	active	-0.582569	7.9479
+2010	population	2	race_indigenous	Demography	Indigenous	active	-0.477516	5.33991
+2010	population	2	race_asian	Demography	Asian (amarela)	active	-0.325567	2.48221
+2010	population	2	hospital_beds	Health care	Hospital beds	active	-0.110792	0.28746
+2010	population	2	vaccination_coverage	Health care	Infant vaccination	active	0.38604	3.48998
+2010	population	2	obesity_adults	Health care	Adult obesity	active	0.0422659	0.0418348
+2010	population	2	pap_smear_ratio	Health care	Pap smears (SUS)	active	0.494798	5.73343
+2010	population	2	mammography_ratio	Health care	Mammograms (SUS)	active	0.256656	1.54263
+2010	population	2	agriculture	Land use	Agriculture	active	0.676196	10.7079
+2010	population	2	pasture	Land use	Pasture	active	0.337035	2.66017
+2010	population	2	natural_forest	Land use	Natural forest and savanna	active	-0.206538	0.998982
+2010	population	2	urban_area	Land use	Urban area	active	-0.405614	3.85286
+2010	population	2	mining_area	Land use	Mining area	active	-0.406633	3.87225
+2010	population	2	pm25	Air, fire and pesticides	PM2.5	active	0.00708619	0.00117593
+2010	population	2	no2	Air, fire and pesticides	NO2	active	-0.229589	1.23441
+2010	population	2	fire_hotspots	Air, fire and pesticides	Fire hotspots	active	0.0799486	0.149686
+2010	population	2	pesticide_poisoning	Air, fire and pesticides	Pesticide poisoning	active	0.152915	0.547593
+2010	population	3	altitude_mean	Altitude	Mean altitude	active	-0.196331	1.6146
+2010	population	3	temperature	Climate	Mean temperature	active	-0.21163	1.87604
+2010	population	3	humidity	Climate	Relative humidity	active	0.688258	19.8422
+2010	population	3	radiation	Climate	Solar radiation	active	-0.550339	12.6867
+2010	population	3	rainfall	Climate	Rainfall	active	0.617573	15.9759
+2010	population	3	income_per_capita	Socioeconomic	Income per capita	active	-0.0839083	0.294916
+2010	population	3	poverty	Socioeconomic	Poverty	active	0.0214474	0.019268
+2010	population	3	primary_education	Socioeconomic	Primary education, 25+	active	-0.0941745	0.371497
+2010	population	3	garbage_collection	Socioeconomic	Garbage collection	active	-0.00852593	0.0030449
+2010	population	3	inadequate_water_sewage	Socioeconomic	Inadequate water and sewage	active	0.123245	0.636246
+2010	population	3	aged_65_plus	Demography	Population aged 65+	active	-0.22151	2.05531
+2010	population	3	population_density	Demography	Population density	active	-0.154814	1.00395
+2010	population	3	formal_work	Demography	Formal work	active	0.000305265	3.9034e-06
+2010	population	3	urban_population	Demography	Urban population	active	-0.144753	0.87769
+2010	population	3	race_brown	Demography	Brown (parda)	supplementary	-0.173185	
+2010	population	3	race_white	Demography	White	active	0.19224	1.54802
+2010	population	3	race_black	Demography	Black (preta)	active	-0.303052	3.847
+2010	population	3	race_indigenous	Demography	Indigenous	active	0.0114713	0.00551203
+2010	population	3	race_asian	Demography	Asian (amarela)	active	-0.419822	7.38275
+2010	population	3	hospital_beds	Health care	Hospital beds	active	-0.281167	3.31144
+2010	population	3	vaccination_coverage	Health care	Infant vaccination	active	-0.0389468	0.0635377
+2010	population	3	obesity_adults	Health care	Adult obesity	active	0.0168203	0.0118511
+2010	population	3	pap_smear_ratio	Health care	Pap smears (SUS)	active	-0.115891	0.562584
+2010	population	3	mammography_ratio	Health care	Mammograms (SUS)	active	-0.114763	0.551685
+2010	population	3	agriculture	Land use	Agriculture	active	-0.0125215	0.00656751
+2010	population	3	pasture	Land use	Pasture	active	-0.340851	4.86651
+2010	population	3	natural_forest	Land use	Natural forest and savanna	active	0.331079	4.59147
+2010	population	3	urban_area	Land use	Urban area	active	-0.158143	1.04758
+2010	population	3	mining_area	Land use	Mining area	active	-0.0950962	0.378804
+2010	population	3	pm25	Air, fire and pesticides	PM2.5	active	0.34674	5.03613
+2010	population	3	no2	Air, fire and pesticides	NO2	active	-0.280025	3.2846
+2010	population	3	fire_hotspots	Air, fire and pesticides	Fire hotspots	active	-0.186938	1.46381
+2010	population	3	pesticide_poisoning	Air, fire and pesticides	Pesticide poisoning	active	-0.337904	4.78273
+2022	none	1	altitude_mean	Altitude	Mean altitude	active	-0.376103	1.66873
+2022	none	1	temperature	Climate	Mean temperature	active	0.742941	6.51152
+2022	none	1	humidity	Climate	Relative humidity	active	0.0238461	0.00670824
+2022	none	1	radiation	Climate	Solar radiation	active	0.55907	3.68728
+2022	none	1	rainfall	Climate	Rainfall	active	-0.321139	1.21663
+2022	none	1	income_per_capita	Socioeconomic	Income per capita	active	-0.897992	9.51301
+2022	none	1	poverty	Socioeconomic	Poverty	active	0.878504	9.10459
+2022	none	1	primary_education	Socioeconomic	Primary education, 25+	active	-0.676713	5.40234
+2022	none	1	garbage_collection	Socioeconomic	Garbage collection	active	-0.759349	6.8023
+2022	none	1	aged_65_plus	Demography	Population aged 65+	active	-0.393986	1.8312
+2022	none	1	population_density	Demography	Population density	active	-0.365215	1.57352
+2022	none	1	formal_work	Demography	Formal work	active	-0.859388	8.71268
+2022	none	1	race_brown	Demography	Brown (parda)	supplementary	0.84756	
+2022	none	1	race_white	Demography	White	active	-0.861465	8.75484
+2022	none	1	race_black	Demography	Black (preta)	active	0.497023	2.91425
+2022	none	1	race_indigenous	Demography	Indigenous	active	0.15242	0.274066
+2022	none	1	race_asian	Demography	Asian (amarela)	active	-0.258748	0.789815
+2022	none	1	hospital_beds	Health care	Hospital beds	active	-0.0529317	0.0330526
+2022	none	1	obesity_adults	Health care	Adult obesity	active	-0.727072	6.23632
+2022	none	1	pap_smear_ratio	Health care	Pap smears (SUS)	active	-0.254459	0.76385
+2022	none	1	mammography_ratio	Health care	Mammograms (SUS)	active	-0.447237	2.35965
+2022	none	1	agriculture	Land use	Agriculture	active	-0.654793	5.05802
+2022	none	1	pasture	Land use	Pasture	active	0.177126	0.370116
+2022	none	1	natural_forest	Land use	Natural forest and savanna	active	0.597501	4.21164
+2022	none	1	urban_area	Land use	Urban area	active	-0.553723	3.61708
+2022	none	1	mining_area	Land use	Mining area	active	-0.0263214	0.00817319
+2022	none	1	pm25	Air, fire and pesticides	PM2.5	active	-0.553397	3.61282
+2022	none	1	no2	Air, fire and pesticides	NO2	active	-0.541424	3.45818
+2022	none	1	fire_hotspots	Air, fire and pesticides	Fire hotspots	active	0.268606	0.851149
+2022	none	1	pesticide_poisoning	Air, fire and pesticides	Pesticide poisoning	active	-0.235903	0.656508
+2022	none	2	altitude_mean	Altitude	Mean altitude	active	0.221587	1.74623
+2022	none	2	temperature	Climate	Mean temperature	active	-0.302241	3.24876
+2022	none	2	humidity	Climate	Relative humidity	active	-0.0458332	0.0747088
+2022	none	2	radiation	Climate	Solar radiation	active	-0.151929	0.820903
+2022	none	2	rainfall	Climate	Rainfall	active	0.14617	0.759848
+2022	none	2	income_per_capita	Socioeconomic	Income per capita	active	0.062622	0.139465
+2022	none	2	poverty	Socioeconomic	Poverty	active	-0.134899	0.64719
+2022	none	2	primary_education	Socioeconomic	Primary education, 25+	active	-0.465563	7.70848
+2022	none	2	garbage_collection	Socioeconomic	Garbage collection	active	-0.445105	7.0459
+2022	none	2	aged_65_plus	Demography	Population aged 65+	active	0.47539	8.03732
+2022	none	2	population_density	Demography	Population density	active	-0.630304	14.129
+2022	none	2	formal_work	Demography	Formal work	active	-0.0478345	0.0813756
+2022	none	2	race_brown	Demography	Brown (parda)	supplementary	-0.21769	
+2022	none	2	race_white	Demography	White	active	0.268753	2.56872
+2022	none	2	race_black	Demography	Black (preta)	active	-0.450905	7.23071
+2022	none	2	race_indigenous	Demography	Indigenous	active	-0.291966	3.03162
+2022	none	2	race_asian	Demography	Asian (amarela)	active	-0.41762	6.20261
+2022	none	2	hospital_beds	Health care	Hospital beds	active	-0.262088	2.44289
+2022	none	2	obesity_adults	Health care	Adult obesity	active	-0.027586	0.0270638
+2022	none	2	pap_smear_ratio	Health care	Pap smears (SUS)	active	0.414816	6.11958
+2022	none	2	mammography_ratio	Health care	Mammograms (SUS)	active	0.20567	1.50437
+2022	none	2	agriculture	Land use	Agriculture	active	0.154803	0.852257
+2022	none	2	pasture	Land use	Pasture	active	-0.193046	1.32536
+2022	none	2	natural_forest	Land use	Natural forest and savanna	active	0.152498	0.827064
+2022	none	2	urban_area	Land use	Urban area	active	-0.615996	13.4948
+2022	none	2	mining_area	Land use	Mining area	active	-0.24895	2.20412
+2022	none	2	pm25	Air, fire and pesticides	PM2.5	active	0.0974265	0.337571
+2022	none	2	no2	Air, fire and pesticides	NO2	active	-0.420325	6.28321
+2022	none	2	fire_hotspots	Air, fire and pesticides	Fire hotspots	active	-0.175534	1.09581
+2022	none	2	pesticide_poisoning	Air, fire and pesticides	Pesticide poisoning	active	-0.0191645	0.013062
+2022	none	3	altitude_mean	Altitude	Mean altitude	active	-0.308006	3.49922
+2022	none	3	temperature	Climate	Mean temperature	active	-0.0474407	0.0830147
+2022	none	3	humidity	Climate	Relative humidity	active	0.626142	14.461
+2022	none	3	radiation	Climate	Solar radiation	active	-0.586977	12.7085
+2022	none	3	rainfall	Climate	Rainfall	active	0.76202	21.4183
+2022	none	3	income_per_capita	Socioeconomic	Income per capita	active	0.10947	0.442025
+2022	none	3	poverty	Socioeconomic	Poverty	active	-0.00848404	0.00265496
+2022	none	3	primary_education	Socioeconomic	Primary education, 25+	active	0.205248	1.55386
+2022	none	3	garbage_collection	Socioeconomic	Garbage collection	active	-0.0120229	0.0053318
+2022	none	3	aged_65_plus	Demography	Population aged 65+	active	-0.417934	6.4427
+2022	none	3	population_density	Demography	Population density	active	-0.116019	0.49649
+2022	none	3	formal_work	Demography	Formal work	active	0.088009	0.285698
+2022	none	3	race_brown	Demography	Brown (parda)	supplementary	-0.0380217	
+2022	none	3	race_white	Demography	White	active	-0.0457985	0.0773669
+2022	none	3	race_black	Demography	Black (preta)	active	-0.0696434	0.178901
+2022	none	3	race_indigenous	Demography	Indigenous	active	0.396383	5.79539
+2022	none	3	race_asian	Demography	Asian (amarela)	active	-0.0755056	0.210286
+2022	none	3	hospital_beds	Health care	Hospital beds	active	0.0959966	0.33991
+2022	none	3	obesity_adults	Health care	Adult obesity	active	-0.0289902	0.0309994
+2022	none	3	pap_smear_ratio	Health care	Pap smears (SUS)	active	-0.204607	1.54417
+2022	none	3	mammography_ratio	Health care	Mammograms (SUS)	active	-0.314089	3.6388
+2022	none	3	agriculture	Land use	Agriculture	active	-0.091392	0.308084
+2022	none	3	pasture	Land use	Pasture	active	-0.398381	5.85395
+2022	none	3	natural_forest	Land use	Natural forest and savanna	active	0.298179	3.27948
+2022	none	3	urban_area	Land use	Urban area	active	-0.0944983	0.329383
+2022	none	3	mining_area	Land use	Mining area	active	0.202176	1.5077
+2022	none	3	pm25	Air, fire and pesticides	PM2.5	active	0.412061	6.2629
+2022	none	3	no2	Air, fire and pesticides	NO2	active	-0.479451	8.47895
+2022	none	3	fire_hotspots	Air, fire and pesticides	Fire hotspots	active	0.143149	0.755844
+2022	none	3	pesticide_poisoning	Air, fire and pesticides	Pesticide poisoning	active	-0.0156654	0.00905179
+2022	sqrt_population	1	altitude_mean	Altitude	Mean altitude	active	-0.363013	1.50842
+2022	sqrt_population	1	temperature	Climate	Mean temperature	active	0.717715	5.89632
+2022	sqrt_population	1	humidity	Climate	Relative humidity	active	0.0418924	0.0200885
+2022	sqrt_population	1	radiation	Climate	Solar radiation	active	0.533795	3.26156
+2022	sqrt_population	1	rainfall	Climate	Rainfall	active	-0.240653	0.662917
+2022	sqrt_population	1	income_per_capita	Socioeconomic	Income per capita	active	-0.907695	9.43097
+2022	sqrt_population	1	poverty	Socioeconomic	Poverty	active	0.855374	8.37508
+2022	sqrt_population	1	primary_education	Socioeconomic	Primary education, 25+	active	-0.769973	6.78622
+2022	sqrt_population	1	garbage_collection	Socioeconomic	Garbage collection	active	-0.851565	8.30066
+2022	sqrt_population	1	aged_65_plus	Demography	Population aged 65+	active	-0.290695	0.96728
+2022	sqrt_population	1	population_density	Demography	Population density	active	-0.561627	3.61055
+2022	sqrt_population	1	formal_work	Demography	Formal work	active	-0.892633	9.12059
+2022	sqrt_population	1	race_brown	Demography	Brown (parda)	supplementary	0.833159	
+2022	sqrt_population	1	race_white	Demography	White	active	-0.831037	7.90529
+2022	sqrt_population	1	race_black	Demography	Black (preta)	active	0.33058	1.25092
+2022	sqrt_population	1	race_indigenous	Demography	Indigenous	active	0.112719	0.145436
+2022	sqrt_population	1	race_asian	Demography	Asian (amarela)	active	-0.440698	2.2231
+2022	sqrt_population	1	hospital_beds	Health care	Hospital beds	active	-0.20571	0.484383
+2022	sqrt_population	1	obesity_adults	Health care	Adult obesity	active	-0.738967	6.25067
+2022	sqrt_population	1	pap_smear_ratio	Health care	Pap smears (SUS)	active	-0.075798	0.0657646
+2022	sqrt_population	1	mammography_ratio	Health care	Mammograms (SUS)	active	-0.436409	2.18004
+2022	sqrt_population	1	agriculture	Land use	Agriculture	active	-0.479478	2.63157
+2022	sqrt_population	1	pasture	Land use	Pasture	active	0.234614	0.630065
+2022	sqrt_population	1	natural_forest	Land use	Natural forest and savanna	active	0.556713	3.54764
+2022	sqrt_population	1	urban_area	Land use	Urban area	active	-0.683334	5.34494
+2022	sqrt_population	1	mining_area	Land use	Mining area	active	-0.13833	0.219033
+2022	sqrt_population	1	pm25	Air, fire and pesticides	PM2.5	active	-0.523263	3.13413
+2022	sqrt_population	1	no2	Air, fire and pesticides	NO2	active	-0.656592	4.93479
+2022	sqrt_population	1	fire_hotspots	Air, fire and pesticides	Fire hotspots	active	0.201358	0.464103
+2022	sqrt_population	1	pesticide_poisoning	Air, fire and pesticides	Pesticide poisoning	active	-0.237834	0.647479
+2022	sqrt_population	2	altitude_mean	Altitude	Mean altitude	active	0.44636	5.82328
+2022	sqrt_population	2	temperature	Climate	Mean temperature	active	-0.280341	2.29704
+2022	sqrt_population	2	humidity	Climate	Relative humidity	active	-0.486496	6.91759
+2022	sqrt_population	2	radiation	Climate	Solar radiation	active	0.223347	1.458
+2022	sqrt_population	2	rainfall	Climate	Rainfall	active	-0.410333	4.92119
+2022	sqrt_population	2	income_per_capita	Socioeconomic	Income per capita	active	-0.0101052	0.00298462
+2022	sqrt_population	2	poverty	Socioeconomic	Poverty	active	-0.230356	1.55095
+2022	sqrt_population	2	primary_education	Socioeconomic	Primary education, 25+	active	-0.474632	6.58433
+2022	sqrt_population	2	garbage_collection	Socioeconomic	Garbage collection	active	-0.318444	2.9639
+2022	sqrt_population	2	aged_65_plus	Demography	Population aged 65+	active	0.60492	10.6953
+2022	sqrt_population	2	population_density	Demography	Population density	active	-0.510381	7.61351
+2022	sqrt_population	2	formal_work	Demography	Formal work	active	-0.0113283	0.00375082
+2022	sqrt_population	2	race_brown	Demography	Brown (parda)	supplementary	-0.231836	
+2022	sqrt_population	2	race_white	Demography	White	active	0.342338	3.42536
+2022	sqrt_population	2	race_black	Demography	Black (preta)	active	-0.452824	5.99314
+2022	sqrt_population	2	race_indigenous	Demography	Indigenous	active	-0.489184	6.99425
+2022	sqrt_population	2	race_asian	Demography	Asian (amarela)	active	-0.179282	0.939447
+2022	sqrt_population	2	hospital_beds	Health care	Hospital beds	active	-0.138333	0.559306
+2022	sqrt_population	2	obesity_adults	Health care	Adult obesity	active	0.0638761	0.119254
+2022	sqrt_population	2	pap_smear_ratio	Health care	Pap smears (SUS)	active	0.514266	7.72988
+2022	sqrt_population	2	mammography_ratio	Health care	Mammograms (SUS)	active	0.293947	2.52543
+2022	sqrt_population	2	agriculture	Land use	Agriculture	active	0.438505	5.62012
+2022	sqrt_population	2	pasture	Land use	Pasture	active	0.225689	1.48874
+2022	sqrt_population	2	natural_forest	Land use	Natural forest and savanna	active	-0.189087	1.04501
+2022	sqrt_population	2	urban_area	Land use	Urban area	active	-0.476858	6.64621
+2022	sqrt_population	2	mining_area	Land use	Mining area	active	-0.406024	4.81837
+2022	sqrt_population	2	pm25	Air, fire and pesticides	PM2.5	active	-0.101178	0.299208
+2022	sqrt_population	2	no2	Air, fire and pesticides	NO2	active	-0.101563	0.301489
+2022	sqrt_population	2	fire_hotspots	Air, fire and pesticides	Fire hotspots	active	-0.106604	0.332159
+2022	sqrt_population	2	pesticide_poisoning	Air, fire and pesticides	Pesticide poisoning	active	0.106388	0.33081
+2022	sqrt_population	3	altitude_mean	Altitude	Mean altitude	active	-0.163099	1.03515
+2022	sqrt_population	3	temperature	Climate	Mean temperature	active	-0.238549	2.21441
+2022	sqrt_population	3	humidity	Climate	Relative humidity	active	0.543236	11.4836
+2022	sqrt_population	3	radiation	Climate	Solar radiation	active	-0.617322	14.8294
+2022	sqrt_population	3	rainfall	Climate	Rainfall	active	0.682481	18.1252
+2022	sqrt_population	3	income_per_capita	Socioeconomic	Income per capita	active	0.0702883	0.19225
+2022	sqrt_population	3	poverty	Socioeconomic	Poverty	active	-0.113636	0.502497
+2022	sqrt_population	3	primary_education	Socioeconomic	Primary education, 25+	active	-0.114569	0.51078
+2022	sqrt_population	3	garbage_collection	Socioeconomic	Garbage collection	active	-0.185188	1.33452
+2022	sqrt_population	3	aged_65_plus	Demography	Population aged 65+	active	-0.0675247	0.17743
+2022	sqrt_population	3	population_density	Demography	Population density	active	-0.360137	5.04703
+2022	sqrt_population	3	formal_work	Demography	Formal work	active	0.043713	0.074357
+2022	sqrt_population	3	race_brown	Demography	Brown (parda)	supplementary	-0.203067	
+2022	sqrt_population	3	race_white	Demography	White	active	0.185195	1.33463
+2022	sqrt_population	3	race_black	Demography	Black (preta)	active	-0.415578	6.72055
+2022	sqrt_population	3	race_indigenous	Demography	Indigenous	active	0.0982983	0.376005
+2022	sqrt_population	3	race_asian	Demography	Asian (amarela)	active	-0.280435	3.0603
+2022	sqrt_population	3	hospital_beds	Health care	Hospital beds	active	-0.128407	0.641617
+2022	sqrt_population	3	obesity_adults	Health care	Adult obesity	active	0.00815065	0.00258514
+2022	sqrt_population	3	pap_smear_ratio	Health care	Pap smears (SUS)	active	0.185776	1.34301
+2022	sqrt_population	3	mammography_ratio	Health care	Mammograms (SUS)	active	-0.107457	0.449336
+2022	sqrt_population	3	agriculture	Land use	Agriculture	active	0.0387353	0.0583868
+2022	sqrt_population	3	pasture	Land use	Pasture	active	-0.378392	5.57166
+2022	sqrt_population	3	natural_forest	Land use	Natural forest and savanna	active	0.272001	2.87901
+2022	sqrt_population	3	urban_area	Land use	Urban area	active	-0.333095	4.31756
+2022	sqrt_population	3	mining_area	Land use	Mining area	active	-0.0403111	0.0632339
+2022	sqrt_population	3	pm25	Air, fire and pesticides	PM2.5	active	0.391225	5.956
+2022	sqrt_population	3	no2	Air, fire and pesticides	NO2	active	-0.526079	10.7697
+2022	sqrt_population	3	fire_hotspots	Air, fire and pesticides	Fire hotspots	active	-0.116592	0.52898
+2022	sqrt_population	3	pesticide_poisoning	Air, fire and pesticides	Pesticide poisoning	active	-0.101498	0.400883
+2022	population	1	altitude_mean	Altitude	Mean altitude	active	-0.362251	1.46031
+2022	population	1	temperature	Climate	Mean temperature	active	0.68618	5.23965
+2022	population	1	humidity	Climate	Relative humidity	active	0.028452	0.0090085
+2022	population	1	radiation	Climate	Solar radiation	active	0.559865	3.48813
+2022	population	1	rainfall	Climate	Rainfall	active	-0.205805	0.471344
+2022	population	1	income_per_capita	Socioeconomic	Income per capita	active	-0.9048	9.11029
+2022	population	1	poverty	Socioeconomic	Poverty	active	0.725812	5.86239
+2022	population	1	primary_education	Socioeconomic	Primary education, 25+	active	-0.816975	7.42753
+2022	population	1	garbage_collection	Socioeconomic	Garbage collection	active	-0.90542	9.12277
+2022	population	1	aged_65_plus	Demography	Population aged 65+	active	-0.368572	1.51172
+2022	population	1	population_density	Demography	Population density	active	-0.733277	5.9836
+2022	population	1	formal_work	Demography	Formal work	active	-0.841968	7.88893
+2022	population	1	race_brown	Demography	Brown (parda)	supplementary	0.795165	
+2022	population	1	race_white	Demography	White	active	-0.768084	6.56514
+2022	population	1	race_black	Demography	Black (preta)	active	0.127927	0.182116
+2022	population	1	race_indigenous	Demography	Indigenous	active	0.0734854	0.0600937
+2022	population	1	race_asian	Demography	Asian (amarela)	active	-0.618632	4.25884
+2022	population	1	hospital_beds	Health care	Hospital beds	active	-0.332768	1.23228
+2022	population	1	obesity_adults	Health care	Adult obesity	active	-0.688303	5.27213
+2022	population	1	pap_smear_ratio	Health care	Pap smears (SUS)	active	0.0319735	0.0113764
+2022	population	1	mammography_ratio	Health care	Mammograms (SUS)	active	-0.446372	2.21728
+2022	population	1	agriculture	Land use	Agriculture	active	-0.121032	0.163016
+2022	population	1	pasture	Land use	Pasture	active	0.445132	2.20498
+2022	population	1	natural_forest	Land use	Natural forest and savanna	active	0.445935	2.21294
+2022	population	1	urban_area	Land use	Urban area	active	-0.774775	6.68002
+2022	population	1	mining_area	Land use	Mining area	active	-0.267963	0.799057
+2022	population	1	pm25	Air, fire and pesticides	PM2.5	active	-0.537277	3.21235
+2022	population	1	no2	Air, fire and pesticides	NO2	active	-0.762105	6.46333
+2022	population	1	fire_hotspots	Air, fire and pesticides	Fire hotspots	active	0.269933	0.810849
+2022	population	1	pesticide_poisoning	Air, fire and pesticides	Pesticide poisoning	active	-0.0840101	0.0785398
+2022	population	2	altitude_mean	Altitude	Mean altitude	active	0.522012	6.5973
+2022	population	2	temperature	Climate	Mean temperature	active	-0.372179	3.35358
+2022	population	2	humidity	Climate	Relative humidity	active	-0.51174	6.3402
+2022	population	2	radiation	Climate	Solar radiation	active	0.145633	0.513481
+2022	population	2	rainfall	Climate	Rainfall	active	-0.463981	5.21201
+2022	population	2	income_per_capita	Socioeconomic	Income per capita	active	-0.0148383	0.00533059
+2022	population	2	poverty	Socioeconomic	Poverty	active	-0.490437	5.82334
+2022	population	2	primary_education	Socioeconomic	Primary education, 25+	active	-0.388926	3.66217
+2022	population	2	garbage_collection	Socioeconomic	Garbage collection	active	-0.147693	0.52811
+2022	population	2	aged_65_plus	Demography	Population aged 65+	active	0.290274	2.03996
+2022	population	2	population_density	Demography	Population density	active	-0.537765	7.00147
+2022	population	2	formal_work	Demography	Formal work	active	0.261256	1.65248
+2022	population	2	race_brown	Demography	Brown (parda)	supplementary	-0.352682	
+2022	population	2	race_white	Demography	White	active	0.47043	5.35791
+2022	population	2	race_black	Demography	Black (preta)	active	-0.582474	8.21405
+2022	population	2	race_indigenous	Demography	Indigenous	active	-0.471108	5.37336
+2022	population	2	race_asian	Demography	Asian (amarela)	active	0.0509903	0.0629478
+2022	population	2	hospital_beds	Health care	Hospital beds	active	-0.124894	0.37765
+2022	population	2	obesity_adults	Health care	Adult obesity	active	0.143383	0.497737
+2022	population	2	pap_smear_ratio	Health care	Pap smears (SUS)	active	0.498937	6.02694
+2022	population	2	mammography_ratio	Health care	Mammograms (SUS)	active	0.232321	1.30672
+2022	population	2	agriculture	Land use	Agriculture	active	0.706832	12.0959
+2022	population	2	pasture	Land use	Pasture	active	0.383773	3.56578
+2022	population	2	natural_forest	Land use	Natural forest and savanna	active	-0.176712	0.756026
+2022	population	2	urban_area	Land use	Urban area	active	-0.487193	5.74655
+2022	population	2	mining_area	Land use	Mining area	active	-0.400304	3.87958
+2022	population	2	pm25	Air, fire and pesticides	PM2.5	active	-0.00502242	0.000610704
+2022	population	2	no2	Air, fire and pesticides	NO2	active	-0.276567	1.85185
+2022	population	2	fire_hotspots	Air, fire and pesticides	Fire hotspots	active	0.234859	1.33543
+2022	population	2	pesticide_poisoning	Air, fire and pesticides	Pesticide poisoning	active	0.184212	0.821563
+2022	population	3	altitude_mean	Altitude	Mean altitude	active	-0.156087	1.00117
+2022	population	3	temperature	Climate	Mean temperature	active	-0.275493	3.11889
+2022	population	3	humidity	Climate	Relative humidity	active	0.602887	14.9365
+2022	population	3	radiation	Climate	Solar radiation	active	-0.652136	17.4764
+2022	population	3	rainfall	Climate	Rainfall	active	0.545384	12.2231
+2022	population	3	income_per_capita	Socioeconomic	Income per capita	active	-0.0750973	0.231753
+2022	population	3	poverty	Socioeconomic	Poverty	active	-0.054913	0.123916
+2022	population	3	primary_education	Socioeconomic	Primary education, 25+	active	-0.122227	0.613922
+2022	population	3	garbage_collection	Socioeconomic	Garbage collection	active	-0.0691809	0.196675
+2022	population	3	aged_65_plus	Demography	Population aged 65+	active	-0.103029	0.436214
+2022	population	3	population_density	Demography	Population density	active	-0.214252	1.88637
+2022	population	3	formal_work	Demography	Formal work	active	0.0219099	0.0197268
+2022	population	3	race_brown	Demography	Brown (parda)	supplementary	-0.212636	
+2022	population	3	race_white	Demography	White	active	0.219202	1.97454
+2022	population	3	race_black	Demography	Black (preta)	active	-0.40368	6.69656
+2022	population	3	race_indigenous	Demography	Indigenous	active	0.0649271	0.173233
+2022	population	3	race_asian	Demography	Asian (amarela)	active	-0.136425	0.764833
+2022	population	3	hospital_beds	Health care	Hospital beds	active	-0.263969	2.86341
+2022	population	3	obesity_adults	Health care	Adult obesity	active	0.0281783	0.0326293
+2022	population	3	pap_smear_ratio	Health care	Pap smears (SUS)	active	0.361358	5.36603
+2022	population	3	mammography_ratio	Health care	Mammograms (SUS)	active	0.0287027	0.0338549
+2022	population	3	agriculture	Land use	Agriculture	active	-0.0127554	0.00668599
+2022	population	3	pasture	Land use	Pasture	active	-0.315191	4.0825
+2022	population	3	natural_forest	Land use	Natural forest and savanna	active	0.352124	5.09527
+2022	population	3	urban_area	Land use	Urban area	active	-0.225413	2.08803
+2022	population	3	mining_area	Land use	Mining area	active	-0.0946159	0.36788
+2022	population	3	pm25	Air, fire and pesticides	PM2.5	active	0.321364	4.24398
+2022	population	3	no2	Air, fire and pesticides	NO2	active	-0.389893	6.24694
+2022	population	3	fire_hotspots	Air, fire and pesticides	Fire hotspots	active	-0.296707	3.6177
+2022	population	3	pesticide_poisoning	Air, fire and pesticides	Pesticide poisoning	active	-0.315141	4.08118

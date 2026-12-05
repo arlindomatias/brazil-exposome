@@ -560,6 +560,23 @@ maps:
       no2: NO2
       fire_hotspots: Fire hotspots
       pesticide_poisoning: Pesticide poisoning
+  # Weighted PCA of the mapped variables (same variables, groups and short labels as `correlation`), one per census
+  # year, in three weightings of the municipalities (user request 2026-12-05): none (each municipality counts once),
+  # square root of the population (compromise) and population (each resident counts once). Variables enter as weighted
+  # mid-percentile ranks (Spearman-type PCA; the weights of the version also rank), standardised with the same weights.
+  pca:
+    weights: {none: Unweighted, sqrt_population: Square root of population, population: Population}
+    components: 3              # components kept in the tables and figures
+    min_coverage: 0.5          # a variable enters a year's PCA if it has values for at least this share of municipalities
+    max_missing: 0.5           # municipalities missing more than this share of the active variables are left out
+    impute_components: 4       # iterative (EM) PCA imputation of missing values, with the weights of the version
+    max_iter: 500
+    tol: 1.0e-6
+    # brown is almost the complement of the other colour-or-race shares (they sum to ~100%): it would double the weight
+    # of the white-brown axis; it is projected as a supplementary variable (correlations only, not used to build PCs).
+    supplementary: [race_brown]
+    reference: {year: 2010, weight: none}   # signs: PCs oriented by congruence with this version (largest loading +)
+    map_components: [1, 2]     # one map figure per component: rows = census years, columns = weightings
   grids:
     climate:
       layer: physical

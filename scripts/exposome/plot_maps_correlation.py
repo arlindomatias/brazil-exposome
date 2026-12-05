@@ -25,6 +25,9 @@ sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
 sys.path.insert(0, os.path.join(sm.scriptdir, "..", "mortality"))
 import plot_style as ps  # noqa: E402
+
+sys.path.insert(0, sm.scriptdir)
+from map_variables import map_variables  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
 ps.apply()
@@ -35,29 +38,7 @@ if not mark_effect <= set(COHEN):
     raise ValueError(f"maps.correlation.mark_effect must be among {sorted(COHEN)}")
 mark_min = min(COHEN[c] for c in mark_effect)
 mark_text = f"* = bold and |rho| >= {mark_min:g} ({', '.join(c for c in COHEN if c in mark_effect)} effect, Cohen)"
-mcfg = sm.config["maps"]
-ccfg = mcfg["correlation"]
-groups = {name: list(vs) for name, vs in ccfg.get("extra", {}).items()}
-for gname, g in mcfg["grids"].items():
-    vs = []
-    for c in g["variables"]:
-        if isinstance(c, str):
-            vs.append(c)
-        elif "predominant" in c:
-            vs += list(c["predominant"])
-        elif c.get("source") != "population":
-            vs.append(c["variable"])
-    groups[ccfg["group_labels"].get(gname, gname)] = vs
-order, group_of = [], {}
-for gl, vs in groups.items():
-    for v in vs:
-        if v not in group_of:
-            order.append(v)
-            group_of[v] = gl
-short = ccfg["short_labels"]
-missing = [v for v in order if v not in short]
-if missing:
-    raise ValueError(f"no short label in maps.correlation.short_labels: {missing}")
+order, group_of, short = map_variables(sm.config)
 
 cor = pd.read_csv(sm.input.table, sep="\t")
 dic = pd.read_csv(sm.input.dictionary, sep="\t").set_index("variable")

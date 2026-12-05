@@ -71,6 +71,9 @@ rule all:
         expand("plots/maps_correlation_{year}.png", year=YEARS),
         "results/maps_correlation.tsv",
         "results/maps_correlation.xlsx",
+        "results/maps_pca_variance.tsv",
+        expand("plots/maps_pca_loadings_{year}.png", year=YEARS),
+        expand("plots/maps_pca_scores_pc{k}.png", k=config["maps"]["pca"]["map_components"]),
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -1213,6 +1216,7 @@ rule plot_maps_correlation:
         table="results/exposome_correlation_matrix.tsv",
         dictionary="results/exposome_dictionary.tsv",
         style="scripts/mortality/plot_style.py",
+        variables="scripts/exposome/map_variables.py",
     output:
         plots=expand("plots/maps_correlation_{year}.png", year=YEARS),
         table="results/maps_correlation.tsv",
@@ -1243,3 +1247,48 @@ rule maps_correlation_excel:
         "envs/excel.yaml"
     script:
         "scripts/exposome/exposome_correlation_excel.py"
+
+
+rule maps_pca:
+    """Weighted PCA of the mapped variables per census year: unweighted, square root of population, population."""
+    input:
+        exposome="results/exposome_long.tsv",
+        population="data/population_municipality_sex_age.tsv.gz",
+        variables="scripts/exposome/map_variables.py",
+    output:
+        variance="results/maps_pca_variance.tsv",
+        loadings="results/maps_pca_loadings.tsv",
+        scores="results/maps_pca_scores.tsv",
+    params:
+        years=YEARS,
+    log:
+        "logs/maps_pca.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/maps_pca.py"
+
+
+rule plot_maps_pca:
+    """Loadings heatmap per census year and municipal score maps of the weighted PCA of the mapped variables."""
+    input:
+        variance="results/maps_pca_variance.tsv",
+        loadings="results/maps_pca_loadings.tsv",
+        scores="results/maps_pca_scores.tsv",
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+        mesh="scripts/geo/mesh.py",
+        outline="scripts/geo/outline.py",
+        variables="scripts/exposome/map_variables.py",
+        style="scripts/mortality/plot_style.py",
+    output:
+        loadings=expand("plots/maps_pca_loadings_{year}.png", year=YEARS),
+        scores=expand("plots/maps_pca_scores_pc{k}.png", k=config["maps"]["pca"]["map_components"]),
+    params:
+        years=YEARS,
+    log:
+        "logs/plot_maps_pca.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/exposome/plot_maps_pca.py"
