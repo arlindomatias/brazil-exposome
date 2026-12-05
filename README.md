@@ -66,7 +66,7 @@ of concept keeps its own frozen matrix ([`cancer/results/exposome_matrix.tsv`](c
 reference year 2000) and its outcome-specific certificate indicators (% of cancer deaths in hospital, % with
 unspecified site), which are adjustment variables, not exposome layers.
 
-Still planned (municipal, public): pesticide poisoning (SINAN); screening and vaccination coverage; NO2; disasters (S2iD), heat days and drought (SPEI); obesity (SISVAN).
+Still planned (municipal, public): pesticide poisoning (SINAN); screening and vaccination coverage; NO2; heat days and drought (SPEI); obesity (SISVAN).
 
 Analysis copies of the outcome denominators and numerators are built in `data/` (git-ignored, rebuilt from `$DATA`):
 population by municipality × year × sex × 5-year age group (POPSVS 2000–2024) and SIM deaths by municipality × year
