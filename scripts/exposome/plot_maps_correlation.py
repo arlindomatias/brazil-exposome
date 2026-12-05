@@ -107,7 +107,7 @@ for year, out in zip(sm.params.years, sm.output.plots):
                     color="white" if abs(rho[i, j]) > 0.6 else ps.TEXT)
     ax.set_xticks(range(k), [str(i + 1) for i in range(k)], fontsize=7)
     ax.set_yticks(range(k), [f"{i + 1}. {short[v]}" for i, v in enumerate(present)], fontsize=8)
-    ax.tick_params(length=0)
+    ax.tick_params(length=0, top=True, labeltop=True)   # column numbers above and below the matrix
     ax.grid(False)
     for sp in ax.spines.values():
         sp.set_visible(False)
