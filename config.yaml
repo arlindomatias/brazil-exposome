@@ -340,7 +340,7 @@ exposome:
   # only; time-invariant variables repeated in every census year, as in the layers) and the variable dictionary
   # results/exposome_dictionary.tsv (one row per variable) + results/exposome_dictionary_years.tsv (variable x year
   # statistics, the layer `_variables.tsv` files stacked). Layers in this order; variables keep the layer order.
-  layers: [physical, socioeconomic, ethnicity, ivs, ibp, health_supply, environment, pesticides]
+  layers: [physical, socioeconomic, ethnicity, ivs, ibp, health_supply, environment, pesticides, hazards]
   # unit -> variables; a `<variable>_normal` takes the unit of <variable>. The script fails if a variable has no unit.
   units:
     "decimal degrees": [latitude, longitude]
@@ -364,5 +364,25 @@ exposome:
     "km": [distance_icu_km, distance_ct_km, distance_oncology_km]
     "µg/m³": [pm25]
     "hotspots per 100 km² per year": [fire_hotspots]
+    "records per year": [disasters_drought, disasters_hydrological, disasters_meteorological]
+    "per 1,000 inhabitants per year": [disaster_displaced]
     "% of mapped area": [agriculture, soybean, sugar_cane, pasture, natural_forest, urban_area, mining_area]
     "establishments per 100 km²": [pesticide_establishment_density]
+
+disasters:
+  # Atlas Digital de Desastres no Brasil (MIDR/Sedec; S2iD records + earlier reports, 1991-2025; consolidated CSV of
+  # 2026-08-06, monetary values corrected to Dec 2022 not used). One row per disaster record (Registro or
+  # Reconhecido), municipality = 6 digits of Cod_IBGE_Mun, year = year of Data_Evento. Census-year value = mean annual
+  # count over +- `window` years. Records rise strongly over time (403 in 1991, 5,020 in 2022): part is better
+  # reporting (S2iD from 2012), so levels are not comparable between census years.
+  dataset: atlas_desastres
+  url: "https://atlasdigital.mdr.gov.br/arquivos/2026/BD_Atlas_1991_2025_v1.1_2026.08.06_Consolidado.csv"
+  file: "BD_Atlas_1991_2025_v1.1_2026.08.06_Consolidado.csv"
+  window: 2
+  groups:
+    disasters_drought: {column: descricao_tipologia, values: ["Estiagem e Seca"], label: "Drought disaster records per year"}
+    disasters_hydrological: {column: grupo_de_desastre, values: ["Hidrológico"], label: "Hydrological disaster records (floods, flash floods, urban flooding) per year"}
+    disasters_meteorological: {column: grupo_de_desastre, values: ["Meteorológico"], label: "Meteorological disaster records (heavy rain, windstorms, hail) per year"}
+  # people made homeless or displaced (DH_DESABRIGADOS + DH_DESALOJADOS), all disaster types, per 1,000 inhabitants
+  # (population of the census year, data/population_municipality_sex_age.tsv.gz)
+  displaced: [DH_DESABRIGADOS, DH_DESALOJADOS]

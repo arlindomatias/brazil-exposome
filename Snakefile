@@ -61,6 +61,7 @@ rule all:
         "results/layer_pesticides.tsv",
         "results/layer_ibp.tsv",
         "results/layer_ethnicity.tsv",
+        "results/layer_hazards.tsv",
         "results/exposome_long.tsv",
         "results/exposome_dictionary.tsv",
         "data/population_municipality_sex_age.tsv.gz",
@@ -731,3 +732,60 @@ rule exposome_long:
         "envs/timeseries.yaml"
     script:
         "scripts/exposome/exposome_long.py"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Hazards layer: disasters (Atlas Digital de Desastres / S2iD)
+# ---------------------------------------------------------------------------------------------------------------
+
+DISASTERS = config["disasters"]
+DISASTERS_CSV = DATA / DISASTERS["dataset"] / DISASTERS["file"]
+
+
+rule download_disasters:
+    """Consolidated Atlas Digital de Desastres table (CSV, 1991-2025), kept in $DATA."""
+    output:
+        str(DISASTERS_CSV),
+    params:
+        url=DISASTERS["url"],
+    log:
+        "logs/download_disasters.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_http.py"
+
+
+rule disasters_by_municipality:
+    """Disaster records and people displaced per municipality and year."""
+    input:
+        csv=str(DISASTERS_CSV),
+        coordinates="data/municipality_coordinates.tsv",
+    output:
+        "data/municipality_disasters.tsv",
+    log:
+        "logs/disasters_by_municipality.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/hazards/disasters_by_municipality.py"
+
+
+rule hazards_layer:
+    """Disasters (window means) per municipality and census year."""
+    input:
+        disasters="data/municipality_disasters.tsv",
+        population="data/population_municipality_sex_age.tsv.gz",
+        coordinates="data/municipality_coordinates.tsv",
+        summary="scripts/exposome/layer_summary.py",
+    output:
+        layer="results/layer_hazards.tsv",
+        variables="results/layer_hazards_variables.tsv",
+    params:
+        years=YEARS,
+    log:
+        "logs/hazards_layer.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/hazards_layer.py"
