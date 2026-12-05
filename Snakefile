@@ -275,6 +275,21 @@ rule download_climate:
         "scripts/development/download_gdrive.py"
 
 
+rule download_climate_daily:
+    """BR-DWGD daily grids of pr, Tmax and Tmin (zip of NetCDF files, 7.2 GB) into $DATA."""
+    output:
+        str(DATA / CLIMATE["dataset"] / CLIMATE["daily_file"]),
+    params:
+        url=CLIMATE["daily_url"],
+        expect=".nc",
+    log:
+        "logs/download_climate_daily.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_gdrive.py"
+
+
 rule climate_by_municipality:
     """Annual climate per municipality (area-weighted mean of the BR-DWGD cells): census-year windows and normal."""
     input:
@@ -283,6 +298,7 @@ rule climate_by_municipality:
         states="cache/ibge_states.geojson",
         coordinates="data/municipality_coordinates.tsv",
         mesh="scripts/geo/mesh.py",
+        zonal="scripts/climate/zonal.py",
     output:
         "data/municipality_climate.tsv",
     params:
@@ -812,10 +828,33 @@ rule disasters_by_municipality:
         "scripts/hazards/disasters_by_municipality.py"
 
 
+rule spei_by_municipality:
+    """Annual SPEI-12 summaries per municipality from the BR-DWGD monthly rainfall and ETo (area means)."""
+    input:
+        grids=CLIMATE_ZIP,
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+        coordinates="data/municipality_coordinates.tsv",
+        mesh="scripts/geo/mesh.py",
+        zonal="scripts/climate/zonal.py",
+    output:
+        "data/municipality_spei.tsv",
+    params:
+        geo="scripts/geo",
+        normal=config["climate"]["normal"],
+    log:
+        "logs/spei_by_municipality.log",
+    conda:
+        "envs/spatial.yaml"
+    script:
+        "scripts/climate/spei_by_municipality.py"
+
+
 rule hazards_layer:
-    """Disasters (window means) per municipality and census year."""
+    """Disasters and drought (SPEI) per municipality and census year (window means)."""
     input:
         disasters="data/municipality_disasters.tsv",
+        spei="data/municipality_spei.tsv",
         population="data/population_municipality_sex_age.tsv.gz",
         coordinates="data/municipality_coordinates.tsv",
         summary="scripts/exposome/layer_summary.py",

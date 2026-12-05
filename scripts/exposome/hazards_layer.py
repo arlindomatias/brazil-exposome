@@ -1,10 +1,12 @@
-"""Hazards layer of the municipal exposome: disasters (Snakemake script).
+"""Hazards layer of the municipal exposome: disasters and drought (Snakemake script).
 
 Per municipality (data/municipality_coordinates.tsv) and census year (params `years`):
 - disasters_drought / _hydrological / _meteorological: mean annual number of disaster records of the group over the
   years within +- config `disasters.window` of the census year (data/municipality_disasters.tsv; no record = 0);
 - disaster_displaced: mean annual people made homeless or displaced per 1,000 inhabitants (population of the census
   year from data/population_municipality_sex_age.tsv.gz).
+- spei12, severe_drought_months: means over the years within +- config `climate.window` of the census year of the
+  annual SPEI-12 summaries (data/municipality_spei.tsv; scripts/climate/spei_by_municipality.py).
 Records rise over time with better reporting (S2iD from 2012): levels are not comparable between census years.
 
 Outputs results/layer_hazards.tsv (mun, year, variables) and results/layer_hazards_variables.tsv.
@@ -47,6 +49,22 @@ for y in years:
                          note=f"Mean of {span[0]}-{span[-1]}; all records (registered or federally recognised); "
                               "reporting improved over time (S2iD from 2012)"))
     print(f"{y}: records in window {sub[sub['variable'] == 'disasters_all']['value'].sum():,.0f}", file=sys.stderr)
+
+spei = pd.read_csv(sm.input.spei, sep="\t", dtype={"mun": str})
+cw = int(sm.config["climate"]["window"])
+spei_labels = {"spei12": "SPEI-12, mean (negative = drier than the 1991-2020 normal)",
+               "severe_drought_months": "Months per year in severe or extreme drought (SPEI-12 <= -1.5)"}
+for y in years:
+    span = list(range(y - cw, y + cw + 1))
+    if set(span) - set(spei["year"]):
+        raise ValueError(f"SPEI: years {sorted(set(span) - set(spei['year']))} missing for {y}")
+    m = spei[spei["year"].isin(span)].groupby("mun")[list(spei_labels)].mean().reindex(muns)
+    for name, label in spei_labels.items():
+        layer.loc[pd.MultiIndex.from_product([muns, [y]]), name] = m[name].to_numpy()
+        meta.append(dict(variable=name, domain="Drought", label=label, year=y,
+                         source="BR-DWGD v3.2.4 monthly rainfall and ETo (Xavier et al.); SPEI (Vicente-Serrano et al. 2010)",
+                         note=f"Mean of {span[0]}-{span[-1]}; reference period {sm.config['climate']['normal'][0]}-"
+                              f"{sm.config['climate']['normal'][1]}; water balance of the municipal area mean"))
 
 meta = summarise(layer, pd.DataFrame(meta), years)
 layer.reset_index().to_csv(sm.output.layer, sep="\t", index=False, float_format="%.4g")

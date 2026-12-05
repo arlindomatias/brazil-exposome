@@ -4,10 +4,11 @@ Source (config `climate`): Brazilian Daily Weather Gridded Data (Xavier et al.),
 0.1 degree, 1961-2025, read from the zip in $DATA/<dataset>/ (h5py; int16/uint8 with scale_factor, add_offset and
 _FillValue). Months are numbered from January 1961 (one time step per month, checked).
 
-Zonal mean, area-weighted: each 0.1-degree cell is split into `subdivide` x `subdivide` sub-points; the weight of a
-cell in a municipality is the number of its sub-points inside the municipality polygon (outer rings of the IBGE mesh,
-scripts/geo/mesh.py). Cells without data (sea, outside Brazil) are dropped and the weights renormalised. A
-municipality with no sub-point on a valid cell takes the nearest valid cell to its centroid (column `method`).
+Zonal mean, area-weighted (scripts/climate/zonal.py): each 0.1-degree cell is split into `subdivide` x `subdivide`
+sub-points; the weight of a cell in a municipality is the number of its sub-points inside the municipality polygon
+(outer rings of the IBGE mesh, scripts/geo/mesh.py). Cells without data (sea, outside Brazil) are dropped and the
+weights renormalised. A municipality with no sub-point on a valid cell takes the nearest valid cell to its centroid
+(column `method`).
 
 Annual value per calendar year (params `years`), by the variable's `stat`:
 - mean (default): day-weighted mean of the monthly means;
@@ -26,12 +27,14 @@ import zipfile
 import h5py
 import numpy as np
 import pandas as pd
-from matplotlib.path import Path
 
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
 sys.path.insert(0, sm.params.geo)
 from mesh import load_mesh  # noqa: E402
+
+sys.path.insert(0, sm.scriptdir)
+from zonal import municipality_weights  # noqa: E402
 
 cfg = sm.config["climate"]
 years = [int(y) for y in sm.params.years]
@@ -99,43 +102,13 @@ for name, v in cfg["variables"].items():
     print(f"{name}: annual grids {annual[name].shape}, valid cells {np.isfinite(annual[name][0]).mean():.3f}",
           file=sys.stderr)
 valid = np.all([np.isfinite(a).all(axis=0) for a in annual.values()], axis=0)
-VI, VJ = np.nonzero(valid)
-dlat, dlon = lat[1] - lat[0], lon[1] - lon[0]
-offs = (np.arange(sub) + 0.5) / sub - 0.5          # sub-point offsets within a cell, in cell units
-
-rows, nearest = [], 0
-for code, rs in zip(codes, shapes):
-    weights = {}
-    for r in rs:
-        a = max(0, int(np.floor((r[:, 1].min() - lat[0]) / dlat + 0.5)))
-        b = min(len(lat) - 1, int(np.ceil((r[:, 1].max() - lat[0]) / dlat - 0.5)))
-        c = max(0, int(np.floor((r[:, 0].min() - lon[0]) / dlon + 0.5)))
-        d = min(len(lon) - 1, int(np.ceil((r[:, 0].max() - lon[0]) / dlon - 0.5)))
-        if a > b or c > d:
-            continue
-        ii, jj = np.meshgrid(np.arange(a, b + 1), np.arange(c, d + 1), indexing="ij")
-        sy = (lat[ii][..., None, None] + offs[:, None] * dlat)            # cell x sub-point latitudes
-        sx = (lon[jj][..., None, None] + offs[None, :] * dlon)
-        sy, sx = np.broadcast_arrays(sy, sx)
-        inside = Path(r).contains_points(np.column_stack([sx.ravel(), sy.ravel()])).reshape(sy.shape)
-        counts = inside.sum(axis=(2, 3))
-        for i, j, n in zip(ii[counts > 0], jj[counts > 0], counts[counts > 0]):
-            if valid[i, j]:
-                weights[(i, j)] = weights.get((i, j), 0) + int(n)
-    if weights:
-        idx = np.array(list(weights))
-        wt = np.array(list(weights.values()), dtype=float)
-        wt /= wt.sum()
-        method = "area_weighted"
-    else:
-        la, lo = coords.loc[code, "lat"], coords.loc[code, "lon"]
-        k = np.argmin((lat[VI] - la) ** 2 + ((lon[VJ] - lo) * np.cos(np.radians(la))) ** 2)
-        idx, wt = np.array([[VI[k], VJ[k]]]), np.array([1.0])
-        method, nearest = "nearest_cell", nearest + 1
-    vals = {name: (a[:, idx[:, 0], idx[:, 1]] * wt).sum(axis=1) for name, a in annual.items()}
+rows = []
+for code, ii, jj, wt, method in municipality_weights(codes, shapes, lat, lon, valid, sub, coords):
+    vals = {name: (a[:, ii, jj] * wt).sum(axis=1) for name, a in annual.items()}
     for t, y in enumerate(years):
         rows.append(dict(mun=code, year=y, **{name: float(v[t]) for name, v in vals.items()}, cells=len(wt),
                          method=method))
+nearest = sum(r["method"] == "nearest_cell" for r in rows) // len(years)
 
 out = pd.DataFrame(rows)
 if out[list(annual)].isna().any().any():

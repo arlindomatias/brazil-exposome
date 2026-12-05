@@ -191,6 +191,15 @@ climate:
   url: "https://drive.google.com/uc?id=15B0p-U0tBj8iIC24tOE33URcr9y1LpZ8&export=download"
   file: BR-DWGD_monthly.zip
   window: 2
+  # Daily grids (user decision 2026-12-05: heat days from daily Tmax): zip of daily NetCDF files for pr, Tmax and Tmin
+  # in 3 periods (1961-1980, 1981-2000, 2001-2025), 7.2 GB, same Google Drive folder; only Tmax is read.
+  daily_url: "https://drive.google.com/uc?id=1oQWHpXwFgTKNH4Fa2GwCPJ3QN1AMgNPJ&export=download"
+  daily_file: pr_Tmax_Tmin_NetCDF_Files.zip
+  # SPEI (Vicente-Serrano et al. 2010), hazards layer: climatic water balance D = monthly rainfall - monthly ETo
+  # (BR-DWGD ETo is the mean mm/day of the month, x days) of the municipal area mean, accumulated over `scale` months,
+  # log-logistic fitted by L-moments per calendar month on the `normal` period. Annual mean SPEI and months with
+  # SPEI <= `severe` (severe or extreme drought).
+  spei: {scale: 12, severe: -1.5}
   # Annual value per calendar year, by `stat`: mean (default; day-weighted mean of the monthly means), total (sum of
   # the monthly totals / days in the year), range (warmest minus coldest month), months_below (months with a value
   # below `threshold`). `files`: BR-DWGD variables averaged month by month (mean temperature = (Tmax+Tmin)/2).
@@ -371,7 +380,7 @@ exposome:
           race_indigenous, esf_coverage, pesticide_establishments]
     "MJ/m² per day": [radiation]
     "mm per day": [rainfall]
-    "months per year": [dry_months]
+    "months per year": [dry_months, severe_drought_months]
     "R$ of August 2010": [income_per_capita]
     "index, 0-1": [gini, ivs, ivs_urban_infrastructure, ivs_human_capital, ivs_income_work]
     "standardised score": [ibp]
@@ -385,6 +394,7 @@ exposome:
     "hotspots per 100 km² per year": [fire_hotspots]
     "records per year": [disasters_drought, disasters_hydrological, disasters_meteorological]
     "per 1,000 inhabitants per year": [disaster_displaced]
+    "SPEI units (SD)": [spei12]
     "% of mapped area": [agriculture, soybean, sugar_cane, pasture, natural_forest, urban_area, mining_area]
     "establishments per 100 km²": [pesticide_establishment_density]
     "per 100,000 inhabitants per year": [pesticide_poisoning_agricultural, pesticide_poisoning]
