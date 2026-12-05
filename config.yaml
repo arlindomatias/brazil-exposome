@@ -226,3 +226,26 @@ health_supply:
     mri_scanners: {type: 1, codes: [12, 32, 33, 34, 35], label: "MRI scanners per 100,000"}
     mammographs: {type: 1, codes: [2, 3, 17, 19], label: "Mammographs per 100,000"}
   oncology_habilitations: [1701, 1702, 1703, 1706, 1707, 1708, 1709, 1710, 1711, 1712, 1713]  # HB: CACON / UNACON
+
+agro_census:
+  # Pesticide use on farms, IBGE Censo Agropecuário (SIDRA): share of farm establishments that used pesticides in the
+  # census reference year. 2006 census -> census year 2010, 2017 census -> 2022 (2000 empty: no municipal table of
+  # the 1995-96 census on SIDRA). Unspecified classifications default to their total. "-" = 0, "X" = suppressed.
+  url: "https://servicodados.ibge.gov.br/api/v3/agregados/{table}/periodos/{period}/variaveis/183?localidades=N6[all]&classificacao={classification}"
+  censuses:
+    "2006": {year: 2010, table: 1459, classification: "222[110087]|12521[0,111611]|12595[0]", total: 0, used: 111611}
+    "2017": {year: 2022, table: 6851, classification: "12521[46556,111611]", total: 46556, used: 111611}
+
+sisagua:
+  # SISAGUA "Controle semestral" (analyses by the water suppliers, Ministry of Health open data; one CSV per year,
+  # 2014 on). Files on the S3 bucket behind the SUS open-data portal (the portal itself did not answer, 2026-12-05).
+  # Aggregated per municipality WITHOUT discarding results (user decision 2026-12-05: compare with the Censo Agro
+  # first); each kind of pesticide result is counted separately.
+  dataset: sisagua
+  url: "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_{year}_csv.zip"
+  years: [2020, 2021, 2022, 2023, 2024]  # census year 2022 +- 2
+  raw_water_point: "PONTO DE CAPTAÇÃO"   # excluded: raw water at the intake; kept: treatment outlet, network, tap
+  pesticide_group: "Agrotóxicos"
+  nitrate: "Nitrato (como N)"
+  nitrate_limit: 10                       # mg/L N (drinking-water standard)
+  many_pesticides: 10                     # a sample with >= this many pesticides "quantified" is flagged

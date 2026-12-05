@@ -1,0 +1,7 @@
+variable	domain	label	year	source	note	n	missing	mean	sd	p5	median	p95	spearman_previous
+pesticide_establishments	Pesticides	Farm establishments that used pesticides (%)	2000		No municipal pesticide table for this period	0	5570						
+pesticide_establishments	Pesticides	Farm establishments that used pesticides (%)	2010	IBGE Censo Agropecuário 2006 (SIDRA table 1459)	Agricultural census 2006 (reference year), assigned to the census year 2010	5548	22	28.36	25.67	1.114	19.7	81.4	
+pesticide_establishments	Pesticides	Farm establishments that used pesticides (%)	2022	IBGE Censo Agropecuário 2017 (SIDRA table 6851)	Agricultural census 2017 (reference year), assigned to the census year 2022	5563	7	35.92	27.28	1.734	30.18	87.69	0.8259
+pesticide_establishment_density	Pesticides	Farm establishments that used pesticides per 100 km²	2000		No municipal pesticide table for this period	0	5570						
+pesticide_establishment_density	Pesticides	Farm establishments that used pesticides per 100 km²	2010	IBGE Censo Agropecuário 2006 (SIDRA table 1459)	Agricultural census 2006 (reference year), assigned to the census year 2010	5548	22	72.74	118.2	0.4149	22.35	329.8	
+pesticide_establishment_density	Pesticides	Farm establishments that used pesticides per 100 km²	2022	IBGE Censo Agropecuário 2017 (SIDRA table 6851)	Agricultural census 2017 (reference year), assigned to the census year 2022	5563	7	78.95	116.5	0.9274	29.78	325.3	0.9002

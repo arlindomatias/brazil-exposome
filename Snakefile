@@ -25,6 +25,9 @@ IVS_ZIP = DATA / config["ivs"]["dataset"] / config["ivs"]["file"]
 HEALTH = config["health_supply"]
 UFS = [l.split("\t")[1] for l in open("data/uf_regions.tsv").read().splitlines()[1:]]
 CNES_DIR = DATA / HEALTH["dataset"]
+AGRO = config["agro_census"]
+SISAGUA = config["sisagua"]
+SISAGUA_DIR = DATA / SISAGUA["dataset"]
 CLIMATE_YEARS = sorted({y + d for y in YEARS for d in range(-CLIMATE["window"], CLIMATE["window"] + 1)})
 
 
@@ -47,6 +50,8 @@ rule all:
         "results/layer_environment.tsv",
         "results/layer_ivs.tsv",
         "results/layer_health_supply.tsv",
+        "results/layer_pesticides.tsv",
+        "results/pesticide_sources_comparison.tsv",
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -382,3 +387,87 @@ rule health_supply_layer:
         "envs/timeseries.yaml"
     script:
         "scripts/exposome/health_supply_layer.py"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Pesticides: Censo Agropecuário 2006 / 2017 (layer) and SISAGUA drinking-water analyses (comparison, not a layer yet)
+# ---------------------------------------------------------------------------------------------------------------
+
+rule download_agro_census:
+    """Farm establishments, total and that used pesticides, per municipality (IBGE SIDRA), cached in cache/."""
+    output:
+        "cache/agro_census/pesticides_{census}.json",
+    params:
+        url=lambda w: AGRO["url"].format(period=w.census, **AGRO["censuses"][w.census]),
+    log:
+        "logs/download_agro_census_{census}.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_ipeadata.py"
+
+
+rule pesticide_layer:
+    """Share and density of farm establishments that used pesticides (Censo Agro 2006 -> 2010, 2017 -> 2022)."""
+    input:
+        census=expand("cache/agro_census/pesticides_{census}.json", census=list(AGRO["censuses"])),
+        coordinates="data/municipality_coordinates.tsv",
+        summary="scripts/exposome/layer_summary.py",
+    output:
+        layer="results/layer_pesticides.tsv",
+        variables="results/layer_pesticides_variables.tsv",
+    params:
+        years=YEARS,
+        censuses=list(AGRO["censuses"]),
+    log:
+        "logs/pesticide_layer.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/pesticide_layer.py"
+
+
+rule download_sisagua:
+    """One year of SISAGUA semestral control analyses (zip with one CSV), size checked."""
+    output:
+        str(SISAGUA_DIR / "controle_semestral_{year}_csv.zip"),
+    params:
+        url=lambda w: SISAGUA["url"].format(year=w.year),
+    log:
+        "logs/download_sisagua_{year}.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_http.py"
+
+
+rule sisagua_by_municipality:
+    """Pesticide and nitrate analyses of treated water per municipality and year (all results kept, by kind)."""
+    input:
+        expand(str(SISAGUA_DIR / "controle_semestral_{year}_csv.zip"), year=SISAGUA["years"]),
+    output:
+        "data/municipality_sisagua.tsv",
+    params:
+        years=SISAGUA["years"],
+    log:
+        "logs/sisagua_by_municipality.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/water/sisagua_by_municipality.py"
+
+
+rule compare_pesticide_sources:
+    """Censo Agro 2017 pesticide use vs SISAGUA 2020-2024 indicators (raw and with the suspect results set apart)."""
+    input:
+        sisagua="data/municipality_sisagua.tsv",
+        pesticides="results/layer_pesticides.tsv",
+        uf_regions="data/uf_regions.tsv",
+    output:
+        "results/pesticide_sources_comparison.tsv",
+    log:
+        "logs/compare_pesticide_sources.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/water/compare_pesticide_sources.py"
