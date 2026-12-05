@@ -67,6 +67,7 @@ rule all:
         "results/exposome_correlation_matrix.xlsx",
         "plots/altitude_municipality_map.png",
         expand("plots/{grid}_municipality_map.png", grid=config["maps"]["grids"]),
+        "results/maps_data.xlsx",
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -1149,3 +1150,22 @@ rule plot_grid_map:
         "envs/report.yaml"
     script:
         "scripts/exposome/plot_grid_map.py"
+
+
+rule maps_data_excel:
+    """Excel workbook of the data drawn on the municipal maps: one sheet per census year, one time-invariant sheet."""
+    input:
+        layers=lambda w: [f"results/layer_{n}.tsv" for n in sorted({l for g in config["maps"]["grids"] for l in grid_layers(g)})],
+        dictionaries=lambda w: [f"results/layer_{n}_variables.tsv" for n in sorted({l for g in config["maps"]["grids"] for l in grid_layers(g)})],
+        population="data/population_municipality_sex_age.tsv.gz",
+        area="data/municipality_area.tsv",
+        elevation="data/municipality_elevation.tsv",
+        uf_regions="data/uf_regions.tsv",
+    output:
+        "results/maps_data.xlsx",
+    log:
+        "logs/maps_data_excel.log",
+    conda:
+        "envs/excel.yaml"
+    script:
+        "scripts/exposome/maps_data_excel.py"
