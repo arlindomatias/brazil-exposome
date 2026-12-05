@@ -213,12 +213,19 @@ if any_missing:
     fig.legend(handles=[Patch(facecolor=ps.HEATMAP_NA, label="no value")], loc="lower left",
                bbox_to_anchor=(0.01, 0.075 / H), frameon=False, fontsize=9, labelcolor=ps.TEXT2)
 fig.suptitle(cfg["title"], x=0.02, y=1 - 0.15 / H, ha="left", fontsize=15, fontweight="bold", color=ps.TEXT)
-by_area = any(c.get("weight") == "area" for c in columns)
-header = (" ".join(cfg["note"].split()) + " · one colour scale per column: white = Brazil's mean over the "
-          f"{len(years)} rows (municipalities weighted by population"
-          + ("; by official area for shares or densities of the territory, i.e. Brazil's own value" if by_area else "")
-          + "), blue below, red above"
-          + ("; classed columns: quantile classes with cut points pooled over the rows" if any("quantiles" in c for c in columns) else ""))
+continuous = [c for c in columns if "quantiles" not in c and "predominant" not in c]
+by_area = any(c.get("weight") == "area" for c in continuous)
+parts = [" ".join(cfg["note"].split())]
+if continuous:
+    parts.append(f"one colour scale per continuous column: white = Brazil's mean over the {len(years)} rows "
+                 "(municipalities weighted by population"
+                 + ("; by official area for shares or densities of the territory, i.e. Brazil's own value" if by_area
+                    else "") + "), blue below, red above")
+if any("quantiles" in c for c in columns):
+    parts.append("classed columns: quantile classes with cut points pooled over the rows (same colour = same range "
+                 "in every row); 'Brazil' = population-weighted mean" + (" (area-weighted for area-based columns)"
+                 if any("quantiles" in c and c.get("weight") == "area" for c in columns) else ""))
+header = " · ".join(parts)
 fig.text(0.02, 1 - 0.51 / H, textwrap.fill(header, int(46 * len(columns))), fontsize=9.5, color=ps.TEXT2, va="top")
 fig.savefig(sm.output[0], dpi=ps.DPI)
 plt.close(fig)

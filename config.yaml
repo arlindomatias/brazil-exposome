@@ -536,9 +536,9 @@ maps:
       layer: socioeconomic
       years: [2000, 2010, 2022]
       variables:
-        - aged_65_plus
+        - {variable: aged_65_plus, quantiles: 5}
         - {variable: population_density, weight: area, quantiles: 5}   # very skewed (0.1 to 13,820 per km²): quintiles pooled over the census years
-        - garbage_collection
+        - {variable: garbage_collection, quantiles: 5}   # definition differs in 2022 (all vs urban households): pooled cut points mix both
         # predominant colour or race: the category with the largest share (user request 2026-12-05); colours in the
         # fixed categorical order of plot_style.PALETTE, list order
         - layer: ethnicity
