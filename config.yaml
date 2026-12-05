@@ -504,7 +504,23 @@ maps:
   # Fixed class breaks of the municipal maps (fixed, not quantiles, so maps of different years compare)
   altitude_breaks: [100, 200, 400, 600, 800, 1000]     # m; 7 classes
   graticule_step: 10                                   # degrees between latitude / longitude lines
-  # Climate map grid (user request 2026-12-05): one row per census year in `years` (physical-layer columns = means
-  # over +- climate.window years), one column per variable; each column has one diverging scale shared by its rows,
-  # centred on Brazil's population-weighted mean over all the rows (each census year weighted by its own population).
-  climate: {years: [2000, 2010, 2022], variables: [temperature, humidity, radiation, rainfall]}
+  # Map grids (user requests 2026-12-05), plots/<name>_municipality_map.png: one row per census year in `years`, one
+  # column per variable of results/layer_<layer>.tsv; each column has one diverging scale shared by its rows, centred
+  # on Brazil's population-weighted mean over all the rows (each census year weighted by its own population).
+  # `rows`: window (label = the climate window from the dictionary note) or year. `note`: second header line.
+  grids:
+    climate:
+      layer: physical
+      years: [2000, 2010, 2022]
+      variables: [temperature, humidity, radiation, rainfall]
+      rows: window
+      title: "Climate by municipality, Brazil, census years (BR-DWGD gridded data)"
+      note: "Mean of the years within ±2 of each census year · 0.1° grid, area-weighted mean over each municipality"
+    socioeconomic:
+      layer: socioeconomic
+      years: [2000, 2010, 2022]
+      variables: [income_per_capita, poverty, primary_education, formal_work]
+      rows: year
+      title: "Income, poverty, education and work by municipality, Brazil, census years"
+      note: "2000 and 2010: Atlas of Human Development (census microdata) · 2022: Census 2022 tables (SIDRA); poverty
+        line and formal-work definition differ slightly in 2022 (see the dictionary)"

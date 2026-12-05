@@ -66,7 +66,7 @@ rule all:
         "results/exposome_dictionary.tsv",
         "results/exposome_correlation_matrix.xlsx",
         "plots/altitude_municipality_map.png",
-        "plots/climate_municipality_map.png",
+        expand("plots/{grid}_municipality_map.png", grid=config["maps"]["grids"]),
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -1089,11 +1089,13 @@ rule plot_altitude_map:
         "scripts/geo/plot_altitude_map.py"
 
 
-rule plot_climate_map:
-    """Climate per municipality: census-year windows (rows) x variables (columns), BR-DWGD, physical layer."""
+rule plot_grid_map:
+    """Grid of municipal maps: census years (rows) x variables of one exposome layer (columns), config maps.grids."""
+    wildcard_constraints:
+        grid="|".join(config["maps"]["grids"]),
     input:
-        physical="results/layer_physical.tsv",
-        dictionary="results/layer_physical_variables.tsv",
+        layer=lambda w: f"results/layer_{config['maps']['grids'][w.grid]['layer']}.tsv",
+        dictionary=lambda w: f"results/layer_{config['maps']['grids'][w.grid]['layer']}_variables.tsv",
         population="data/population_municipality_sex_age.tsv.gz",
         municipalities="cache/ibge_municipalities.geojson",
         states="cache/ibge_states.geojson",
@@ -1101,10 +1103,10 @@ rule plot_climate_map:
         outline="scripts/geo/outline.py",
         style="scripts/mortality/plot_style.py",
     output:
-        "plots/climate_municipality_map.png",
+        "plots/{grid}_municipality_map.png",
     log:
-        "logs/plot_climate_map.log",
+        "logs/plot_grid_map_{grid}.log",
     conda:
         "envs/report.yaml"
     script:
-        "scripts/climate/plot_climate_grid_map.py"
+        "scripts/exposome/plot_grid_map.py"
