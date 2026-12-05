@@ -516,6 +516,47 @@ maps:
   # column per variable of results/layer_<layer>.tsv; each column has one diverging scale shared by its rows, centred
   # on Brazil's population-weighted mean over all the rows (each census year weighted by its own population).
   # `rows`: window (label = the climate window from the dictionary note) or year. `note`: second header line.
+  # Spearman correlation matrices of the variables drawn on the maps, one per census year (user request 2026-12-05):
+  # a subset of results/exposome_correlation_matrix.tsv. Groups = map sets in `grids` order, plus the altitude map.
+  # Short labels for the rows (the dictionary labels are too long for a matrix).
+  correlation:
+    extra: {Altitude: [altitude_mean]}
+    group_labels: {climate: Climate, socioeconomic: Socioeconomic, demography: Demography, health: Health care,
+                   land_use: Land use, air: "Air, fire and pesticides"}
+    short_labels:
+      altitude_mean: Mean altitude
+      temperature: Mean temperature
+      humidity: Relative humidity
+      radiation: Solar radiation
+      rainfall: Rainfall
+      income_per_capita: Income per capita
+      poverty: Poverty
+      primary_education: Primary education, 25+
+      garbage_collection: Garbage collection
+      inadequate_water_sewage: Inadequate water and sewage
+      aged_65_plus: Population aged 65+
+      population_density: Population density
+      formal_work: Formal work
+      urban_population: Urban population
+      race_brown: Brown (parda)
+      race_white: White
+      race_black: Black (preta)
+      race_indigenous: Indigenous
+      race_asian: Asian (amarela)
+      hospital_beds: Hospital beds
+      vaccination_coverage: Infant vaccination
+      obesity_adults: Adult obesity
+      pap_smear_ratio: Pap smears (SUS)
+      mammography_ratio: Mammograms (SUS)
+      agriculture: Agriculture
+      pasture: Pasture
+      natural_forest: Natural forest and savanna
+      urban_area: Urban area
+      mining_area: Mining area
+      pm25: PM2.5
+      no2: NO2
+      fire_hotspots: Fire hotspots
+      pesticide_poisoning: Pesticide poisoning
   grids:
     climate:
       layer: physical

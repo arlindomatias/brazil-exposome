@@ -68,6 +68,8 @@ rule all:
         "plots/altitude_municipality_map.png",
         expand("plots/{grid}_municipality_map.png", grid=config["maps"]["grids"]),
         "results/maps_data.xlsx",
+        expand("plots/maps_correlation_{year}.png", year=YEARS),
+        "results/maps_correlation.tsv",
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -1201,3 +1203,23 @@ rule maps_data_excel:
         "envs/excel.yaml"
     script:
         "scripts/exposome/maps_data_excel.py"
+
+
+rule plot_maps_correlation:
+    """Spearman correlation matrix of the variables drawn on the maps, one figure per census year (subset of the
+    exposome correlation table)."""
+    input:
+        table="results/exposome_correlation_matrix.tsv",
+        dictionary="results/exposome_dictionary.tsv",
+        style="scripts/mortality/plot_style.py",
+    output:
+        plots=expand("plots/maps_correlation_{year}.png", year=YEARS),
+        table="results/maps_correlation.tsv",
+    params:
+        years=YEARS,
+    log:
+        "logs/plot_maps_correlation.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/exposome/plot_maps_correlation.py"
