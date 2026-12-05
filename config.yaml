@@ -528,7 +528,7 @@ maps:
       layer: socioeconomic
       years: [2000, 2010, 2022]
       variables:
-        - income_per_capita
+        - {variable: income_per_capita, quantiles: 5}     # R$ of August 2010 in every year (2022 deflated by IPCA)
         - poverty
         - primary_education
         - {variable: garbage_collection, quantiles: 5}   # definition differs in 2022 (all vs urban households): pooled cut points mix both
