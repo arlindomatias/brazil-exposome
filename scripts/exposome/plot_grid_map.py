@@ -216,7 +216,7 @@ fig.suptitle(cfg["title"], x=0.02, y=1 - 0.15 / H, ha="left", fontsize=15, fontw
 by_area = any(c.get("weight") == "area" for c in columns)
 header = (" ".join(cfg["note"].split()) + " · one colour scale per column: white = Brazil's mean over the "
           f"{len(years)} rows (municipalities weighted by population"
-          + ("; by area for per-km² variables, i.e. Brazil's total / area" if by_area else "")
+          + ("; by official area for shares or densities of the territory, i.e. Brazil's own value" if by_area else "")
           + "), blue below, red above"
           + ("; classed columns: quantile classes with cut points pooled over the rows" if any("quantiles" in c for c in columns) else ""))
 fig.text(0.02, 1 - 0.51 / H, textwrap.fill(header, int(46 * len(columns))), fontsize=9.5, color=ps.TEXT2, va="top")

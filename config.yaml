@@ -568,6 +568,22 @@ maps:
         SISVAN adults 20-59 assessed (coverage grew from 6% to 17%) · Pap smears and mammograms: SUS exams by place of
         residence (SIA), mean of 2008-2012 and 2020-2024 per woman of the target age · Brazil's means weight
         municipalities by their whole population"
+    land_use:
+      layer: environment
+      years: [2000, 2010, 2022]
+      # shares of the municipal area: Brazil's value weights municipalities by their official area (= share of the
+      # national territory). Urban and mining areas are very skewed → quintile classes (mining: 85% zeros → zero class)
+      variables:
+        - {variable: agriculture, weight: area}
+        - {variable: pasture, weight: area}
+        - {variable: natural_forest, weight: area}
+        - {variable: urban_area, weight: area, quantiles: 5}
+        - {variable: mining_area, weight: area, quantiles: 5, zero_class: true, zero_label: "0 (no mining area)"}
+      rows: year
+      title: "Land use by municipality, Brazil, census years"
+      note: "MapBiomas Collection 11 land cover of the census year, % of the mapped municipal area (class 0 not
+        observed excluded) · agriculture = temporary and perennial crops incl. soybean and sugar cane · natural forest
+        or savanna = forest, savanna, mangrove, floodable forest and wooded restinga (grassland not included)"
     air:
       layer: environment
       years: [2000, 2010, 2022]

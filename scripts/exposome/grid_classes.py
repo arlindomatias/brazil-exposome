@@ -4,8 +4,8 @@ A column of config `maps.grids.<grid>.variables` with `quantiles: k` is drawn as
 continuous scale. Cut points are computed once over the values of every row of the grid (all census years pooled), so
 a colour means the same range in every row. With `zero_class: true`, exact zeros form a class of their own and the
 quantiles are computed over the positive values only (otherwise a large share of zeros makes the lower classes
-collapse onto 0). Classes are closed on the right: (lower, upper]; the first quantile class starts at the smallest
-positive value.
+collapse onto 0). Classes are closed on the right: (lower, upper]; with a zero class the first quantile class is
+labelled from "> 0".
 """
 import numpy as np
 import pandas as pd
@@ -25,14 +25,21 @@ def cut_points(values, k, zero_class):
 
 
 def number(x):
-    return f"{x:,.0f}" if abs(x) >= 100 else f"{x:.1f}" if abs(x) >= 10 else f"{x:.2f}"
+    if abs(x) >= 100:
+        return f"{x:,.0f}"
+    if abs(x) >= 10:
+        return f"{x:.1f}"
+    if abs(x) >= 0.1 or x == 0:
+        return f"{x:.2f}"
+    return f"{x:.{1 - int(np.floor(np.log10(abs(x))))}f}"   # small cut points: 2 significant digits, no exponent
 
 
 def labels(q, zero_class, zero_label="0"):
     """Class labels in order (zero class first)."""
     p = NAMES.get(len(q) - 1, "Q")
     out = [zero_label] if zero_class else []
-    return out + [f"{p}{i + 1} {number(q[i])}–{number(q[i + 1])}" for i in range(len(q) - 1)]
+    low = ["> 0" if zero_class and i == 0 else number(q[i]) for i in range(len(q) - 1)]   # zero class: Q1 starts above 0
+    return out + [f"{p}{i + 1} {low[i]}–{number(q[i + 1])}" for i in range(len(q) - 1)]
 
 
 def classify(v, q, zero_class, zero_label="0"):
