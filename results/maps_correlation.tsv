@@ -137,22 +137,22 @@ year	var1	var2	group1	group2	label1	label2	rho	effect_size	n	n_eff	q_spatial	mar
 2000	race_black	race_white	Demography	Demography	Black (preta)	White	-0.4444	moderate	5507	18.15	0.3873	False
 2000	race_indigenous	altitude_mean	Demography	Altitude	Indigenous	Mean altitude	-0.1083	small	5507	301.6	0.3827	False
 2000	race_indigenous	temperature	Demography	Climate	Indigenous	Mean temperature	0.03766	negligible	5507	127.2	0.7634	False
-2000	race_indigenous	humidity	Demography	Climate	Indigenous	Relative humidity	0.2177	small	5507	238.8	0.02498	False
+2000	race_indigenous	humidity	Demography	Climate	Indigenous	Relative humidity	0.2177	small	5507	238.8	0.02498	True
 2000	race_indigenous	radiation	Demography	Climate	Indigenous	Solar radiation	-0.1344	small	5507	110.0	0.5303	False
 2000	race_indigenous	rainfall	Demography	Climate	Indigenous	Rainfall	0.1635	small	5507	140.0	0.3613	False
 2000	race_indigenous	income_per_capita	Demography	Socioeconomic	Indigenous	Income per capita	0.1064	small	5507	182.3	0.5303	False
 2000	race_indigenous	poverty	Demography	Socioeconomic	Indigenous	Poverty	-0.03317	negligible	5507	172.0	0.757	False
-2000	race_indigenous	primary_education	Demography	Socioeconomic	Indigenous	Primary education, 25+	0.1741	small	5507	334.2	0.04338	False
+2000	race_indigenous	primary_education	Demography	Socioeconomic	Indigenous	Primary education, 25+	0.1741	small	5507	334.2	0.04338	True
 2000	race_indigenous	garbage_collection	Demography	Socioeconomic	Indigenous	Garbage collection	-0.05095	negligible	5507	254.7	0.5865	False
 2000	race_indigenous	inadequate_water_sewage	Demography	Socioeconomic	Indigenous	Inadequate water and sewage	0.1112	small	5507	217.2	0.4731	False
 2000	race_indigenous	aged_65_plus	Demography	Demography	Indigenous	Population aged 65+	-0.3203	moderate	5507	537.5	5.046e-12	True
 2000	race_indigenous	population_density	Demography	Demography	Indigenous	Population density	-0.00701	negligible	5507	449.6	0.9177	False
 2000	race_indigenous	formal_work	Demography	Demography	Indigenous	Formal work	0.1062	small	5507	246.5	0.4622	False
-2000	race_indigenous	urban_population	Demography	Demography	Indigenous	Urban population	0.188	small	5507	559.8	0.0005221	False
+2000	race_indigenous	urban_population	Demography	Demography	Indigenous	Urban population	0.188	small	5507	559.8	0.0005221	True
 2000	race_indigenous	race_brown	Demography	Demography	Indigenous	Brown (parda)	0.08115	negligible	5507	148.6	0.5338	False
 2000	race_indigenous	race_white	Demography	Demography	Indigenous	White	-0.1395	small	5507	148.4	0.4504	False
 2000	race_indigenous	race_black	Demography	Demography	Indigenous	Black (preta)	0.1608	small	5507	350.5	0.06562	False
-2000	race_indigenous	race_asian	Demography	Demography	Indigenous	Asian (amarela)	0.2323	small	5507	528.1	6.754e-06	False
+2000	race_indigenous	race_asian	Demography	Demography	Indigenous	Asian (amarela)	0.2323	small	5507	528.1	6.754e-06	True
 2000	race_asian	altitude_mean	Demography	Altitude	Asian (amarela)	Mean altitude	-0.002809	negligible	5507	120.7	0.982	False
 2000	race_asian	temperature	Demography	Climate	Asian (amarela)	Mean temperature	0.06158	negligible	5507	84.38	0.6923	False
 2000	race_asian	humidity	Demography	Climate	Asian (amarela)	Relative humidity	-0.03459	negligible	5507	83.73	0.8251	False
@@ -160,13 +160,13 @@ year	var1	var2	group1	group2	label1	label2	rho	effect_size	n	n_eff	q_spatial	mar
 2000	race_asian	rainfall	Demography	Climate	Asian (amarela)	Rainfall	0.05946	negligible	5507	71.14	0.7243	False
 2000	race_asian	income_per_capita	Demography	Socioeconomic	Asian (amarela)	Income per capita	0.1972	small	5507	104.6	0.3316	False
 2000	race_asian	poverty	Demography	Socioeconomic	Asian (amarela)	Poverty	-0.161	small	5507	94.99	0.5037	False
-2000	race_asian	primary_education	Demography	Socioeconomic	Asian (amarela)	Primary education, 25+	0.2679	small	5507	149.9	0.03026	False
+2000	race_asian	primary_education	Demography	Socioeconomic	Asian (amarela)	Primary education, 25+	0.2679	small	5507	149.9	0.03026	True
 2000	race_asian	garbage_collection	Demography	Socioeconomic	Asian (amarela)	Garbage collection	0.1385	small	5507	104.4	0.5303	False
 2000	race_asian	inadequate_water_sewage	Demography	Socioeconomic	Asian (amarela)	Inadequate water and sewage	-0.11	small	5507	86.92	0.5303	False
 2000	race_asian	aged_65_plus	Demography	Demography	Asian (amarela)	Population aged 65+	-0.1707	small	5507	292.5	0.07899	False
 2000	race_asian	population_density	Demography	Demography	Asian (amarela)	Population density	0.0801	negligible	5507	231.0	0.5303	False
 2000	race_asian	formal_work	Demography	Demography	Asian (amarela)	Formal work	0.2092	small	5507	119.7	0.2261	False
-2000	race_asian	urban_population	Demography	Demography	Asian (amarela)	Urban population	0.2822	small	5507	143.0	0.02386	False
+2000	race_asian	urban_population	Demography	Demography	Asian (amarela)	Urban population	0.2822	small	5507	143.0	0.02386	True
 2000	race_asian	race_brown	Demography	Demography	Asian (amarela)	Brown (parda)	0.002527	negligible	5507	99.65	0.9855	False
 2000	race_asian	race_white	Demography	Demography	Asian (amarela)	White	-0.02439	negligible	5507	98.63	0.8663	False
 2000	race_asian	race_black	Demography	Demography	Asian (amarela)	Black (preta)	0.04824	negligible	5507	129.9	0.6965	False
@@ -254,7 +254,7 @@ year	var1	var2	group1	group2	label1	label2	rho	effect_size	n	n_eff	q_spatial	mar
 2000	urban_area	race_white	Land use	Demography	Urban area	White	0.3491	moderate	5506	28.31	0.3962	False
 2000	urban_area	race_black	Land use	Demography	Urban area	Black (preta)	-0.1442	small	5506	84.0	0.5303	False
 2000	urban_area	race_indigenous	Land use	Demography	Urban area	Indigenous	0.05863	negligible	5506	666.1	0.524	False
-2000	urban_area	race_asian	Land use	Demography	Urban area	Asian (amarela)	0.1726	small	5506	376.2	0.02699	False
+2000	urban_area	race_asian	Land use	Demography	Urban area	Asian (amarela)	0.1726	small	5506	376.2	0.02699	True
 2000	urban_area	agriculture	Land use	Land use	Urban area	Agriculture	0.2998	small	5569	37.38	0.4059	False
 2000	urban_area	pasture	Land use	Land use	Urban area	Pasture	0.0619	negligible	5569	97.73	0.6693	False
 2000	urban_area	natural_forest	Land use	Land use	Urban area	Natural forest and savanna	-0.3961	moderate	5569	52.27	0.08147	False
@@ -270,14 +270,14 @@ year	var1	var2	group1	group2	label1	label2	rho	effect_size	n	n_eff	q_spatial	mar
 2000	mining_area	primary_education	Land use	Socioeconomic	Mining area	Primary education, 25+	0.132	small	5563	242.6	0.3157	False
 2000	mining_area	garbage_collection	Land use	Socioeconomic	Mining area	Garbage collection	0.002941	negligible	5563	190.1	0.9761	False
 2000	mining_area	inadequate_water_sewage	Land use	Socioeconomic	Mining area	Inadequate water and sewage	-0.03008	negligible	5563	194.6	0.7647	False
-2000	mining_area	aged_65_plus	Land use	Demography	Mining area	Population aged 65+	-0.156	small	5569	494.5	0.0193	False
+2000	mining_area	aged_65_plus	Land use	Demography	Mining area	Population aged 65+	-0.156	small	5569	494.5	0.0193	True
 2000	mining_area	population_density	Land use	Demography	Mining area	Population density	0.04323	negligible	5569	283.2	0.6151	False
 2000	mining_area	formal_work	Land use	Demography	Mining area	Formal work	0.1331	small	5563	200.8	0.3827	False
 2000	mining_area	urban_population	Land use	Demography	Mining area	Urban population	0.1508	small	5563	218.9	0.2469	False
 2000	mining_area	race_brown	Land use	Demography	Mining area	Brown (parda)	0.0159	negligible	5506	198.9	0.8754	False
 2000	mining_area	race_white	Land use	Demography	Mining area	White	-0.03173	negligible	5506	181.9	0.7615	False
 2000	mining_area	race_black	Land use	Demography	Mining area	Black (preta)	0.1251	small	5506	186.3	0.4484	False
-2000	mining_area	race_indigenous	Land use	Demography	Mining area	Indigenous	0.1412	small	5506	927.0	0.001005	False
+2000	mining_area	race_indigenous	Land use	Demography	Mining area	Indigenous	0.1412	small	5506	927.0	0.001005	True
 2000	mining_area	race_asian	Land use	Demography	Mining area	Asian (amarela)	0.0685	negligible	5506	376.0	0.5303	False
 2000	mining_area	agriculture	Land use	Land use	Mining area	Agriculture	-0.09485	negligible	5569	183.6	0.5303	False
 2000	mining_area	pasture	Land use	Land use	Mining area	Pasture	-0.008544	negligible	5569	155.6	0.9386	False
@@ -467,17 +467,17 @@ year	var1	var2	group1	group2	label1	label2	rho	effect_size	n	n_eff	q_spatial	mar
 2010	race_indigenous	rainfall	Demography	Climate	Indigenous	Rainfall	0.1475	small	5565	179.7	0.2457	False
 2010	race_indigenous	income_per_capita	Demography	Socioeconomic	Indigenous	Income per capita	0.1215	small	5564	156.8	0.3865	False
 2010	race_indigenous	poverty	Demography	Socioeconomic	Indigenous	Poverty	-0.03346	negligible	5564	158.1	0.7651	False
-2010	race_indigenous	primary_education	Demography	Socioeconomic	Indigenous	Primary education, 25+	0.2534	small	5564	361.2	2.797e-05	False
+2010	race_indigenous	primary_education	Demography	Socioeconomic	Indigenous	Primary education, 25+	0.2534	small	5564	361.2	2.797e-05	True
 2010	race_indigenous	garbage_collection	Demography	Socioeconomic	Indigenous	Garbage collection	-0.04975	negligible	5564	276.0	0.565	False
 2010	race_indigenous	inadequate_water_sewage	Demography	Socioeconomic	Indigenous	Inadequate water and sewage	0.06938	negligible	5564	171.2	0.5327	False
 2010	race_indigenous	aged_65_plus	Demography	Demography	Indigenous	Population aged 65+	-0.3216	moderate	5565	503.3	7.617e-12	True
 2010	race_indigenous	population_density	Demography	Demography	Indigenous	Population density	0.0122	negligible	5565	547.4	0.8383	False
 2010	race_indigenous	formal_work	Demography	Demography	Indigenous	Formal work	0.1196	small	5564	204.7	0.3328	False
-2010	race_indigenous	urban_population	Demography	Demography	Indigenous	Urban population	0.2088	small	5564	663.7	1.632e-06	False
+2010	race_indigenous	urban_population	Demography	Demography	Indigenous	Urban population	0.2088	small	5564	663.7	1.632e-06	True
 2010	race_indigenous	race_brown	Demography	Demography	Indigenous	Brown (parda)	0.01993	negligible	5565	136.4	0.8669	False
 2010	race_indigenous	race_white	Demography	Demography	Indigenous	White	-0.1061	small	5565	141.6	0.4418	False
 2010	race_indigenous	race_black	Demography	Demography	Indigenous	Black (preta)	0.1553	small	5565	310.5	0.05986	False
-2010	race_indigenous	race_asian	Demography	Demography	Indigenous	Asian (amarela)	0.1721	small	5565	470.9	0.002879	False
+2010	race_indigenous	race_asian	Demography	Demography	Indigenous	Asian (amarela)	0.1721	small	5565	470.9	0.002879	True
 2010	race_asian	altitude_mean	Demography	Altitude	Asian (amarela)	Mean altitude	-0.07674	negligible	5565	44.71	0.7222	False
 2010	race_asian	temperature	Demography	Climate	Asian (amarela)	Mean temperature	0.38	moderate	5565	18.44	0.3643	False
 2010	race_asian	humidity	Demography	Climate	Asian (amarela)	Relative humidity	-0.2586	small	5565	81.58	0.1416	False
@@ -500,19 +500,19 @@ year	var1	var2	group1	group2	label1	label2	rho	effect_size	n	n_eff	q_spatial	mar
 2010	hospital_beds	humidity	Health care	Climate	Hospital beds	Relative humidity	-0.02281	negligible	5570	834.2	0.641	False
 2010	hospital_beds	radiation	Health care	Climate	Hospital beds	Solar radiation	-0.02473	negligible	5570	383.7	0.7302	False
 2010	hospital_beds	rainfall	Health care	Climate	Hospital beds	Rainfall	0.0425	negligible	5570	574.5	0.4948	False
-2010	hospital_beds	income_per_capita	Health care	Socioeconomic	Hospital beds	Income per capita	0.212	small	5564	462.6	0.0001033	False
-2010	hospital_beds	poverty	Health care	Socioeconomic	Hospital beds	Poverty	-0.1419	small	5564	466.2	0.02542	False
-2010	hospital_beds	primary_education	Health care	Socioeconomic	Hospital beds	Primary education, 25+	0.2473	small	5564	957.2	4.869e-13	False
+2010	hospital_beds	income_per_capita	Health care	Socioeconomic	Hospital beds	Income per capita	0.212	small	5564	462.6	0.0001033	True
+2010	hospital_beds	poverty	Health care	Socioeconomic	Hospital beds	Poverty	-0.1419	small	5564	466.2	0.02542	True
+2010	hospital_beds	primary_education	Health care	Socioeconomic	Hospital beds	Primary education, 25+	0.2473	small	5564	957.2	4.869e-13	True
 2010	hospital_beds	garbage_collection	Health care	Socioeconomic	Hospital beds	Garbage collection	0.03298	negligible	5564	778.4	0.5246	False
 2010	hospital_beds	inadequate_water_sewage	Health care	Socioeconomic	Hospital beds	Inadequate water and sewage	-0.06853	negligible	5564	483.2	0.3876	False
 2010	hospital_beds	aged_65_plus	Health care	Demography	Hospital beds	Population aged 65+	0.06776	negligible	5570	1143.0	0.1555	False
-2010	hospital_beds	population_density	Health care	Demography	Hospital beds	Population density	0.1167	small	5570	1440.0	0.0002094	False
-2010	hospital_beds	formal_work	Health care	Demography	Hospital beds	Formal work	0.1182	small	5564	619.3	0.03596	False
-2010	hospital_beds	urban_population	Health care	Demography	Hospital beds	Urban population	0.2548	small	5564	1563.0	2.1649999999999997e-22	False
+2010	hospital_beds	population_density	Health care	Demography	Hospital beds	Population density	0.1167	small	5570	1440.0	0.0002094	True
+2010	hospital_beds	formal_work	Health care	Demography	Hospital beds	Formal work	0.1182	small	5564	619.3	0.03596	True
+2010	hospital_beds	urban_population	Health care	Demography	Hospital beds	Urban population	0.2548	small	5564	1563.0	2.1649999999999997e-22	True
 2010	hospital_beds	race_brown	Health care	Demography	Hospital beds	Brown (parda)	-0.0989	negligible	5565	418.5	0.231	False
 2010	hospital_beds	race_white	Health care	Demography	Hospital beds	White	0.09695	negligible	5565	437.9	0.2298	False
 2010	hospital_beds	race_black	Health care	Demography	Hospital beds	Black (preta)	-0.004146	negligible	5565	939.9	0.9265	False
-2010	hospital_beds	race_indigenous	Health care	Demography	Hospital beds	Indigenous	0.1379	small	5565	2625.0	6.593e-11	False
+2010	hospital_beds	race_indigenous	Health care	Demography	Hospital beds	Indigenous	0.1379	small	5565	2625.0	6.593e-11	True
 2010	hospital_beds	race_asian	Health care	Demography	Hospital beds	Asian (amarela)	0.01594	negligible	5565	1335.0	0.6786	False
 2010	vaccination_coverage	altitude_mean	Health care	Altitude	Infant vaccination	Mean altitude	0.1186	small	5565	227.8	0.3088	False
 2010	vaccination_coverage	temperature	Health care	Climate	Infant vaccination	Mean temperature	-0.039	negligible	5565	265.3	0.6524	False
@@ -531,9 +531,9 @@ year	var1	var2	group1	group2	label1	label2	rho	effect_size	n	n_eff	q_spatial	mar
 2010	vaccination_coverage	race_brown	Health care	Demography	Infant vaccination	Brown (parda)	0.008912	negligible	5565	233.4	0.9216	False
 2010	vaccination_coverage	race_white	Health care	Demography	Infant vaccination	White	0.01841	negligible	5565	208.0	0.8496	False
 2010	vaccination_coverage	race_black	Health care	Demography	Infant vaccination	Black (preta)	0.004411	negligible	5565	247.1	0.9607	False
-2010	vaccination_coverage	race_indigenous	Health care	Demography	Infant vaccination	Indigenous	-0.1076	small	5565	3696.0	2.094e-09	False
+2010	vaccination_coverage	race_indigenous	Health care	Demography	Infant vaccination	Indigenous	-0.1076	small	5565	3696.0	2.094e-09	True
 2010	vaccination_coverage	race_asian	Health care	Demography	Infant vaccination	Asian (amarela)	-0.02536	negligible	5565	797.9	0.6125	False
-2010	vaccination_coverage	hospital_beds	Health care	Health care	Infant vaccination	Hospital beds	-0.1405	small	5565	4502.0	2.416e-19	False
+2010	vaccination_coverage	hospital_beds	Health care	Health care	Infant vaccination	Hospital beds	-0.1405	small	5565	4502.0	2.416e-19	True
 2010	vaccination_coverage	pap_smear_ratio	Health care	Health care	Infant vaccination	Pap smears (SUS)	0.09776	negligible	5565	3761.0	6.28e-08	False
 2010	vaccination_coverage	mammography_ratio	Health care	Health care	Infant vaccination	Mammograms (SUS)	0.00811	negligible	5565	357.9	0.9137	False
 2010	obesity_adults	altitude_mean	Health care	Altitude	Adult obesity	Mean altitude	0.1264	small	5154	15.63	0.7416	False
@@ -576,7 +576,7 @@ year	var1	var2	group1	group2	label1	label2	rho	effect_size	n	n_eff	q_spatial	mar
 2010	pap_smear_ratio	race_brown	Health care	Demography	Pap smears (SUS)	Brown (parda)	-0.2104	small	5565	57.42	0.3643	False
 2010	pap_smear_ratio	race_white	Health care	Demography	Pap smears (SUS)	White	0.2216	small	5565	60.71	0.3308	False
 2010	pap_smear_ratio	race_black	Health care	Demography	Pap smears (SUS)	Black (preta)	-0.1852	small	5565	173.5	0.1173	False
-2010	pap_smear_ratio	race_indigenous	Health care	Demography	Pap smears (SUS)	Indigenous	-0.1636	small	5565	720.3	0.0002281	False
+2010	pap_smear_ratio	race_indigenous	Health care	Demography	Pap smears (SUS)	Indigenous	-0.1636	small	5565	720.3	0.0002281	True
 2010	pap_smear_ratio	race_asian	Health care	Demography	Pap smears (SUS)	Asian (amarela)	-0.08891	negligible	5565	243.9	0.4191	False
 2010	pap_smear_ratio	hospital_beds	Health care	Health care	Pap smears (SUS)	Hospital beds	-0.07284	negligible	5570	1883.0	0.01969	False
 2010	pap_smear_ratio	mammography_ratio	Health care	Health care	Pap smears (SUS)	Mammograms (SUS)	0.3538	moderate	5570	97.39	0.005406	True
@@ -703,7 +703,7 @@ year	var1	var2	group1	group2	label1	label2	rho	effect_size	n	n_eff	q_spatial	mar
 2010	urban_area	race_black	Land use	Demography	Urban area	Black (preta)	-0.134	small	5564	60.86	0.4926	False
 2010	urban_area	race_indigenous	Land use	Demography	Urban area	Indigenous	0.06963	negligible	5564	785.3	0.2536	False
 2010	urban_area	race_asian	Land use	Demography	Urban area	Asian (amarela)	-0.1246	small	5564	125.0	0.4191	False
-2010	urban_area	hospital_beds	Land use	Health care	Urban area	Hospital beds	0.1651	small	5569	1794.0	9.89e-11	False
+2010	urban_area	hospital_beds	Land use	Health care	Urban area	Hospital beds	0.1651	small	5569	1794.0	9.89e-11	True
 2010	urban_area	vaccination_coverage	Land use	Health care	Urban area	Infant vaccination	-0.04889	negligible	5564	568.8	0.4633	False
 2010	urban_area	obesity_adults	Land use	Health care	Urban area	Adult obesity	0.3138	moderate	5154	44.79	0.2098	False
 2010	urban_area	pap_smear_ratio	Land use	Health care	Urban area	Pap smears (SUS)	-0.06259	negligible	5569	422.0	0.4374	False
@@ -724,14 +724,14 @@ year	var1	var2	group1	group2	label1	label2	rho	effect_size	n	n_eff	q_spatial	mar
 2010	mining_area	primary_education	Land use	Socioeconomic	Mining area	Primary education, 25+	0.1406	small	5563	237.5	0.19	False
 2010	mining_area	garbage_collection	Land use	Socioeconomic	Mining area	Garbage collection	-0.02348	negligible	5563	245.4	0.7902	False
 2010	mining_area	inadequate_water_sewage	Land use	Socioeconomic	Mining area	Inadequate water and sewage	-0.009128	negligible	5563	186.9	0.9282	False
-2010	mining_area	aged_65_plus	Land use	Demography	Mining area	Population aged 65+	-0.1659	small	5569	645.4	0.0004591	False
+2010	mining_area	aged_65_plus	Land use	Demography	Mining area	Population aged 65+	-0.1659	small	5569	645.4	0.0004591	True
 2010	mining_area	population_density	Land use	Demography	Mining area	Population density	0.05354	negligible	5569	269.7	0.5435	False
 2010	mining_area	formal_work	Land use	Demography	Mining area	Formal work	0.1242	small	5563	184.6	0.3368	False
 2010	mining_area	urban_population	Land use	Demography	Mining area	Urban population	0.1481	small	5563	212.3	0.1919	False
 2010	mining_area	race_brown	Land use	Demography	Mining area	Brown (parda)	0.04417	negligible	5564	197.1	0.6611	False
 2010	mining_area	race_white	Land use	Demography	Mining area	White	-0.05964	negligible	5564	168.1	0.5894	False
 2010	mining_area	race_black	Land use	Demography	Mining area	Black (preta)	0.1478	small	5564	135.9	0.3303	False
-2010	mining_area	race_indigenous	Land use	Demography	Mining area	Indigenous	0.1267	small	5564	1196.0	0.0002455	False
+2010	mining_area	race_indigenous	Land use	Demography	Mining area	Indigenous	0.1267	small	5564	1196.0	0.0002455	True
 2010	mining_area	race_asian	Land use	Demography	Mining area	Asian (amarela)	0.04465	negligible	5564	489.5	0.5005	False
 2010	mining_area	hospital_beds	Land use	Health care	Mining area	Hospital beds	0.0277	negligible	5569	2166.0	0.4371	False
 2010	mining_area	vaccination_coverage	Land use	Health care	Mining area	Infant vaccination	0.004949	negligible	5564	939.1	0.9143	False
@@ -972,7 +972,7 @@ year	var1	var2	group1	group2	label1	label2	rho	effect_size	n	n_eff	q_spatial	mar
 2022	race_indigenous	race_brown	Demography	Demography	Indigenous	Brown (parda)	0.1461	small	5570	87.12	0.4489	False
 2022	race_indigenous	race_white	Demography	Demography	Indigenous	White	-0.2514	small	5570	87.93	0.1165	False
 2022	race_indigenous	race_black	Demography	Demography	Indigenous	Black (preta)	0.1888	small	5570	135.5	0.1584	False
-2022	race_indigenous	race_asian	Demography	Demography	Indigenous	Asian (amarela)	0.1958	small	5570	268.4	0.01184	False
+2022	race_indigenous	race_asian	Demography	Demography	Indigenous	Asian (amarela)	0.1958	small	5570	268.4	0.01184	True
 2022	race_asian	altitude_mean	Demography	Altitude	Asian (amarela)	Mean altitude	0.1221	small	5570	46.71	0.5898	False
 2022	race_asian	temperature	Demography	Climate	Asian (amarela)	Mean temperature	0.009914	negligible	5570	47.21	0.9636	False
 2022	race_asian	humidity	Demography	Climate	Asian (amarela)	Relative humidity	-0.2029	small	5570	37.55	0.4654	False
@@ -993,17 +993,17 @@ year	var1	var2	group1	group2	label1	label2	rho	effect_size	n	n_eff	q_spatial	mar
 2022	hospital_beds	humidity	Health care	Climate	Hospital beds	Relative humidity	-0.03149	negligible	5570	986.1	0.5316	False
 2022	hospital_beds	radiation	Health care	Climate	Hospital beds	Solar radiation	0.0006915	negligible	5570	657.2	0.9912	False
 2022	hospital_beds	rainfall	Health care	Climate	Hospital beds	Rainfall	0.01409	negligible	5570	913.6	0.7691	False
-2022	hospital_beds	income_per_capita	Health care	Socioeconomic	Hospital beds	Income per capita	0.128	small	5570	770.9	0.003986	False
+2022	hospital_beds	income_per_capita	Health care	Socioeconomic	Hospital beds	Income per capita	0.128	small	5570	770.9	0.003986	True
 2022	hospital_beds	poverty	Health care	Socioeconomic	Hospital beds	Poverty	-0.02125	negligible	5570	819.1	0.6793	False
-2022	hospital_beds	primary_education	Health care	Socioeconomic	Hospital beds	Primary education, 25+	0.2047	small	5570	1448.0	1.124e-13	False
-2022	hospital_beds	garbage_collection	Health care	Socioeconomic	Hospital beds	Garbage collection	0.1054	small	5570	1244.0	0.002311	False
+2022	hospital_beds	primary_education	Health care	Socioeconomic	Hospital beds	Primary education, 25+	0.2047	small	5570	1448.0	1.124e-13	True
+2022	hospital_beds	garbage_collection	Health care	Socioeconomic	Hospital beds	Garbage collection	0.1054	small	5570	1244.0	0.002311	True
 2022	hospital_beds	aged_65_plus	Health care	Demography	Hospital beds	Population aged 65+	-0.02425	negligible	5570	1247.0	0.5743	False
-2022	hospital_beds	population_density	Health care	Demography	Hospital beds	Population density	0.1036	small	5570	2064.0	3.903e-05	False
+2022	hospital_beds	population_density	Health care	Demography	Hospital beds	Population density	0.1036	small	5570	2064.0	3.903e-05	True
 2022	hospital_beds	formal_work	Health care	Demography	Hospital beds	Formal work	0.04582	negligible	5570	947.9	0.4392	False
 2022	hospital_beds	race_brown	Health care	Demography	Hospital beds	Brown (parda)	-0.03816	negligible	5570	775.6	0.5155	False
 2022	hospital_beds	race_white	Health care	Demography	Hospital beds	White	0.02911	negligible	5570	842.3	0.578	False
 2022	hospital_beds	race_black	Health care	Demography	Hospital beds	Black (preta)	0.03825	negligible	5570	1183.0	0.4489	False
-2022	hospital_beds	race_indigenous	Health care	Demography	Hospital beds	Indigenous	0.1031	small	5570	3006.0	3.065e-07	False
+2022	hospital_beds	race_indigenous	Health care	Demography	Hospital beds	Indigenous	0.1031	small	5570	3006.0	3.065e-07	True
 2022	hospital_beds	race_asian	Health care	Demography	Hospital beds	Asian (amarela)	0.09572	negligible	5570	1224.0	0.008092	False
 2022	obesity_adults	altitude_mean	Health care	Altitude	Adult obesity	Mean altitude	0.09736	negligible	5543	14.96	0.8085	False
 2022	obesity_adults	temperature	Health care	Climate	Adult obesity	Mean temperature	-0.4252	moderate	5543	7.193	0.5365	False
@@ -1040,9 +1040,9 @@ year	var1	var2	group1	group2	label1	label2	rho	effect_size	n	n_eff	q_spatial	mar
 2022	pap_smear_ratio	race_brown	Health care	Demography	Pap smears (SUS)	Brown (parda)	-0.2409	small	5570	37.24	0.4296	False
 2022	pap_smear_ratio	race_white	Health care	Demography	Pap smears (SUS)	White	0.2728	small	5570	37.74	0.3568	False
 2022	pap_smear_ratio	race_black	Health care	Demography	Pap smears (SUS)	Black (preta)	-0.2877	small	5570	67.71	0.1143	False
-2022	pap_smear_ratio	race_indigenous	Health care	Demography	Pap smears (SUS)	Indigenous	-0.1402	small	5570	562.6	0.008541	False
+2022	pap_smear_ratio	race_indigenous	Health care	Demography	Pap smears (SUS)	Indigenous	-0.1402	small	5570	562.6	0.008541	True
 2022	pap_smear_ratio	race_asian	Health care	Demography	Pap smears (SUS)	Asian (amarela)	-0.03845	negligible	5570	206.1	0.7057	False
-2022	pap_smear_ratio	hospital_beds	Health care	Health care	Pap smears (SUS)	Hospital beds	-0.1254	small	5570	2546.0	5.125e-09	False
+2022	pap_smear_ratio	hospital_beds	Health care	Health care	Pap smears (SUS)	Hospital beds	-0.1254	small	5570	2546.0	5.125e-09	True
 2022	pap_smear_ratio	mammography_ratio	Health care	Health care	Pap smears (SUS)	Mammograms (SUS)	0.4322	moderate	5570	133.2	3.85e-06	True
 2022	mammography_ratio	altitude_mean	Health care	Altitude	Mammograms (SUS)	Mean altitude	0.1837	small	5570	44.09	0.4727	False
 2022	mammography_ratio	temperature	Health care	Climate	Mammograms (SUS)	Mean temperature	-0.3844	moderate	5570	15.01	0.4392	False
@@ -1061,7 +1061,7 @@ year	var1	var2	group1	group2	label1	label2	rho	effect_size	n	n_eff	q_spatial	mar
 2022	mammography_ratio	race_black	Health care	Demography	Mammograms (SUS)	Black (preta)	-0.201	small	5570	31.98	0.5041	False
 2022	mammography_ratio	race_indigenous	Health care	Demography	Mammograms (SUS)	Indigenous	-0.1661	small	5570	262.9	0.0537	False
 2022	mammography_ratio	race_asian	Health care	Demography	Mammograms (SUS)	Asian (amarela)	0.05494	negligible	5570	105.0	0.7018	False
-2022	mammography_ratio	hospital_beds	Health care	Health care	Mammograms (SUS)	Hospital beds	-0.1039	small	5570	1500.0	0.0007245	False
+2022	mammography_ratio	hospital_beds	Health care	Health care	Mammograms (SUS)	Hospital beds	-0.1039	small	5570	1500.0	0.0007245	True
 2022	agriculture	altitude_mean	Land use	Altitude	Agriculture	Mean altitude	0.2129	small	5569	16.29	0.5959	False
 2022	agriculture	temperature	Land use	Climate	Agriculture	Mean temperature	-0.3908	moderate	5569	7.673	0.5493	False
 2022	agriculture	humidity	Land use	Climate	Agriculture	Relative humidity	-0.2221	small	5569	31.4	0.4673	False
@@ -1154,7 +1154,7 @@ year	var1	var2	group1	group2	label1	label2	rho	effect_size	n	n_eff	q_spatial	mar
 2022	urban_area	race_black	Land use	Demography	Urban area	Black (preta)	-0.1314	small	5569	42.66	0.5805	False
 2022	urban_area	race_indigenous	Land use	Demography	Urban area	Indigenous	-0.04153	negligible	5569	428.0	0.5743	False
 2022	urban_area	race_asian	Land use	Demography	Urban area	Asian (amarela)	0.2082	small	5569	136.9	0.09946	False
-2022	urban_area	hospital_beds	Land use	Health care	Urban area	Hospital beds	0.1272	small	5569	2513.0	3.756e-09	False
+2022	urban_area	hospital_beds	Land use	Health care	Urban area	Hospital beds	0.1272	small	5569	2513.0	3.756e-09	True
 2022	urban_area	obesity_adults	Land use	Health care	Urban area	Adult obesity	0.3284	moderate	5542	41.55	0.1859	False
 2022	urban_area	pap_smear_ratio	Land use	Health care	Urban area	Pap smears (SUS)	-0.008554	negligible	5569	211.1	0.9308	False
 2022	urban_area	mammography_ratio	Land use	Health care	Urban area	Mammograms (SUS)	0.2251	small	5569	99.95	0.1439	False
@@ -1173,7 +1173,7 @@ year	var1	var2	group1	group2	label1	label2	rho	effect_size	n	n_eff	q_spatial	mar
 2022	mining_area	poverty	Land use	Socioeconomic	Mining area	Poverty	-0.02406	negligible	5569	182.4	0.8213	False
 2022	mining_area	primary_education	Land use	Socioeconomic	Mining area	Primary education, 25+	0.1642	small	5569	184.7	0.1492	False
 2022	mining_area	garbage_collection	Land use	Socioeconomic	Mining area	Garbage collection	0.1243	small	5569	180.0	0.354	False
-2022	mining_area	aged_65_plus	Land use	Demography	Mining area	Population aged 65+	-0.1334	small	5569	547.1	0.01599	False
+2022	mining_area	aged_65_plus	Land use	Demography	Mining area	Population aged 65+	-0.1334	small	5569	547.1	0.01599	True
 2022	mining_area	population_density	Land use	Demography	Mining area	Population density	0.07035	negligible	5569	240.3	0.5103	False
 2022	mining_area	formal_work	Land use	Demography	Mining area	Formal work	0.07476	negligible	5569	197.5	0.5162	False
 2022	mining_area	race_brown	Land use	Demography	Mining area	Brown (parda)	0.0558	negligible	5569	179.4	0.621	False
@@ -1244,7 +1244,7 @@ year	var1	var2	group1	group2	label1	label2	rho	effect_size	n	n_eff	q_spatial	mar
 2022	fire_hotspots	poverty	Air, fire and pesticides	Socioeconomic	Fire hotspots	Poverty	0.2013	small	5570	28.65	0.5162	False
 2022	fire_hotspots	primary_education	Air, fire and pesticides	Socioeconomic	Fire hotspots	Primary education, 25+	-0.01943	negligible	5570	62.19	0.9172	False
 2022	fire_hotspots	garbage_collection	Air, fire and pesticides	Socioeconomic	Fire hotspots	Garbage collection	-0.1397	small	5570	59.04	0.5162	False
-2022	fire_hotspots	aged_65_plus	Air, fire and pesticides	Demography	Fire hotspots	Population aged 65+	-0.2905	small	5570	89.26	0.0451	False
+2022	fire_hotspots	aged_65_plus	Air, fire and pesticides	Demography	Fire hotspots	Population aged 65+	-0.2905	small	5570	89.26	0.0451	True
 2022	fire_hotspots	population_density	Air, fire and pesticides	Demography	Fire hotspots	Population density	-0.11	small	5570	116.6	0.4782	False
 2022	fire_hotspots	formal_work	Air, fire and pesticides	Demography	Fire hotspots	Formal work	-0.141	small	5570	33.0	0.6018	False
 2022	fire_hotspots	race_brown	Air, fire and pesticides	Demography	Fire hotspots	Brown (parda)	0.3188	moderate	5570	29.29	0.3398	False
@@ -1274,7 +1274,7 @@ year	var1	var2	group1	group2	label1	label2	rho	effect_size	n	n_eff	q_spatial	mar
 2022	pesticide_poisoning	race_white	Air, fire and pesticides	Demography	Pesticide poisoning	White	0.1681	small	5570	62.35	0.4489	False
 2022	pesticide_poisoning	race_black	Air, fire and pesticides	Demography	Pesticide poisoning	Black (preta)	-0.1011	small	5570	108.1	0.5162	False
 2022	pesticide_poisoning	race_indigenous	Air, fire and pesticides	Demography	Pesticide poisoning	Indigenous	0.05302	negligible	5570	885.5	0.3811	False
-2022	pesticide_poisoning	race_asian	Air, fire and pesticides	Demography	Pesticide poisoning	Asian (amarela)	0.1637	small	5570	323.1	0.02674	False
+2022	pesticide_poisoning	race_asian	Air, fire and pesticides	Demography	Pesticide poisoning	Asian (amarela)	0.1637	small	5570	323.1	0.02674	True
 2022	pesticide_poisoning	hospital_beds	Air, fire and pesticides	Health care	Pesticide poisoning	Hospital beds	0.04333	negligible	5570	3209.0	0.09683	False
 2022	pesticide_poisoning	obesity_adults	Air, fire and pesticides	Health care	Pesticide poisoning	Adult obesity	0.1486	small	5543	98.13	0.4231	False
 2022	pesticide_poisoning	pap_smear_ratio	Air, fire and pesticides	Health care	Pesticide poisoning	Pap smears (SUS)	0.08859	negligible	5570	496.4	0.2349	False

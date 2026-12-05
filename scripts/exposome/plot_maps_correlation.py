@@ -9,7 +9,7 @@ Outputs: results/maps_correlation.tsv (year, group and label of both variables, 
 q_spatial, marked) and
 plots/maps_correlation_<year>.png: lower triangle, rho written in every cell, bold when the spatially corrected
 q < config `exposome.alpha`, with an asterisk when it is also of a Cohen effect size listed in config
-`maps.correlation.mark_effect` (moderate |rho| 0.3-0.5, large >= 0.5; column `effect_size` of the input table);
+`maps.correlation.mark_effect` (small |rho| 0.1-0.3, moderate 0.3-0.5, large >= 0.5; column `effect_size`);
 diverging heatmap palette of plot_style on a fixed -1 to 1 scale (blue negative, white
 0, red positive), so the three years compare directly; rows "n. label", columns numbered; brackets name the map sets.
 """
@@ -30,6 +30,11 @@ import matplotlib.pyplot as plt  # noqa: E402
 ps.apply()
 alpha = float(sm.config["exposome"]["alpha"])
 mark_effect = set(sm.config["maps"]["correlation"]["mark_effect"])
+COHEN = {"small": 0.1, "moderate": 0.3, "large": 0.5}   # lower |rho| bound of each class (column effect_size)
+if not mark_effect <= set(COHEN):
+    raise ValueError(f"maps.correlation.mark_effect must be among {sorted(COHEN)}")
+mark_min = min(COHEN[c] for c in mark_effect)
+mark_text = f"* = bold and |rho| >= {mark_min:g} ({', '.join(c for c in COHEN if c in mark_effect)} effect, Cohen)"
 mcfg = sm.config["maps"]
 ccfg = mcfg["correlation"]
 groups = {name: list(vs) for name, vs in ccfg.get("extra", {}).items()}
@@ -142,7 +147,7 @@ for year, out in zip(sm.params.years, sm.output.plots):
     fig.text(0.02, 1 - 0.72 / H,
              f"Spearman rho over municipalities (pairwise complete, median n {n_med:,}); {k} variables with values "
              f"in {year}\nbold = spatially corrected q < {alpha:g} (Dutilleul effective sample size, "
-             f"Benjamini-Hochberg); * = bold and |rho| >= 0.3 (moderate or large effect, Cohen)",
+             f"Benjamini-Hochberg); {mark_text}",
              fontsize=8.5, color=ps.TEXT2, va="top", linespacing=1.5)
     fig.savefig(out, dpi=ps.DPI)
     plt.close(fig)
