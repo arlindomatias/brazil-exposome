@@ -75,6 +75,7 @@ rule all:
         expand("plots/maps_pca_loadings_{year}.png", year=YEARS),
         expand("plots/maps_pca_scores_pc{k}.png", k=config["maps"]["pca"]["map_components"]),
         expand("plots/maps_pca_scores_3d_{year}.png", year=YEARS),
+        expand("plots/maps_pca_scores_2d_{year}.png", year=YEARS),
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -1313,3 +1314,23 @@ rule plot_maps_pca_3d:
         "envs/report.yaml"
     script:
         "scripts/exposome/plot_maps_pca_3d.py"
+
+
+rule plot_maps_pca_2d:
+    """Scatter plots of the municipal scores on PC1-PC3 in pairs: rows = weightings, one figure per census year."""
+    input:
+        variance="results/maps_pca_variance.tsv",
+        loadings="results/maps_pca_loadings.tsv",
+        scores="results/maps_pca_scores.tsv",
+        regions="data/uf_regions.tsv",
+        style="scripts/mortality/plot_style.py",
+    output:
+        expand("plots/maps_pca_scores_2d_{year}.png", year=YEARS),
+    params:
+        years=YEARS,
+    log:
+        "logs/plot_maps_pca_2d.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/exposome/plot_maps_pca_2d.py"
