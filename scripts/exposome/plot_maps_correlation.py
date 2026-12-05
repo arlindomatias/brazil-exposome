@@ -5,8 +5,8 @@ config `maps.correlation.extra` (mean altitude of the altitude map), grouped by 
 from results/exposome_correlation_matrix.tsv (Spearman rho, pairwise complete municipalities, Dutilleul spatially
 corrected q; scripts/exposome/exposome_correlation_matrix.py), nothing is recomputed. A variable without values in a
 census year (e.g. vaccination 2022, fire hotspots 2000) is left out of that year's matrix.
-Outputs: results/maps_correlation.tsv (year, group and label of both variables, rho, effect_size, n, n_eff,
-q_spatial, marked) and
+Outputs: results/maps_correlation.tsv (year, both variables with their number in that year's figure, group and
+label, rho, effect_size, n, n_eff, q_spatial, marked) and
 plots/maps_correlation_<year>.png: lower triangle, rho written in every cell, bold when the spatially corrected
 q < config `exposome.alpha`, with an asterisk when it is also of a Cohen effect size listed in config
 `maps.correlation.mark_effect` (small |rho| 0.1-0.3, moderate 0.3-0.5, large >= 0.5; column `effect_size`);
@@ -74,6 +74,11 @@ for r in sub.itertuples():
 table = pd.DataFrame(rows)
 table["key"] = table["var1"].map(order.index) * 1000 + table["var2"].map(order.index)
 table = table.sort_values(["year", "key"]).drop(columns="key")
+present_by_year = {y: [v for v in order if v in set(g["var1"]) | set(g["var2"])] for y, g in table.groupby("year")}
+for k in ("1", "2"):   # number of the variable in that year's figure (row "n. label", column n)
+    table["number" + k] = [present_by_year[y].index(v) + 1 for y, v in zip(table["year"], table["var" + k])]
+first = ["year", "var1", "var2", "number1", "number2"]
+table = table[first + [c for c in table.columns if c not in first]]
 table.to_csv(sm.output.table, sep="\t", index=False)
 
 # <figure name="maps_correlation">

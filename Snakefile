@@ -70,6 +70,7 @@ rule all:
         "results/maps_data.xlsx",
         expand("plots/maps_correlation_{year}.png", year=YEARS),
         "results/maps_correlation.tsv",
+        "results/maps_correlation.xlsx",
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -1223,3 +1224,22 @@ rule plot_maps_correlation:
         "envs/report.yaml"
     script:
         "scripts/exposome/plot_maps_correlation.py"
+
+
+rule maps_correlation_excel:
+    """Excel workbook of the correlations between the mapped variables (subset of the exposome correlation table,
+    same numbers, labels and asterisks as plots/maps_correlation_<year>.png)."""
+    input:
+        table="results/exposome_correlation_matrix.tsv",
+        dictionary="results/exposome_dictionary.tsv",
+        subset="results/maps_correlation.tsv",
+    output:
+        "results/maps_correlation.xlsx",
+    params:
+        years=YEARS,
+    log:
+        "logs/maps_correlation_excel.log",
+    conda:
+        "envs/excel.yaml"
+    script:
+        "scripts/exposome/exposome_correlation_excel.py"
