@@ -1,0 +1,17 @@
+# Brazil exposome atlas: outcome-agnostic municipal exposome layers (root workflow, started 2026-12-05).
+# Dataset-specific values only; the scripts in scripts/ stay dataset-agnostic. The cancer proof of concept is a
+# separate project in cancer/ with its own config.
+
+# Reference years of the atlas (user decision 2026-12-05): the census years. Layers without a value for a census
+# year are summarised in a window around it (set per layer).
+years: [2000, 2010, 2022]
+
+geo:
+  # Current IBGE municipal division: every layer is keyed on the 6-digit municipality code (`mun`).
+  municipalities: 5570
+  mesh:
+    # IBGE mesh API (GeoJSON, current boundaries), saved in cache/ (not versioned)
+    url: "https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo%2Bjson&qualidade={quality}&intrarregiao={level}"
+    quality: minima
+  # Queen-contiguity neighbour graph: snap tolerance (degrees) for the small gaps of the coarse mesh
+  snap: 0.001

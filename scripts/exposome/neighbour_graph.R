@@ -1,7 +1,7 @@
 # Municipality neighbour graph for the BYM2 models (Snakemake script, R: sf + spdep).
 #
 # Queen contiguity of the IBGE municipality polygons (cache/ibge_municipalities.geojson; spdep::poly2nb with a snap
-# tolerance of config `bym2.snap` degrees, because the coarse mesh has small gaps between neighbours). Municipalities
+# tolerance of param `snap` degrees, because the coarse mesh has small gaps between neighbours). Municipalities
 # without a neighbour (islands, e.g. Fernando de Noronha, Ilhabela) and every connected component other than the
 # largest are linked to the nearest municipality of the main component (centroid distance, cos-lat scaled), so the
 # graph is connected and the BYM2 spatial effect is defined everywhere.
@@ -13,7 +13,7 @@ sf_use_s2(FALSE)
 
 m <- st_read(snakemake@input$municipalities, quiet = TRUE)
 m$mun <- substr(as.character(m$codarea), 1, 6)
-nb <- poly2nb(m, queen = TRUE, snap = as.numeric(snakemake@config$bym2$snap))
+nb <- poly2nb(m, queen = TRUE, snap = as.numeric(snakemake@params$snap))
 xy <- suppressWarnings(st_coordinates(st_centroid(st_geometry(m))))
 xy[, 1] <- xy[, 1] * cos(xy[, 2] * pi / 180)
 added <- list()

@@ -1,6 +1,6 @@
 """Download IBGE boundary meshes (GeoJSON) from the IBGE localities/mesh API (Snakemake script).
 
-Config `map.mesh`: url template and quality. Writes the municipality mesh (one feature per municipality,
+Param `mesh`: url template and quality. Writes the municipality mesh (one feature per municipality,
 property `codarea` = 7-digit IBGE code) and the state mesh, and logs the download date, size and the
 number of features.
 """
@@ -11,7 +11,7 @@ import urllib.request
 
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
-cfg = sm.config["map"]["mesh"]
+cfg = sm.params.mesh
 
 for level, out in [("municipio", sm.output.municipalities), ("UF", sm.output.states)]:
     url = cfg["url"].format(level=level, quality=cfg["quality"])

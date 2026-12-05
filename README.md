@@ -11,7 +11,7 @@ to develop and test the atlas: harmonising the sources to one municipal key, bui
 running the statistical toolkit (exposome-wide association, spatial models, mixtures, non-linearity, replication,
 variance explained). Most cancer analyses are done (a few remain, see the roadmap); other outcomes are planned.
 
-The repository has two Snakemake workflows (since 2026-12-05): the **exposome** at the root, rebuilt from scratch as an outcome-agnostic set of municipal layers (in progress), and the **cancer** proof of concept in [`cancer/`](cancer/), which keeps its own frozen copy of the exposome tables it was developed with. Both use the scripts in [`scripts/`](scripts/). Unless stated otherwise, the data, methods and paths below describe the cancer project (paths relative to `cancer/`).
+The repository has two Snakemake workflows (since 2026-12-05): the **exposome** at the root, rebuilt from scratch as an outcome-agnostic set of municipal layers (in progress), and the **cancer** proof of concept in [`cancer/`](cancer/), now an archive (its Snakefile was removed on 2026-12-05 so it no longer runs; it is in the git history) that keeps the tables, configuration and exposome copy it was developed with. Both use the scripts in [`scripts/`](scripts/). Unless stated otherwise, the data, methods and paths below describe the cancer project (paths relative to `cancer/`).
 
 ## The atlas
 
@@ -376,21 +376,23 @@ is chosen (GitHub Pages: `https://arlindomatias.github.io/brazil-exposome/cancer
 Renamed from `time-series` on 2026-12-05 and refocused the same day as a municipal exposome atlas. Also on
 2026-12-05 the cancer workflow moved to its own folder and the root was freed for the exposome:
 
-- `cancer/`: cancer mortality project: `Snakefile`, `config.yaml`, `data/` (inputs and intermediate tables),
+- `cancer/`: cancer mortality project, archived (Snakefile removed 2026-12-05; recover it from git to rerun): `config.yaml`, `data/` (inputs and intermediate tables),
   `results/` (final tables only), `plots/` (figures; not versioned for now, regenerate them with Snakemake),
   `envs/` (pinned conda environments), `reports/` (self-contained HTML report), `docs/` (data model:
   [`cancer/docs/database.dbml`](cancer/docs/database.dbml)), and `cache/` and `logs/` (not versioned).
 - `scripts/`: all scripts, grouped by role, shared by both workflows (`scripts/html_report.py` builds the reports).
-- Root: the exposome workflow (being set up).
+- Root: the exposome workflow (`Snakefile`, `config.yaml`, `data/`, `results/`, `plots/`, `envs/`, `reports/`; being set up).
 
 ## Running
 
 ```bash
 conda activate genomic-variants      # Snakemake 9
-cd cancer                            # cancer project (each workflow runs from its own folder)
-snakemake -n --use-conda             # dry-run
+snakemake -n --use-conda             # dry-run of the exposome workflow (root)
 snakemake --use-conda --cores 2
 ```
+
+The cancer project in `cancer/` is archived and has no Snakefile; to rerun it, restore `cancer/Snakefile` from the
+git history (last version in commit 1b7d09e) and run Snakemake from `cancer/`.
 
 `$DATA` must point to the folder that holds `datasus_sim/` (with `sim_cancer.db` and
 `deaths_all_causes_by_month_uf.tsv`), `datasus_pop/POPSVS/`, `datasus_painel_oncologia/Dados/` and the
