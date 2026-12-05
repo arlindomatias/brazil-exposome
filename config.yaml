@@ -551,3 +551,18 @@ maps:
       note: "POPSVS population (65+, density over the official IBGE area) · garbage collection: Atlas = urban
         households (2000, 2010), Census 2022 = all households · colour or race: Census 2000 sample, 2010 and 2022
         universe"
+    health:
+      layer: health_supply
+      years: [2010, 2022]          # no CNES, SISVAN or SIA data around 2000
+      variables:
+        - hospital_beds
+        - vaccination_coverage     # 2010 only (SI-PNI coverage files end in 2019)
+        - {layer: nutrition, variable: obesity_adults}
+        - pap_smear_ratio
+        - mammography_ratio
+      rows: year
+      title: "Health care and nutrition by municipality, Brazil, 2010 and 2022"
+      note: "Beds: CNES, July of the census year · vaccination: SI-PNI doses / target population 2008-2012 · obesity:
+        SISVAN adults 20-59 assessed (coverage grew from 6% to 17%) · Pap smears and mammograms: SUS exams by place of
+        residence (SIA), mean of 2008-2012 and 2020-2024 per woman of the target age · Brazil's means weight
+        municipalities by their whole population"

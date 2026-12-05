@@ -93,14 +93,15 @@ def wmean(v, w):
 
 
 def number(x):
-    return f"{x:,.0f}" if abs(x) >= 100 else f"{x:.1f}"
+    return f"{x:,.0f}" if abs(x) >= 100 else f"{x:.1f}" if abs(x) >= 1 or x == 0 else f"{x:.2f}"
 
 
 # <figure name="grid_municipality_map">
 cmap = LinearSegmentedColormap.from_list("div", ps.HEATMAP)
-fig, axes = plt.subplots(len(years), len(columns), figsize=(4.3 * len(columns), 4.6 * len(years) + 1.2))
+H = 4.6 * len(years) + 1.2   # figure height (in); header, colour bars and legends are placed in inches
+fig, axes = plt.subplots(len(years), len(columns), figsize=(4.3 * len(columns), H))
 axes = np.atleast_2d(axes)
-fig.subplots_adjust(left=0.04, right=0.99, top=0.895, bottom=0.075, wspace=0.03, hspace=0.06)
+fig.subplots_adjust(left=0.04, right=0.99, top=1 - 1.575 / H, bottom=1.125 / H, wspace=0.03, hspace=0.06)
 border, any_missing = None, False
 for j, c in enumerate(columns):
     categorical = "predominant" in c
@@ -115,6 +116,8 @@ for j, c in enumerate(columns):
         log = c.get("scale") == "log"
         wkey = c.get("weight", "population")
         allv = pd.concat([values[y, j] for y in years])
+        if allv.isna().all():
+            raise ValueError(f"{c['variable']} has no value in any of {years}")
         if log and (allv <= 0).any():
             raise ValueError(f"{c['variable']}: log scale needs positive values")
         centre = wmean(allv, pd.concat([weights[y, wkey] for y in years]))
@@ -124,8 +127,7 @@ for j, c in enumerate(columns):
         title = labels[c["variable"]] + (", log scale" if log else "")
     for i, y in enumerate(years):
         ax, v = axes[i, j], values[y, j]
-        if v.isna().all():
-            raise ValueError(f"column {j + 1} has no value in {y}")
+        empty = bool(v.isna().all())   # variable not available in this census year: grey panel with a note
         polys, colours = [], []
         for code, rs in zip(codes, shapes):
             x = v[code]
@@ -140,7 +142,12 @@ for j, c in enumerate(columns):
         ax.axis("off")
         n_na = int(v.isna().sum())
         any_missing |= n_na > 0
-        if categorical:
+        if empty:
+            ax.text(0.5, 0.5, f"not available in {y}", transform=ax.transAxes, ha="center", va="center",
+                    fontsize=11, color=ps.TEXT, fontweight="bold")
+            text, n_na = "", 0
+            print(f"{y} column {j + 1}: not available", file=sys.stderr)
+        elif categorical:
             counts = v.value_counts()
             text = "\n".join(f"{cat_label[k]} {counts.get(k, 0):,}" for k in cats if counts.get(k, 0))
             print(f"{y} predominant: {counts.to_dict()}, missing {n_na}", file=sys.stderr)
@@ -149,7 +156,7 @@ for j, c in enumerate(columns):
             text = f"Brazil {number(br)}\n{number(v.min())} to {number(v.max())}"
             print(f"{y} {c['variable']}: Brazil {br:.2f}, min {v.min():.2f} ({v.idxmin()}), max {v.max():.2f} "
                   f"({v.idxmax()}), missing {n_na}", file=sys.stderr)
-        ax.text(0.02, 0.02, text + (f"\n{n_na} without value" if n_na else ""), transform=ax.transAxes,
+        ax.text(0.02, 0.02, text + (f"\n{n_na:,} without value" if n_na else ""), transform=ax.transAxes,
                 fontsize=8.5, color=ps.TEXT2, va="bottom")
         if i == 0:
             ax.set_title(textwrap.fill(title, 40), fontsize=11, fontweight="bold", color=ps.TEXT, pad=10, loc="left")
@@ -160,11 +167,11 @@ for j, c in enumerate(columns):
     if categorical:
         present = [k for k in cats if any((values[y, j] == k).any() for y in years)]
         fig.legend(handles=[Patch(facecolor=cat_colour[k], label=cat_label[k]) for k in present],
-                   loc="upper center", bbox_to_anchor=(pos.x0 + pos.width / 2, pos.y0 - 0.012),
+                   loc="upper center", bbox_to_anchor=(pos.x0 + pos.width / 2, pos.y0 - 0.18 / H),
                    ncol=min(3, len(present)), frameon=False, fontsize=9, labelcolor=ps.TEXT, handlelength=1.2,
                    columnspacing=1.0)
     else:
-        cax = fig.add_axes([pos.x0 + 0.1 * pos.width, pos.y0 - 0.03, 0.8 * pos.width, 0.011])
+        cax = fig.add_axes([pos.x0 + 0.1 * pos.width, pos.y0 - 0.45 / H, 0.8 * pos.width, 0.165 / H])
         cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax, orientation="horizontal")
         cb.set_ticks([tf(lo), tf(centre), tf(hi)], labels=[number(lo), f"Brazil {number(centre)}", number(hi)])
         cb.ax.tick_params(labelsize=9, colors=ps.TEXT2, length=0)
@@ -173,14 +180,14 @@ for j, c in enumerate(columns):
               + (" (log)" if log else ""), file=sys.stderr)
 if any_missing:
     fig.legend(handles=[Patch(facecolor=ps.HEATMAP_NA, label="no value")], loc="lower left",
-               bbox_to_anchor=(0.01, 0.005), frameon=False, fontsize=9, labelcolor=ps.TEXT2)
-fig.suptitle(cfg["title"], x=0.02, y=0.99, ha="left", fontsize=15, fontweight="bold", color=ps.TEXT)
+               bbox_to_anchor=(0.01, 0.075 / H), frameon=False, fontsize=9, labelcolor=ps.TEXT2)
+fig.suptitle(cfg["title"], x=0.02, y=1 - 0.15 / H, ha="left", fontsize=15, fontweight="bold", color=ps.TEXT)
 by_area = any(c.get("weight") == "area" for c in columns)
 header = (" ".join(cfg["note"].split()) + " · one colour scale per column: white = Brazil's mean over the "
           f"{len(years)} rows (municipalities weighted by population"
           + ("; by area for per-km² variables, i.e. Brazil's total / area" if by_area else "")
           + "), blue below, red above")
-fig.text(0.02, 0.966, textwrap.fill(header, 190), fontsize=9.5, color=ps.TEXT2, va="top")
+fig.text(0.02, 1 - 0.51 / H, textwrap.fill(header, 190), fontsize=9.5, color=ps.TEXT2, va="top")
 fig.savefig(sm.output[0], dpi=ps.DPI)
 plt.close(fig)
 # </figure>
