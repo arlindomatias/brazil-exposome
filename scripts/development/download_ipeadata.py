@@ -1,6 +1,6 @@
-"""Download one Ipeadata series (Snakemake script).
+"""Download one JSON series from a public API (Snakemake script): Ipeadata OData v4 or IBGE SIDRA agregados.
 
-Params: `url` (Ipeadata OData v4 ValoresSerie URL). The JSON response is saved unchanged (cache/) and the date,
+Params: `url`. The JSON response is saved unchanged (cache/) and the date,
 URL and size are logged.
 """
 import datetime

@@ -15,3 +15,114 @@ geo:
     quality: minima
   # Queen-contiguity neighbour graph: snap tolerance (degrees) for the small gaps of the coarse mesh
   snap: 0.001
+
+population:
+  # DATASUS POPSVS (MS/SVS estimates from IBGE), one zip per year in $DATA/<dataset>/POPSVS/POPSBRyy.zip; used for
+  # population density of each census year
+  dataset: datasus_pop
+
+socioeconomic:
+  # Socioeconomic, urbanisation, housing and occupation layer (user decisions 2026-12-05, see CLAUDE.md):
+  # 2000 and 2010 from the Atlas do Desenvolvimento Humano (Ipeadata API, one series per code; `atlas_ratio` =
+  # numerator / denominator x 100); 2022 from Census 2022 tables of the IBGE SIDRA API. A 2022 value is
+  #   value                        if only `fixed` categories are given (one number per municipality), or
+  #   100 x sum(numerator) / sum(denominator)   over the categories of classification `vary` (100 minus that with
+  #                                             `complement: true`).
+  # Variables without `census2022` are empty in 2022; variables without an Atlas code exist only in 2022. `note`
+  # documents every difference between the Atlas and the Census 2022 definitions.
+  atlas_years: [2000, 2010]
+  atlas_url: "http://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='{code}')"
+  census2022_url: "https://servicodados.ibge.gov.br/api/v3/agregados/{table}/periodos/2022/variaveis/{variable}?localidades=N6[all]&classificacao={classification}"
+  # Income of 2022 (nominal, reference July 2022) to R$ of August 2010 (Atlas DH unit): IPCA index, SIDRA table 1737
+  deflator:
+    url: "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201008|202207/variaveis/2266?localidades=N1[all]"
+    from: "202207"
+    to: "201008"
+  variables:
+    income_per_capita:
+      domain: Socioeconomic
+      label: "Household income per capita, mean (R$ of August 2010)"
+      atlas: ADH_RDPC
+      census2022: {table: 10295, variable: 13431, fixed: "2[6794]|86[95251]|58[95253]", deflate: true}
+      note: "2022: nominal mean deflated by the IPCA (July 2022 -> August 2010)."
+    gini:
+      domain: Socioeconomic
+      label: "Gini index of household income per capita"
+      atlas: ADH_GINI
+      note: "No municipal Gini in the Census 2022 tables: empty in 2022."
+    poverty:
+      domain: Socioeconomic
+      label: "Poor population (%)"
+      atlas: ADH_PMPOB
+      census2022: {table: 10296, variable: 13604, fixed: "2[6794]|86[95251]", vary: 386, numerator: [9681, 9692], denominator: [9680]}
+      note: "Atlas: household income per capita <= R$ 140 of August 2010. 2022: up to 1/4 minimum wage (R$ 303) or no income, a slightly higher line in real terms (real minimum-wage gains); compare 2010 -> 2022 with care."
+    illiteracy:
+      domain: Socioeconomic
+      label: "Illiteracy, 15+ years (%)"
+      atlas: ADH_T_ANALF15M
+      census2022: {table: 10135, variable: 10267, fixed: "58[95253]|86[95251]|2[6794]|839[46583]"}
+    primary_education:
+      domain: Socioeconomic
+      label: "Primary education completed, 25+ (%)"
+      atlas: ADH_T_FUND25M
+      census2022: {table: 10061, variable: 2667, fixed: "58[108866]|2[6794]|86[95251]", vary: 1568, numerator: [9494, 9495, 99713], denominator: [120704]}
+    higher_education:
+      domain: Socioeconomic
+      label: "Higher education completed, 25+ (%)"
+      atlas: ADH_T_SUPER25M
+      census2022: {table: 10061, variable: 2667, fixed: "58[108866]|2[6794]|86[95251]", vary: 1568, numerator: [99713], denominator: [120704]}
+    formal_work:
+      domain: Socioeconomic
+      label: "Formal work, employed (%)"
+      atlas: ADH_P_FORMAL
+      census2022: {table: 10266, variable: 4090, fixed: "2[6794]|86[95251]|11805[95371]", vary: 526, numerator: [15350], denominator: [15349]}
+      note: "Atlas: employed 18+ with a signed work card, military, statutory civil servants, and employers / own-account workers contributing to official social security. 2022: employed 14+ contributing to official social security (includes the few employees without a work card who contribute)."
+    urban_population:
+      domain: Urbanisation
+      label: "Urban population (%)"
+      atlas_ratio: [ADH_PESOURB, ADH_PESOTOT]
+      note: "No municipal urban/rural population in the Census 2022 tables: empty in 2022."
+    inadequate_water_sewage:
+      domain: Housing
+      label: "Inadequate water supply and sewage (%)"
+      atlas: ADH_T_AGUA_ESGOTO
+      note: "Atlas: people in homes where both water supply and sewage are inadequate. The Census 2022 tables do not cross water and sewage: empty in 2022; see inadequate_water and inadequate_sewage."
+    inadequate_water:
+      domain: Housing
+      label: "Water not from the general network (%)"
+      census2022: {table: 6909, variable: 382, fixed: "1817[72125]|58[95253]|86[95251]", vary: 301, numerator: [31471], denominator: [72053], complement: true}
+      note: "Census 2022 only: residents of homes whose main water supply is not the general distribution network."
+    inadequate_sewage:
+      domain: Housing
+      label: "Inadequate sewage (%)"
+      census2022: {table: 7555, variable: 382, fixed: "58[95253]|86[95251]", vary: 11558, numerator: [72113, 92858, 72114, 72115, 92861], denominator: [46292]}
+      note: "Census 2022 only: residents of homes with a rudimentary cesspit, ditch, river/lake/sea, other outlet or no bathroom (general network and septic tanks are adequate)."
+    crowding:
+      domain: Housing
+      label: "Crowded homes, > 2 per bedroom (%)"
+      atlas: ADH_T_DENS
+      census2022: {table: 9940, variable: 382, fixed: "86[95251]|58[95253]", vary: 1975, numerator: [73089, 73090], denominator: [73086]}
+    garbage_collection:
+      domain: Housing
+      label: "Garbage collection (%)"
+      atlas: ADH_T_LIXO
+      census2022: {table: 9541, variable: 382, fixed: "58[95253]|86[95251]", vary: 67, numerator: [2520], denominator: [10972]}
+      note: "Atlas: urban households only. 2022: all households (no urban/rural split), so lower in rural municipalities; compare 2010 -> 2022 with care."
+    agriculture_work:
+      domain: Occupation
+      label: "Employed in agriculture (%)"
+      atlas: ADH_P_AGRO
+      census2022: {table: 10262, variable: 4090, fixed: "11913[96165]", vary: 11805, numerator: [12640], denominator: [95371]}
+      note: "Atlas: employed 18+; 2022: employed 14+."
+    mining_work:
+      domain: Occupation
+      label: "Employed in mining (%)"
+      atlas: ADH_P_EXTR
+      census2022: {table: 10262, variable: 4090, fixed: "11913[96165]", vary: 11805, numerator: [12641], denominator: [95371]}
+      note: "Atlas: employed 18+; 2022: employed 14+."
+    manufacturing_work:
+      domain: Occupation
+      label: "Employed in manufacturing (%)"
+      atlas: ADH_P_TRANSF
+      census2022: {table: 10262, variable: 4090, fixed: "11913[96165]", vary: 11805, numerator: [12642], denominator: [95371]}
+      note: "Atlas: employed 18+; 2022: employed 14+."

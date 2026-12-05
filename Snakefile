@@ -2,18 +2,37 @@
 # municipality code (root workflow, started 2026-12-05). Scripts live in scripts/<role>/ (shared with cancer/).
 
 import os
+import urllib.parse
 from pathlib import Path
 
 configfile: "config.yaml"
 
 DATA = Path(os.environ["DATA"])
 YEARS = [int(y) for y in config["years"]]
+POPSVS = DATA / config["population"]["dataset"] / "POPSVS"
+
+SOC = config["socioeconomic"]
+SOC_VARS = SOC["variables"]
+ATLAS_CODES = sorted({c for v in SOC_VARS.values() for c in v.get("atlas_ratio", [v.get("atlas")]) if c})
+CENSUS2022_VARS = [k for k, v in SOC_VARS.items() if "census2022" in v]
+
+
+def census2022_url(name):
+    """SIDRA API query of one Census 2022 variable (all municipalities; fixed + varying categories)."""
+    c = SOC_VARS[name]["census2022"]
+    classification = c["fixed"]
+    if "vary" in c:
+        cats = ",".join(str(x) for x in dict.fromkeys(c["numerator"] + c["denominator"]))
+        classification += f"|{c['vary']}[{cats}]"
+    url = SOC["census2022_url"].format(table=c["table"], variable=c["variable"], classification=classification)
+    return urllib.parse.quote(url, safe=":/?=&,()'")
 
 
 rule all:
     input:
         "data/municipality_coordinates.tsv",
         "data/municipality_neighbours.tsv",
+        "results/layer_socioeconomic.tsv",
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -67,3 +86,75 @@ rule neighbour_graph:
         "envs/inla.yaml"
     script:
         "scripts/exposome/neighbour_graph.R"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Socioeconomic layer: Atlas DH (2000, 2010), Census 2022 (SIDRA), population density (POPSVS)
+# ---------------------------------------------------------------------------------------------------------------
+
+rule download_atlas_series:
+    """One Atlas do Desenvolvimento Humano series (Ipeadata API), cached in cache/atlas/."""
+    output:
+        "cache/atlas/{code}.json",
+    params:
+        url=lambda w: SOC["atlas_url"].format(code=w.code),
+    log:
+        "logs/download_atlas_series/{code}.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_ipeadata.py"
+
+
+rule download_census2022:
+    """One Census 2022 variable for all municipalities (IBGE SIDRA API), cached in cache/census2022/."""
+    output:
+        "cache/census2022/{name}.json",
+    params:
+        url=lambda w: census2022_url(w.name),
+    log:
+        "logs/download_census2022/{name}.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_ipeadata.py"
+
+
+rule download_ipca:
+    """IPCA index for the months of the income deflator (IBGE SIDRA table 1737)."""
+    output:
+        "cache/ipca.json",
+    params:
+        url=urllib.parse.quote(SOC["deflator"]["url"], safe=":/?=&,"),
+    log:
+        "logs/download_ipca.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_ipeadata.py"
+
+
+rule socioeconomic_layer:
+    """Socioeconomic, urbanisation, housing and occupation variables per municipality and census year."""
+    input:
+        atlas=expand("cache/atlas/{code}.json", code=ATLAS_CODES),
+        census2022=expand("cache/census2022/{name}.json", name=CENSUS2022_VARS),
+        ipca="cache/ipca.json",
+        popsvs=[POPSVS / f"POPSBR{y % 100:02d}.zip" for y in YEARS],
+        reader="scripts/population/popsvs.py",
+        summary="scripts/exposome/layer_summary.py",
+        coordinates="data/municipality_coordinates.tsv",
+    output:
+        layer="results/layer_socioeconomic.tsv",
+        variables="results/layer_socioeconomic_variables.tsv",
+    params:
+        atlas_dir="cache/atlas",
+        census_dir="cache/census2022",
+        popdir="scripts/population",
+        years=YEARS,
+    log:
+        "logs/socioeconomic_layer.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/socioeconomic_layer.py"
