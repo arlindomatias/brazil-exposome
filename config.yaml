@@ -200,6 +200,11 @@ climate:
   # log-logistic fitted by L-moments per calendar month on the `normal` period. Annual mean SPEI and months with
   # SPEI <= `severe` (severe or extreme drought).
   spei: {scale: 12, severe: -1.5}
+  # Heat (hazards layer), from the daily Tmax of the zip above, on the municipal area-mean daily series (same weights
+  # as the other climate variables): days per year with Tmax above the calendar-day `percentile` of the `normal`
+  # period (ETCCDI TX90p, `window_days`-day window centred on each day; in-base years not bootstrapped) and days with
+  # Tmax above `hot_threshold` °C. Census-year values = means over +- `window` years.
+  heat: {percentile: 90, window_days: 5, hot_threshold: 35}
   # Annual value per calendar year, by `stat`: mean (default; day-weighted mean of the monthly means), total (sum of
   # the monthly totals / days in the year), range (warmest minus coldest month), months_below (months with a value
   # below `threshold`). `files`: BR-DWGD variables averaged month by month (mean temperature = (Tmax+Tmin)/2).
@@ -282,6 +287,57 @@ health_supply:
     mri_scanners: {type: 1, codes: [12, 32, 33, 34, 35], label: "MRI scanners per 100,000"}
     mammographs: {type: 1, codes: [2, 3, 17, 19], label: "Mammographs per 100,000"}
   oncology_habilitations: [1701, 1702, 1703, 1706, 1707, 1708, 1709, 1710, 1711, 1712, 1713]  # HB: CACON / UNACON
+
+screening:
+  # SUS cancer screening exams by municipality of RESIDENCE, from DATASUS TabNet "Produção Ambulatorial do SUS - por
+  # local de residência" (SIA, approved quantity, files = processing months, Jan 2008 on; checked 2026-12-05). One
+  # query per exam x year (12 monthly files), women of the target ages; saved in $DATA/<dataset>/. Indicator = exams
+  # per woman of the target age per year (Ministry of Health "razão" indicators; population from
+  # data/population_municipality_sex_age.tsv.gz), mean of +- `window` years; 2000 empty (municipal SIA by residence
+  # starts in 2008). SUS only (private exams not counted); repeated exams of the same woman count again.
+  dataset: datasus_sia_tabnet
+  form: "http://tabnet.datasus.gov.br/cgi/deftohtm.exe?sia/cnv/qbbr.def"
+  query: "http://tabnet.datasus.gov.br/cgi/tabcgi.exe?sia/cnv/qbbr.def"
+  file: "qbbr{yymm}.dbf"
+  first_year: 2008
+  window: 2
+  exams:
+    mammography_ratio: {procedures: ["0204030030", "0204030188"], ages: [50, 69], label: "SUS mammograms per woman aged 50-69 per year"}
+    pap_smear_ratio: {procedures: ["0203010019", "0203010086"], ages: [25, 64], label: "SUS cervical cytology (Pap) exams per woman aged 25-64 per year"}
+
+vaccination:
+  # SI-PNI vaccination coverage files (DATASUS FTP PNI/DADOS, CPNIBR<yy>.DBF = all municipalities, 1994-2019;
+  # checked 2026-12-05). Columns ANO, MUNIC (7 digits), FX_ETARIA, IMUNO, DOSE, QT_DOSE (doses applied), POP (target
+  # population). Codes from PNI/AUXILIARES (IMUNOCOB.DBF, FXET.CNV): the "coverage" immunobiological codes 072-075
+  # aggregate the equivalent vaccines as in the official coverage. Coverage = sum of doses / sum of target population
+  # over the window (x 100), per vaccine; the indicator is the mean over `vaccines`. Only 2010 (user decision
+  # 2026-12-05): the files stop in 2019 (2022 empty; 2000 left empty because rotavirus and the tetravalent started in
+  # 2002-2006, so the same set cannot be computed).
+  dataset: datasus_pni
+  url: "ftp://ftp.datasus.gov.br/dissemin/publicos/PNI/DADOS/CPNIBR{yy}.DBF"
+  file: "CPNIBR{yy}.DBF"
+  years: [2010]
+  window: 2
+  # IMUNO: [FX_ETARIA, [DOSE codes], label]; FX 50 = under 1 year, 51 = 1 year; the dose that defines coverage.
+  # BCG (072) is left out: it is given in the maternity hospital, so its coverage reflects the place of birth (> 100%
+  # in municipalities with a maternity ward, no record in ~50 without one).
+  vaccines:
+    "073": ["50", ["03"], "Hepatitis B, dose 3"]
+    "074": ["50", ["03"], "Poliomyelitis, dose 3"]
+    "075": ["50", ["03"], "DTP/Hib (tetravalent), dose 3"]
+    "061": ["50", ["02"], "Human rotavirus, dose 2"]
+    "021": ["51", ["D1", "01"], "Measles-mumps-rubella, dose 1"]
+  # Distrito Federal: doses are recorded by administrative region (MUNIC 5370xxx, no population) and the target
+  # population in one row of 5300108 whose FX_ETARIA is the last two digits of IMUNO: both merged into 530010.
+  df_regions_prefix: "537"
+
+sisvan:
+  # SISVAN individual nutritional-status records (one row per anthropometric assessment; OpenDataSUS S3 bucket,
+  # checked 2026-12-05: 2008-2023 files exist, 2010 1.2 GB, 2022 3.9 GB). Census years only (user decision
+  # 2026-12-05). Only aggregates per municipality leave the raw files.
+  dataset: datasus_sisvan
+  url: "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISVAN/estado_nutricional/sisvan_estado_nutricional_{year}.zip"
+  years: [2010, 2022]
 
 pesticide_poisoning:
   # SINAN exogenous intoxication notifications (IEXO), national files on the DATASUS FTP (finals 2007-2026; checked
@@ -381,6 +437,7 @@ exposome:
     "MJ/m² per day": [radiation]
     "mm per day": [rainfall]
     "months per year": [dry_months, severe_drought_months]
+    "days per year": [tx90p_days, hot_days]
     "R$ of August 2010": [income_per_capita]
     "index, 0-1": [gini, ivs, ivs_urban_infrastructure, ivs_human_capital, ivs_income_work]
     "standardised score": [ibp]
@@ -389,6 +446,8 @@ exposome:
     "men per 100 women": [sex_ratio]
     "per 1,000 inhabitants": [hospital_beds, hospital_beds_sus, doctors, nurses]
     "per 100,000 inhabitants": [icu_beds, ct_scanners, mri_scanners, mammographs]
+    "exams per woman of the target age per year": [mammography_ratio, pap_smear_ratio]
+    "% of the target population": [vaccination_coverage]
     "km": [distance_icu_km, distance_ct_km, distance_oncology_km]
     "µg/m³": [pm25]
     "hotspots per 100 km² per year": [fire_hotspots]

@@ -9,6 +9,13 @@ is located) and the POPSVS population of the same year:
 - straight-line distance (km, great circle between mesh centroids) to the nearest municipality with ICU beds, with
   a CT scanner and with a CACON/UNACON oncology centre (0 when the municipality has its own).
 Census years without CNES (2000) are empty. A municipality without any record has count 0.
+Screening (config `screening`, municipality of RESIDENCE, DATASUS TabNet SIA): SUS mammograms per woman aged 50-69
+and Pap smears per woman aged 25-64 per year, mean over the years within +- `screening.window` of the census year
+(exams / female population of the target ages, data/population_municipality_sex_age.tsv.gz); 2000 empty.
+Vaccination (config `vaccination`, SI-PNI coverage files, data/municipality_vaccination.tsv): per vaccine, doses
+applied / target population x 100 summed over the years within +- `vaccination.window` of the census year; the
+variable is the mean over the vaccines (official coverage definition: place of vaccination, so it can exceed 100%).
+Only the census years of `vaccination.years` (2010); others empty.
 
 Outputs results/layer_health_supply.tsv (mun, year, variables) and results/layer_health_supply_variables.tsv
 (dictionary, scripts/exposome/layer_summary.py).
@@ -107,6 +114,58 @@ for name, (label, files) in labels.items():
         meta.append(dict(variable=name, domain="Health-care supply", label=label, year=y,
                          source=SOURCE.format(y=y, files=files) if has else "",
                          note=note if has else "No CNES before August 2005."))
+sc = sm.config["screening"]
+popf = pd.read_csv(sm.input.population, sep="\t", dtype={"mun": str})
+popf = popf[popf["sex"] == 2]
+sw = int(sc["window"])
+for name, e in sc["exams"].items():
+    a0, a1 = e["ages"]
+    women = popf[(popf["age_group"] >= a0) & (popf["age_group"] + 4 <= a1)].groupby(["mun", "year"])["population"].sum()
+    for y in years:
+        span = [v for v in range(y - sw, y + sw + 1)]
+        if min(span) < int(sc["first_year"]):
+            note = f"No municipal SIA by residence before {sc['first_year']}"
+        else:
+            exams = pd.concat([pd.read_csv(p, sep="\t", dtype={"mun": str}).assign(year=v)
+                               for v in span for p in [f for f in sm.input.screening if f.endswith(f"/{name}_{v}.tsv")]])
+            known = exams["mun"].isin(muns)
+            ex = exams[known].groupby("mun")["exams"].sum().reindex(muns, fill_value=0)
+            py = women[women.index.get_level_values("year").isin(span)].groupby("mun").sum().reindex(muns)
+            layer.loc[pd.MultiIndex.from_product([muns, [y]]), name] = (ex / py).to_numpy()
+            note = (f"Approved SUS exams {span[0]}-{span[-1]} (processing year) of women aged {a0}-{a1} / women of that "
+                    f"age, per year; residence; ignored municipality {exams.loc[~known, 'exams'].sum():,} exams "
+                    f"({100 * exams.loc[~known, 'exams'].sum() / exams['exams'].sum():.2f}%)"
+                    + ("; includes the COVID-19 fall of 2020-2021" if {2020, 2021} & set(span) else ""))
+            print(f"{name} {y}: Brazil {ex.sum() / py.sum():.3f} exams per woman per year", file=sys.stderr)
+        labels[name] = e["label"]
+        meta.append(dict(variable=name, domain="Health-care supply", label=e["label"], year=y,
+                         source="DATASUS SIA/SUS via TabNet (Produção Ambulatorial por local de residência)", note=note))
+vc = sm.config["vaccination"]
+vac = pd.read_csv(sm.input.vaccination, sep="\t", dtype={"mun": str, "vaccine": str})
+vac["vaccine"] = vac["vaccine"].str.zfill(3)
+vw = int(vc["window"])
+vlabel = "Infant vaccination coverage, mean of 5 vaccines (%)"
+for y in years:
+    if y in [int(v) for v in vc["years"]]:
+        span = list(range(y - vw, y + vw + 1))
+        v = vac[vac["year"].isin(span)]
+        if set(span) - set(v["year"]) or set(vc["vaccines"]) - set(v["vaccine"]):
+            raise ValueError(f"vaccination: years or vaccines missing for {y}")
+        t = v.groupby(["mun", "vaccine"])[["doses", "population"]].sum()
+        cov = (100 * t["doses"] / t["population"].where(t["population"] > 0)).unstack("vaccine")
+        layer.loc[pd.MultiIndex.from_product([muns, [y]]), "vaccination_coverage"] = cov.mean(axis=1).reindex(muns).to_numpy()
+        tb = v.groupby("vaccine")[["doses", "population"]].sum()
+        print(f"vaccination {y}: Brazil coverage {(100 * tb['doses'] / tb['population']).round(1).to_dict()}",
+              file=sys.stderr)
+        names = ", ".join(f"{e[2]}" for e in vc["vaccines"].values())
+        note = (f"SI-PNI {span[0]}-{span[-1]}; mean of the coverages of {names} (under 1 year; MMR at 1 year); "
+                f"place of vaccination, can exceed 100%; BCG left out (given in maternity hospitals)")
+        src = "DATASUS SI-PNI vaccination coverage files (CPNIBR)"
+    else:
+        note, src = "SI-PNI coverage files cover 1994-2019; only 2010 computed", ""
+    labels["vaccination_coverage"] = vlabel
+    meta.append(dict(variable="vaccination_coverage", domain="Health-care supply", label=vlabel, year=y, source=src,
+                     note=note))
 layer = layer[list(labels)]
 meta = summarise(layer, pd.DataFrame(meta), years)
 layer.reset_index().to_csv(sm.output.layer, sep="\t", index=False, float_format="%.4g")

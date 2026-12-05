@@ -433,6 +433,77 @@ rule cnes_by_municipality:
         "scripts/health/cnes_by_municipality.py"
 
 
+SCREEN = config["screening"]
+SCREEN_YEARS = sorted({y + d for y in YEARS for d in range(-SCREEN["window"], SCREEN["window"] + 1)
+                       if y + d >= SCREEN["first_year"]})
+SCREEN_DIR = DATA / SCREEN["dataset"]
+
+
+rule download_screening:
+    """SUS screening exams of one year by municipality of residence (DATASUS TabNet SIA query), kept in $DATA."""
+    output:
+        str(SCREEN_DIR / "{exam}_{year}.tsv"),
+    params:
+        exam=lambda w: SCREEN["exams"][w.exam],
+    log:
+        "logs/download_screening/{exam}_{year}.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/health/download_tabnet_sia.py"
+
+
+VACC = config["vaccination"]
+VACC_YEARS = [y + d for y in VACC["years"] for d in range(-VACC["window"], VACC["window"] + 1)]
+VACC_FILES = [str(DATA / VACC["dataset"] / VACC["file"].format(yy=f"{y % 100:02d}")) for y in VACC_YEARS]
+
+
+rule download_pni:
+    """SI-PNI national coverage files of the vaccination window (FTP, size checked), kept in $DATA."""
+    output:
+        VACC_FILES,
+    params:
+        urls=[VACC["url"].format(yy=f"{y % 100:02d}") for y in VACC_YEARS],
+    log:
+        "logs/download_pni.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_datasus_ftp.py"
+
+
+rule vaccination_by_municipality:
+    """Doses applied and target population per municipality, year and vaccine (SI-PNI coverage files)."""
+    input:
+        files=VACC_FILES,
+        coordinates="data/municipality_coordinates.tsv",
+    output:
+        "data/municipality_vaccination.tsv",
+    log:
+        "logs/vaccination_by_municipality.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/health/vaccination_by_municipality.py"
+
+
+SISVAN = config["sisvan"]
+
+
+rule download_sisvan:
+    """SISVAN nutritional-status records of one year (OpenDataSUS S3 zip), kept in $DATA."""
+    output:
+        str(DATA / SISVAN["dataset"] / "sisvan_estado_nutricional_{year}.zip"),
+    params:
+        url=lambda w: SISVAN["url"].format(year=w.year),
+    log:
+        "logs/download_sisvan/{year}.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_http.py"
+
+
 rule health_supply_layer:
     """Rates per population (POPSVS of the census year), ESF coverage and distance to the nearest service."""
     input:
@@ -441,6 +512,9 @@ rule health_supply_layer:
         popsvs=[POPSVS / f"POPSBR{y % 100:02d}.zip" for y in HEALTH["years"]],
         reader="scripts/population/popsvs.py",
         summary="scripts/exposome/layer_summary.py",
+        screening=[str(SCREEN_DIR / f"{e}_{y}.tsv") for e in SCREEN["exams"] for y in SCREEN_YEARS],
+        vaccination="data/municipality_vaccination.tsv",
+        population="data/population_municipality_sex_age.tsv.gz",
     output:
         layer="results/layer_health_supply.tsv",
         variables="results/layer_health_supply_variables.tsv",
@@ -850,11 +924,35 @@ rule spei_by_municipality:
         "scripts/climate/spei_by_municipality.py"
 
 
+rule heat_by_municipality:
+    """Annual hot-day counts per municipality from the BR-DWGD daily Tmax (area-mean daily series)."""
+    input:
+        daily=str(DATA / CLIMATE["dataset"] / CLIMATE["daily_file"]),
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+        coordinates="data/municipality_coordinates.tsv",
+        mesh="scripts/geo/mesh.py",
+        zonal="scripts/climate/zonal.py",
+    output:
+        "data/municipality_heat.tsv",
+    params:
+        geo="scripts/geo",
+        normal=config["climate"]["normal"],
+        last_year=max(YEARS) + config["climate"]["window"],
+    log:
+        "logs/heat_by_municipality.log",
+    conda:
+        "envs/spatial.yaml"
+    script:
+        "scripts/climate/heat_by_municipality.py"
+
+
 rule hazards_layer:
     """Disasters and drought (SPEI) per municipality and census year (window means)."""
     input:
         disasters="data/municipality_disasters.tsv",
         spei="data/municipality_spei.tsv",
+        heat="data/municipality_heat.tsv",
         population="data/population_municipality_sex_age.tsv.gz",
         coordinates="data/municipality_coordinates.tsv",
         summary="scripts/exposome/layer_summary.py",
