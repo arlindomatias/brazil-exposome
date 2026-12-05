@@ -442,6 +442,7 @@ exposome:
   # only; time-invariant variables repeated in every census year, as in the layers) and the variable dictionary
   # results/exposome_dictionary.tsv (one row per variable) + results/exposome_dictionary_years.tsv (variable x year
   # statistics, the layer `_variables.tsv` files stacked). Layers in this order; variables keep the layer order.
+  correlation_min_n: 100   # municipalities with both values, else the pair is left empty
   layers: [physical, socioeconomic, ethnicity, ivs, ibp, health_supply, nutrition, environment, pesticides, hazards]
   # unit -> variables; a `<variable>_normal` takes the unit of <variable>. The script fails if a variable has no unit.
   units:
