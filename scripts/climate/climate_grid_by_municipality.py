@@ -9,9 +9,12 @@ cell in a municipality is the number of its sub-points inside the municipality p
 scripts/geo/mesh.py). Cells without data (sea, outside Brazil) are dropped and the weights renormalised. A
 municipality with no sub-point on a valid cell takes the nearest valid cell to its centroid (column `method`).
 
-Annual value per calendar year (params `years`): day-weighted mean of the monthly means, or for `total` variables
-the sum of the monthly totals divided by the days in the year (mm per day). A variable with several `files` is the
-month-by-month mean of them (mean temperature = (Tmax + Tmin) / 2).
+Annual value per calendar year (params `years`), by the variable's `stat`:
+- mean (default): day-weighted mean of the monthly means;
+- total: sum of the monthly totals divided by the days in the year (mm per day);
+- range: highest minus lowest monthly mean of the year (annual temperature range);
+- months_below: number of months whose value (monthly total for rainfall) is below `threshold` (dry months).
+A variable with several `files` is the month-by-month mean of them (mean temperature = (Tmax + Tmin) / 2).
 
 Output data/municipality_climate.tsv: mun, year, one column per variable, cells (cells with weight), method.
 """
@@ -80,10 +83,19 @@ for name, v in cfg["variables"].items():
     m = np.mean([read_months(f) for f in v["files"]], axis=0)  # (year, month, lat, lon)
     dim = np.array([[calendar.monthrange(y, mo)[1] for mo in range(1, 13)] for y in years], dtype=np.float32)
     w = dim[:, :, None, None]
-    if v.get("total"):
+    stat = v.get("stat", "mean")
+    if stat == "total":
         annual[name] = m.sum(axis=1) / dim.sum(axis=1)[:, None, None]
-    else:
+    elif stat == "mean":
         annual[name] = (m * w).sum(axis=1) / w.sum(axis=1)
+    elif stat == "range":
+        annual[name] = m.max(axis=1) - m.min(axis=1)
+    elif stat == "months_below":
+        below = (m < float(v["threshold"])).sum(axis=1).astype(np.float32)
+        below[~np.isfinite(m).all(axis=1)] = np.nan
+        annual[name] = below
+    else:
+        raise ValueError(f"{name}: unknown stat {stat}")
     print(f"{name}: annual grids {annual[name].shape}, valid cells {np.isfinite(annual[name][0]).mean():.3f}",
           file=sys.stderr)
 valid = np.all([np.isfinite(a).all(axis=0) for a in annual.values()], axis=0)

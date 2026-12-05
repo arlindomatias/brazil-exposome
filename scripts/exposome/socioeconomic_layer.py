@@ -7,7 +7,9 @@ Per municipality (6-digit IBGE code, current division from data/municipality_coo
   100 x sum(numerator categories) / sum(denominator categories) of classification `vary` (100 minus that with
   `complement`); income deflated to R$ of August 2010 with the IPCA index (cache/ipca.json, config
   `socioeconomic.deflator`);
-- population density = POPSVS population of each census year / mesh area (inhabitants per km2).
+- population density = POPSVS population of each census year / mesh area (inhabitants per km2);
+- demography from the same POPSVS file (single ages, 80 = 80+): % aged 65+, dependency ratio = 100 x (ages 0-14 +
+  65+) / ages 15-64, sex ratio = men per 100 women (config `population.sex`).
 SIDRA "-" means zero; "X", "..", "..." (suppressed or not available) are missing.
 
 Outputs:
@@ -124,6 +126,13 @@ for name, v in spec.items():
 # population density from the POPSVS population of each census year
 zips = dict(zip(years, sm.input.popsvs))
 dens = pd.Series(np.nan, index=layer.index)
+sex = sm.config["population"]["sex"]
+DEMOGRAPHY = {
+    "aged_65_plus": "Population aged 65+ (%)",
+    "dependency_ratio": "Dependency ratio: (0-14 + 65+) per 100 aged 15-64",
+    "sex_ratio": "Sex ratio: men per 100 women",
+}
+demo = {name: pd.Series(np.nan, index=layer.index) for name in DEMOGRAPHY}
 for y in years:
     raw = read_popsvs_zip(zips[y])
     pop = raw["POP"].astype(np.int64).groupby(raw["COD_MUN"].str[:6]).sum()
@@ -134,7 +143,28 @@ for y in years:
     dens.loc[pd.MultiIndex.from_product([vals.index, [y]])] = vals.values
     meta.append(dict(variable="population_density", domain="Urbanisation", label="Population density (per km²)",
                      year=y, source=f"DATASUS POPSVS {y} / IBGE mesh area", note=""))
+    # demography
+    raw["mun"] = raw["COD_MUN"].str[:6]
+    raw["age"] = raw["IDADE"].astype(int)
+    raw["pop"] = raw["POP"].astype(np.int64)
+    by = lambda m: raw[m].groupby("mun")["pop"].sum().reindex(pop.index, fill_value=0)  # noqa: E731
+    young, old, working = by(raw["age"] < 15), by(raw["age"] >= 65), by((raw["age"] >= 15) & (raw["age"] < 65))
+    men, women = by(raw["SEXO"] == sex["male"]), by(raw["SEXO"] == sex["female"])
+    if not ((men + women) == pop).all():
+        raise ValueError(f"POPSVS {y}: sex codes do not cover the whole population")
+    idx = pd.MultiIndex.from_product([pop.index, [y]])
+    for name, v in [("aged_65_plus", 100 * old / pop), ("dependency_ratio", 100 * (young + old) / working),
+                    ("sex_ratio", 100 * men / women)]:
+        demo[name].loc[idx] = v.to_numpy()
+    print(f"POPSVS {y}: Brazil {pop.sum():,}; 65+ {100 * old.sum() / pop.sum():.1f}%, dependency ratio "
+          f"{100 * (young.sum() + old.sum()) / working.sum():.1f}, sex ratio {100 * men.sum() / women.sum():.1f}",
+          file=sys.stderr)
+    for name, label in DEMOGRAPHY.items():
+        meta.append(dict(variable=name, domain="Demography", label=label, year=y,
+                         source=f"DATASUS POPSVS {y} (single ages, 80 = 80+)", note=""))
 layer["population_density"] = dens
+for name in DEMOGRAPHY:
+    layer[name] = demo[name]
 
 # summaries per variable x year (shared helper)
 meta = summarise(layer, pd.DataFrame(meta), years)

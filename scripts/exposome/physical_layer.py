@@ -4,7 +4,8 @@ Per municipality (6-digit IBGE code, data/municipality_coordinates.tsv) and cens
 - latitude, longitude: polygon centroid of the IBGE mesh (time-invariant, repeated in every census year);
 - altitude_mean, altitude_sd: mean and SD of the WorldClim 30" elevation cells inside the municipality
   (data/municipality_elevation.tsv; time-invariant);
-- temperature, humidity, radiation, rainfall: BR-DWGD annual values (data/municipality_climate.tsv) averaged over
+- climate variables of config `climate.variables` (mean, maximum and minimum temperature, annual temperature range,
+  humidity, radiation, rainfall, dry months): BR-DWGD annual values (data/municipality_climate.tsv) averaged over
   the years within +- config `climate.window` of the census year (fails if a year is missing);
 - <variable>_normal: mean of the annual values over the normal period (params `normal`, 1991-2020; time-invariant).
 
@@ -73,8 +74,8 @@ if missing:
     raise ValueError(f"climate normal: years {sorted(missing)} missing")
 nm = cl[cl["year"].isin(normal)].groupby("mun")[cvars].mean()
 for name in cvars:
-    constant(f"{name}_normal", nm[name], cfg["variables"][name]["label"].replace(" (", f" normal {normal[0]}-"
-             f"{normal[-1]} (", 1), src_clim,
+    constant(f"{name}_normal", nm[name], f"{cfg['variables'][name]['label']}, normal {normal[0]}-{normal[-1]}",
+             src_clim,
              f"Time-invariant; mean of the annual values {normal[0]}-{normal[-1]}"
              + (temp_note if name == "temperature" else ""))
 
