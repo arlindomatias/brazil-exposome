@@ -9,8 +9,9 @@ the predominant category itself) and the altitude of plots/altitude_municipality
   (climate = mean of the window around it, see "Variables"), the POPSVS population used to weight Brazil's means;
 - "Time-invariant": official IBGE area (weights of the per-km² means) and mean altitude.
 Values are copied unchanged from the repository tables (results/layer_*.tsv, data/municipality_elevation.tsv,
-data/municipality_area.tsv, data/population_municipality_sex_age.tsv.gz); empty cell = no value. No formulas. Arial
-throughout; header row and code column frozen, auto-filter on every data sheet.
+data/municipality_area.tsv, data/municipality_names.tsv, data/population_municipality_sex_age.tsv.gz); empty
+cell = no value. Each row starts with the code, name, state (UF) and region. No formulas. Arial throughout; header
+row and code column frozen, auto-filter on every data sheet.
 """
 import os
 import sys
@@ -36,14 +37,13 @@ labels = meta.drop_duplicates("variable").set_index("variable")["label"]
 area = pd.read_csv(sm.input.area, sep="\t", dtype={"mun": str}).set_index("mun")
 muns = pd.Index(area.index.sort_values(), name="mun")
 elev = pd.read_csv(sm.input.elevation, sep="\t", dtype={"mun": str}).set_index("mun")
-uf = pd.read_csv(sm.input.uf_regions, sep="\t", dtype={"uf": str}).set_index("uf")
 pop = pd.read_csv(sm.input.population, sep="\t", dtype={"mun": str}, usecols=["mun", "year", "population"])
 pop = pop[pop["year"].isin(years)].groupby(["year", "mun"])["population"].sum()
 
-ids = pd.DataFrame(index=muns)
-ids["uf"] = [uf.loc[m[:2], "abbreviation"] for m in muns]
-ids["state"] = [uf.loc[m[:2], "state"] for m in muns]
-ids["region"] = [uf.loc[m[:2], "region"] for m in muns]
+ids = pd.read_csv(sm.input.names, sep="\t", dtype={"mun": str}).set_index("mun").reindex(muns)
+if ids.isna().any().any():
+    raise ValueError("municipalities without name, state or region")
+ids = ids[["municipality", "uf", "state", "region"]]
 
 # columns in map order: (grid, layer, variable or derived column, kind)
 cols, legend = [], {}
@@ -127,7 +127,8 @@ for gname, g in grids.items():
                   f"{', '.join(str(y) for y in g['years'])})", FONT))
 lines.append(("plots/altitude_municipality_map.png: altitude_mean (sheet 'Time-invariant')", FONT))
 lines += [("", FONT), ("Columns", BOLD)]
-base = {"mun": "IBGE municipality code (6 digits)", "uf": "State abbreviation", "state": "State",
+base = {"mun": "IBGE municipality code (6 digits)", "municipality": "Municipality name (IBGE localities API)",
+        "uf": "State abbreviation (UF)", "state": "State",
         "region": "Region", "population": "POPSVS resident population of the census year (DATASUS / IBGE estimates)",
         "area_km2": "Official territorial area, km² (IBGE mesh metadata)",
         "altitude_mean": "Mean altitude of the municipality, m (WorldClim 2.1 30 arc-second cells inside it)"}

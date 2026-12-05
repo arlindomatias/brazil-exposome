@@ -18,6 +18,9 @@ geo:
   # simplified for small municipalities (Taboão da Serra 0.6 km² in the mesh vs 20.4 official), so its area is not
   # used for densities (user decision 2026-12-05).
   area_url: "https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR/metadados?intrarregiao=municipio"
+  # Municipality names (IBGE localities API, all municipalities in one response); codes outside the mesh (e.g. 510183
+  # Boa Esperança do Norte, installed after the mesh and the data used here) are dropped.
+  names_url: "https://servicodados.ibge.gov.br/api/v1/localidades/municipios"
   # Queen-contiguity neighbour graph: snap tolerance (degrees) for the small gaps of the coarse mesh
   snap: 0.001
 

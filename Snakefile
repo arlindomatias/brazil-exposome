@@ -106,6 +106,36 @@ rule download_municipality_area:
         "scripts/development/download_ipeadata.py"
 
 
+rule download_municipality_names:
+    """IBGE localities API: name of every municipality, into cache/."""
+    output:
+        "cache/ibge_municipality_names.json",
+    params:
+        url=config["geo"]["names_url"],
+    log:
+        "logs/download_municipality_names.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_ipeadata.py"
+
+
+rule municipality_names:
+    """Name, state and region of each municipality of the mesh."""
+    input:
+        names="cache/ibge_municipality_names.json",
+        area="data/municipality_area.tsv",
+        uf_regions="data/uf_regions.tsv",
+    output:
+        "data/municipality_names.tsv",
+    log:
+        "logs/municipality_names.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/geo/municipality_names.py"
+
+
 rule municipality_area:
     """Official area of each municipality (km²), compared with the area of the simplified mesh."""
     input:
@@ -1160,7 +1190,7 @@ rule maps_data_excel:
         population="data/population_municipality_sex_age.tsv.gz",
         area="data/municipality_area.tsv",
         elevation="data/municipality_elevation.tsv",
-        uf_regions="data/uf_regions.tsv",
+        names="data/municipality_names.tsv",
     output:
         "results/maps_data.xlsx",
     log:
