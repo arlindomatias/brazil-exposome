@@ -1,0 +1,4 @@
+outcome	label	codes	period	deaths_total	excluded_unknown_sex_or_age	excluded_outside_mesh	deaths_used	municipalities_zero	expected_median	expected_lt5_pct	smr_p5	smr_median	smr_p95	eb_prior_sd	smr_eb_p5	smr_eb_p95	eb_weight_median	smr_center_west	smr_north	smr_northeast	smr_south	smr_southeast
+dementia	Alzheimer disease and other dementias	F00,F01,F02,F03,G30,G31	2015-2024	303812	59	40	303713	170	18.07	6.858	0.09928	0.6182	1.521	0.4937	0.2899	1.424	0.8149	0.983	0.5286	0.6865	1.437	1.09
+alzheimer	Alzheimer disease	G30	2015-2024	239001	28	15	238958	212	14.22	13.2	0.09131	0.6728	1.661	0.4235	0.3609	1.482	0.7183	1.06	0.5755	0.7172	1.331	1.093
+parkinson	Parkinson disease	G20	2015-2024	46984	4	5	46975	1451	2.888	69.26	0	0.5923	1.995	0.4303	0.5699	1.32	0.3484	1.07	0.6772	0.7277	1.37	1.062

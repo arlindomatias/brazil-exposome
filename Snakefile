@@ -81,6 +81,9 @@ rule all:
         "plots/maps_mfa_groups.png",
         "plots/maps_mfa_scores.png",
         expand("plots/maps_mfa_scores_2d_{year}.png", year=YEARS),
+        "results/exwas_outcomes.tsv",
+        "plots/outcome_smr_map.png",
+        "plots/exwas_outcomes.png",
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -1413,3 +1416,71 @@ rule plot_maps_mfa_2d:
         "envs/report.yaml"
     script:
         "scripts/exposome/plot_maps_mfa_2d.py"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Outcomes: SIM mortality (neurodegenerative diseases) and the lagged exposome
+# ---------------------------------------------------------------------------------------------------------------
+
+rule outcome_observed_expected:
+    """Observed and expected (national sex x age rates) deaths per municipality for config `outcomes.definitions`;
+    % ill-defined causes of all deaths (registration quality)."""
+    input:
+        deaths="data/deaths_municipality_sex_age_cause.tsv.gz",
+        population="data/population_municipality_sex_age.tsv.gz",
+        coordinates="data/municipality_coordinates.tsv",
+        regions="data/uf_regions.tsv",
+    output:
+        observed_expected="data/outcome_observed_expected.tsv",
+        ill_defined="data/municipality_ill_defined.tsv",
+        summary="results/outcome_summary.tsv",
+        rates="results/outcome_national_rates.tsv",
+    log:
+        "logs/outcome_observed_expected.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/outcomes/observed_expected.py"
+
+
+rule exwas_outcomes:
+    """ExWAS (NB2, offset log expected) of each outcome with the exposome of earlier census years."""
+    input:
+        observed_expected="data/outcome_observed_expected.tsv",
+        ill_defined="data/municipality_ill_defined.tsv",
+        exposome="results/exposome_long.tsv",
+        dictionary="results/exposome_dictionary.tsv",
+        coordinates="data/municipality_coordinates.tsv",
+    output:
+        table="results/exwas_outcomes.tsv",
+        moran="results/exwas_outcomes_moran.tsv",
+    log:
+        "logs/exwas_outcomes.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/outcomes/exwas_outcomes.py"
+
+
+rule plot_outcomes:
+    """SMR maps (empirical Bayes) of the outcomes and ExWAS heatmap."""
+    input:
+        observed_expected="data/outcome_observed_expected.tsv",
+        summary="results/outcome_summary.tsv",
+        exwas="results/exwas_outcomes.tsv",
+        dictionary="results/exposome_dictionary.tsv",
+        regions="data/uf_regions.tsv",
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+        mesh="scripts/geo/mesh.py",
+        outline="scripts/geo/outline.py",
+        style="scripts/mortality/plot_style.py",
+    output:
+        smr_map="plots/outcome_smr_map.png",
+        exwas="plots/exwas_outcomes.png",
+    log:
+        "logs/plot_outcomes.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/outcomes/plot_outcomes.py"

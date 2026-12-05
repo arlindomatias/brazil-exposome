@@ -682,3 +682,31 @@ maps:
         mean of 2008-2012 and of 2018-2020 · fire hotspots: INPE reference satellite, mean per year of 2008-2012 and
         2020-2024 per 100 km² · pesticide poisoning: SINAN confirmed cases by residence, 2008-2012 and 2020-2024
         (2023-2024 preliminary), per 100,000 person-years"
+
+outcomes:
+  # Health outcomes linked to the exposome (user request 2026-12-05: neurodegenerative diseases; age is the main factor,
+  # the question is whether the exposome of EARLIER census years is associated with mortality above the age-expected
+  # level). SIM underlying cause from data/deaths_municipality_sex_age_cause.tsv.gz (3-character ICD-10), municipality
+  # of residence, deaths with known sex and 5-year age group. Expected deaths = national sex x age rates of the period
+  # (municipalities of the mesh) x the municipality's population of each year (data/population_municipality_sex_age.tsv.gz),
+  # so SMR 1 = the national level for that age and sex structure.
+  period: [2015, 2024]
+  definitions:
+    # GBD-like "Alzheimer disease and other dementias"; G31 at 3 characters also holds G31.2 (alcohol-related
+    # degeneration) and G31.0 frontotemporal / G31.8 Lewy body; F00 and F02 are asterisk codes (never underlying).
+    dementia: {label: "Alzheimer disease and other dementias", codes: [F00, F01, F02, F03, G30, G31]}
+    alzheimer: {label: "Alzheimer disease", codes: [G30]}
+    parkinson: {label: "Parkinson disease", codes: [G20]}
+  ill_defined_prefix: R   # R00-R99: % of all deaths of the municipality in the period = registration quality (adjuster)
+  exwas:
+    # One negative binomial (NB2) model per outcome x exposome year x exposure: observed deaths, offset log(expected),
+    # exposure z-score (log1p first when |skewness| > skew_log and min >= 0), adjusted for the % ill-defined causes
+    # (z) and state fixed effects, cluster-robust SE by state. Only census years BEFORE the outcome period.
+    exposome_years: [2000, 2010]
+    min_coverage: 0.9      # variables with values for at least this share of municipalities in the year
+    skew_log: 2
+    alpha: 0.05            # Benjamini-Hochberg within outcome x exposome year
+    mark_min_rr: 1.1       # marked: q < alpha and RR >= 1.1 or <= 1/1.1 per SD
+    moran_k: 6             # Moran's I of the null-model Pearson residuals, k nearest neighbours
+    moran_permutations: 199
+    seed: 1

@@ -1,0 +1,153 @@
+"""Exposome-wide association study of the outcomes of config `outcomes.definitions` with the exposome of earlier
+census years (Snakemake script).
+
+Outcome: observed deaths per municipality in the period, offset log(expected deaths) from national sex x age rates
+(scripts/outcomes/observed_expected.py), so exp(beta) is a ratio of SMRs: mortality above or below the level expected
+for the municipality's age and sex structure. Exposures: every variable of results/exposome_long.tsv with values for at
+least `outcomes.exwas.min_coverage` of the municipalities in each census year of `outcomes.exwas.exposome_years` (years
+before the outcome period: lagged exposome); log1p when |skewness| > `skew_log` and all values >= 0; z-score, so RR is
+per 1 SD of that year's municipal distribution.
+
+Model: negative binomial NB2 (statsmodels), one exposure at a time, adjusted for the % of all deaths with ill-defined
+causes in the period (registration quality, z) and state fixed effects; cluster-robust SE by state. Municipalities with
+expected > 0 and the exposure observed. Benjamini-Hochberg within outcome x exposome year; marked = q < alpha and RR
+beyond `mark_min_rr` (either direction). Moran's I of the Pearson residuals of the null model (adjusters only), k
+nearest centroids, permutation p value: residual spatial structure means the CIs are too narrow.
+
+Outputs: results/exwas_outcomes.tsv (outcome, exposome_year, exposure, label, domain, transform, n, deaths, rr, rr_lo,
+rr_hi, p, q_bh, marked, alpha, converged) and results/exwas_outcomes_moran.tsv.
+"""
+import sys
+import warnings
+
+import numpy as np
+import pandas as pd
+import statsmodels.api as smapi
+from scipy.sparse import csr_matrix
+from scipy.spatial import cKDTree
+from scipy.stats import skew
+from statsmodels.stats.multitest import multipletests
+
+sm = snakemake  # noqa: F821
+sys.stderr = open(sm.log[0], "w")
+warnings.simplefilter("ignore")
+cfg = sm.config["outcomes"]["exwas"]
+rng = np.random.default_rng(int(cfg["seed"]))
+
+oe = pd.read_csv(sm.input.observed_expected, sep="\t", dtype={"mun": str})
+ill = pd.read_csv(sm.input.ill_defined, sep="\t", dtype={"mun": str}).set_index("mun")["ill_defined_pct"]
+long = pd.read_csv(sm.input.exposome, sep="\t", dtype={"mun": str})
+dic = pd.read_csv(sm.input.dictionary, sep="\t").set_index("variable")
+coords = pd.read_csv(sm.input.coordinates, sep="\t", dtype={"mun": str}).set_index("mun")
+muns = coords.index
+uf = pd.Series(muns.str[:2], index=muns)
+
+lat, lon = np.radians(coords["lat"]), np.radians(coords["lon"])
+xyz = np.column_stack([np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)])
+k = int(cfg["moran_k"])
+_, nb = cKDTree(xyz).query(xyz, k + 1)
+pos = {m: i for i, m in enumerate(muns)}
+
+
+def moran(resid):
+    idx = np.array([pos[m] for m in resid.index])
+    keep = np.zeros(len(muns), bool)
+    keep[idx] = True
+    z = np.zeros(len(muns))
+    z[idx] = resid.values - resid.values.mean()
+    rows = np.repeat(np.arange(len(muns)), k)
+    cols = nb[:, 1:].ravel()
+    ok = keep[rows] & keep[cols]
+    W = csr_matrix((np.ones(ok.sum()), (rows[ok], cols[ok])), shape=(len(muns), len(muns)))
+    rs = np.asarray(W.sum(axis=1)).ravel()
+    W = csr_matrix(W.multiply(1 / np.where(rs > 0, rs, 1)[:, None]))
+    zz = z[idx]
+
+    def stat(v):
+        full = np.zeros(len(muns))
+        full[idx] = v
+        return (v @ (W @ full)[idx]) / (v @ v)
+    i_obs = stat(zz)
+    perm = np.array([stat(rng.permutation(zz)) for _ in range(int(cfg["moran_permutations"]))])
+    return i_obs, (1 + np.sum(perm >= i_obs)) / (1 + len(perm))
+
+
+def fit(y, offset, design, groups):
+    """NB2 fit by BFGS; Newton when BFGS stops where the Hessian is singular."""
+    model = smapi.NegativeBinomial(y, smapi.add_constant(design, has_constant="add"), offset=offset)
+    try:
+        return model.fit(disp=0, maxiter=500, method="bfgs", cov_type="cluster", cov_kwds={"groups": groups})
+    except np.linalg.LinAlgError:
+        return model.fit(disp=0, maxiter=200, method="newton", cov_type="cluster", cov_kwds={"groups": groups})
+
+
+rows, morans = [], []
+for year in [int(y) for y in cfg["exposome_years"]]:
+    wide = long[long["year"] == year].pivot(index="mun", columns="variable", values="value").reindex(muns)
+    cover = wide.notna().mean()
+    exposures = [v for v in dic.index if v in wide.columns and cover[v] >= float(cfg["min_coverage"])]
+    dropped = [v for v in dic.index if v in wide.columns and v not in exposures]
+    print(f"exposome {year}: {len(exposures)} exposures (coverage < {cfg['min_coverage']}: {', '.join(dropped)})",
+          file=sys.stderr)
+    for name, g in oe.groupby("outcome", sort=False):
+        g = g.set_index("mun").reindex(muns)
+        base_ok = (g["expected"] > 0) & ill.reindex(muns).notna()
+        for e in [None] + exposures:
+            ok = base_ok & (wide[e].notna() if e else True)
+            idx = muns[ok]
+            a = ill.reindex(idx)
+            B = pd.DataFrame({"ill_defined": (a - a.mean()) / a.std()}, index=idx)
+            B = pd.concat([B, pd.get_dummies(uf[idx], prefix="uf", drop_first=True, dtype=float)], axis=1)
+            B = B.loc[:, B.std() > 0]          # a state with no municipality left leaves an all-zero dummy
+            y, off = g.loc[idx, "observed"].to_numpy(), np.log(g.loc[idx, "expected"].to_numpy())
+            groups = pd.factorize(uf[idx])[0]
+            if e is None:
+                r = fit(y, off, B, groups)
+                mu = np.exp(off + smapi.add_constant(B, has_constant="add").to_numpy() @ r.params[:-1].to_numpy())
+                al = r.params["alpha"]
+                resid = pd.Series((y - mu) / np.sqrt(mu + al * mu ** 2), index=idx)
+                i_obs, p_perm = moran(resid)
+                morans.append(dict(outcome=name, exposome_year=year, n=len(idx), deaths=int(y.sum()),
+                                   alpha=al, ill_defined_rr=np.exp(r.params["ill_defined"]), moran_i=i_obs,
+                                   p_perm=p_perm))
+                continue
+            x = wide.loc[idx, e].astype(float)
+            transform = "z"
+            if abs(skew(x)) > float(cfg["skew_log"]) and x.min() >= 0:
+                x, transform = np.log1p(x), "log1p, z"
+            if x.std() == 0:
+                continue
+            X = pd.concat([((x - x.mean()) / x.std()).rename("exposure"), B], axis=1)
+            try:
+                r = fit(y, off, X, groups)
+            except np.linalg.LinAlgError:
+                print(f"  {name} x {year} x {e}: singular (not estimable)", file=sys.stderr)
+                continue
+            b, se = r.params["exposure"], r.bse["exposure"]
+            rows.append(dict(outcome=name, exposome_year=year, exposure=e, label=dic.loc[e, "label"],
+                             domain=dic.loc[e, "domain"], transform=transform, n=len(idx), deaths=int(y.sum()),
+                             rr=np.exp(b), rr_lo=np.exp(b - 1.96 * se), rr_hi=np.exp(b + 1.96 * se),
+                             p=r.pvalues["exposure"], alpha=r.params["alpha"],
+                             converged=bool(r.mle_retvals.get("converged", True))))
+        m = morans[-1]
+        print(f"  {name} x {year}: {m['deaths']:,} deaths, {m['n']} municipalities; alpha {m['alpha']:.3f}; "
+              f"ill-defined RR per SD {m['ill_defined_rr']:.3f}; Moran I {m['moran_i']:.3f} (p {m['p_perm']:.3f})",
+              file=sys.stderr)
+
+res = pd.DataFrame(rows)
+res["q_bh"] = np.nan
+for _, g in res.groupby(["outcome", "exposome_year"]):
+    res.loc[g.index, "q_bh"] = multipletests(g["p"], method="fdr_bh")[1]
+thr = float(cfg["mark_min_rr"])
+res["marked"] = (res["q_bh"] < float(cfg["alpha"])) & ((res["rr"] >= thr) | (res["rr"] <= 1 / thr))
+if not res["converged"].all():
+    print("NOT CONVERGED:\n" + res.loc[~res["converged"], ["outcome", "exposome_year", "exposure"]].to_string(),
+          file=sys.stderr)
+cols = ["outcome", "exposome_year", "exposure", "label", "domain", "transform", "n", "deaths", "rr", "rr_lo", "rr_hi",
+        "p", "q_bh", "marked", "alpha", "converged"]
+res[cols].to_csv(sm.output.table, sep="\t", index=False, float_format="%.5g")
+pd.DataFrame(morans).to_csv(sm.output.moran, sep="\t", index=False, float_format="%.4g")
+for (o, yr), g in res.groupby(["outcome", "exposome_year"], sort=False):
+    top = g[g["marked"]].sort_values("rr")
+    print(f"{o} x {yr}: q < {cfg['alpha']} in {int((g['q_bh'] < cfg['alpha']).sum())} of {len(g)}; marked "
+          f"{len(top)}: " + "; ".join(f"{r.exposure} {r.rr:.2f}" for r in top.itertuples()), file=sys.stderr)
