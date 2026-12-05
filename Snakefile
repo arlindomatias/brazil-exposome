@@ -76,6 +76,10 @@ rule all:
         expand("plots/maps_pca_scores_pc{k}.png", k=config["maps"]["pca"]["map_components"]),
         expand("plots/maps_pca_scores_3d_{year}.png", year=YEARS),
         expand("plots/maps_pca_scores_2d_{year}.png", year=YEARS),
+        "results/maps_mfa_eigenvalues.tsv",
+        expand("plots/maps_mfa_loadings_{year}.png", year=YEARS),
+        "plots/maps_mfa_groups.png",
+        "plots/maps_mfa_scores.png",
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -1257,6 +1261,7 @@ rule maps_pca:
         exposome="results/exposome_long.tsv",
         population="data/population_municipality_sex_age.tsv.gz",
         variables="scripts/exposome/map_variables.py",
+        helpers="scripts/exposome/weighted_pca.py",
     output:
         variance="results/maps_pca_variance.tsv",
         loadings="results/maps_pca_loadings.tsv",
@@ -1334,3 +1339,55 @@ rule plot_maps_pca_2d:
         "envs/report.yaml"
     script:
         "scripts/exposome/plot_maps_pca_2d.py"
+
+
+rule maps_mfa:
+    """Multiple factor analysis of the mapped variables per census year (map sets = groups), total / between /
+    within states."""
+    input:
+        exposome="results/exposome_long.tsv",
+        population="data/population_municipality_sex_age.tsv.gz",
+        variables="scripts/exposome/map_variables.py",
+        helpers="scripts/exposome/weighted_pca.py",
+    output:
+        eigenvalues="results/maps_mfa_eigenvalues.tsv",
+        groups="results/maps_mfa_groups.tsv",
+        loadings="results/maps_mfa_loadings.tsv",
+        rv="results/maps_mfa_rv.tsv",
+        scores="results/maps_mfa_scores.tsv",
+    params:
+        years=YEARS,
+    log:
+        "logs/maps_mfa.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/maps_mfa.py"
+
+
+rule plot_maps_mfa:
+    """Loadings per census year, group summary and municipal score maps of the MFA of the mapped variables."""
+    input:
+        eigenvalues="results/maps_mfa_eigenvalues.tsv",
+        groups="results/maps_mfa_groups.tsv",
+        loadings="results/maps_mfa_loadings.tsv",
+        rv="results/maps_mfa_rv.tsv",
+        scores="results/maps_mfa_scores.tsv",
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+        mesh="scripts/geo/mesh.py",
+        outline="scripts/geo/outline.py",
+        variables="scripts/exposome/map_variables.py",
+        style="scripts/mortality/plot_style.py",
+    output:
+        loadings=expand("plots/maps_mfa_loadings_{year}.png", year=YEARS),
+        groups="plots/maps_mfa_groups.png",
+        scores="plots/maps_mfa_scores.png",
+    params:
+        years=YEARS,
+    log:
+        "logs/plot_maps_mfa.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/exposome/plot_maps_mfa.py"

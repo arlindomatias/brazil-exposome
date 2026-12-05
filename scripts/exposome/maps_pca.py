@@ -40,6 +40,7 @@ sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
 sys.path.insert(0, sm.scriptdir)
 from map_variables import map_variables  # noqa: E402
+from weighted_pca import congruence, eig, impute, standardise, wcorr, weighted_rank  # noqa: E402
 
 cfg = sm.config["maps"]["pca"]
 years = [int(y) for y in sm.params.years]
@@ -52,62 +53,6 @@ long = pd.read_csv(sm.input.exposome, sep="\t", dtype={"mun": str})
 long = long[long["variable"].isin(order) & long["year"].isin(years)]
 pop = pd.read_csv(sm.input.population, sep="\t", dtype={"mun": str}, usecols=["mun", "year", "population"])
 pop = pop[pop["year"].isin(years)].groupby(["year", "mun"])["population"].sum()
-
-
-def weighted_rank(x, w):
-    """Mid-percentile rank in (0, 1) with weights; NaN stays NaN."""
-    out = np.full(len(x), np.nan)
-    ok = ~np.isnan(x)
-    xv, wv = x[ok], w[ok]
-    o = np.argsort(xv, kind="mergesort")
-    xs, ws = xv[o], wv[o]
-    _, start, counts = np.unique(xs, return_index=True, return_counts=True)
-    gw = np.add.reduceat(ws, start)
-    mid = (np.cumsum(gw) - gw / 2) / ws.sum()
-    r = np.empty(len(xv))
-    r[o] = np.repeat(mid, counts)
-    out[ok] = r
-    return out
-
-
-def standardise(z, w):
-    """Weighted z-scores per column, using the rows with a value."""
-    z = z.copy()
-    for j in range(z.shape[1]):
-        ok = ~np.isnan(z[:, j])
-        m = np.average(z[ok, j], weights=w[ok])
-        sd = np.sqrt(np.average((z[ok, j] - m) ** 2, weights=w[ok]))
-        z[:, j] = (z[:, j] - m) / sd
-    return z
-
-
-def eig(z, w):
-    c = (z * w[:, None]).T @ z
-    vals, vecs = np.linalg.eigh(c)
-    return vals[::-1], vecs[:, ::-1]
-
-
-def impute(z, w):
-    """Iterative PCA imputation (weighted); returns the completed matrix and the number of iterations."""
-    miss = np.isnan(z)
-    if not miss.any():
-        return z, 0
-    zc = np.where(miss, 0.0, z)   # 0 = weighted mean of the standardised observed values
-    for it in range(1, int(cfg["max_iter"]) + 1):
-        mu = w @ zc
-        _, vecs = eig(zc - mu, w)
-        v = vecs[:, :int(cfg["impute_components"])]
-        rec = mu + (zc - mu) @ v @ v.T
-        new = np.where(miss, rec, z)
-        delta = np.abs(new - zc)[miss].max()
-        zc = new
-        if delta < float(cfg["tol"]):
-            return zc, it
-    raise RuntimeError(f"imputation did not converge in {cfg['max_iter']} iterations (last change {delta:.2e})")
-
-
-def congruence(a, b):
-    return float(a @ b / np.sqrt((a @ a) * (b @ b)))
 
 
 results = {}   # (year, weight) -> dict
@@ -130,7 +75,7 @@ for y in years:
         z = np.column_stack([weighted_rank(x[:, j], w) for j in range(x.shape[1])])
         z = standardise(z, w)
         n_missing = int(np.isnan(z).sum())
-        zc, iters = impute(z, w)
+        zc, iters = impute(z, w, cfg["impute_components"], cfg["max_iter"], cfg["tol"])
         zc = standardise(zc, w)
         vals, vecs = eig(zc, w)
         load = vecs * np.sqrt(np.clip(vals, 0, None))
@@ -139,12 +84,8 @@ for y in years:
         sload = np.zeros((len(sup), K))
         for j in range(len(sup)):
             zs = weighted_rank(xs[:, j], w)
-            ok = ~np.isnan(zs)
             for k in range(K):
-                a, b = zs[ok], scores[ok, k]
-                wa = w[ok] / w[ok].sum()
-                ca, cb = a - wa @ a, b - wa @ b
-                sload[j, k] = (wa @ (ca * cb)) / np.sqrt((wa @ ca ** 2) * (wa @ cb ** 2))
+                sload[j, k] = wcorr(zs, scores[:, k], w)
         results[y, wkey] = dict(active=active, sup=sup, vals=vals, vecs=vecs, load=load, scores=scores,
                                 sload=sload, muns=mk, n_left_out=int((~keep).sum()), n_missing=n_missing,
                                 cells=z.size, iters=iters, kish=1 / (w ** 2).sum(), dropped=dropped)

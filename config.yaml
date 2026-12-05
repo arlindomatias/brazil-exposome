@@ -578,6 +578,18 @@ maps:
     reference: {year: 2010, weight: none}   # signs: PCs oriented by congruence with this version (largest loading +)
     map_components: [1, 2]     # one map figure per component: rows = census years, columns = weightings
     view_3d: [22, -55]         # elevation, azimuth of the 3D score plots (plots/maps_pca_scores_3d_<year>.png)
+  # Multiple factor analysis (MFA, Escofier & Pages) of the mapped variables (user request 2026-12-05, after the PCA):
+  # each map set is a group, its variables weighted by 1 / first eigenvalue of the group's own PCA, so every group
+  # weighs the same on the first axis whatever its number of (redundant) variables. Same variables, ranks, coverage,
+  # imputation, supplementary variables and sign reference as `pca`. Decomposed by state: total, between states (each
+  # municipality replaced by its state's weighted mean) and within states (deviation from it), same column weights.
+  mfa:
+    weight: sqrt_population    # one of pca.weights
+    rename_groups: {Altitude: Climate and altitude, Climate: Climate and altitude}   # a 1-variable group would weigh
+                                                                                    # as much as a whole domain
+    components: 3
+    analyses: {total: Total, between: Between states, within: Within states}
+    map_columns: [[total, 1], [total, 2], [within, 1], [within, 2]]   # score maps: (analysis, component)
   grids:
     climate:
       layer: physical
