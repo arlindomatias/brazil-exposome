@@ -529,10 +529,10 @@ maps:
       years: [2000, 2010, 2022]
       variables:
         - {variable: income_per_capita, quantiles: 5}     # R$ of August 2010 in every year (2022 deflated by IPCA)
-        - poverty
-        - primary_education
+        - {variable: poverty, quantiles: 5}
+        - {variable: primary_education, quantiles: 5}
         - {variable: garbage_collection, quantiles: 5}   # definition differs in 2022 (all vs urban households): pooled cut points mix both
-        - inadequate_water_sewage                         # Atlas only: 2000 and 2010 (2022 has separate water and sewage variables)
+        - {variable: inadequate_water_sewage, quantiles: 5}   # Atlas only: 2000 and 2010 (2022 has separate water and sewage variables)
       rows: year
       title: "Income, poverty, education and sanitation by municipality, Brazil, census years"
       note: "2000 and 2010: Atlas of Human Development (census microdata) · 2022: Census 2022 tables (SIDRA); poverty
@@ -565,10 +565,10 @@ maps:
         # quintiles of the municipalities with beds (2010 and 2022 pooled) + a class for municipalities without any
         # (34-36%); the workbook keeps the original values next to the class
         - {variable: hospital_beds, quantiles: 5, zero_class: true, zero_label: "0 (no hospital beds)"}
-        - vaccination_coverage     # 2010 only (SI-PNI coverage files end in 2019)
-        - {layer: nutrition, variable: obesity_adults}
-        - pap_smear_ratio
-        - mammography_ratio
+        - {variable: vaccination_coverage, quantiles: 5}   # 2010 only (SI-PNI coverage files end in 2019)
+        - {layer: nutrition, variable: obesity_adults, quantiles: 5}
+        - {variable: pap_smear_ratio, quantiles: 5}
+        - {variable: mammography_ratio, quantiles: 5}
       rows: year
       title: "Health care and nutrition by municipality, Brazil, 2010 and 2022"
       note: "Beds: CNES, July of the census year · vaccination: SI-PNI doses / target population 2008-2012 · obesity:
@@ -581,9 +581,9 @@ maps:
       # shares of the municipal area: Brazil's value weights municipalities by their official area (= share of the
       # national territory). Urban and mining areas are very skewed → quintile classes (mining: 85% zeros → zero class)
       variables:
-        - {variable: agriculture, weight: area}
-        - {variable: pasture, weight: area}
-        - {variable: natural_forest, weight: area}
+        - {variable: agriculture, weight: area, quantiles: 5, zero_class: true, zero_label: "0 (no agriculture)"}   # 17% zeros
+        - {variable: pasture, weight: area, quantiles: 5}
+        - {variable: natural_forest, weight: area, quantiles: 5}
         - {variable: urban_area, weight: area, quantiles: 5}
         - {variable: mining_area, weight: area, quantiles: 5, zero_class: true, zero_label: "0 (no mining area)"}
       rows: year
@@ -596,8 +596,8 @@ maps:
       years: [2000, 2010, 2022]
       variables:
         - pm25
-        - no2
-        - {variable: fire_hotspots, weight: area}   # 2000 empty: the INPE reference-satellite series starts in 2003
+        - {variable: no2, quantiles: 5}
+        - {variable: fire_hotspots, weight: area, quantiles: 5}   # 2000 empty: the INPE reference-satellite series starts in 2003
         # confirmed SINAN pesticide poisonings (agricultural, domestic, public health, rodenticide); very skewed (max
         # 285, P99 36) and 33-49% zeros → zero class + quintiles of the positive values (2010 and 2022 pooled)
         - {layer: pesticides, variable: pesticide_poisoning, quantiles: 5, zero_class: true,
