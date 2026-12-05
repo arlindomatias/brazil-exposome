@@ -544,7 +544,7 @@ maps:
       variables:
         - {variable: aged_65_plus, quantiles: 5}
         - {variable: population_density, weight: area, quantiles: 5}   # very skewed (0.1 to 13,820 per km²): quintiles pooled over the census years
-        - formal_work
+        - {variable: formal_work, quantiles: 5}           # definition differs in 2022 (contributors to social security)
         - {variable: urban_population, quantiles: 5}      # Atlas only: 2000 and 2010 (no municipal table for 2022)
         # predominant colour or race: the category with the largest share (user request 2026-12-05); colours in the
         # fixed categorical order of plot_style.PALETTE, list order
