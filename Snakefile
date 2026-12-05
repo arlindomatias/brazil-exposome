@@ -57,6 +57,7 @@ rule all:
         "results/layer_health_supply.tsv",
         "results/layer_pesticides.tsv",
         "results/layer_ibp.tsv",
+        "results/layer_ethnicity.tsv",
         "results/pesticide_sources_comparison.tsv",
 
 
@@ -560,3 +561,45 @@ rule physical_layer:
         "envs/timeseries.yaml"
     script:
         "scripts/exposome/physical_layer.py"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Ethnicity: colour or race of the resident population (IBGE censuses 2000, 2010, 2022; SIDRA)
+# ---------------------------------------------------------------------------------------------------------------
+
+RACE = config["ethnicity"]
+RACE_DIR = DATA / RACE["dataset"]
+
+
+rule download_race:
+    """Resident population by colour or race per municipality (one SIDRA table and its periods), kept in $DATA."""
+    output:
+        str(RACE_DIR / "{query}.json"),
+    params:
+        url=lambda w: RACE["url"].format(**RACE["queries"][w.query]),
+    log:
+        "logs/download_race_{query}.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_ipeadata.py"
+
+
+rule ethnicity_layer:
+    """Share of the resident population in each IBGE colour or race category, census years 2000, 2010, 2022."""
+    input:
+        queries=expand(str(RACE_DIR / "{query}.json"), query=list(RACE["queries"])),
+        coordinates="data/municipality_coordinates.tsv",
+        summary="scripts/exposome/layer_summary.py",
+    output:
+        layer="results/layer_ethnicity.tsv",
+        variables="results/layer_ethnicity_variables.tsv",
+    params:
+        years=YEARS,
+        queries=list(RACE["queries"]),
+    log:
+        "logs/ethnicity_layer.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/ethnicity_layer.py"

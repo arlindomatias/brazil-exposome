@@ -283,3 +283,28 @@ ibp:
   score: measure_1f_12
   # direction and consistency checks against the 2010 socioeconomic and IVS layers (Spearman, logged)
   checks: [poverty, illiteracy, income_per_capita, ivs]
+
+ethnicity:
+  # Colour or race (IBGE "cor ou raça", self-declared) of the resident population, census years 2000, 2010, 2022
+  # (user decision 2026-12-05: the 5 IBGE categories only; no combined black + brown, quilombola or the broader 2022
+  # indigenous count). 2000: SIDRA table 136 (sample-expanded: in 2000 colour or race was asked only in the sample
+  # questionnaire). 2010 and 2022: table 9605 (universe; its 2010 values equal the universe table 3175, while table
+  # 136 gives the 2010 SAMPLE, which differs by up to 12 points in small municipalities: logged as a check).
+  # Share = category / total resident population x 100 (total includes the undeclared).
+  # SIDRA JSON responses kept in $DATA/<dataset>/.
+  dataset: ibge_census_race
+  url: "https://servicodados.ibge.gov.br/api/v3/agregados/{table}/periodos/{periods}/variaveis/93?localidades=N6[all]&classificacao=86[all]"
+  queries:
+    t136: {table: 136, periods: "2000|2010"}
+    t9605: {table: 9605, periods: "2010|2022"}
+  use: {2000: t136, 2010: t9605, 2022: t9605}
+  categories:
+    race_white: {name: "Branca", label: "White population (%)"}
+    race_black: {name: "Preta", label: "Black population (preta, %)"}
+    race_brown: {name: "Parda", label: "Brown population (parda, %)"}
+    race_asian:
+      name: "Amarela"
+      label: "Asian-descendant population (amarela, %)"
+      notes: {2010: "2010 overcount: municipal medians about 10 times those of 2000 and 2022 in every region (Brazil
+        1.09% vs 0.45% and 0.42%), consistent with misdeclaration of 'amarela' in the 2010 census; use with caution"}
+    race_indigenous: {name: "Indígena", label: "Indigenous population, by colour or race (%)"}
