@@ -504,6 +504,7 @@ maps:
   # Fixed class breaks of the municipal maps (fixed, not quantiles, so maps of different years compare)
   altitude_breaks: [100, 200, 400, 600, 800, 1000]     # m; 7 classes
   graticule_step: 10                                   # degrees between latitude / longitude lines
-  # Climate maps (2 x 2, style of the cancer project's INMET figure): physical-layer columns of census year `year`
-  # (window means); diverging palette centred on Brazil's population-weighted mean (population of `year`).
-  climate: {year: 2022, variables: [temperature, humidity, radiation, rainfall]}
+  # Climate maps (2 x 2, style of the cancer project's INMET figure), one figure per census year in `years`:
+  # physical-layer columns of that year (means over +- climate.window years); diverging palette centred on Brazil's
+  # population-weighted mean (population of the census year).
+  climate: {years: [2000, 2010, 2022], variables: [temperature, humidity, radiation, rainfall]}

@@ -4,8 +4,9 @@ Same layout as the cancer project's INMET figure (scripts/climate/plot_climate_m
 `maps.climate.variables`, exactly 4), municipalities coloured with the diverging heatmap palette of plot_style
 (blue = lowest municipality, white = Brazil's population-weighted mean, red = highest; each arm scaled to its own
 extreme); outlines from scripts/geo/outline.py (white state lines, thin black country outline). Values =
-physical-layer columns of census year `maps.climate.year` (BR-DWGD 0.1° grid, area-weighted mean over each
-municipality, mean of the complete years in the window); no station dots (gridded data). Brazil's mean weights
+physical-layer columns of the census year in the `year` wildcard (config `maps.climate.years`; BR-DWGD 0.1° grid,
+area-weighted mean over each municipality, mean of the complete years in the +- climate.window years around it);
+no station dots (gridded data). Brazil's mean weights
 municipalities by their population in that year (data/population_municipality_sex_age.tsv.gz).
 """
 import os
@@ -26,7 +27,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 ps.apply()
 cfg = sm.config["maps"]["climate"]
-year, variables = int(cfg["year"]), list(cfg["variables"])
+year, variables = int(sm.wildcards.year), list(cfg["variables"])
+if year not in [int(y) for y in cfg["years"]]:
+    raise ValueError(f"{year} is not in config maps.climate.years")
 if len(variables) != 4:
     raise ValueError(f"the 2 x 2 climate map needs exactly 4 variables, got {len(variables)}")
 phys = pd.read_csv(sm.input.physical, sep="\t", dtype={"mun": str})
