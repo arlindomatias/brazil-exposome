@@ -1,5 +1,5 @@
-# Cancer mortality in Brazil (DATASUS SIM, 1996-2024): time-series analysis.
-# Rules are added one analysis step at a time; scripts live in ../scripts/<role>/.
+# Brazil exposome: cancer mortality in Brazil (DATASUS SIM, 1996-2024) and its municipal exposome.
+# Rules are added one analysis step at a time; scripts live in scripts/<role>/.
 
 import os
 from pathlib import Path
@@ -11,7 +11,7 @@ DATABASE = DATA / config["input"]["dataset"] / config["input"]["database"]
 ALL_CAUSES = DATA / config["input"]["dataset"] / config["input"]["all_causes"]
 PAINEL_DIR = DATA / config["painel"]["dataset"] / "Dados"
 PAINEL_FILES = sorted(PAINEL_DIR.glob("POBR*.dbc"))
-S = "../scripts/mortality"
+S = "scripts/mortality"
 
 POP = config["population"]
 POP_ZIPS = [DATA / POP["dataset"] / "POPSVS" / f"POPSBR{y % 100:02d}.zip"
@@ -62,7 +62,7 @@ rule population:
     conda:
         "envs/report.yaml"
     script:
-        "../scripts/population/aggregate_popsvs.py"
+        "scripts/population/aggregate_popsvs.py"
 
 
 rule plot_deaths_by_year:
@@ -235,7 +235,7 @@ rule download_municipality_mesh:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/geo/download_ibge_mesh.py"
+        "scripts/geo/download_ibge_mesh.py"
 
 
 rule municipality_centroids:
@@ -252,7 +252,7 @@ rule municipality_centroids:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/geo/municipality_centroids.py"
+        "scripts/geo/municipality_centroids.py"
 
 
 rule municipality_asr:
@@ -261,13 +261,13 @@ rule municipality_asr:
         db=DATABASE,
         zips=[DATA / POP["dataset"] / "POPSVS" / f"POPSBR{y % 100:02d}.zip" for y in config["map"]["years"]],
         standard=config["asr"]["standard"],
-        reader="../scripts/population/popsvs.py",
+        reader="scripts/population/popsvs.py",
     output:
         asr="results/asr_municipality.tsv",
         excluded="results/asr_municipality_excluded.tsv",
         ages="data/municipality_deaths_pop_age.tsv",
     params:
-        popdir="../scripts/population",
+        popdir="scripts/population",
     log:
         "logs/municipality_asr.log",
     conda:
@@ -283,7 +283,7 @@ rule plot_asr_map:
         municipalities="cache/ibge_municipalities.geojson",
         states="cache/ibge_states.geojson",
         style=f"{S}/plot_style.py",
-        mesh="../scripts/geo/mesh.py",
+        mesh="scripts/geo/mesh.py",
     output:
         "plots/asr_municipality_map.png",
     log:
@@ -306,7 +306,7 @@ rule download_income:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/income/download_income.py"
+        "scripts/income/download_income.py"
 
 
 rule income_municipality:
@@ -320,7 +320,7 @@ rule income_municipality:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/income/income_by_municipality.py"
+        "scripts/income/income_by_municipality.py"
 
 
 ATLAS_CODES = sorted({c for v in config["exposome"]["atlas"].values() for c in v.get("ratio", [v.get("code")])})
@@ -337,7 +337,7 @@ rule download_atlas_series:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/development/download_ipeadata.py"
+        "scripts/development/download_ipeadata.py"
 
 
 rule certificate_indicators:
@@ -351,7 +351,7 @@ rule certificate_indicators:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/certificate_indicators.py"
+        "scripts/exposome/certificate_indicators.py"
 
 
 rule exposome_matrix:
@@ -375,7 +375,7 @@ rule exposome_matrix:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/exposome_matrix.py"
+        "scripts/exposome/exposome_matrix.py"
 
 
 rule exposome_correlation:
@@ -393,7 +393,7 @@ rule exposome_correlation:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/exposome_correlation.py"
+        "scripts/exposome/exposome_correlation.py"
 
 
 rule municipality_site_expected:
@@ -402,18 +402,18 @@ rule municipality_site_expected:
         db=DATABASE,
         zips=[DATA / POP["dataset"] / "POPSVS" / f"POPSBR{y % 100:02d}.zip"
               for y in range(config["exwas"]["years"][0], config["exwas"]["years"][1] + 1)],
-        reader="../scripts/population/popsvs.py",
+        reader="scripts/population/popsvs.py",
     output:
         table="data/municipality_site_observed_expected.tsv",
         excluded="results/exwas_excluded.tsv",
     params:
-        popdir="../scripts/population",
+        popdir="scripts/population",
     log:
         "logs/municipality_site_expected.log",
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/municipality_site_expected.py"
+        "scripts/exposome/municipality_site_expected.py"
 
 
 rule exwas:
@@ -431,7 +431,7 @@ rule exwas:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/exwas.py"
+        "scripts/exposome/exwas.py"
 
 
 rule plot_exwas:
@@ -447,7 +447,7 @@ rule plot_exwas:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/plot_exwas.py"
+        "scripts/exposome/plot_exwas.py"
 
 
 rule mixture_qgcomp:
@@ -464,7 +464,7 @@ rule mixture_qgcomp:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/mixture_qgcomp.py"
+        "scripts/exposome/mixture_qgcomp.py"
 
 
 rule plot_mixture:
@@ -481,7 +481,7 @@ rule plot_mixture:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/plot_mixture.py"
+        "scripts/exposome/plot_mixture.py"
 
 
 PM25_GRIDS = [DATA / config["pm25"]["dataset"] / config["pm25"]["file"].format(year=y) for y in config["pm25"]["years"]]
@@ -497,7 +497,7 @@ rule download_pm25:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/download_pm25.py"
+        "scripts/exposome/download_pm25.py"
 
 
 rule pm25_by_municipality:
@@ -507,7 +507,7 @@ rule pm25_by_municipality:
         municipalities="cache/ibge_municipalities.geojson",
         states="cache/ibge_states.geojson",
         coordinates="data/municipality_coordinates.tsv",
-        mesh="../scripts/geo/mesh.py",
+        mesh="scripts/geo/mesh.py",
     output:
         "data/municipality_pm25.tsv",
     params:
@@ -517,7 +517,7 @@ rule pm25_by_municipality:
     conda:
         "envs/spatial.yaml"
     script:
-        "../scripts/exposome/pm25_by_municipality.py"
+        "scripts/exposome/pm25_by_municipality.py"
 
 
 rule download_mapbiomas:
@@ -529,7 +529,7 @@ rule download_mapbiomas:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/download_mapbiomas.py"
+        "scripts/exposome/download_mapbiomas.py"
 
 
 rule land_cover_by_municipality:
@@ -543,7 +543,7 @@ rule land_cover_by_municipality:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/land_cover_by_municipality.py"
+        "scripts/exposome/land_cover_by_municipality.py"
 
 
 rule plot_air_land_map:
@@ -554,7 +554,7 @@ rule plot_air_land_map:
         municipalities="cache/ibge_municipalities.geojson",
         states="cache/ibge_states.geojson",
         style=f"{S}/plot_style.py",
-        mesh="../scripts/geo/mesh.py",
+        mesh="scripts/geo/mesh.py",
     output:
         "plots/air_land_cover_map.png",
     log:
@@ -562,7 +562,7 @@ rule plot_air_land_map:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/plot_air_land_map.py"
+        "scripts/exposome/plot_air_land_map.py"
 
 
 rule smr_municipality:
@@ -577,7 +577,7 @@ rule smr_municipality:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/smr_municipality.py"
+        "scripts/exposome/smr_municipality.py"
 
 
 rule plot_smr_map:
@@ -588,7 +588,7 @@ rule plot_smr_map:
         municipalities="cache/ibge_municipalities.geojson",
         states="cache/ibge_states.geojson",
         style=f"{S}/plot_style.py",
-        mesh="../scripts/geo/mesh.py",
+        mesh="scripts/geo/mesh.py",
     output:
         raw="plots/smr_municipality_map.png",
         eb="plots/smr_municipality_map_eb.png",
@@ -597,7 +597,7 @@ rule plot_smr_map:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/plot_smr_map.py"
+        "scripts/exposome/plot_smr_map.py"
 
 
 rule neighbour_graph:
@@ -611,7 +611,7 @@ rule neighbour_graph:
     conda:
         "envs/inla.yaml"
     script:
-        "../scripts/exposome/neighbour_graph.R"
+        "scripts/exposome/neighbour_graph.R"
 
 
 import re as _re
@@ -636,7 +636,7 @@ rule bkmr_site:
     conda:
         "envs/bkmr.yaml"
     script:
-        "../scripts/exposome/bkmr_site.R"
+        "scripts/exposome/bkmr_site.R"
 
 
 BYM2_SLUG = {_re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_"): s for s in config["asr"]["sites"]}
@@ -659,7 +659,7 @@ rule exwas_bym2_site:
     conda:
         "envs/inla.yaml"
     script:
-        "../scripts/exposome/exwas_bym2.R"
+        "scripts/exposome/exwas_bym2.R"
 
 
 rule exwas_bym2_collect:
@@ -675,7 +675,7 @@ rule exwas_bym2_collect:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/exwas_bym2_collect.py"
+        "scripts/exposome/exwas_bym2_collect.py"
 
 
 rule plot_exwas_bym2:
@@ -692,7 +692,7 @@ rule plot_exwas_bym2:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/plot_exwas_bym2.py"
+        "scripts/exposome/plot_exwas_bym2.py"
 
 
 rule plot_exwas_replication:
@@ -710,7 +710,7 @@ rule plot_exwas_replication:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/plot_exwas_replication.py"
+        "scripts/exposome/plot_exwas_replication.py"
 
 
 rule variance_explained:
@@ -727,7 +727,7 @@ rule variance_explained:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/variance_explained.py"
+        "scripts/exposome/variance_explained.py"
 
 
 rule plot_variance_explained:
@@ -744,7 +744,7 @@ rule plot_variance_explained:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/plot_variance_explained.py"
+        "scripts/exposome/plot_variance_explained.py"
 
 
 rule exwas_site_similarity:
@@ -762,7 +762,7 @@ rule exwas_site_similarity:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/exwas_site_similarity.py"
+        "scripts/exposome/exwas_site_similarity.py"
 
 
 rule plot_exwas_site_similarity:
@@ -778,7 +778,64 @@ rule plot_exwas_site_similarity:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/plot_exwas_site_similarity.py"
+        "scripts/exposome/plot_exwas_site_similarity.py"
+
+
+rule exwas_nonlinear:
+    """Non-linear exposure-response: spline vs linear term in the adjusted NB ExWAS (delta AIC, curves)."""
+    input:
+        observed="data/municipality_site_observed_expected.tsv",
+        matrix="results/exposome_matrix.tsv",
+        variables="results/exposome_variables.tsv",
+    output:
+        table="results/exwas_nonlinear.tsv",
+        curves="results/exwas_nonlinear_curves.tsv",
+    log:
+        "logs/exwas_nonlinear.log",
+    threads: 6
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/exwas_nonlinear.py"
+
+
+rule plot_exwas_nonlinear:
+    """Delta AIC heatmap and exposure-response small multiples."""
+    input:
+        table="results/exwas_nonlinear.tsv",
+        curves="results/exwas_nonlinear_curves.tsv",
+        variables="results/exposome_variables.tsv",
+        style=f"{S}/plot_style.py",
+    output:
+        heatmap="plots/exwas_nonlinear_heatmap.png",
+        curves="plots/exwas_nonlinear_curves.png",
+    log:
+        "logs/plot_exwas_nonlinear.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/plot_exwas_nonlinear.py"
+
+
+rule database_schema:
+    """Data model diagram from docs/database.dbml; fails if the DBML columns differ from the files."""
+    input:
+        dbml="docs/database.dbml",
+        tables=lambda w: _dbml_files(),
+    output:
+        "plots/database_schema.png",
+    log:
+        "logs/database_schema.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/docs/plot_dbml.py"
+
+
+def _dbml_files():
+    """Repository files named in the table Notes of docs/database.dbml (inputs of database_schema)."""
+    notes = _re.findall(r"Note:\s*'file:\s*([^;']+)", open("docs/database.dbml").read())
+    return [p.strip() for p in notes if not p.strip().startswith("$DATA")]
 
 
 REGION_SLUG = {_re.sub(r"[^a-z0-9]+", "_", r.lower()).strip("_"): r for r in config["replication"]["regions"]}
@@ -806,7 +863,7 @@ rule exwas_bym2_region:
     conda:
         "envs/inla.yaml"
     script:
-        "../scripts/exposome/exwas_bym2_region.R"
+        "scripts/exposome/exwas_bym2_region.R"
 
 
 rule exwas_replication:
@@ -823,7 +880,7 @@ rule exwas_replication:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/exwas_replication.py"
+        "scripts/exposome/exwas_replication.py"
 
 
 rule bkmr_collect:
@@ -839,7 +896,7 @@ rule bkmr_collect:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/bkmr_collect.py"
+        "scripts/exposome/bkmr_collect.py"
 
 
 rule plot_bkmr:
@@ -857,7 +914,7 @@ rule plot_bkmr:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/plot_bkmr.py"
+        "scripts/exposome/plot_bkmr.py"
 
 
 rule plot_exposome:
@@ -876,7 +933,7 @@ rule plot_exposome:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/exposome/plot_exposome.py"
+        "scripts/exposome/plot_exposome.py"
 
 
 rule download_life_expectancy:
@@ -890,7 +947,7 @@ rule download_life_expectancy:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/development/download_ipeadata.py"
+        "scripts/development/download_ipeadata.py"
 
 
 rule life_expectancy_municipality:
@@ -905,7 +962,7 @@ rule life_expectancy_municipality:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/development/life_expectancy_by_municipality.py"
+        "scripts/development/life_expectancy_by_municipality.py"
 
 
 rule plot_life_expectancy_map:
@@ -916,7 +973,7 @@ rule plot_life_expectancy_map:
         municipalities="cache/ibge_municipalities.geojson",
         states="cache/ibge_states.geojson",
         style=f"{S}/plot_style.py",
-        mesh="../scripts/geo/mesh.py",
+        mesh="scripts/geo/mesh.py",
     output:
         "plots/life_expectancy_municipality_map.png",
     log:
@@ -924,7 +981,7 @@ rule plot_life_expectancy_map:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/development/plot_life_expectancy_map.py"
+        "scripts/development/plot_life_expectancy_map.py"
 
 
 rule asr_by_income:
@@ -956,7 +1013,7 @@ rule plot_asr_income:
         municipalities="cache/ibge_municipalities.geojson",
         states="cache/ibge_states.geojson",
         style=f"{S}/plot_style.py",
-        mesh="../scripts/geo/mesh.py",
+        mesh="scripts/geo/mesh.py",
     output:
         map="plots/income_municipality_map.png",
         ratio="plots/asr_by_income.png",
@@ -1056,7 +1113,7 @@ rule download_climate_normals:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/climate/download_inmet_normals.py"
+        "scripts/climate/download_inmet_normals.py"
 
 
 rule download_inmet_stations:
@@ -1068,7 +1125,7 @@ rule download_inmet_stations:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/climate/download_inmet_stations.py"
+        "scripts/climate/download_inmet_stations.py"
 
 
 rule climate_stations_recent:
@@ -1082,7 +1139,7 @@ rule climate_stations_recent:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/climate/climate_stations_recent.py"
+        "scripts/climate/climate_stations_recent.py"
 
 
 rule climate_by_region:
@@ -1099,7 +1156,7 @@ rule climate_by_region:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/climate/climate_by_region.py"
+        "scripts/climate/climate_by_region.py"
 
 
 rule climate_by_municipality:
@@ -1117,7 +1174,7 @@ rule climate_by_municipality:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/climate/climate_by_municipality.py"
+        "scripts/climate/climate_by_municipality.py"
 
 
 rule plot_climate_map:
@@ -1130,7 +1187,7 @@ rule plot_climate_map:
         municipalities="cache/ibge_municipalities.geojson",
         states="cache/ibge_states.geojson",
         style=f"{S}/plot_style.py",
-        mesh="../scripts/geo/mesh.py",
+        mesh="scripts/geo/mesh.py",
     output:
         "plots/climate_map_by_municipality.png",
     log:
@@ -1138,7 +1195,7 @@ rule plot_climate_map:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/climate/plot_climate_map.py"
+        "scripts/climate/plot_climate_map.py"
 
 
 rule stl_by_region:
@@ -1257,7 +1314,7 @@ rule painel_aggregate:
     conda:
         "envs/dbc.yaml"
     script:
-        "../scripts/painel/aggregate_painel.py"
+        "scripts/painel/aggregate_painel.py"
 
 
 rule painel_analysis:
@@ -1279,14 +1336,14 @@ rule painel_analysis:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/painel/painel_analysis.py"
+        "scripts/painel/painel_analysis.py"
 
 
 rule painel_stl:
     """STL decomposition of SUS malignant cancer cases per day (Painel-Oncologia, analysis period)."""
     input:
         month="data/painel_cases_month.tsv",
-        calendar="../scripts/painel/working_days.py",
+        calendar="scripts/painel/working_days.py",
     output:
         components="results/painel_stl_monthly.tsv",
         summary="results/painel_stl_summary.tsv",
@@ -1295,7 +1352,7 @@ rule painel_stl:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/painel/painel_stl.py"
+        "scripts/painel/painel_stl.py"
 
 
 rule plot_painel:
@@ -1319,7 +1376,7 @@ rule plot_painel:
     conda:
         "envs/timeseries.yaml"
     script:
-        "../scripts/painel/plot_painel.py"
+        "scripts/painel/plot_painel.py"
 
 
 rule session_info:
@@ -1421,6 +1478,9 @@ rule report:
         site_similarity=["results/exwas_site_similarity.tsv", "results/exwas_site_clusters.tsv",
                          "results/exwas_shared_exposures.tsv"],
         plot_site_similarity="plots/exwas_site_similarity.png",
+        database_schema="plots/database_schema.png",
+        exwas_nonlinear=["results/exwas_nonlinear.tsv", "results/exwas_nonlinear_curves.tsv"],
+        plot_exwas_nonlinear=["plots/exwas_nonlinear_heatmap.png", "plots/exwas_nonlinear_curves.png"],
         plot_variance_explained=["plots/variance_explained.png", "plots/variance_explained_single.png"],
         plot_smr=["plots/smr_municipality_map.png", "plots/smr_municipality_map_eb.png"],
         plot_bkmr=["plots/bkmr_overall_pip.png", "plots/bkmr_single_variable.png", "plots/bkmr_univariate.png"],
@@ -1461,18 +1521,18 @@ rule report:
         session="reports/sessionInfo.txt",
         config="config.yaml",
         envs=["envs/report.yaml", "envs/timeseries.yaml", "envs/dbc.yaml"],
-        scripts=[f"{S}/report.py", "../scripts/html_report.py"],
+        scripts=[f"{S}/report.py", "scripts/html_report.py"],
         code=[f"{S}/plot_deaths_by_year.py",
               f"{S}/plot_asr.py", f"{S}/plot_joinpoint.py",
               f"{S}/plot_stl.py", f"{S}/plot_asr_map.py", f"{S}/plot_asr_income.py",
               f"{S}/plot_age.py", f"{S}/plot_season_climate.py",
-              f"{S}/plot_immediate_cause.py", f"{S}/plot_sankey.py", "../scripts/painel/plot_painel.py",
-              "../scripts/climate/plot_climate_map.py", "../scripts/development/plot_life_expectancy_map.py",
-              "../scripts/exposome/plot_exposome.py", "../scripts/exposome/plot_exwas.py",
-              "../scripts/exposome/plot_mixture.py", "../scripts/exposome/plot_bkmr.py",
-              "../scripts/exposome/plot_air_land_map.py",
-              "../scripts/exposome/plot_smr_map.py",
-              "../scripts/exposome/plot_exwas_bym2.py"],
+              f"{S}/plot_immediate_cause.py", f"{S}/plot_sankey.py", "scripts/painel/plot_painel.py",
+              "scripts/climate/plot_climate_map.py", "scripts/development/plot_life_expectancy_map.py",
+              "scripts/exposome/plot_exposome.py", "scripts/exposome/plot_exwas.py",
+              "scripts/exposome/plot_mixture.py", "scripts/exposome/plot_bkmr.py",
+              "scripts/exposome/plot_air_land_map.py",
+              "scripts/exposome/plot_smr_map.py",
+              "scripts/exposome/plot_exwas_bym2.py"],
     output:
         "reports/report.html",
     log:

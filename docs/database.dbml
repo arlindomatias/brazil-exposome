@@ -1,0 +1,401 @@
+// Data model of the brazil-exposome repository (DBML, https://dbml.dbdiagram.io/docs/).
+// One Table per database table or TSV file. The Note of each table gives its file; the rule
+// `database_schema` checks that the columns listed here match the file header (or the SQLite schema)
+// and draws plots/database_schema.png. Relations are logical joins (the files have no enforced keys).
+// Municipality codes: 6 digits in every table of the project; SIM CODMUNRES has 7 digits up to 2005
+// and is joined on its first 6. Site codes: 3-character ICD-10 category (e.g. C34).
+
+Project brazil_exposome {
+  database_type: 'SQLite + TSV'
+  Note: 'Cancer mortality in Brazil (DATASUS SIM 1996-2024) and its municipal exposome'
+}
+
+// ---------------------------------------------------------------- raw (in $DATA, outside the repository)
+
+Table obitos {
+  ANO text [note: 'year of the source file']
+  DTOBITO text [note: 'date of death, DDMMYYYY']
+  DTNASC text
+  CAUSABAS text [note: 'underlying cause, ICD-10 (C00-C97); first 3 characters = site code']
+  LINHAA text [note: 'immediate cause (part I, line a)']
+  LINHAB text
+  LINHAC text
+  LINHAD text
+  LINHAII text
+  IDADE text [note: 'unit + value, e.g. 478 = 78 years']
+  SEXO text
+  RACACOR text
+  ESTCIV text
+  ESC text
+  OCUP text
+  CODMUNRES text [note: 'municipality of residence (IBGE, 6 or 7 digits)']
+  CODMUNOCOR text
+  LOCOCOR text [note: '1 = hospital']
+  ASSISTMED text
+  NECROPSIA text
+  ATESTANTE text
+  Indexes {
+    ANO
+    CAUSABAS
+    DTOBITO
+    CODMUNRES
+  }
+  Note: 'sqlite: $DATA/datasus_sim/sim_cancer.db; one row per cancer death (5,094,979)'
+}
+
+Table deaths_all_causes_by_month_uf {
+  year integer [pk]
+  month integer [pk, note: 'empty when the date of death is incomplete']
+  uf varchar [pk]
+  deaths_all integer
+  deaths_cancer integer
+  Note: 'file: $DATA/datasus_sim/deaths_all_causes_by_month_uf.tsv'
+}
+
+// ---------------------------------------------------------------- lookups
+
+Table icd10_cancer_sites {
+  code varchar [pk, note: 'ICD-10 3-character category']
+  site varchar
+  Note: 'file: data/icd10_cancer_sites.tsv'
+}
+
+Table uf_regions {
+  uf varchar [pk, note: 'IBGE state code (2 digits)']
+  abbreviation varchar
+  state varchar
+  region varchar
+  Note: 'file: data/uf_regions.tsv'
+}
+
+Table standard_population_segi {
+  age_group varchar [pk]
+  age_start integer
+  weight float
+  Note: 'file: data/standard_population_segi.tsv'
+}
+
+Table exposome_variables {
+  variable varchar [pk]
+  domain varchar
+  label varchar
+  source varchar
+  year integer
+  municipalities integer
+  missing integer
+  mean float
+  sd float
+  p5 float
+  median float
+  p95 float
+  skewness float
+  Note: 'file: results/exposome_variables.tsv'
+}
+
+// ---------------------------------------------------------------- geography and population
+
+Table municipality_coordinates {
+  mun varchar [pk, note: 'IBGE municipality code, 6 digits']
+  uf varchar
+  lat float
+  lon float
+  area_km2 float
+  parts integer
+  centroid_inside boolean
+  source varchar
+  Note: 'file: data/municipality_coordinates.tsv'
+}
+
+Table municipality_neighbours {
+  mun varchar [pk]
+  neighbour varchar [pk]
+  added boolean [note: 'link added for an island']
+  Note: 'file: data/municipality_neighbours.tsv'
+}
+
+Table population_uf_sex_age {
+  year integer [pk]
+  uf varchar [pk]
+  sex varchar [pk]
+  age integer [pk, note: '0-80, 80 = 80+']
+  population integer
+  Note: 'file: data/population_uf_sex_age.tsv'
+}
+
+// ---------------------------------------------------------------- aggregated deaths
+
+Table deaths_year_sex_age_site {
+  year integer [pk]
+  sex varchar [pk]
+  age_start integer [pk]
+  code varchar [pk]
+  deaths integer
+  Note: 'file: data/deaths_year_sex_age_site.tsv'
+}
+
+Table municipality_deaths_pop_age {
+  year integer [pk]
+  mun varchar [pk]
+  age_start integer [pk]
+  deaths integer
+  population float
+  Note: 'file: data/municipality_deaths_pop_age.tsv'
+}
+
+Table municipality_site_observed_expected {
+  site varchar [pk]
+  mun varchar [pk]
+  observed integer
+  expected float
+  population float
+  Note: 'file: data/municipality_site_observed_expected.tsv'
+}
+
+Table municipality_certificate_indicators {
+  mun varchar [pk]
+  deaths integer
+  hospital_deaths float
+  unspecified_site float
+  Note: 'file: data/municipality_certificate_indicators.tsv'
+}
+
+Table painel_cases {
+  year integer [pk]
+  region varchar [pk]
+  sex varchar [pk]
+  age_start integer [pk]
+  code varchar [pk]
+  category varchar
+  cases integer
+  Note: 'file: data/painel_cases.tsv'
+}
+
+// ---------------------------------------------------------------- exposome sources
+
+Table income_municipality {
+  year integer [pk]
+  mun varchar [pk]
+  income_mean float
+  income_median float
+  source varchar
+  Note: 'file: data/income_municipality.tsv'
+}
+
+Table life_expectancy_municipality {
+  year integer [pk]
+  mun varchar [pk]
+  life_expectancy float
+  Note: 'file: data/life_expectancy_municipality.tsv'
+}
+
+Table municipality_pm25 {
+  mun varchar [pk]
+  year integer [pk]
+  pm25 float
+  cells integer
+  method varchar
+  Note: 'file: data/municipality_pm25.tsv'
+}
+
+Table municipality_land_cover {
+  mun varchar [pk]
+  year integer [pk]
+  variable varchar [pk]
+  value float
+  area_ha float
+  Note: 'file: data/municipality_land_cover.tsv'
+}
+
+Table climate_stations_recent {
+  station varchar [pk]
+  name varchar
+  uf varchar
+  lat float
+  lon float
+  altitude float
+  variable varchar [pk]
+  unit varchar
+  value float
+  n_years integer
+  Note: 'file: results/climate_stations_recent.tsv'
+}
+
+Table climate_municipality {
+  mun varchar [pk]
+  uf varchar
+  variable varchar [pk]
+  unit varchar
+  value float
+  nearest_station_km float
+  Note: 'file: results/climate_municipality.tsv'
+}
+
+Table exposome_long {
+  mun varchar [pk]
+  year integer [pk]
+  variable varchar [pk]
+  value float
+  Note: 'file: data/exposome_long.tsv'
+}
+
+Table exposome_matrix {
+  mun varchar [pk]
+  uf varchar
+  income_per_capita float
+  gini float
+  poverty float
+  illiteracy float
+  primary_education float
+  higher_education float
+  formal_work float
+  urban_population float
+  population_density float
+  inadequate_water_sewage float
+  crowding float
+  garbage_collection float
+  agriculture_work float
+  manufacturing_work float
+  mining_work float
+  pm25 float
+  agriculture float
+  soybean float
+  sugar_cane float
+  pasture float
+  natural_forest float
+  urban_area float
+  mining_area float
+  temperature float
+  humidity float
+  radiation float
+  rainfall float
+  hospital_deaths float
+  unspecified_site float
+  Note: 'file: results/exposome_matrix.tsv; one column per exposome variable (census 2000)'
+}
+
+// ---------------------------------------------------------------- results
+
+Table asr_by_year {
+  site varchar [pk]
+  codes varchar
+  area varchar [pk, note: 'Brazil or region']
+  sex varchar [pk]
+  year integer [pk]
+  deaths integer
+  population integer
+  crude_rate float
+  asr float
+  asr_lo float
+  asr_hi float
+  Note: 'file: results/asr_by_year.tsv'
+}
+
+Table asr_municipality {
+  year integer [pk]
+  mun varchar [pk]
+  uf varchar
+  deaths integer
+  population float
+  asr float
+  crude_rate float
+  asr_lo float
+  asr_hi float
+  prior_mean float
+  eb_weight float
+  asr_eb float
+  Note: 'file: results/asr_municipality.tsv'
+}
+
+Table smr_municipality {
+  site varchar [pk]
+  mun varchar [pk]
+  observed integer
+  expected float
+  smr float
+  smr_lo float
+  smr_hi float
+  smr_eb float
+  eb_weight float
+  signal varchar
+  Note: 'file: results/smr_municipality.tsv'
+}
+
+Table exwas {
+  site varchar [pk]
+  exposure varchar [pk]
+  label varchar
+  domain varchar
+  model varchar [pk]
+  n integer
+  deaths integer
+  rr float
+  rr_lo float
+  rr_hi float
+  p float
+  alpha float
+  converged boolean
+  q_bh float
+  Note: 'file: results/exwas.tsv; negative binomial + state'
+}
+
+Table exwas_bym2 {
+  site varchar [pk]
+  exposure varchar [pk]
+  n integer
+  deaths integer
+  rr float
+  rr_lo float
+  rr_hi float
+  prob_positive float
+  sigma float
+  phi float
+  dic float
+  waic float
+  cpu_s float
+  label varchar
+  domain varchar
+  marked boolean
+  rr_nb float
+  rr_nb_lo float
+  rr_nb_hi float
+  marked_nb boolean
+  Note: 'file: results/exwas_bym2.tsv; spatial BYM2 (R-INLA)'
+}
+
+// ---------------------------------------------------------------- groups (columns of the figure)
+
+TableGroup raw_data { obitos deaths_all_causes_by_month_uf }
+TableGroup lookups { icd10_cancer_sites uf_regions standard_population_segi exposome_variables }
+TableGroup geography_and_population { municipality_coordinates municipality_neighbours population_uf_sex_age }
+TableGroup aggregated_deaths { deaths_year_sex_age_site municipality_deaths_pop_age municipality_site_observed_expected municipality_certificate_indicators painel_cases }
+TableGroup exposome_sources { income_municipality life_expectancy_municipality municipality_pm25 municipality_land_cover climate_stations_recent climate_municipality }
+TableGroup exposome { exposome_long exposome_matrix }
+TableGroup results { asr_by_year asr_municipality smr_municipality exwas exwas_bym2 }
+
+// ---------------------------------------------------------------- relations (many > one)
+
+Ref: obitos.CODMUNRES > municipality_coordinates.mun // first 6 digits
+Ref: obitos.CAUSABAS > icd10_cancer_sites.code // first 3 characters
+Ref: deaths_all_causes_by_month_uf.uf > uf_regions.uf
+Ref: municipality_coordinates.uf > uf_regions.uf
+Ref: municipality_neighbours.mun > municipality_coordinates.mun
+Ref: municipality_neighbours.neighbour > municipality_coordinates.mun
+Ref: population_uf_sex_age.uf > uf_regions.uf
+Ref: deaths_year_sex_age_site.code > icd10_cancer_sites.code
+Ref: municipality_deaths_pop_age.mun > municipality_coordinates.mun
+Ref: municipality_site_observed_expected.mun > municipality_coordinates.mun
+Ref: municipality_certificate_indicators.mun - municipality_coordinates.mun
+Ref: painel_cases.code > icd10_cancer_sites.code
+Ref: income_municipality.mun > municipality_coordinates.mun
+Ref: life_expectancy_municipality.mun > municipality_coordinates.mun
+Ref: municipality_pm25.mun > municipality_coordinates.mun
+Ref: municipality_land_cover.mun > municipality_coordinates.mun
+Ref: climate_stations_recent.uf > uf_regions.uf
+Ref: climate_municipality.mun > municipality_coordinates.mun
+Ref: exposome_long.mun > municipality_coordinates.mun
+Ref: exposome_long.variable > exposome_variables.variable
+Ref: exposome_matrix.mun - municipality_coordinates.mun
+Ref: asr_municipality.mun > municipality_coordinates.mun
+Ref: smr_municipality.(site, mun) - municipality_site_observed_expected.(site, mun)
+Ref: exwas.exposure > exposome_variables.variable
+Ref: exwas_bym2.exposure > exposome_variables.variable

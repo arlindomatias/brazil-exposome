@@ -18,18 +18,18 @@
 *.Rproj
 .httr-oauth
 
-# ---- Logs, caches and stray figures in project roots ------
-/*/logs/
-/*/*.png
-/*/*.pdf
+# ---- Logs, caches and stray figures in the repository root ------
+/logs/
+/*.png
+/*.pdf
 cache/
 *_cache/
 *_files/
 .quarto/
 
 # ---- Figures: not versioned for now (user decision 2026-12-04, exploration phase) ----
-/*/plots/*
-!/*/plots/.gitkeep
+/plots/*
+!/plots/.gitkeep
 
 # ---- OS and editor files ----------------------------------
 .~lock.*#

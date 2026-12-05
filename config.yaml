@@ -1,4 +1,4 @@
-# Cancer mortality in Brazil (DATASUS SIM, 1996-2024): time-series analysis.
+# Brazil exposome: cancer mortality in Brazil (DATASUS SIM, 1996-2024) and its municipal exposome.
 # Dataset-specific values only; scripts in ../scripts/ stay dataset-agnostic.
 
 input:
@@ -280,6 +280,23 @@ site_similarity:
   k: 2
   bootstrap: 1000
   seed: 20261205
+
+nonlinear:
+  # Non-linear exposure-response (Legaz, Moguilner et al., Nat Med 2026, analysis 1 adapted; user request 2026-12-05):
+  # natural cubic spline of each exposure in the adjusted NB ExWAS vs the linear term, compared by AIC.
+  df: 4
+  delta_aic: 10           # strong evidence (Burnham & Anderson; threshold used by the paper)
+  percentiles: [1, 2, 3, 4, 5, 7.5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 92.5, 95, 96, 97, 98, 99]
+  plot_exposures: [poverty, illiteracy, crowding, formal_work, pm25, temperature]
+
+schema:
+  # Data model diagram from docs/database.dbml (user request 2026-12-05; style of dbdiagram.io)
+  max_rows: 10            # longer tables show key/relation columns + the first others, then "... n more"
+  table_width: 3.3        # inches
+  gap_x: 1.6
+  header: "#316896"
+  background: "#fafafa"
+  dpi: 300                # schema only (analysis figures use plot_style.DPI = 600)
 
 bkmr:
   # Bayesian kernel machine regression of the mixture (user request 2026-12-04; R package bkmr 0.2.2 from CRAN,

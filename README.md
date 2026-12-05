@@ -1,14 +1,38 @@
-# Time series: disease trends from public health data
+# Brazil exposome: cancer mortality and the municipal exposome
 
-Reproducible Snakemake workflows for time-series analysis of real, public health data. The focus is on how
-outcomes change over time (trends, seasonality, structural breaks, forecasting, multivariate dynamics),
-not on differential omics.
+A reproducible Snakemake workflow on real, public Brazilian data: cancer deaths (DATASUS SIM, 1996–2024), their
+trends over time, and their relation to a municipal exposome (socioeconomic, urbanisation, housing, occupation,
+air pollution, land use, climate). The repository is one project; its workflow lives at the root.
 
-| Folder | Dataset | Input | What it does |
-|---|---|---|---|
-| [`datasus_cancer_mortality/`](datasus_cancer_mortality) | [DATASUS SIM](https://datasus.saude.gov.br/) (Brazilian Mortality Information System), 1996–2024 | SQLite database of cancer deaths (ICD-10 C00–C97 as underlying cause), one record per death | Aggregates the deaths into time series and analyses them over time. Done: yearly counts (total and by cancer site, with population); cancer share of all deaths by region (table); age-standardised rates (Brazil, regions, sex, site); joinpoint trend regression (APC/AAPC) with a sensitivity analysis; STL decomposition of the monthly series with residual diagnostics, by region, next to the climate (INMET normals) and by immediate cause of death; municipal maps of the age-standardised rate (2000 vs 2024, empirical Bayes smoothed) and the rate by municipal income fifth; age at death, age–sex pyramid, age-specific rate trends and age-period-cohort models; SUS cancer cases (Painel-Oncologia); a municipal exposome (socioeconomic, urbanisation, housing, occupation, PM2.5, land use, climate) analysed with SMR maps, an exposome-wide association study (non-spatial and BYM2 spatial), quantile g-computation and Bayesian kernel machine regression. Planned: COVID-19 counterfactual (SARIMA) |
+| Dataset | Input | What it does |
+|---|---|---|
+| [DATASUS SIM](https://datasus.saude.gov.br/) (Brazilian Mortality Information System), 1996–2024 | SQLite database of cancer deaths (ICD-10 C00–C97 as underlying cause), one record per death | Aggregates the deaths into time series and analyses them over time. Done: yearly counts (total and by cancer site, with population); cancer share of all deaths by region (table); age-standardised rates (Brazil, regions, sex, site); joinpoint trend regression (APC/AAPC) with a sensitivity analysis; STL decomposition of the monthly series with residual diagnostics, by region, next to the climate (INMET normals) and by immediate cause of death; municipal maps of the age-standardised rate (2000 vs 2024, empirical Bayes smoothed) and the rate by municipal income fifth; age at death, age–sex pyramid, age-specific rate trends and age-period-cohort models; SUS cancer cases (Painel-Oncologia); a municipal exposome (socioeconomic, urbanisation, housing, occupation, PM2.5, land use, climate) analysed with SMR maps, an exposome-wide association study (non-spatial and BYM2 spatial), quantile g-computation and Bayesian kernel machine regression. Planned: COVID-19 counterfactual (SARIMA) |
 
 ## Data
+
+### Sources at a glance
+
+"Period" gives the years the source offers and, after the arrow, the years used. Heavy raw files live under
+`$DATA/<dataset>/` and API downloads under `cache/`; neither is versioned. Details for each source follow
+the table.
+
+| Platform / database | Variables obtained | Period (available → used) | Granularity | Processing / cleaning | Comments |
+|---|---|---|---|---|---|
+| **DATASUS SIM**, national files `DORES/DOBR*.dbc` (Ministry of Health) | Cancer deaths (underlying cause ICD-10 C00–C97): date of death and birth, underlying cause, certificate lines A–D and II, age, sex, race/colour, marital status, schooling, occupation, municipality of residence and of death, place of death, medical assistance, autopsy, certifier | 1996–2024 consolidated → 1996–2024 (rates 2000–2024) | Individual death records; aggregated to Brazil, region, state and municipality of residence | `.dbc` decompressed with `pyreaddbc`, fields kept as text, deleted records dropped, filter `CAUSABAS` starting with `C`, 20 of 87 columns, one SQLite table (done once by hand, `scripts/sim/sim_to_sqlite.py`). In the rules: age decoded from `IDADE`, unknown age/sex dropped and counted, 95 deaths with an incomplete date have no month, municipality codes matched on the first 6 digits | Final underlying cause, not the one before investigation. Fill rate of several fields grows over time (race/colour 4% → 99%, certificate lines empty in 1996). Preliminary 2025–2026 data not used |
+| **DATASUS SIM**, same files, all causes | Deaths of all causes and of cancer by month of death and state of residence | 1996–2024 → 1996–2024 | State × month | Counted once by hand (`scripts/sim/sim_all_causes.py`); cancer counts checked equal to the database for every year × state | Denominator of the cancer share of all deaths |
+| **DATASUS SIM** (derived) | % of cancer deaths in hospital; % with unspecified primary site (C76–C80) | 2015–2024 → 2015–2024 | Municipality | Pooled over the period; deaths with a state-level or unknown municipality code dropped (469) | Indicators of access to care and registration quality, used as adjustment variables |
+| **DATASUS POPSVS** (Ministry of Health / IBGE estimates) | Resident population by sex and single year of age (0–79, 80+) | 2000–2024 → 2000–2024 | Municipality | Read from the zip files; aggregated to state × sex × age and to 5-year age groups | Starts in 2000, so rates cover 2000–2024; the older 1990s estimates use another method and were not joined |
+| **Segi–Doll world standard population** | Age weights for direct standardisation | Fixed | — | 85+ merged into 80+ (POPSVS stops at 80+) | `data/standard_population_segi.tsv` |
+| **DATASUS Painel-Oncologia** | SUS cancer cases: ICD-10, dates of diagnosis and first treatment, first treatment type, stage at chemotherapy/radiotherapy, age, sex, municipality of residence | 2013–2026 (files revised monthly) → 2019–2023 (STL also 2013–2017) | Individual records; aggregated to region × sex × age group × site | Only aggregated counts leave `$DATA` (files hold birth dates); "all cancers" excludes C44 | SUS only (no private care); pathology of every site recorded only from May 2018; treatment linked months after diagnosis |
+| **Atlas do Desenvolvimento Humano** (PNUD/IPEA/FJP), via **Ipeadata** API | Income per capita, Gini, poverty, illiteracy, primary and higher education, formal work, urban population, inadequate water/sewage, crowding, garbage collection, employment in agriculture/manufacturing/mining, life expectancy | Census years 1991, 2000, 2010 → 2000 (exposome, income), 2000 and 2010 (life expectancy) | Municipality | JSON series parsed; ratios computed where needed (urban population = urban / total) | 6 municipalities created after 2000 have no value. No municipal update from the 2022 census yet |
+| **IBGE SIDRA**, Census 2022 table 10295 | Mean and median household income per capita (variables 13431, 13534) | 2022 → 2022 | Municipality | JSON parsed | Preliminary sample results (October 2025); nominal R$, not comparable in level with the Atlas (R$ of 2010) |
+| **IBGE** mesh API v3 (malhas) | Municipal and state boundaries (current) | Current division (5,570 municipalities) → same | Municipality, state | Quality `minima`; area-weighted centroids of the outer rings; area with a cos-latitude approximation; queen-contiguity neighbour graph (2 islands linked to the nearest municipality) | Used for maps, coordinates, population density, spatial models; centroid = geometric centre, not the municipal seat |
+| **INMET** climatological normals | Monthly mean temperature, relative humidity, sunshine hours, rainfall | 1991–2020 normals → same | Station; averaged per state, states weighted by population into regions | Sunshine and rainfall divided by days in month | Normals have no station coordinates; some states lack a station for some variables |
+| **INMET** automatic stations | Hourly temperature, relative humidity, global solar radiation, rainfall | 2000 onwards → 2023–2025 | Station; interpolated to municipalities (inverse distance, 6 nearest) | Completeness rules per station (config); spatial outlier check for radiation (10 faulty sensors excluded); night radiation blank | Automatic stations have no sunshine hours (radiation used instead); nearest station up to ~970 km away in the Amazon |
+| **ACAG / WashU SatPM** V6.GL.03 | Annual mean surface PM2.5 (satellite-derived) | Annual 0.01° grid → 1998–2002 | 0.01° grid; aggregated to municipality | Mean of the cells whose centre falls inside the municipality (nearest cell for 2 small islands); mean of the years within ±2 of the census year | CC BY 4.0; no value for 2010 used |
+| **MapBiomas** Collection 11 | Land cover area by class × biome | Annual series → 2000 and 2010 | Municipality | Share of mapped area (class 0 excluded); classes grouped into agriculture, soybean, sugar cane, pasture, natural forest and savanna, urban area, mining | CC BY 4.0; 2 codes outside the IBGE mesh dropped; no row for Fernando de Noronha |
+| **WHO ICD-10** | Short English names of the 3-character categories C00–C97 | — | — | Written by hand (`data/icd10_cancer_sites.tsv`); checked to cover every code in the database | Sites are 3-character categories, not grouped |
+| **IBGE** state and region codes | State code, abbreviation, name, region | — | State | Written by hand (`data/uf_regions.tsv`) | Region of residence = first digit of the state code |
 
 **DATASUS SIM.** Death certificate microdata for all of Brazil from the Mortality Information System (SIM)
 of the Brazilian Ministry of Health: one record per death, with date, underlying cause (ICD-10), the
@@ -22,7 +46,7 @@ in 2024 alone) and split into one file per year, so downloading and converting t
 hand, on 2026-12-03, with two standalone Python scripts that are not Snakemake rules and are kept, as they were
 run, in [`scripts/sim/`](scripts/sim): `sim_to_sqlite.py` (the database) and `sim_all_causes.py` (deaths of all
 causes, below). They ran in the conda environment `datasus`
-([`datasus_cancer_mortality/envs/datasus.yaml`](datasus_cancer_mortality/envs/datasus.yaml): Python 3.12,
+([`envs/datasus.yaml`](envs/datasus.yaml): Python 3.12,
 pandas 2.3, NumPy 2.3 and, from PyPI, `pyreaddbc` 1.2.0):
 
 1. **Download.** The 29 national files `DOBR1996.dbc` … `DOBR2024.dbc` (consolidated years) were downloaded
@@ -139,7 +163,7 @@ the two sources are not compared; the analysis ranks municipalities within each 
 - The Brazilian Deprivation Index (IBP, CIDACS) was considered but is distributed only after a registration
   form; it is not used.
 
-## Analyses (`datasus_cancer_mortality`)
+## Analyses
 
 | Rule | Output | Content |
 |---|---|---|
@@ -262,23 +286,22 @@ CRAN and `INLA` 26.08.07 from the INLA repository.
 
 ## Reports
 
-| Project | Report |
-|---|---|
-| `datasus_cancer_mortality` | Not published for now: the results are being explored and the report will be rebuilt once its content is chosen |
+Not published for now: the results are being explored and `reports/report.html` will be rebuilt once its content
+is chosen (GitHub Pages: `https://arlindomatias.github.io/brazil-exposome/reports/report.html`).
 
 ## Layout
 
-Each project folder has `data/` (inputs and intermediate tables), `results/` (final tables only),
-`plots/` (figures; not versioned for now, regenerate them with Snakemake), `envs/` (pinned conda environments)
-and `reports/` (self-contained HTML report).
-Scripts live in the repository-level `scripts/` folder, grouped by role; `scripts/html_report.py` builds
-every report.
+The repository is a single project (renamed from `time-series` on 2026-12-05, when the cancer mortality project
+became its only content). Everything sits at the root: `Snakefile`, `config.yaml`, `data/` (inputs and
+intermediate tables), `results/` (final tables only), `plots/` (figures; not versioned for now, regenerate them with
+Snakemake), `envs/` (pinned conda environments), `reports/` (self-contained HTML report), `docs/` (data model:
+[`docs/database.dbml`](docs/database.dbml)), `scripts/` (grouped by role; `scripts/html_report.py` builds the
+report), and `cache/` and `logs/` (not versioned).
 
 ## Running
 
 ```bash
 conda activate genomic-variants      # Snakemake 9
-cd datasus_cancer_mortality
 snakemake -n --use-conda             # dry-run
 snakemake --use-conda --cores 2
 ```
