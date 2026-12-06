@@ -164,8 +164,8 @@ associated with mortality above the level expected for the municipality's age an
   with known sex and 5-year age group. Expected deaths = national sex × age rates of the same period × the
   municipality's POPSVS person-years, so SMR 1 = the national level of that period. Periods:
   - maps: 2000–2004, 2005–2014, 2015–2019 (the last stops before the COVID-19 surge);
-  - change: 2000–2005 and 2015–2019 (user decision 2026-12-06: periods further apart than the first choice
-    2000–2010 / 2015–2024, and the final one stops before COVID-19 as the maps).
+  - change: 2000–2010 and 2015–2019 (user decision 2026-12-06: the final period stops before COVID-19 as the maps;
+    2000–2005 as initial period was tried and dropped).
 
   The % of ill-defined causes (R00–R99) of all deaths is computed per municipality and year as a registration
   adjuster. Outputs: `data/neurodegenerative_diseases/outcome_observed_expected{,_annual}.tsv*`,
@@ -179,17 +179,16 @@ associated with mortality above the level expected for the municipality's age an
 - **Change ExWAS** (`scripts/outcomes/exwas_outcomes_change.py` →
   `results/neurodegenerative_diseases/exwas_outcomes_change.tsv`, `plots/neurodegenerative_diseases/exwas_outcomes_change.png`).
   One model per outcome × exposome year (2000, 2010) × mapped variable (z-score; log first when very skewed): binomial
-  model of the deaths of 2015–2019 out of both periods (2000–2005 and 2015–2019), offset log(E₂/E₁), adjusted for the
+  model of the deaths of 2015–2019 out of both periods (2000–2010 and 2015–2019), offset log(E₂/E₁), adjusted for the
   change in % ill-defined causes and state fixed effects, SE clustered by state. The annual-trend model (conditional
   Poisson) was dropped on 2026-12-06 (user decision: the change results make more sense).
 
   Benjamini–Hochberg within outcome × exposome year; marked when q < 0.05 and RR ≥ 1.1 or ≤ 1/1.1. There is no
-  adjustment for the initial SMR (decision 2026-12-05). For dementia and Alzheimer, poverty (RR 1.7 / 2.0 per SD,
-  2010 exposome), illiteracy (1.5 / 1.7) and inadequate sanitation (1.8 / 2.0) predict a faster rise, and garbage
+  adjustment for the initial SMR (decision 2026-12-05). For dementia and Alzheimer, poverty (RR 1.4 / 1.5 per SD,
+  2010 exposome), illiteracy (1.3 / 1.4) and inadequate sanitation (1.3 / 1.4) predict a faster rise, and garbage
   collection, formal work and urban population a slower one: registration catching up in poorer municipalities.
-  Vascular and unspecified dementia show the same axis, more extreme (vascular dementia sanitation RR 8: F01 was
-  almost never certified in poor municipalities in 2000–2005). Parkinson and multiple sclerosis have no marked effect;
-  epilepsy deaths rise faster in richer, more urban municipalities (illiteracy RR 0.78).
+  Vascular dementia shows the same axis (poverty RR 1.65). Parkinson and multiple sclerosis have no marked effect;
+  epilepsy deaths rise faster in richer, more urban municipalities (illiteracy RR 0.82).
 - **Age-standardised rates and joinpoint trends** (`scripts/outcomes/age_standardised_rates.py`, `joinpoint.py` →
   `results/neurodegenerative_diseases/asr_by_year.tsv`, `joinpoint_*.tsv`, `plots/neurodegenerative_diseases/asr_joinpoint.png`,
   `joinpoint_aapc.png`). Yearly direct ASR 2000–2024 (Segi–Doll world standard; also a 60+ truncated ASR, because the
@@ -229,8 +228,7 @@ associated with mortality above the level expected for the municipality's age an
   `exwas_sex_comparison.png`). Observed and expected deaths and the change ExWAS refitted within men and
   within women (national rates of each sex; `*_male`, `*_female` files), then compared with a z test of the
   difference of the log RR (Benjamini–Hochberg). For dementia and Alzheimer no exposure differs between the
-  sexes (RRs correlate at 0.97–0.99); 11 heterogeneous pairs in rare outcomes (Huntington 7, motor neuron 2, vascular
-  dementia 2: few deaths, likely noise), and regional SMRs are alike in men and women. The female/male ASR ratio of
+  sexes (RRs correlate at 0.97–0.99); 2 heterogeneous pairs, both Huntington (few deaths, likely noise), and regional SMRs are alike in men and women. The female/male ASR ratio of
   Alzheimer rose from 1.11 (2000) to 1.25 (2024) and of dementia from 1.00 to 1.19; Parkinson stays near 0.5. At
   60–89 the dementia rates of men and women are similar: the female excess is in the oldest ages.
 - **More neurological causes of death** (config `outcomes.definitions`; run through every analysis above; maps in
@@ -261,7 +259,7 @@ what has to differ; the outcome list, categories, EB smoothing, ExWAS, joinpoint
 | % ill-defined deaths as registration adjuster | All-cause SUS admission O/E of the municipality (access to and dependence on SUS hospitals) |
 | ASR + joinpoint 2000–2024 (≤ 4 joinpoints) | 2008–2024 (≤ 3 joinpoints; COVID scenarios ≤ 2) |
 | APC 2000–2024, ages 60–89 | 2010–2024 (three 5-year periods), ages 60–89 |
-| SMR by fifth, change ExWAS (2000–05 → 2015–19), sex-stratified | Same; change ExWAS 2008–10 → 2015–19 |
+| SMR by fifth, change ExWAS (2000–10 → 2015–19), sex-stratified | Same; change ExWAS 2008–10 → 2015–19 |
 
 Admission-only extra: `results/neurodegenerative_diseases/admissions_hospital_outcomes.tsv` (in-hospital mortality,
 length of stay, ICU use and amount paid by outcome × period / year × area; crude).
