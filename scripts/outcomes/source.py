@@ -53,6 +53,10 @@ def load(sm):
     if source != "deaths":
         merge(cfg, {k: v for k, v in sm.config[source].items() if k != "definitions"})
     cfg.setdefault("adjuster", "ill_defined" if source == "deaths" else "all_cause")
+    # A rule may replace the outcome list (params.definitions; the control outcomes of `outcomes.negative_controls`).
+    defs = getattr(sm.params, "definitions", None) if hasattr(sm, "params") else None
+    if defs:
+        cfg["definitions"] = copy.deepcopy(dict(defs))
     cfg["source"] = source
     cfg["text"] = TEXT[source]
     return cfg

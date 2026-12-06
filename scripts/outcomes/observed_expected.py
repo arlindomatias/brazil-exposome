@@ -59,6 +59,38 @@ if SEX != "all":
     print(f"sex-specific run: {SEX}", file=sys.stderr)
 
 
+def select(name, o, d, mc):
+    """Records of one outcome: underlying cause / main diagnosis given by 3-character `codes` or by code `prefixes`
+    ("" = every cause; optional `exclude_prefixes`), or any mention; optional `min_age` (lower bound of the 5-year
+    age group, e.g. 60 = ages 60+; used by the control outcomes of config `outcomes.negative_controls`)."""
+    source = o.get("source", "underlying")
+    if source == "underlying":
+        if "codes" in o:
+            x = d[d["cause"].isin(o["codes"])]
+        else:
+            x = d[d["cause"].str.startswith(tuple(o["prefixes"]), na=False)]
+            if o.get("exclude_prefixes"):
+                x = x[~x["cause"].str.startswith(tuple(o["exclude_prefixes"]), na=False)]
+    elif source == "any_mention":
+        x = mc[mc["outcome"] == name]
+    else:
+        raise ValueError(f"{name}: unknown source {source}")
+    if o.get("min_age") is not None:
+        x = x[x["age_group"] >= float(o["min_age"])]
+    return x
+
+
+def describe(o):
+    if o.get("source", "underlying") == "any_mention":
+        return ",".join(o["any"]) + (f"; excluding any {','.join(o['exclude_any'])}" if o.get("exclude_any") else "")
+    txt = ",".join(o["codes"]) if "codes" in o else (
+        "all causes" if o["prefixes"] == [""] else "prefixes " + ",".join(o["prefixes"]))
+    if o.get("exclude_prefixes"):
+        txt += " except " + ",".join(o["exclude_prefixes"])
+    return txt + (f"; ages {o['min_age']}+" if o.get("min_age") is not None else "")
+
+
+
 def smooth(t):
     """Poisson-gamma empirical Bayes towards the national level (global prior, Marshall's method of moments)."""
     o, e = t["observed"], t["expected"]
@@ -87,15 +119,8 @@ for y0, y1 in periods:
     nat = py.groupby(["sex", "age_group"])["person_years"].sum()
 
     for name, o in cfg["definitions"].items():
-        source = o.get("source", "underlying")
-        if source == "underlying":
-            x = d[d["cause"].isin(o["codes"])]
-            codes = ",".join(o["codes"])
-        elif source == "any_mention":
-            x = mc[mc["outcome"] == name]
-            codes = ",".join(o["any"]) + (f"; excluding any {','.join(o['exclude_any'])}" if o.get("exclude_any") else "")
-        else:
-            raise ValueError(f"{name}: unknown source {source}")
+        x = select(name, o, d, mc)
+        codes, source = describe(o), o.get("source", "underlying")
         total = int(x["deaths"].sum())
         unk = (x["sex"] == 0) | x["age_group"].isna()
         out_mesh = ~x["mun"].isin(mesh_set)
@@ -135,13 +160,6 @@ for y0, y1 in periods:
               + (f"; underlying cause in {row['underlying_pct']:.0f}%" if "underlying_pct" in row else ""),
               file=sys.stderr)
 
-
-
-def select(name, o, d, mc):
-    """Death records of one outcome (underlying cause or any mention)."""
-    if o.get("source", "underlying") == "underlying":
-        return d[d["cause"].isin(o["codes"])]
-    return mc[mc["outcome"] == name]
 
 
 # annual observed and expected (national rates of each year) and registration quality per municipality-year

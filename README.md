@@ -210,6 +210,20 @@ associated with mortality above the level expected for the municipality's age an
   sanitation, formal work; none opposite), also after the restriction (0.91 / 0.94). For the other outcomes they do
   not agree (Parkinson 0.17, multiple sclerosis 0.06, stroke 0.07; motor neuron disease −0.57): their change
   associations are specific to one system.
+- **Control outcomes** (user request 2026-12-06; config `outcomes.negative_controls`, rules
+  `{admissions_,}outcome_observed_expected_controls`, `{admissions_,}exwas_outcomes_change_controls`,
+  `sih_admissions_cause_controls`, `exwas_negative_controls` → `results/neurodegenerative_diseases/exwas_negative_controls{,_rr}.tsv`,
+  `plots/neurodegenerative_diseases/exwas_negative_controls.png`). The change ExWAS is refitted, with the same model,
+  periods, adjuster and exposome, for outcomes outside the neurological set at ages 60+: all causes and all defined
+  causes (deaths only: all-cause admissions are the admission adjuster), ischaemic heart disease, cancer and external
+  causes / injuries, plus stroke. The controls show the same socioeconomic pattern (log RR correlation with dementia
+  0.86–0.94 for deaths, except injuries 0.60) but much weaker: for the exposures marked for dementia the control log RR
+  is 0.2–0.5 of the dementia one (poverty RR deaths: dementia 1.38, Alzheimer 1.51, all causes 1.10, defined causes
+  1.11, ischaemic heart 1.16, cancer 1.14, stroke 1.12, injuries 1.08; admissions: dementia 2.50, Alzheimer 2.59,
+  ischaemic heart 1.22, cancer 1.14, injuries 1.08, stroke 1.00). Part of the gradient is a general catching-up of the
+  poorer municipalities (mortality, certification and SUS access converging), common to every cause of old age; the
+  dementia and Alzheimer gradients are 2–5 times stronger on the log scale, so most of them is specific to these
+  diagnoses (diagnosis and certification of dementia in particular, or the disease itself).
 - **Age-standardised rates and joinpoint trends** (`scripts/outcomes/age_standardised_rates.py`, `joinpoint.py` →
   `results/neurodegenerative_diseases/asr_by_year.tsv`, `joinpoint_*.tsv`, `plots/neurodegenerative_diseases/asr_joinpoint.png`,
   `joinpoint_aapc.png`). Yearly direct ASR 2000–2024 (Segi–Doll world standard; also a 60+ truncated ASR, because the

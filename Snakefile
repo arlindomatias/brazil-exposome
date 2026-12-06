@@ -76,6 +76,20 @@ def opath(path, source):
     return os.path.join(d, f"{stem}.{ext}")
 
 
+def control_defs(source):
+    """Control outcomes of config `outcomes.negative_controls` for one source (prefixes of that source; outcomes
+    without prefixes for the source are left out)."""
+    out = {}
+    for k, o in config["outcomes"]["negative_controls"].items():
+        if source in o["prefixes"]:
+            out[k] = {**{x: v for x, v in o.items() if x != "prefixes"}, "prefixes": o["prefixes"][source]}
+    return out
+
+
+CONTROL_EVENTS = {"deaths": "data/deaths_municipality_sex_age_cause.tsv.gz",
+                  "admissions": "data/neurodegenerative_diseases/admissions_controls_sex_age_cause.tsv.gz"}
+
+
 def oname(name, source):
     return name if source == "deaths" else f"admissions_{name}"
 
@@ -124,6 +138,7 @@ rule all:
         "results/sih_admissions_summary.tsv",
         "results/neurodegenerative_diseases/admissions_hospital_outcomes.tsv",
         "results/neurodegenerative_diseases/exwas_source_concordance.tsv",
+        "results/neurodegenerative_diseases/exwas_negative_controls.tsv",
         "results/sinasc_births_summary.tsv",
         f"plots/{config['births']['group']}/birth_outcome_map.png",
         f"plots/{config['births']['group']}/births_exwas_change.png",
@@ -1955,6 +1970,52 @@ for SRC, SIN in OUT_SOURCES.items():
             "scripts/outcomes/plot_outcomes_change.py"
 
     rule:
+        name: oname("outcome_observed_expected_controls", SRC)
+        # Observed and expected of the control outcomes (outcomes.negative_controls), same periods and adjuster.
+        input:
+            events=CONTROL_EVENTS[SRC],
+            multiple=SIN["multiple"],
+            population="data/population_municipality_sex_age.tsv.gz",
+            coordinates="data/municipality_coordinates.tsv",
+            regions="data/uf_regions.tsv",
+        output:
+            observed_expected=P("data/neurodegenerative_diseases/outcome_observed_expected_controls.tsv"),
+            annual=temp(P("data/neurodegenerative_diseases/outcome_observed_expected_annual_controls.tsv.gz")),
+            registry=P("data/neurodegenerative_diseases/outcome_ill_defined_annual_controls.tsv.gz"),
+            summary=P("results/neurodegenerative_diseases/outcome_summary_controls.tsv"),
+            rates=temp(P("results/neurodegenerative_diseases/outcome_national_rates_controls.tsv")),
+        params:
+            source=SRC,
+            definitions=control_defs(SRC),
+        log:
+            P("logs/neurodegenerative_diseases/outcome_observed_expected_controls.log"),
+        conda:
+            "envs/timeseries.yaml"
+        script:
+            "scripts/outcomes/observed_expected.py"
+
+    rule:
+        name: oname("exwas_outcomes_change_controls", SRC)
+        # Change ExWAS of the control outcomes.
+        input:
+            observed_expected=P("data/neurodegenerative_diseases/outcome_observed_expected_controls.tsv"),
+            registry=P("data/neurodegenerative_diseases/outcome_ill_defined_annual_controls.tsv.gz"),
+            exposome="results/exposome_census_mean.tsv",
+            coordinates="data/municipality_coordinates.tsv",
+            variables="scripts/exposome/map_variables.py",
+        output:
+            P("results/neurodegenerative_diseases/exwas_outcomes_change_controls.tsv"),
+        params:
+            source=SRC,
+            definitions=control_defs(SRC),
+        log:
+            P("logs/neurodegenerative_diseases/exwas_outcomes_change_controls.log"),
+        conda:
+            "envs/timeseries.yaml"
+        script:
+            "scripts/outcomes/exwas_outcomes_change.py"
+
+    rule:
         name: oname("plot_outcomes", SRC)
         # Quintile maps (empirical Bayes) of the standardised ratio of the outcomes by period.
         input:
@@ -2166,6 +2227,47 @@ for SRC, SIN in OUT_SOURCES.items():
             "envs/report.yaml"
         script:
             "scripts/outcomes/plot_apc.py"
+
+
+rule sih_admissions_cause_controls:
+    """Admission table of the control outcomes (main diagnoses with a control prefix; the rest summed into "*")."""
+    input:
+        expand("data/sih_admissions/{year}.tsv.gz", year=SIH_YEARS),
+    output:
+        CONTROL_EVENTS["admissions"],
+    params:
+        codes=[],
+        prefixes=sorted({p for o in control_defs("admissions").values() for p in o["prefixes"] if p}),
+    log:
+        "logs/neurodegenerative_diseases/sih_admissions_cause_controls.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/hospital/sih_admissions_cause.py"
+
+
+rule exwas_negative_controls:
+    """Dementia and Alzheimer change ExWAS next to the control outcomes (deaths and SUS admissions)."""
+    input:
+        deaths="results/neurodegenerative_diseases/exwas_outcomes_change.tsv",
+        deaths_controls="results/neurodegenerative_diseases/exwas_outcomes_change_controls.tsv",
+        admissions="results/neurodegenerative_diseases/admissions_exwas_outcomes_change.tsv",
+        admissions_controls="results/neurodegenerative_diseases/admissions_exwas_outcomes_change_controls.tsv",
+        variables="scripts/exposome/map_variables.py",
+        style="scripts/mortality/plot_style.py",
+    output:
+        table="results/neurodegenerative_diseases/exwas_negative_controls.tsv",
+        rr="results/neurodegenerative_diseases/exwas_negative_controls_rr.tsv",
+        figure="plots/neurodegenerative_diseases/exwas_negative_controls.png",
+    params:
+        cases=["dementia", "alzheimer"],
+        controls=["stroke"] + list(config["outcomes"]["negative_controls"]),
+    log:
+        "logs/neurodegenerative_diseases/exwas_negative_controls.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/outcomes/negative_controls.py"
 
 
 CONC_VERSIONS = ["all"] + [f"restricted_{x}" for x in config["outcomes"]["exwas"]["restrict_ill_defined"]]

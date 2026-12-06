@@ -882,6 +882,35 @@ outcomes:
     alpha: 0.05            # Benjamini-Hochberg within outcome x exposome year
     mark_min_rr: 1.1       # marked: q < alpha and RR >= 1.1 or <= 1/1.1 per SD
 
+  # Control outcomes for the change ExWAS (user request 2026-12-06, "controles negativos"): outcomes outside the
+  # neurological set, ages 60+ (the age of dementia deaths; my choice), refitted with the same model, periods, adjuster
+  # and exposome. If dementia's socioeconomic RRs were only the general catching-up of registration, certification
+  # and SUS access of poorer municipalities, these outcomes would show them too. Stroke (an outcome above) is the
+  # fifth control. Each control: label, `prefixes` (code prefixes per source; "" = every cause), optional
+  # `exclude_prefixes`, `min_age`. All causes are deaths-only: for admissions all-cause admissions are the adjuster.
+  negative_controls:
+    all_causes:
+      label: All causes, 60+
+      prefixes: {deaths: [""]}
+      min_age: 60
+    defined_causes:
+      label: All defined causes (not R00-R99), 60+
+      prefixes: {deaths: [""]}
+      exclude_prefixes: [R]
+      min_age: 60
+    ischaemic_heart:
+      label: Ischaemic heart disease (I20-I25), 60+
+      prefixes: {deaths: [I20, I21, I22, I23, I24, I25], admissions: [I20, I21, I22, I23, I24, I25]}
+      min_age: 60
+    cancer:
+      label: Malignant neoplasms (C00-C97), 60+
+      prefixes: {deaths: [C], admissions: [C]}
+      min_age: 60
+    injuries:
+      label: "External causes / injuries, 60+ (deaths V01-Y98, admissions S00-T98)"
+      prefixes: {deaths: [V, W, X, Y], admissions: [S, T]}
+      min_age: 60
+
 admissions:
   # SUS hospital admissions (SIH/SUS, AIH type 1, competence year, municipality of residence) of the outcomes of
   # `outcomes.definitions` (user requests 2026-12-06: admissions of the neurological outcomes; "padronize os desfechos";

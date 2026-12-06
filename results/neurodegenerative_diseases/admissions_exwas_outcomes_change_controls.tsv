@@ -1,0 +1,118 @@
+approach	baseline	outcome	exposome_year	exposure	label	group	transform	n	cases	rr	rr_lo	rr_hi	p	q_bh	marked	baseline_rr	converged
+change	False	ischaemic_heart	2000-2010	altitude_mean	Mean altitude	Altitude	z	5562	1166482	0.97992	0.93646	1.0254	0.38086	0.39905	False		True
+change	False	ischaemic_heart	2000-2010	temperature	Mean temperature	Climate	z	5562	1166482	1.0447	0.99968	1.0918	0.051708	0.069539	False		True
+change	False	ischaemic_heart	2000-2010	humidity	Relative humidity	Climate	z	5562	1166482	0.97175	0.91043	1.0372	0.38882	0.39905	False		True
+change	False	ischaemic_heart	2000-2010	radiation	Solar radiation	Climate	z	5562	1166482	1.0315	0.96336	1.1044	0.374	0.39905	False		True
+change	False	ischaemic_heart	2000-2010	rainfall	Rainfall	Climate	z	5562	1166482	0.92958	0.88028	0.98164	0.0086312	0.012947	False		True
+change	False	ischaemic_heart	2000-2010	income_per_capita	Income per capita	Socioeconomic	z	5556	1166148	0.93693	0.9176	0.95667	9.1238e-10	3.5583e-09	False		True
+change	False	ischaemic_heart	2000-2010	poverty	Poverty	Socioeconomic	z	5556	1166148	1.2215	1.1683	1.2771	1.2733e-18	2.483e-17	True		True
+change	False	ischaemic_heart	2000-2010	garbage_collection	Garbage collection	Socioeconomic	z	5556	1166148	0.82061	0.78208	0.86103	7.7478e-16	7.5541e-15	True		True
+change	False	ischaemic_heart	2000-2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	5556	1166148	1.181	1.1097	1.2568	1.6211e-07	3.9515e-07	True		True
+change	False	ischaemic_heart	2000-2010	illiteracy	Illiteracy, 15+	Education	z	5556	1166148	1.2172	1.1689	1.2676	2.087e-21	8.1392e-20	True		True
+change	False	ischaemic_heart	2000-2010	primary_education	Primary education, 25+	Education	z	5556	1166148	0.92113	0.90261	0.94004	2.2715e-15	1.7717e-14	False		True
+change	False	ischaemic_heart	2000-2010	higher_education	Higher education, 25+	Education	log1p, z	5556	1166148	0.90894	0.88869	0.92965	9.9433e-17	1.2926e-15	True		True
+change	False	ischaemic_heart	2000-2010	aged_65_plus	Population aged 65+	Demography	z	5562	1166482	1.019	0.97366	1.0664	0.41798	0.41798	False		True
+change	False	ischaemic_heart	2000-2010	population_density	Population density	Demography	log1p, z	5562	1166482	0.94421	0.9237	0.96517	2.9888e-07	6.8567e-07	False		True
+change	False	ischaemic_heart	2000-2010	formal_work	Formal work	Demography	z	5556	1166148	0.88023	0.85088	0.9106	1.6727e-13	1.0873e-12	True		True
+change	False	ischaemic_heart	2000-2010	urban_population	Urban population	Demography	z	5556	1166148	0.90238	0.86997	0.93599	3.6804e-08	1.0253e-07	True		True
+change	False	ischaemic_heart	2000-2010	race_brown	Brown (parda)	Demography	z	5557	1166172	1.1044	1.0076	1.2104	0.033798	0.048819	True		True
+change	False	ischaemic_heart	2000-2010	race_white	White	Demography	z	5557	1166172	0.93074	0.85973	1.0076	0.076292	0.09298	False		True
+change	False	ischaemic_heart	2000-2010	race_black	Black (preta)	Demography	log1p, z	5557	1166172	0.96563	0.92136	1.012	0.14417	0.17039	False		True
+change	False	ischaemic_heart	2000-2010	race_indigenous	Indigenous	Demography	log1p, z	5557	1166172	1.0188	0.98189	1.0571	0.32267	0.35954	False		True
+change	False	ischaemic_heart	2000-2010	race_asian	Asian (amarela)	Demography	log1p, z	5557	1166172	0.97212	0.9597	0.98469	1.6119e-05	3.3087e-05	False		True
+change	False	ischaemic_heart	2000-2010	hospital_beds	Hospital beds	Health care	log1p, z	5562	1166482	0.93487	0.90874	0.96176	3.2387e-06	7.0172e-06	False		True
+change	False	ischaemic_heart	2000-2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	5557	1166172	1.0724	1.0465	1.0989	2.0889e-08	6.2667e-08	False		True
+change	False	ischaemic_heart	2000-2010	obesity_adults	Adult obesity	Health care	z	5146	1013849	0.97013	0.92716	1.0151	0.18952	0.21739	False		True
+change	False	ischaemic_heart	2000-2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	5562	1166482	1.0505	1.0166	1.0856	0.0032109	0.0054446	False		True
+change	False	ischaemic_heart	2000-2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	5562	1166482	0.94993	0.90421	0.99797	0.041295	0.057518	False		True
+change	False	ischaemic_heart	2000-2010	doctors	Doctors	Health-care access	log1p, z	5562	1166482	0.92478	0.90237	0.94775	4.1558e-10	1.8008e-09	False		True
+change	False	ischaemic_heart	2000-2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	5562	1166482	1.0741	1.051	1.0978	1.2706e-10	6.1943e-10	False		True
+change	False	ischaemic_heart	2000-2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	5562	1166482	1.0738	1.0527	1.0954	2.2742e-12	1.267e-11	False		True
+change	False	ischaemic_heart	2000-2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	5562	1166482	1.0565	1.0369	1.0766	9.138e-09	3.2398e-08	False		True
+change	False	ischaemic_heart	2000-2010	agriculture	Agriculture	Land use	z	5561	1166472	1.0259	1.0103	1.0417	0.0010674	0.0019823	False		True
+change	False	ischaemic_heart	2000-2010	pasture	Pasture	Land use	z	5561	1166472	1.0584	1.0293	1.0883	6.636e-05	0.0001294	False		True
+change	False	ischaemic_heart	2000-2010	natural_forest	Natural forest and savanna	Land use	z	5561	1166472	1.0377	0.99916	1.0777	0.055317	0.069593	False		True
+change	False	ischaemic_heart	2000-2010	urban_area	Urban area	Land use	log1p, z	5561	1166472	0.96127	0.94718	0.97556	1.5604e-07	3.9515e-07	False		True
+change	False	ischaemic_heart	2000-2010	mining_area	Mining area	Land use	log1p, z	5561	1166472	0.983	0.9719	0.99423	0.0030811	0.0054446	False		True
+change	False	ischaemic_heart	2000-2010	pm25	PM2.5	Air, fire and pesticides	z	5562	1166482	0.94543	0.9101	0.98214	0.0038872	0.006064	False		True
+change	False	ischaemic_heart	2000-2010	no2	NO2	Air, fire and pesticides	log1p, z	5562	1166482	0.94739	0.92987	0.96523	1.3607e-08	4.4223e-08	False		True
+change	False	ischaemic_heart	2000-2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	5562	1166482	1.0309	0.99951	1.0632	0.053711	0.069593	False		True
+change	False	ischaemic_heart	2000-2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	5562	1166482	0.96873	0.94832	0.98957	0.0034455	0.0055989	False		True
+change	False	cancer	2000-2010	altitude_mean	Mean altitude	Altitude	z	5567	1933208	1.0369	0.99401	1.0816	0.092719	0.12469	False		True
+change	False	cancer	2000-2010	temperature	Mean temperature	Climate	z	5567	1933208	0.98756	0.93143	1.0471	0.67506	0.70308	False		True
+change	False	cancer	2000-2010	humidity	Relative humidity	Climate	z	5567	1933208	0.93384	0.90807	0.96035	1.6384e-06	9.6292e-06	False		True
+change	False	cancer	2000-2010	radiation	Solar radiation	Climate	z	5567	1933208	1.0594	1.0228	1.0973	0.0012871	0.0025099	False		True
+change	False	cancer	2000-2010	rainfall	Rainfall	Climate	z	5567	1933208	0.91519	0.86928	0.96351	0.00073589	0.0016882	False		True
+change	False	cancer	2000-2010	income_per_capita	Income per capita	Socioeconomic	z	5561	1932821	0.95661	0.93191	0.98197	0.00089054	0.0019295	False		True
+change	False	cancer	2000-2010	poverty	Poverty	Socioeconomic	z	5561	1932821	1.1449	1.0651	1.2307	0.00024267	0.00072802	True		True
+change	False	cancer	2000-2010	garbage_collection	Garbage collection	Socioeconomic	z	5561	1932821	0.90385	0.82709	0.98772	0.025562	0.038344	True		True
+change	False	cancer	2000-2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	5561	1932821	1.157	1.0994	1.2177	2.1648e-08	4.2213e-07	True		True
+change	False	cancer	2000-2010	illiteracy	Illiteracy, 15+	Education	z	5561	1932821	1.1504	1.0915	1.2125	1.7223e-07	1.6792e-06	True		True
+change	False	cancer	2000-2010	primary_education	Primary education, 25+	Education	z	5561	1932821	0.93822	0.91283	0.96432	5.2385e-06	2.5538e-05	False		True
+change	False	cancer	2000-2010	higher_education	Higher education, 25+	Education	log1p, z	5561	1932821	0.9398	0.91618	0.96402	1.7283e-06	9.6292e-06	False		True
+change	False	cancer	2000-2010	aged_65_plus	Population aged 65+	Demography	z	5567	1933208	1.0308	1.0005	1.0619	0.046192	0.064339	False		True
+change	False	cancer	2000-2010	population_density	Population density	Demography	log1p, z	5567	1933208	0.95063	0.92531	0.97663	0.00023592	0.00072802	False		True
+change	False	cancer	2000-2010	formal_work	Formal work	Demography	z	5561	1932821	0.90327	0.85784	0.95109	0.00011118	0.00043359	True		True
+change	False	cancer	2000-2010	urban_population	Urban population	Demography	z	5561	1932821	0.91581	0.8749	0.95864	0.0001624	0.00057579	False		True
+change	False	cancer	2000-2010	race_brown	Brown (parda)	Demography	z	5562	1932839	1.0467	0.99119	1.1053	0.10071	0.13092	False		True
+change	False	cancer	2000-2010	race_white	White	Demography	z	5562	1932839	0.981	0.9322	1.0323	0.46107	0.5449	False		True
+change	False	cancer	2000-2010	race_black	Black (preta)	Demography	log1p, z	5562	1932839	0.94865	0.90838	0.9907	0.017218	0.026861	False		True
+change	False	cancer	2000-2010	race_indigenous	Indigenous	Demography	log1p, z	5562	1932839	1.0094	0.97391	1.0461	0.60884	0.67842	False		True
+change	False	cancer	2000-2010	race_asian	Asian (amarela)	Demography	log1p, z	5562	1932839	0.97347	0.93856	1.0097	0.14896	0.1874	False		True
+change	False	cancer	2000-2010	hospital_beds	Hospital beds	Health care	log1p, z	5567	1933208	0.96149	0.9382	0.98535	0.0016908	0.0029973	False		True
+change	False	cancer	2000-2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	5562	1932839	1.0462	1.02	1.0731	0.00047724	0.0012408	False		True
+change	False	cancer	2000-2010	obesity_adults	Adult obesity	Health care	z	5151	1685662	0.94171	0.90336	0.98168	0.004633	0.0078559	False		True
+change	False	cancer	2000-2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	5567	1933208	1.0798	1.0394	1.1218	7.9415e-05	0.00034413	False		True
+change	False	cancer	2000-2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	5567	1933208	0.9808	0.92658	1.0382	0.50405	0.57817	False		True
+change	False	cancer	2000-2010	doctors	Doctors	Health-care access	log1p, z	5567	1933208	0.93845	0.90586	0.9722	0.00042541	0.0011851	False		True
+change	False	cancer	2000-2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	5567	1933208	1.0552	1.0368	1.0738	1.8645e-09	7.2716e-08	False		True
+change	False	cancer	2000-2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	5567	1933208	1.0571	1.0361	1.0786	6.17e-08	8.0211e-07	False		True
+change	False	cancer	2000-2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	5567	1933208	1.0471	1.0285	1.066	4.54e-07	3.5412e-06	False		True
+change	False	cancer	2000-2010	agriculture	Agriculture	Land use	z	5566	1933199	1.0045	0.97787	1.0319	0.74252	0.74252	False		True
+change	False	cancer	2000-2010	pasture	Pasture	Land use	z	5566	1933199	1.074	1.0203	1.1305	0.0063475	0.010315	False		True
+change	False	cancer	2000-2010	natural_forest	Natural forest and savanna	Land use	z	5566	1933199	1.0119	0.96466	1.0615	0.62755	0.67985	False		True
+change	False	cancer	2000-2010	urban_area	Urban area	Land use	log1p, z	5566	1933199	0.96623	0.94746	0.98537	0.00059697	0.0014551	False		True
+change	False	cancer	2000-2010	mining_area	Mining area	Land use	log1p, z	5566	1933199	0.99372	0.97789	1.0098	0.44191	0.53858	False		True
+change	False	cancer	2000-2010	pm25	PM2.5	Air, fire and pesticides	z	5567	1933208	0.92743	0.86708	0.99199	0.028217	0.040758	False		True
+change	False	cancer	2000-2010	no2	NO2	Air, fire and pesticides	log1p, z	5567	1933208	0.95928	0.93487	0.98433	0.0015716	0.0029187	False		True
+change	False	cancer	2000-2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	5567	1933208	1.0453	1.0178	1.0734	0.0011015	0.002261	False		True
+change	False	cancer	2000-2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	5567	1933208	0.98973	0.94159	1.0403	0.68505	0.70308	False		True
+change	False	injuries	2000-2010	altitude_mean	Mean altitude	Altitude	z	5570	1578554	0.96575	0.93652	0.99589	0.026217	0.051123	False		True
+change	False	injuries	2000-2010	temperature	Mean temperature	Climate	z	5570	1578554	1.0687	1.0126	1.1281	0.015835	0.036327	False		True
+change	False	injuries	2000-2010	humidity	Relative humidity	Climate	z	5570	1578554	0.97646	0.94122	1.013	0.20397	0.30595	False		True
+change	False	injuries	2000-2010	radiation	Solar radiation	Climate	z	5570	1578554	1.0331	0.95873	1.1133	0.39255	0.48161	False		True
+change	False	injuries	2000-2010	rainfall	Rainfall	Climate	z	5570	1578554	0.97386	0.93669	1.0125	0.18216	0.28416	False		True
+change	False	injuries	2000-2010	income_per_capita	Income per capita	Socioeconomic	z	5564	1578247	0.9757	0.9655	0.98601	4.4851e-06	2.1865e-05	False		True
+change	False	injuries	2000-2010	poverty	Poverty	Socioeconomic	z	5564	1578247	1.082	1.049	1.116	6.1241e-07	3.412e-06	False		True
+change	False	injuries	2000-2010	garbage_collection	Garbage collection	Socioeconomic	z	5564	1578247	0.91495	0.88677	0.94403	2.5657e-08	1.6677e-07	False		True
+change	False	injuries	2000-2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	5564	1578247	1.0599	1.0201	1.1012	0.002876	0.0080118	False		True
+change	False	injuries	2000-2010	illiteracy	Illiteracy, 15+	Education	z	5564	1578247	1.0682	1.0252	1.1129	0.0016493	0.0053603	False		True
+change	False	injuries	2000-2010	primary_education	Primary education, 25+	Education	z	5564	1578247	0.96824	0.95364	0.98306	3.1181e-05	0.00013512	False		True
+change	False	injuries	2000-2010	higher_education	Higher education, 25+	Education	log1p, z	5564	1578247	0.96548	0.95477	0.97631	6.7791e-10	5.2877e-09	False		True
+change	False	injuries	2000-2010	aged_65_plus	Population aged 65+	Demography	z	5570	1578554	1.0321	1.0056	1.0592	0.017177	0.037216	False		True
+change	False	injuries	2000-2010	population_density	Population density	Demography	log1p, z	5570	1578554	0.97455	0.95368	0.99587	0.019561	0.040152	False		True
+change	False	injuries	2000-2010	formal_work	Formal work	Demography	z	5564	1578247	0.95168	0.9275	0.9765	0.00016255	0.0005763	False		True
+change	False	injuries	2000-2010	urban_population	Urban population	Demography	z	5564	1578247	0.95852	0.93861	0.97886	7.6682e-05	0.00029906	False		True
+change	False	injuries	2000-2010	race_brown	Brown (parda)	Demography	z	5565	1578307	1.0542	0.96072	1.1567	0.26533	0.36163	False		True
+change	False	injuries	2000-2010	race_white	White	Demography	z	5565	1578307	0.95464	0.85777	1.0625	0.39516	0.48161	False		True
+change	False	injuries	2000-2010	race_black	Black (preta)	Demography	log1p, z	5565	1578307	0.98848	0.94746	1.0313	0.59227	0.64162	False		True
+change	False	injuries	2000-2010	race_indigenous	Indigenous	Demography	log1p, z	5565	1578307	0.99823	0.96907	1.0283	0.90689	0.90689	False		True
+change	False	injuries	2000-2010	race_asian	Asian (amarela)	Demography	log1p, z	5565	1578307	0.96983	0.951	0.98903	0.0021953	0.0065859	False		True
+change	False	injuries	2000-2010	hospital_beds	Hospital beds	Health care	log1p, z	5570	1578554	0.98965	0.97201	1.0076	0.25708	0.36163	False		True
+change	False	injuries	2000-2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	5565	1578307	1.0252	1.0062	1.0445	0.009047	0.023522	False		True
+change	False	injuries	2000-2010	obesity_adults	Adult obesity	Health care	z	5154	1386755	0.97916	0.95773	1.0011	0.062195	0.10759	False		True
+change	False	injuries	2000-2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	5570	1578554	1.01	0.98711	1.0334	0.39468	0.48161	False		True
+change	False	injuries	2000-2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	5570	1578554	0.9597	0.92997	0.99038	0.010411	0.025377	False		True
+change	False	injuries	2000-2010	doctors	Doctors	Health-care access	log1p, z	5570	1578554	0.96673	0.95793	0.97562	4.1456e-13	5.3893e-12	False		True
+change	False	injuries	2000-2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	5570	1578554	1.0451	1.0332	1.0571	4.0631e-14	1.5846e-12	False		True
+change	False	injuries	2000-2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	5570	1578554	1.0436	1.0299	1.0574	2.1012e-10	2.0486e-09	False		True
+change	False	injuries	2000-2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	5570	1578554	1.0281	1.0205	1.0356	1.5494e-13	3.0213e-12	False		True
+change	False	injuries	2000-2010	agriculture	Agriculture	Land use	z	5569	1578547	1.0144	0.96943	1.0615	0.53634	0.59763	False		True
+change	False	injuries	2000-2010	pasture	Pasture	Land use	z	5569	1578547	1.0068	0.96669	1.0486	0.74406	0.7738	False		True
+change	False	injuries	2000-2010	natural_forest	Natural forest and savanna	Land use	z	5569	1578547	1.0106	0.98009	1.042	0.50041	0.574	False		True
+change	False	injuries	2000-2010	urban_area	Urban area	Land use	log1p, z	5569	1578547	0.98325	0.96587	1.0009	0.063448	0.10759	False		True
+change	False	injuries	2000-2010	mining_area	Mining area	Land use	log1p, z	5569	1578547	0.99831	0.98782	1.0089	0.75396	0.7738	False		True
+change	False	injuries	2000-2010	pm25	PM2.5	Air, fire and pesticides	z	5570	1578554	0.96984	0.89849	1.0468	0.43206	0.51061	False		True
+change	False	injuries	2000-2010	no2	NO2	Air, fire and pesticides	log1p, z	5570	1578554	0.97987	0.95638	1.0039	0.10026	0.16292	False		True
+change	False	injuries	2000-2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	5570	1578554	1.0113	0.99133	1.0317	0.2689	0.36163	False		True
+change	False	injuries	2000-2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	5570	1578554	0.96811	0.93936	0.99775	0.035175	0.065324	False		True

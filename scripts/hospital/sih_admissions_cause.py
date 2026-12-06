@@ -15,8 +15,14 @@ import pandas as pd
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
 cfg = sm.config["outcomes"]
-codes = {c for o in cfg["definitions"].values() for c in o.get("codes", [])}
-prefixes = tuple(p for r in cfg["asr"]["reference"].values() for p in r["prefixes"] if p)
+# Default: outcome codes + reference prefixes. The control-outcome table (rule sih_admissions_cause_controls) passes
+# params.codes / params.prefixes instead.
+params = getattr(sm, "params", None)
+if params is not None and hasattr(params, "prefixes"):
+    codes, prefixes = set(params.codes), tuple(params.prefixes)
+else:
+    codes = {c for o in cfg["definitions"].values() for c in o.get("codes", [])}
+    prefixes = tuple(p for r in cfg["asr"]["reference"].values() for p in r["prefixes"] if p)
 keys = ["year", "mun", "sex", "age_group", "cause"]
 parts = []
 for path in sm.input:
