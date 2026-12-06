@@ -210,6 +210,26 @@ associated with mortality above the level expected for the municipality's age an
   sanitation, formal work; none opposite), also after the restriction (0.91 / 0.94). For the other outcomes they do
   not agree (Parkinson 0.17, multiple sclerosis 0.06, stroke 0.07; motor neuron disease −0.57): their change
   associations are specific to one system.
+- **Non-linearity and variance explained** (user request 2026-12-06; adapted from the cancer project; config
+  `outcomes.nonlinear`, `outcomes.variance_explained`; rules `{admissions_,}exwas_change_nonlinear`,
+  `{admissions_,}exwas_change_variance`, `{admissions_,}plot_exwas_change_followup`, shared design in
+  `scripts/outcomes/change_design.py` → `results/neurodegenerative_diseases/{,admissions_}exwas_outcomes_change_{nonlinear,nonlinear_curves,variance}.tsv`,
+  `plots/neurodegenerative_diseases/{,admissions_}exwas_outcomes_change_{nonlinear,variance}.png`).
+  *Non-linearity*: each exposure as a natural cubic spline (4 df) vs linear in the same change model; quasi-likelihood
+  F test (over-dispersion), non-linear = BH q < 0.05 and ΔQAIC > 10. With ~5,000 municipalities most exposures of
+  the frequent outcomes are "non-linear" (dementia deaths 31 of 39, Alzheimer 27), so the shapes matter more than the
+  tests: the socioeconomic gradient rises from the 1st to about the 75th percentile and then flattens (poverty,
+  illiteracy: dementia RR vs the median 0.65 at P1, 1.44 at P75, 1.40 at P99, where the linear model says 2.04), so
+  the linear ExWAS overstates the poorest extreme; income per capita, weak linearly (RR 0.94 per SD, skewed), has a
+  strong monotone effect on the spline (dementia 1.30 at P1 → 0.64 at P99); rainfall is U-shaped (dry Northeast and
+  wet North both higher).
+  *Variance explained*: beta-binomial R2 = 1 − rho(set) / rho(null) (share of the extra-binomial variance of the
+  change), in sample and cross-validated (10 random folds; leave one state out). Deaths, 10-fold R2: dementia state +
+  adjuster 0.51, exposome 0.55, everything 0.59 (Alzheimer 0.49 / 0.57 / 0.60); the exposome alone transfers to unseen
+  states (leave-one-state-out 0.50 / 0.55) but adds little beyond state + % ill-defined (best single exposure: higher
+  education, +0.08 / +0.12): the same geography, largely. Admissions: everything explains 0.13 for dementia and ~0 for
+  Alzheimer, and nothing transfers between states. Rare outcomes (Huntington, MS, motor neuron) have little
+  extra-binomial variance and the models overfit (negative cross-validated R2).
 - **Control outcomes** (user request 2026-12-06; config `outcomes.negative_controls`, rules
   `{admissions_,}outcome_observed_expected_controls`, `{admissions_,}exwas_outcomes_change_controls`,
   `sih_admissions_cause_controls`, `exwas_negative_controls` → `results/neurodegenerative_diseases/exwas_negative_controls{,_rr}.tsv`,

@@ -882,6 +882,20 @@ outcomes:
     alpha: 0.05            # Benjamini-Hochberg within outcome x exposome year
     mark_min_rr: 1.1       # marked: q < alpha and RR >= 1.1 or <= 1/1.1 per SD
 
+  # Non-linearity of the change ExWAS (user request 2026-12-06; scripts/outcomes/exwas_change_nonlinear.py): natural
+  # cubic spline with `df` df vs linear, quasi-likelihood F test, non-linear = BH q < exwas.alpha and delta QAIC >
+  # `delta_qaic`; curves on `percentiles` for the outcomes `curve_outcomes` (my choices, df and threshold as the cancer
+  # project).
+  nonlinear:
+    df: 4
+    delta_qaic: 10
+    percentiles: [1, 2.5, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 97.5, 99]
+    curve_outcomes: [dementia, alzheimer]
+  # Variance of the change explained (scripts/outcomes/exwas_change_variance.py): beta-binomial R2 = 1 - rho(set) /
+  # rho(null), in sample and cross-validated (random folds, leave one state out). My choices: 10 folds, seed.
+  variance_explained:
+    folds: 10
+    seed: 20261206
   # Control outcomes for the change ExWAS (user request 2026-12-06, "controles negativos"): outcomes outside the
   # neurological set, ages 60+ (the age of dementia deaths; my choice), refitted with the same model, periods, adjuster
   # and exposome. If dementia's socioeconomic RRs were only the general catching-up of registration, certification

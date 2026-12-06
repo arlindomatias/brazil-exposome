@@ -102,7 +102,8 @@ def outcome_targets(source):
         f"plots/{g}/asr_joinpoint.png", f"plots/{g}/joinpoint_aapc.png",
         f"plots/{g}/apc_effects.png", f"plots/{g}/apc_effects_sex.png", f"plots/{g}/smr_by_fifth.png",
         f"plots/{g}/smr_fifth_ratio_regions.png", f"plots/{g}/asr_sex_ratio.png",
-        f"plots/{g}/exwas_sex_comparison.png"] + [
+        f"plots/{g}/exwas_sex_comparison.png", f"plots/{g}/exwas_outcomes_change_nonlinear.png",
+        f"plots/{g}/exwas_outcomes_change_variance.png"] + [
         f"plots/{g}/exwas_outcomes_change_restricted_{x}.png" for x in config["outcomes"]["exwas"]["restrict_ill_defined"]]
     return [opath(f, source) for f in files]
 
@@ -2014,6 +2015,71 @@ for SRC, SIN in OUT_SOURCES.items():
             "envs/timeseries.yaml"
         script:
             "scripts/outcomes/exwas_outcomes_change.py"
+
+    rule:
+        name: oname("exwas_change_nonlinear", SRC)
+        # Spline vs linear exposure-response of the change ExWAS (outcomes.nonlinear).
+        input:
+            observed_expected=P("data/neurodegenerative_diseases/outcome_observed_expected.tsv"),
+            registry=P("data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz"),
+            exposome="results/exposome_census_mean.tsv",
+            coordinates="data/municipality_coordinates.tsv",
+            variables="scripts/exposome/map_variables.py",
+            design="scripts/outcomes/change_design.py",
+        output:
+            table=P("results/neurodegenerative_diseases/exwas_outcomes_change_nonlinear.tsv"),
+            curves=P("results/neurodegenerative_diseases/exwas_outcomes_change_nonlinear_curves.tsv"),
+        params:
+            source=SRC,
+        log:
+            P("logs/neurodegenerative_diseases/exwas_outcomes_change_nonlinear.log"),
+        conda:
+            "envs/timeseries.yaml"
+        script:
+            "scripts/outcomes/exwas_change_nonlinear.py"
+
+    rule:
+        name: oname("exwas_change_variance", SRC)
+        # Variance of the change explained by the exposome, state and adjuster (outcomes.variance_explained).
+        input:
+            observed_expected=P("data/neurodegenerative_diseases/outcome_observed_expected.tsv"),
+            registry=P("data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz"),
+            exposome="results/exposome_census_mean.tsv",
+            coordinates="data/municipality_coordinates.tsv",
+            variables="scripts/exposome/map_variables.py",
+            design="scripts/outcomes/change_design.py",
+        output:
+            P("results/neurodegenerative_diseases/exwas_outcomes_change_variance.tsv"),
+        params:
+            source=SRC,
+        threads: 2
+        log:
+            P("logs/neurodegenerative_diseases/exwas_outcomes_change_variance.log"),
+        conda:
+            "envs/timeseries.yaml"
+        script:
+            "scripts/outcomes/exwas_change_variance.py"
+
+    rule:
+        name: oname("plot_exwas_change_followup", SRC)
+        # Exposure-response curves and variance explained of the change ExWAS.
+        input:
+            nonlinear=P("results/neurodegenerative_diseases/exwas_outcomes_change_nonlinear.tsv"),
+            curves=P("results/neurodegenerative_diseases/exwas_outcomes_change_nonlinear_curves.tsv"),
+            variance=P("results/neurodegenerative_diseases/exwas_outcomes_change_variance.tsv"),
+            exwas=P("results/neurodegenerative_diseases/exwas_outcomes_change.tsv"),
+            style="scripts/mortality/plot_style.py",
+        output:
+            curves=P("plots/neurodegenerative_diseases/exwas_outcomes_change_nonlinear.png"),
+            variance=P("plots/neurodegenerative_diseases/exwas_outcomes_change_variance.png"),
+        params:
+            source=SRC,
+        log:
+            P("logs/neurodegenerative_diseases/plot_exwas_change_followup.log"),
+        conda:
+            "envs/report.yaml"
+        script:
+            "scripts/outcomes/plot_exwas_change_followup.py"
 
     rule:
         name: oname("plot_outcomes", SRC)
