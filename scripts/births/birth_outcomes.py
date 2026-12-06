@@ -2,10 +2,10 @@
 
 For each indicator of config `births.indicators` (numerator column of data/births_municipality_mother_age.tsv.gz, or a
 group of 3-character Q codes of data/birth_anomalies_municipality.tsv.gz) and each period of `births.periods`:
-- national proportion per mother's 5-year age group = numerator / denominator over the mesh municipalities (births with
-  unknown mother's age get the national all-age proportion);
+- national proportion per mother's 5-year age group = numerator / denominator over the mesh municipalities (unknown
+  mother's age = one more group, so observed and expected totals match);
 - expected = sum over age groups of the municipality's denominator x the national proportion (indirect
-  standardisation), observed = numerator; ratio O/E (1 = national level for that maternal age structure) and an
+  standardisation; births with unknown mother's age form their own group), observed = numerator; ratio O/E (1 = national level for that maternal age structure) and an
   empirical-Bayes ratio (Poisson-gamma, global prior, Marshall's moments, as the death SMR);
 - codes outside the mesh (incl. xx0000) are left out and counted in the summary.
 Yearly crude proportions for Brazil and regions (mesh municipalities) are written for the trend figure.
@@ -76,9 +76,7 @@ for name, o in cfg["indicators"].items():
         if sorted(p["year"].unique()) != list(range(y0, y1 + 1)):
             raise ValueError(f"{name}: births missing years of {label}")
         nat = p.groupby("mother_age_group")[["numerator", "denominator"]].sum()
-        known = nat.drop(AGE_UNKNOWN, errors="ignore")
-        prop = known["numerator"] / known["denominator"]
-        prop.loc[AGE_UNKNOWN] = nat["numerator"].sum() / nat["denominator"].sum()
+        prop = (nat["numerator"] / nat["denominator"]).fillna(0)
         nat_rows.append(nat.assign(pct=100 * nat["numerator"] / nat["denominator"], period=label, indicator=name)
                         .reset_index())
         m = p.groupby(["mun", "mother_age_group"])[["numerator", "denominator"]].sum().reset_index()

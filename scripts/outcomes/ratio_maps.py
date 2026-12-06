@@ -98,12 +98,16 @@ def trend_figure(plt, table, key, keys, titles, ylabel, title, caption, path, nc
         for x in marks:
             ax.axvline(x, color=ps.REFERENCE, linewidth=0.8, linestyle=":", zorder=1)
         if log:
+            from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
             ax.set_yscale("log")
+            ax.yaxis.set_major_locator(LogLocator(base=10, subs=(1, 2, 5)))
+            ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+            ax.yaxis.set_minor_formatter(NullFormatter())
         else:
             ax.set_ylim(0, None)
         ax.xaxis.set_major_locator(MaxNLocator(integer=True, nbins=5))
         ax.tick_params(length=0, labelsize=8)
-        ax.set_title(textwrap.fill(titles[name], 40), fontsize=9.5, color=ps.TEXT, loc="left")
+        ax.set_title(textwrap.fill(titles[name], 34), fontsize=9.5, color=ps.TEXT, loc="left")
     for ax in axes[:, 0]:
         ax.set_ylabel(ylabel, fontsize=8.5)
     from matplotlib.lines import Line2D

@@ -10,7 +10,8 @@ Outputs (repository copies on the SSD, git-ignored):
   anomaly_known, anomaly;
 - data/birth_anomalies_municipality.tsv.gz: year, mun, mother_age_group, code (3-character ICD-10 Q code), births;
 - results/sinasc_births_summary.tsv: per year, births, % inside the mesh, % of each indicator among known values,
-  % unknown, anomalies per 1,000 births.
+  % unknown, anomalies per 1,000 births (over all births: in 2000 IDANOMAL is absent, so only Q-coded births are
+  "known").
 """
 import sys
 
@@ -43,7 +44,7 @@ out = pd.DataFrame({"births": s["births"],
                     "mother_age_unknown_pct": 100 * y[y["unknown_age"]].groupby("year")["births"].sum().reindex(
                         s.index, fill_value=0) / s["births"]})
 for ind, known in [("low_weight", "weight_known"), ("very_low_weight", "weight_known"), ("preterm", "gestation_known"),
-                   ("low_apgar5", "apgar5_known"), ("anomaly", "anomaly_known")]:
+                   ("low_apgar5", "apgar5_known")]:
     out[f"{ind}_pct"] = 100 * s[ind] / s[known]
 for known in ["weight_known", "gestation_known", "apgar5_known", "anomaly_known"]:
     out[f"{known.replace('_known', '')}_unknown_pct"] = 100 * (1 - s[known] / s["births"])

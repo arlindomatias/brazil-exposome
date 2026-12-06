@@ -887,8 +887,8 @@ births:
   # data/birth_anomalies_municipality.tsv.gz). Outcome group folder `births`. Each indicator is a proportion of the
   # births with a known value (`denominator`); expected = sum over mother's 5-year age groups of the municipality's
   # births x the national proportion of that age group in the period (indirect standardisation for maternal age), so
-  # O/E 1 = the national level; EB Poisson-gamma as the SMR. Births with unknown mother's age use the national
-  # all-age proportion.
+  # O/E 1 = the national level; EB Poisson-gamma as the SMR. Births with unknown mother's age are one more age
+  # group.
   group: births
   # Periods (my choice): windows around the census years 2000, 2010 and 2022 of the exposome.
   periods: [[2000, 2004], [2008, 2012], [2020, 2024]]
