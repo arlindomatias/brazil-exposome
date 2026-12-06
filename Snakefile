@@ -84,6 +84,8 @@ rule all:
         "plots/neurodegenerative_diseases/joinpoint_aapc.png",
         "plots/neurodegenerative_diseases/apc_effects.png",
         "plots/neurodegenerative_diseases/apc_effects_sex.png",
+        "plots/neurodegenerative_diseases/smr_by_fifth.png",
+        "plots/neurodegenerative_diseases/smr_fifth_ratio_regions.png",
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -1501,6 +1503,42 @@ rule plot_outcome_joinpoint:
         "envs/report.yaml"
     script:
         "scripts/outcomes/plot_joinpoint.py"
+
+
+rule outcome_smr_by_fifth:
+    """SMR of the outcomes by population-weighted fifths of income and illiteracy (Brazil and within regions)."""
+    input:
+        observed_expected="data/neurodegenerative_diseases/outcome_observed_expected.tsv",
+        registry="data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz",
+        exposome="results/exposome_long.tsv",
+        population="data/population_municipality_sex_age.tsv.gz",
+        regions="data/uf_regions.tsv",
+    output:
+        groups="results/neurodegenerative_diseases/smr_by_fifth.tsv",
+        summary="results/neurodegenerative_diseases/smr_fifth_summary.tsv",
+    log:
+        "logs/neurodegenerative_diseases/outcome_smr_by_fifth.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/outcomes/smr_by_fifth.py"
+
+
+rule plot_outcome_smr_by_fifth:
+    """SMR by socioeconomic fifth (Brazil) and highest / lowest fifth ratio (Brazil and within regions)."""
+    input:
+        groups="results/neurodegenerative_diseases/smr_by_fifth.tsv",
+        summary="results/neurodegenerative_diseases/smr_fifth_summary.tsv",
+        style="scripts/mortality/plot_style.py",
+    output:
+        brazil="plots/neurodegenerative_diseases/smr_by_fifth.png",
+        regions="plots/neurodegenerative_diseases/smr_fifth_ratio_regions.png",
+    log:
+        "logs/neurodegenerative_diseases/plot_outcome_smr_by_fifth.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/outcomes/plot_smr_by_fifth.py"
 
 
 PROJ = config["population_projection"]

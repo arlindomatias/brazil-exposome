@@ -806,6 +806,13 @@ outcomes:
     series: [dementia, alzheimer, parkinson, dementia_any_mention, ill_defined]
     areas: [Brazil, North, Northeast, Center-West, Southeast, South]
     sexes: [male, female]
+  # SMR by population-weighted fifths of municipal socioeconomic variables (scripts/outcomes/smr_by_fifth.py; user
+  # request 2026-12-06, "SMR by income / education fifths per period"). Each map period is paired with the census year
+  # at or before its start (my choice: the exposome precedes the deaths). Fifths over Brazil and within each region.
+  gradient:
+    groups: 5
+    variables: [income_per_capita, illiteracy]
+    pairs: {"2000-2004": 2000, "2005-2014": 2000, "2015-2019": 2010}
   ill_defined_prefix: R   # R00-R99: % of all deaths of the municipality in the period = registration quality (adjuster)
   exwas:
     # Settings shared by the change and trend ExWAS (scripts/outcomes/exwas_outcomes_change.py): exposure z-score
