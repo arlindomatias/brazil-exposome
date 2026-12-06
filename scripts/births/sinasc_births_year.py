@@ -14,6 +14,7 @@ Coding (SINASC dictionary; checked on 2000, 2010 and 2024 files):
 - Apgar at 5 minutes APGAR5 0-10 known, low < 7;
 - congenital anomaly: IDANOMAL 1 yes, 2 no (known), 9 / blank unknown; a birth with any ICD-10 Q code in CODANOMAL also
   counts as "yes". Every 3-character Q code of CODANOMAL (several codes concatenated) is counted once per birth.
+Columns IDANOMAL, CODANOMAL and APGAR5 missing from a file (some early state files) are treated as unknown (logged).
 Outputs (temporary per year, merged by rule sinasc_births):
 - births: year, mun, mother_age_group, births, weight_known, low_weight, very_low_weight, gestation_known, preterm,
   apgar5_known, low_apgar5, anomaly_known, anomaly;
@@ -31,9 +32,30 @@ from dbc_reader import read_dbc  # noqa: E402
 
 year = int(sm.wildcards.year)
 COLUMNS = ["CODMUNRES", "IDADEMAE", "PESO", "GESTACAO", "APGAR5", "IDANOMAL", "CODANOMAL"]
+OPTIONAL = ["IDANOMAL", "CODANOMAL", "APGAR5"]   # absent from some early files (e.g. DNRO2000 has no IDANOMAL)
+
+
+def read_columns(path):
+    """read_dbc with the optional columns that the file has; the absent ones are blank (unknown)."""
+    present = list(COLUMNS)
+    while True:
+        try:
+            d = read_dbc(path, present)
+            break
+        except ValueError as e:
+            gone = [c for c in OPTIONAL if c in present and f"'{c}'" in str(e)]
+            if not gone:
+                raise
+            present = [c for c in present if c not in gone]
+    for c in set(COLUMNS) - set(present):
+        d[c] = ""
+        print(f"{path}: no column {c} (treated as unknown)", file=sys.stderr)
+    return d
+
+
 parts, anomalies, n_total = [], [], 0
 for path in sm.input.files:
-    d = read_dbc(path, COLUMNS)
+    d = read_columns(path)
     n_total += len(d)
     mun = d["CODMUNRES"].str[:6]
     age = pd.to_numeric(d["IDADEMAE"], errors="coerce")
