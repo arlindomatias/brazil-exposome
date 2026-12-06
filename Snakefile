@@ -77,6 +77,10 @@ rule all:
         "plots/maps_mfa_groups.png",
         "plots/maps_mfa_scores_2d.png",
         expand("plots/neurodegenerative_diseases/{stem}.png", stem=config["outcomes"]["smr_maps"]),
+        "results/sih_admissions_summary.tsv",
+        "results/sinasc_births_summary.tsv",
+        f"plots/{config['admissions']['group']}/admissions_map.png",
+        f"plots/{config['births']['group']}/birth_outcome_map.png",
         "results/neurodegenerative_diseases/exwas_outcomes_change.tsv",
         "plots/neurodegenerative_diseases/exwas_outcomes_change.png",
         "plots/neurodegenerative_diseases/exwas_outcomes_trend.png",
@@ -984,6 +988,223 @@ rule sim_deaths:
         "envs/timeseries.yaml"
     script:
         "scripts/mortality/merge_sim_deaths.py"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# SINASC live births and SIH/SUS hospital admissions (outcome sources; user request 2026-12-06)
+# ---------------------------------------------------------------------------------------------------------------
+
+SINASC = config["sinasc"]
+SINASC_YEARS = list(range(SINASC["years"][0], SINASC["years"][1] + 1))
+SINASC_DIR = DATA / SINASC["dataset"]
+SIH = config["sih"]
+SIH_YEARS = list(range(SIH["years"][0], SIH["years"][1] + 1))
+SIH_DIR = DATA / SIH["dataset"]
+
+
+def sih_files(year):
+    """The 27 x 12 RD files of one year in $DATA."""
+    return [str(SIH_DIR / SIH["file"].format(uf=uf, yy=f"{int(year) % 100:02d}", mm=f"{m:02d}"))
+            for uf in UFS for m in range(1, 13)]
+
+
+rule download_sinasc:
+    """SINASC live-birth files of one year, all states (FTP, case-insensitive names, size checked), kept in $DATA."""
+    output:
+        [str(SINASC_DIR / SINASC["file"].format(uf=uf, year="{year}")) for uf in UFS],
+    params:
+        directory=SINASC["ftp_dir"],
+        names=lambda w: [SINASC["file"].format(uf=uf, year=w.year) for uf in UFS],
+    log:
+        "logs/download_sinasc/{year}.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_datasus_ftp_dir.py"
+
+
+rule download_sih:
+    """SIH/SUS RD files of one year (27 states x 12 competence months; FTP, size checked), kept in $DATA."""
+    output:
+        [str(SIH_DIR / SIH["file"].format(uf=uf, yy="{yy}", mm=f"{m:02d}")) for uf in UFS for m in range(1, 13)],
+    params:
+        directory=SIH["ftp_dir"],
+        names=lambda w: [SIH["file"].format(uf=uf, yy=w.yy, mm=f"{m:02d}") for uf in UFS for m in range(1, 13)],
+    log:
+        "logs/download_sih/{yy}.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_datasus_ftp_dir.py"
+
+
+rule sinasc_births_year:
+    """Live births of one year by municipality of residence x mother's age group (weight, gestation, Apgar, anomaly
+    counts) and births per 3-character Q code of the congenital anomalies."""
+    input:
+        files=[str(SINASC_DIR / SINASC["file"].format(uf=uf, year="{year}")) for uf in UFS],
+        reader="scripts/development/dbc_reader.py",
+    output:
+        births=temp("data/sinasc_births/{year}.tsv.gz"),
+        anomalies=temp("data/sinasc_anomalies/{year}.tsv.gz"),
+    params:
+        dbc_dir=str(Path(workflow.basedir) / "scripts" / "development"),
+    log:
+        "logs/sinasc_births/{year}.log",
+    conda:
+        "envs/dbc.yaml"
+    script:
+        "scripts/births/sinasc_births_year.py"
+
+
+rule sinasc_births:
+    """All SINASC years in two tables (births by mother's age group; births per anomaly code) + a yearly summary."""
+    input:
+        births=expand("data/sinasc_births/{year}.tsv.gz", year=SINASC_YEARS),
+        anomalies=expand("data/sinasc_anomalies/{year}.tsv.gz", year=SINASC_YEARS),
+        coordinates="data/municipality_coordinates.tsv",
+    output:
+        births="data/births_municipality_mother_age.tsv.gz",
+        anomalies="data/birth_anomalies_municipality.tsv.gz",
+        summary="results/sinasc_births_summary.tsv",
+    log:
+        "logs/sinasc_births.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/births/merge_sinasc_births.py"
+
+
+rule sih_admissions_year:
+    """SUS admissions (AIH type 1) of one competence year by municipality of residence x sex x age group x main
+    diagnosis (3 characters): admissions, in-hospital deaths, days, ICU admissions, cost."""
+    input:
+        files=lambda w: sih_files(w.year),
+        reader="scripts/development/dbc_reader.py",
+    output:
+        "data/sih_admissions/{year}.tsv.gz",
+    params:
+        dbc_dir=str(Path(workflow.basedir) / "scripts" / "development"),
+    log:
+        "logs/sih_admissions/{year}.log",
+    conda:
+        "envs/dbc.yaml"
+    script:
+        "scripts/hospital/sih_admissions_year.py"
+
+
+rule sih_admissions:
+    """Yearly summary of the SIH tables (admissions, deaths, unknown fields, codes outside the mesh, by ICD chapter)."""
+    input:
+        years=expand("data/sih_admissions/{year}.tsv.gz", year=SIH_YEARS),
+        coordinates="data/municipality_coordinates.tsv",
+    output:
+        "results/sih_admissions_summary.tsv",
+    log:
+        "logs/sih_admissions.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/hospital/sih_admissions_summary.py"
+
+
+BIRTHS = config["births"]
+
+
+rule birth_outcomes:
+    """Maternal-age-standardised O/E of the live-birth indicators per municipality and period; yearly %."""
+    input:
+        births="data/births_municipality_mother_age.tsv.gz",
+        anomalies="data/birth_anomalies_municipality.tsv.gz",
+        coordinates="data/municipality_coordinates.tsv",
+        regions="data/uf_regions.tsv",
+    output:
+        observed_expected=f"data/{BIRTHS['group']}/birth_observed_expected.tsv",
+        summary=f"results/{BIRTHS['group']}/birth_outcome_summary.tsv",
+        by_year=f"results/{BIRTHS['group']}/birth_indicators_by_year.tsv",
+        national=f"results/{BIRTHS['group']}/birth_national_proportions.tsv",
+    log:
+        f"logs/{BIRTHS['group']}/birth_outcomes.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/births/birth_outcomes.py"
+
+
+rule plot_birth_outcomes:
+    """Quintile maps of the birth O/E (two figures) and the yearly indicator trends."""
+    input:
+        observed_expected=f"data/{BIRTHS['group']}/birth_observed_expected.tsv",
+        summary=f"results/{BIRTHS['group']}/birth_outcome_summary.tsv",
+        by_year=f"results/{BIRTHS['group']}/birth_indicators_by_year.tsv",
+        regions="data/uf_regions.tsv",
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+        mesh="scripts/geo/mesh.py",
+        outline="scripts/geo/outline.py",
+        classes="scripts/exposome/grid_classes.py",
+        maps="scripts/outcomes/ratio_maps.py",
+        style="scripts/mortality/plot_style.py",
+    output:
+        map_main=f"plots/{BIRTHS['group']}/birth_outcome_map.png",
+        map_more=f"plots/{BIRTHS['group']}/birth_outcome_map_more.png",
+        trend=f"plots/{BIRTHS['group']}/birth_indicators_trend.png",
+        quintiles=f"results/{BIRTHS['group']}/birth_outcome_quintiles.tsv",
+    log:
+        f"logs/{BIRTHS['group']}/plot_birth_outcomes.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/births/plot_birth_outcomes.py"
+
+
+ADM = config["admissions"]
+
+
+rule admissions_outcomes:
+    """SUS admissions of the neurological outcomes: O/E per municipality and period, yearly ASR (Brazil, regions)."""
+    input:
+        admissions=expand("data/sih_admissions/{year}.tsv.gz", year=SIH_YEARS),
+        population="data/population_municipality_sex_age.tsv.gz",
+        standard=ADM["standard_population"],
+        coordinates="data/municipality_coordinates.tsv",
+        regions="data/uf_regions.tsv",
+    output:
+        observed_expected=f"data/{ADM['group']}/admissions_observed_expected.tsv",
+        summary=f"results/{ADM['group']}/admissions_summary.tsv",
+        asr=f"results/{ADM['group']}/admissions_asr_by_year.tsv",
+    log:
+        f"logs/{ADM['group']}/admissions_outcomes.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/hospital/admissions_outcomes.py"
+
+
+rule plot_admissions:
+    """Quintile map of the admission O/E and yearly ASR trends."""
+    input:
+        observed_expected=f"data/{ADM['group']}/admissions_observed_expected.tsv",
+        summary=f"results/{ADM['group']}/admissions_summary.tsv",
+        asr=f"results/{ADM['group']}/admissions_asr_by_year.tsv",
+        regions="data/uf_regions.tsv",
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+        mesh="scripts/geo/mesh.py",
+        outline="scripts/geo/outline.py",
+        classes="scripts/exposome/grid_classes.py",
+        maps="scripts/outcomes/ratio_maps.py",
+        style="scripts/mortality/plot_style.py",
+    output:
+        map=f"plots/{ADM['group']}/admissions_map.png",
+        trend=f"plots/{ADM['group']}/admissions_asr_trend.png",
+        quintiles=f"results/{ADM['group']}/admissions_quintiles.tsv",
+    log:
+        f"logs/{ADM['group']}/plot_admissions.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/hospital/plot_admissions.py"
 
 
 # ---------------------------------------------------------------------------------------------------------------

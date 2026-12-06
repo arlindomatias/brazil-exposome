@@ -62,6 +62,24 @@ sim:
   # coded by its 30 administrative regions (334501-334530; ~50,000 deaths a year, 6% of Brazil) instead of 330455.
   recode_prefix: {"3345": "330455"}
 
+sinasc:
+  # DATASUS SINASC live births by state of residence (user request 2026-12-06: births outcome group). Files DN<UF><year>
+  # from the FTP folder below (names mix .DBC/.dbc: matched case-insensitively), kept in $DATA. Years: 2000-2024 (my
+  # choice: same span as the POPSVS population; 2025-2026 are still preliminary).
+  dataset: datasus_sinasc
+  ftp_dir: "ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/1996_/Dados/DNRES"
+  file: "DN{uf}{year}.dbc"
+  years: [2000, 2024]
+
+sih:
+  # DATASUS SIH/SUS reduced AIH files (RD<UF><yy><mm>, one per state and competence month), kept in $DATA (user
+  # request 2026-12-06: hospital admissions outcome group). Years 2008-2024 (my choice: the 200801_ folder, after the
+  # 2008 SIGTAP procedure table; older files use another layout; 2025-2026 are still being updated).
+  dataset: datasus_sih
+  ftp_dir: "ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/200801_/Dados"
+  file: "RD{uf}{yy}{mm}.dbc"
+  years: [2008, 2024]
+
 socioeconomic:
   # Socioeconomic, urbanisation, housing and occupation layer (user decisions 2026-12-05, see CLAUDE.md):
   # 2000 and 2010 from the Atlas do Desenvolvimento Humano (Ipeadata API, one series per code; `atlas_ratio` =
@@ -842,3 +860,56 @@ outcomes:
     skew_log: 2
     alpha: 0.05            # Benjamini-Hochberg within outcome x exposome year
     mark_min_rr: 1.1       # marked: q < alpha and RR >= 1.1 or <= 1/1.1 per SD
+
+admissions:
+  # SUS hospital admissions (SIH, AIH type 1, competence year, municipality of residence, main diagnosis at 3
+  # characters; data/sih_admissions/<year>.tsv.gz) of the neurological outcomes (user request 2026-12-06). Same
+  # indirect standardisation as the deaths: expected = national sex x 5-year age rates of the period x POPSVS
+  # person-years; EB Poisson-gamma ratio. SIH covers only SUS-financed admissions (~70% of the population has no
+  # private plan; coverage varies between municipalities), so the ratio mixes disease, access and SUS dependence.
+  group: neurodegenerative_diseases
+  # Periods (my choice): 2008-2014 (SIH reduced files start in 2008), 2015-2019 (as the last mortality map period),
+  # 2020-2024 (COVID years and after).
+  periods: [[2008, 2014], [2015, 2019], [2020, 2024]]
+  definitions:
+    dementia: {label: "Alzheimer disease and other dementias", codes: [F00, F01, F02, F03, G30, G31]}
+    alzheimer: {label: "Alzheimer disease", codes: [G30]}
+    parkinson: {label: "Parkinson disease", codes: [G20]}
+    motor_neuron: {label: "Motor neuron disease and spinal muscular atrophy", codes: [G12]}
+    multiple_sclerosis: {label: "Multiple sclerosis", codes: [G35]}
+    epilepsy: {label: "Epilepsy and status epilepticus", codes: [G40, G41]}
+    stroke: {label: "Stroke", codes: [I60, I61, I62, I63, I64]}
+  standard_population: data/standard_population_segi.tsv
+  min_age_trunc: 60        # truncated ASR (60+) next to the all-age ASR
+
+births:
+  # Live-birth outcomes from SINASC (user request 2026-12-06; data/births_municipality_mother_age.tsv.gz and
+  # data/birth_anomalies_municipality.tsv.gz). Outcome group folder `births`. Each indicator is a proportion of the
+  # births with a known value (`denominator`); expected = sum over mother's 5-year age groups of the municipality's
+  # births x the national proportion of that age group in the period (indirect standardisation for maternal age), so
+  # O/E 1 = the national level; EB Poisson-gamma as the SMR. Births with unknown mother's age use the national
+  # all-age proportion.
+  group: births
+  # Periods (my choice): windows around the census years 2000, 2010 and 2022 of the exposome.
+  periods: [[2000, 2004], [2008, 2012], [2020, 2024]]
+  indicators:
+    low_weight: {label: "Low birth weight (< 2,500 g)", numerator: low_weight, denominator: weight_known}
+    very_low_weight: {label: "Very low birth weight (< 1,500 g)", numerator: very_low_weight,
+                      denominator: weight_known}
+    # GESTACAO is computed from the weeks of gestation from 2011 (new birth certificate): the recorded preterm share
+    # jumps then (series break; compare periods with care).
+    preterm: {label: "Preterm birth (< 37 weeks)", numerator: preterm, denominator: gestation_known}
+    low_apgar5: {label: "Apgar score at 5 minutes < 7", numerator: low_apgar5, denominator: apgar5_known}
+    anomaly: {label: "Any congenital anomaly", numerator: anomaly, denominator: births}
+    # Groups of 3-character Q codes (births summed over the codes: a birth with two codes of one group counts twice,
+  # rare); Brazilian priority anomalies (Ministry of Health
+    # 2021 list) at the 3-character level.
+    neural_tube: {label: "Neural tube defects (Q00, Q01, Q05)", codes: [Q00, Q01, Q05], denominator: births}
+    microcephaly: {label: "Microcephaly (Q02)", codes: [Q02], denominator: births}
+    heart: {label: "Congenital heart defects (Q20-Q28)", codes: [Q20, Q21, Q22, Q23, Q24, Q25, Q26, Q27, Q28],
+            denominator: births}
+    orofacial_cleft: {label: "Orofacial clefts (Q35-Q37)", codes: [Q35, Q36, Q37], denominator: births}
+    limb: {label: "Limb defects (Q66, Q69, Q71-Q73)", codes: [Q66, Q69, Q71, Q72, Q73], denominator: births}
+    down_syndrome: {label: "Down syndrome (Q90)", codes: [Q90], denominator: births}
+  # indicators in the main map figure (the rest in a second figure)
+  map_main: [low_weight, preterm, low_apgar5, anomaly]
