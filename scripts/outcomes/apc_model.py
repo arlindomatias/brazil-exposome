@@ -115,12 +115,17 @@ def detrend(M, n):
     return (np.eye(n) - H @ np.linalg.pinv(H)) @ M
 
 
+MIN_DEATHS = int(cfg.get("min_deaths", 0))
 runs = [(s, a, "all") for s in cfg["series"] for a in cfg["areas"]]
 runs += [(s, "Brazil", sex) for s in cfg["series"] for sex in cfg["sexes"]]
 summary, local, cohort_rows, period_rows, age_rows = [], [], [], [], []
 for series, area, sex in runs:
     key = dict(series=series, label=labels[series], area=area, sex=sex)
     t, coverage = lexis(series, area, sex)
+    if t["deaths"].sum() < MIN_DEATHS:
+        print(f"{series} / {area} / {sex}: {int(t['deaths'].sum())} deaths < min_deaths {MIN_DEATHS}: skipped",
+              file=sys.stderr)
+        continue
     res, X, blocks, beta, cov, null = fit(t, "apc")
     if null.shape[0] != 1:
         raise ValueError(f"{key}: expected one dependency in the APC design, found {null.shape[0]}")

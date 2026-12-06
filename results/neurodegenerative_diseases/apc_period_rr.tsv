@@ -119,6 +119,41 @@ dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	2005-2009	200
 dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	2010-2014	2010	1.0000	1.0000	1.0000	True
 dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	2015-2019	2015	1.6037	1.4746	1.7441	False
 dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	2020-2024	2020	2.5219	2.3241	2.7365	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	2000-2004	2000	0.5874	0.5513	0.6258	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	2005-2009	2005	0.7996	0.7576	0.8439	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	2015-2019	2015	1.2259	1.1702	1.2841	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	2020-2024	2020	1.4783	1.4019	1.5589	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	2000-2004	2000	0.3666	0.3086	0.4355	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	2005-2009	2005	0.6367	0.5558	0.7293	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	2015-2019	2015	1.4317	1.2859	1.5941	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	2020-2024	2020	1.7861	1.5791	2.0202	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	all	2000-2004	2000	0.5916	0.4529	0.7729	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	all	2005-2009	2005	0.8170	0.6522	1.0235	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	all	2015-2019	2015	1.2019	0.9970	1.4489	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	all	2020-2024	2020	1.3171	1.0707	1.6201	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	2000-2004	2000	0.6122	0.5563	0.6736	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	2005-2009	2005	0.8468	0.7816	0.9173	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	2015-2019	2015	1.1960	1.1144	1.2835	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	2020-2024	2020	1.3703	1.2618	1.4881	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	2000-2004	2000	0.7024	0.6161	0.8008	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	2005-2009	2005	0.8007	0.7124	0.8998	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	2015-2019	2015	1.1316	1.0223	1.2525	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	2020-2024	2020	1.5231	1.3574	1.7091	False
+multiple_sclerosis	Multiple sclerosis	Brazil	all	2000-2004	2000	1.2364	1.0874	1.4057	False
+multiple_sclerosis	Multiple sclerosis	Brazil	all	2005-2009	2005	1.1364	1.0029	1.2876	False
+multiple_sclerosis	Multiple sclerosis	Brazil	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+multiple_sclerosis	Multiple sclerosis	Brazil	all	2015-2019	2015	0.7189	0.6336	0.8157	False
+multiple_sclerosis	Multiple sclerosis	Brazil	all	2020-2024	2020	0.6150	0.5369	0.7045	False
+multiple_sclerosis	Multiple sclerosis	Southeast	all	2000-2004	2000	1.4454	1.2178	1.7154	False
+multiple_sclerosis	Multiple sclerosis	Southeast	all	2005-2009	2005	1.1685	0.9828	1.3893	False
+multiple_sclerosis	Multiple sclerosis	Southeast	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+multiple_sclerosis	Multiple sclerosis	Southeast	all	2015-2019	2015	0.7091	0.5947	0.8455	False
+multiple_sclerosis	Multiple sclerosis	Southeast	all	2020-2024	2020	0.6351	0.5264	0.7662	False
 ill_defined	Ill-defined causes (R00-R99)	Brazil	all	2000-2004	2000	2.5707	2.5192	2.6231	False
 ill_defined	Ill-defined causes (R00-R99)	Brazil	all	2005-2009	2005	1.3699	1.3411	1.3993	False
 ill_defined	Ill-defined causes (R00-R99)	Brazil	all	2010-2014	2010	1.0000	1.0000	1.0000	True
@@ -189,6 +224,26 @@ dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	2005-2009
 dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	2010-2014	2010	1.0000	1.0000	1.0000	True
 dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	2015-2019	2015	1.1535	1.1126	1.1961	False
 dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	2020-2024	2020	1.6430	1.5853	1.7028	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	2000-2004	2000	0.5975	0.5365	0.6653	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	2005-2009	2005	0.8266	0.7546	0.9055	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	2010-2014	2010	1.0000	1.0000	1.0000	True
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	2015-2019	2015	1.2588	1.1630	1.3626	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	2020-2024	2020	1.5594	1.4231	1.7087	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	2000-2004	2000	0.5774	0.5416	0.6157	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	2005-2009	2005	0.7720	0.7308	0.8155	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	2010-2014	2010	1.0000	1.0000	1.0000	True
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	2015-2019	2015	1.1954	1.1407	1.2526	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	2020-2024	2020	1.4072	1.3345	1.4839	False
+multiple_sclerosis	Multiple sclerosis	Brazil	male	2000-2004	2000	1.2389	1.0667	1.4390	False
+multiple_sclerosis	Multiple sclerosis	Brazil	male	2005-2009	2005	1.1223	0.9698	1.2988	False
+multiple_sclerosis	Multiple sclerosis	Brazil	male	2010-2014	2010	1.0000	1.0000	1.0000	True
+multiple_sclerosis	Multiple sclerosis	Brazil	male	2015-2019	2015	0.6450	0.5540	0.7508	False
+multiple_sclerosis	Multiple sclerosis	Brazil	male	2020-2024	2020	0.5404	0.4574	0.6384	False
+multiple_sclerosis	Multiple sclerosis	Brazil	female	2000-2004	2000	1.2247	1.0542	1.4228	False
+multiple_sclerosis	Multiple sclerosis	Brazil	female	2005-2009	2005	1.1454	0.9905	1.3246	False
+multiple_sclerosis	Multiple sclerosis	Brazil	female	2010-2014	2010	1.0000	1.0000	1.0000	True
+multiple_sclerosis	Multiple sclerosis	Brazil	female	2015-2019	2015	0.7731	0.6693	0.8931	False
+multiple_sclerosis	Multiple sclerosis	Brazil	female	2020-2024	2020	0.6700	0.5748	0.7810	False
 ill_defined	Ill-defined causes (R00-R99)	Brazil	male	2000-2004	2000	2.4712	2.3978	2.5469	False
 ill_defined	Ill-defined causes (R00-R99)	Brazil	male	2005-2009	2005	1.3575	1.3147	1.4016	False
 ill_defined	Ill-defined causes (R00-R99)	Brazil	male	2010-2014	2010	1.0000	1.0000	1.0000	True

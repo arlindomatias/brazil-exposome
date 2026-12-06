@@ -76,7 +76,7 @@ rule all:
         "results/maps_mfa_eigenvalues.tsv",
         "plots/maps_mfa_groups.png",
         "plots/maps_mfa_scores_2d.png",
-        "plots/neurodegenerative_diseases/outcome_smr_map.png",
+        expand("plots/neurodegenerative_diseases/{stem}.png", stem=config["outcomes"]["smr_maps"]),
         "results/neurodegenerative_diseases/exwas_outcomes_change.tsv",
         "plots/neurodegenerative_diseases/exwas_outcomes_change.png",
         "plots/neurodegenerative_diseases/exwas_outcomes_trend.png",
@@ -1490,7 +1490,7 @@ rule plot_outcomes:
         classes="scripts/exposome/grid_classes.py",
         style="scripts/mortality/plot_style.py",
     output:
-        smr_map="plots/neurodegenerative_diseases/outcome_smr_map.png",
+        maps=expand("plots/neurodegenerative_diseases/{stem}.png", stem=OUT["smr_maps"]),
         quintiles="results/neurodegenerative_diseases/outcome_smr_quintiles.tsv",
     log:
         "logs/neurodegenerative_diseases/plot_outcomes.log",

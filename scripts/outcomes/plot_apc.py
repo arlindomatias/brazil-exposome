@@ -46,6 +46,8 @@ def figure(groups, output, title, subtitle):
     for i, s in enumerate(series):
         for g, (area, sex, colour, _) in enumerate(groups):
             sel = lambda t: t[(t["series"] == s) & (t["area"] == area) & (t["sex"] == sex)]  # noqa: E731
+            if sel(summ).empty:   # not fitted (fewer than outcomes.apc.min_deaths deaths)
+                continue
             lw, band = (2.2, True) if g == 0 else (1.5, False)
             parts = [(sel(local), "age_start", "local_drift"), (sel(period), "period_start", "rr"),
                      (sel(cohort), "cohort", "rr"), (sel(agec), "age_start", "rate")]

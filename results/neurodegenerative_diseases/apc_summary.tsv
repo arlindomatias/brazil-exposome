@@ -23,6 +23,13 @@ dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	60-89	200
 dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	60-89	2000-2024	6909	68.2236	10	8.80947	8.08913	9.53461	13.5545	12	1.1188	0.151321	0.108282
 dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	60-89	2000-2024	80372	65.7316	10	3.22866	3.0102	3.44759	23.5555	12	1.96832	0.0204354	3.51001e-07
 dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	60-89	2000-2024	25797	67.869	10	5.30304	4.75467	5.85429	42.2764	12	3.5049	0.125476	9.51235e-06
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	60-89	2000-2024	16806	59.8952	10	4.65145	4.29793	5.00618	10.404	12	0.873289	0.0283033	0.0332501
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	60-89	2000-2024	2562	53.0325	10	8.27971	7.3956	9.17111	8.63525	12	0.708282	0.704225	0.00785521
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	all	60-89	2000-2024	1217	58.5378	10	4.05311	2.78197	5.33997	13.0645	12	1.05728	0.619528	0.497229
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	60-89	2000-2024	9389	63.4306	10	3.99142	3.42912	4.55677	13.4527	12	1.12775	0.043399	0.0385448
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	60-89	2000-2024	3275	60.8623	10	3.86069	3.10183	4.62513	9.31546	12	0.777942	0.301179	0.144052
+multiple_sclerosis	Multiple sclerosis	Brazil	all	60-89	2000-2024	3619	46.4868	10	-3.6408	-4.18523	-3.09327	16.5549	12	1.37055	0.000168474	0.104052
+multiple_sclerosis	Multiple sclerosis	Southeast	all	60-89	2000-2024	1760	46.8958	10	-4.19778	-4.92902	-3.46092	14.7217	12	1.21815	0.000935766	0.508067
 ill_defined	Ill-defined causes (R00-R99)	Brazil	all	60-89	2000-2024	1227144	55.1314	10	-5.74208	-5.8219	-5.66218	145.191	12	12.108	0.000103322	1.45648e-13
 ill_defined	Ill-defined causes (R00-R99)	North	all	60-89	2000-2024	101739	51.4733	10	-5.93972	-6.03371	-5.84564	16.5094	12	1.37134	2.08198e-05	9.14918e-11
 ill_defined	Ill-defined causes (R00-R99)	Northeast	all	60-89	2000-2024	445402	55.8506	10	-7.45069	-7.51537	-7.38597	31.1611	12	2.59917	2.70728e-06	6.13917e-18
@@ -37,5 +44,9 @@ parkinson	Parkinson disease	Brazil	male	60-89	2000-2024	38080	87.0798	10	3.03485
 parkinson	Parkinson disease	Brazil	female	60-89	2000-2024	28589	80.3107	10	2.51471	2.27955	2.7504	11.4879	12	0.956942	0.0032359	0.000256413
 dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	60-89	2000-2024	56810	74.2663	10	4.78854	4.58591	4.99156	15.8049	12	1.32575	0.000906845	1.00856e-06
 dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	60-89	2000-2024	74817	60.5115	10	4.80179	4.53034	5.07394	26.0573	12	2.17282	0.00349698	6.04917e-05
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	60-89	2000-2024	8466	55.723	10	4.78986	4.17453	5.40882	14.9335	12	1.23871	0.277432	0.4114
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	60-89	2000-2024	8339	64.8294	10	4.53756	4.18718	4.88912	5.43981	12	0.452532	0.00842103	0.00553549
+multiple_sclerosis	Multiple sclerosis	Brazil	male	60-89	2000-2024	1478	47.4783	10	-4.33014	-4.99234	-3.66333	9.4813	12	0.791744	0.000257904	0.0412759
+multiple_sclerosis	Multiple sclerosis	Brazil	female	60-89	2000-2024	2141	45.8262	10	-3.14812	-3.76882	-2.5234	12.9562	12	1.06786	0.000766148	0.396307
 ill_defined	Ill-defined causes (R00-R99)	Brazil	male	60-89	2000-2024	670550	53.0658	10	-5.48166	-5.60097	-5.36219	180.05	12	14.9837	3.98169e-05	2.98903e-11
 ill_defined	Ill-defined causes (R00-R99)	Brazil	female	60-89	2000-2024	556319	57.8648	10	-6.14688	-6.22608	-6.06761	60.4436	12	5.03247	0.01918	5.07698e-14

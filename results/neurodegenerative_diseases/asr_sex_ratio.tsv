@@ -449,6 +449,606 @@ dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	2021	asr	0.99
 dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	2022	asr	0.9992	0.9572	1.0431
 dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	2023	asr	1.0271	0.9830	1.0732
 dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	2024	asr	1.0429	1.0010	1.0867
+huntington	Huntington disease	Brazil	2000	asr	0.7404	0.2602	2.1066
+huntington	Huntington disease	Brazil	2001	asr	0.6000	0.2092	1.7206
+huntington	Huntington disease	Brazil	2002	asr	0.5437	0.1749	1.6897
+huntington	Huntington disease	Brazil	2003	asr	1.3814	0.6111	3.1226
+huntington	Huntington disease	Brazil	2004	asr	0.8647	0.3648	2.0495
+huntington	Huntington disease	Brazil	2005	asr	1.3256	0.6063	2.8983
+huntington	Huntington disease	Brazil	2006	asr	1.0270	0.5542	1.9033
+huntington	Huntington disease	Brazil	2007	asr	1.1283	0.5931	2.1465
+huntington	Huntington disease	Brazil	2008	asr	0.8421	0.4535	1.5638
+huntington	Huntington disease	Brazil	2009	asr	0.9070	0.5353	1.5367
+huntington	Huntington disease	Brazil	2010	asr	0.8233	0.4684	1.4470
+huntington	Huntington disease	Brazil	2011	asr	0.8315	0.4837	1.4295
+huntington	Huntington disease	Brazil	2012	asr	0.5822	0.3519	0.9635
+huntington	Huntington disease	Brazil	2013	asr	1.3480	0.8763	2.0734
+huntington	Huntington disease	Brazil	2014	asr	1.2303	0.7986	1.8953
+huntington	Huntington disease	Brazil	2015	asr	1.3000	0.8621	1.9604
+huntington	Huntington disease	Brazil	2016	asr	1.3043	0.9101	1.8695
+huntington	Huntington disease	Brazil	2017	asr	1.2123	0.8235	1.7847
+huntington	Huntington disease	Brazil	2018	asr	0.9528	0.6634	1.3684
+huntington	Huntington disease	Brazil	2019	asr	0.8512	0.6157	1.1768
+huntington	Huntington disease	Brazil	2020	asr	1.2954	0.9309	1.8027
+huntington	Huntington disease	Brazil	2021	asr	0.9414	0.7065	1.2544
+huntington	Huntington disease	Brazil	2022	asr	0.7901	0.5919	1.0546
+huntington	Huntington disease	Brazil	2023	asr	1.0306	0.7782	1.3647
+huntington	Huntington disease	Brazil	2024	asr	0.7413	0.5632	0.9759
+huntington	Huntington disease	Center-West	2000	asr			
+huntington	Huntington disease	Center-West	2001	asr	inf		
+huntington	Huntington disease	Center-West	2002	asr			
+huntington	Huntington disease	Center-West	2003	asr	inf		
+huntington	Huntington disease	Center-West	2004	asr	inf		
+huntington	Huntington disease	Center-West	2005	asr	2.0604	0.1816	23.3793
+huntington	Huntington disease	Center-West	2006	asr	0.6852	0.0938	5.0066
+huntington	Huntington disease	Center-West	2007	asr	1.3152	0.2114	8.1809
+huntington	Huntington disease	Center-West	2008	asr	0.0000		
+huntington	Huntington disease	Center-West	2009	asr	1.2426	0.1700	9.0850
+huntington	Huntington disease	Center-West	2010	asr	1.4197	0.2002	10.0676
+huntington	Huntington disease	Center-West	2011	asr	0.4140	0.0373	4.5955
+huntington	Huntington disease	Center-West	2012	asr	0.7686	0.1667	3.5435
+huntington	Huntington disease	Center-West	2013	asr	2.1089	0.5048	8.8105
+huntington	Huntington disease	Center-West	2014	asr	0.5939	0.0977	3.6096
+huntington	Huntington disease	Center-West	2015	asr	0.3318	0.0370	2.9735
+huntington	Huntington disease	Center-West	2016	asr	1.9888	0.6734	5.8738
+huntington	Huntington disease	Center-West	2017	asr	1.0191	0.2724	3.8124
+huntington	Huntington disease	Center-West	2018	asr	4.3014	0.9286	19.9251
+huntington	Huntington disease	Center-West	2019	asr	1.9161	0.5806	6.3232
+huntington	Huntington disease	Center-West	2020	asr	1.4316	0.4480	4.5753
+huntington	Huntington disease	Center-West	2021	asr	2.9546	0.9555	9.1363
+huntington	Huntington disease	Center-West	2022	asr	0.7419	0.2666	2.0649
+huntington	Huntington disease	Center-West	2023	asr	0.7413	0.2243	2.4500
+huntington	Huntington disease	Center-West	2024	asr	0.4658	0.1745	1.2437
+huntington	Huntington disease	North	2000	asr			
+huntington	Huntington disease	North	2001	asr	0.0000		
+huntington	Huntington disease	North	2002	asr			
+huntington	Huntington disease	North	2003	asr	0.0000		
+huntington	Huntington disease	North	2004	asr			
+huntington	Huntington disease	North	2005	asr			
+huntington	Huntington disease	North	2006	asr			
+huntington	Huntington disease	North	2007	asr	0.0000		
+huntington	Huntington disease	North	2008	asr			
+huntington	Huntington disease	North	2009	asr			
+huntington	Huntington disease	North	2010	asr	inf		
+huntington	Huntington disease	North	2011	asr	0.0000		
+huntington	Huntington disease	North	2012	asr	0.5137	0.0466	5.6577
+huntington	Huntington disease	North	2013	asr	1.4029	0.0865	22.7564
+huntington	Huntington disease	North	2014	asr	inf		
+huntington	Huntington disease	North	2015	asr	1.2035	0.0749	19.3495
+huntington	Huntington disease	North	2016	asr	inf		
+huntington	Huntington disease	North	2017	asr	2.9504	0.3072	28.3333
+huntington	Huntington disease	North	2018	asr	0.6116	0.0552	6.7728
+huntington	Huntington disease	North	2019	asr	3.1250	0.5948	16.4178
+huntington	Huntington disease	North	2020	asr	0.3942	0.0765	2.0308
+huntington	Huntington disease	North	2021	asr	0.0000		
+huntington	Huntington disease	North	2022	asr	1.4946	0.4168	5.3598
+huntington	Huntington disease	North	2023	asr	1.7696	0.2933	10.6767
+huntington	Huntington disease	North	2024	asr	0.7312	0.1633	3.2727
+huntington	Huntington disease	Northeast	2000	asr			
+huntington	Huntington disease	Northeast	2001	asr	0.0000		
+huntington	Huntington disease	Northeast	2002	asr			
+huntington	Huntington disease	Northeast	2003	asr	0.9630	0.0600	15.4549
+huntington	Huntington disease	Northeast	2004	asr			
+huntington	Huntington disease	Northeast	2005	asr	0.7037	0.0443	11.1746
+huntington	Huntington disease	Northeast	2006	asr	0.3394	0.0310	3.7195
+huntington	Huntington disease	Northeast	2007	asr	inf		
+huntington	Huntington disease	Northeast	2008	asr	2.0741	0.2282	18.8514
+huntington	Huntington disease	Northeast	2009	asr	0.6797	0.1125	4.1066
+huntington	Huntington disease	Northeast	2010	asr	0.0000		
+huntington	Huntington disease	Northeast	2011	asr	0.0000		
+huntington	Huntington disease	Northeast	2012	asr	0.2091	0.0211	2.0768
+huntington	Huntington disease	Northeast	2013	asr	0.8925	0.2646	3.0101
+huntington	Huntington disease	Northeast	2014	asr	3.4321	0.7305	16.1251
+huntington	Huntington disease	Northeast	2015	asr	2.4623	0.6411	9.4573
+huntington	Huntington disease	Northeast	2016	asr	1.3324	0.5885	3.0166
+huntington	Huntington disease	Northeast	2017	asr	1.0850	0.4395	2.6782
+huntington	Huntington disease	Northeast	2018	asr	1.4405	0.5452	3.8058
+huntington	Huntington disease	Northeast	2019	asr	0.4975	0.2288	1.0817
+huntington	Huntington disease	Northeast	2020	asr	1.3953	0.6042	3.2223
+huntington	Huntington disease	Northeast	2021	asr	0.5747	0.2918	1.1319
+huntington	Huntington disease	Northeast	2022	asr	0.7152	0.3752	1.3633
+huntington	Huntington disease	Northeast	2023	asr	0.8862	0.4858	1.6166
+huntington	Huntington disease	Northeast	2024	asr	0.7264	0.3764	1.4016
+huntington	Huntington disease	South	2000	asr	inf		
+huntington	Huntington disease	South	2001	asr	1.9118	0.1733	21.0913
+huntington	Huntington disease	South	2002	asr	1.2945	0.2154	7.7794
+huntington	Huntington disease	South	2003	asr	0.6146	0.1012	3.7329
+huntington	Huntington disease	South	2004	asr	1.2205	0.2705	5.5070
+huntington	Huntington disease	South	2005	asr	0.9586	0.2383	3.8563
+huntington	Huntington disease	South	2006	asr	1.8168	0.5432	6.0760
+huntington	Huntington disease	South	2007	asr	1.9847	0.4939	7.9750
+huntington	Huntington disease	South	2008	asr	0.6649	0.2286	1.9341
+huntington	Huntington disease	South	2009	asr	0.9114	0.3922	2.1176
+huntington	Huntington disease	South	2010	asr	0.3677	0.0945	1.4315
+huntington	Huntington disease	South	2011	asr	1.3466	0.5087	3.5643
+huntington	Huntington disease	South	2012	asr	0.6954	0.2788	1.7346
+huntington	Huntington disease	South	2013	asr	1.6887	0.7548	3.7782
+huntington	Huntington disease	South	2014	asr	0.6941	0.3083	1.5625
+huntington	Huntington disease	South	2015	asr	1.2585	0.6293	2.5168
+huntington	Huntington disease	South	2016	asr	1.0682	0.4821	2.3669
+huntington	Huntington disease	South	2017	asr	1.9352	0.8670	4.3194
+huntington	Huntington disease	South	2018	asr	0.9675	0.4799	1.9507
+huntington	Huntington disease	South	2019	asr	0.7535	0.3918	1.4492
+huntington	Huntington disease	South	2020	asr	1.0563	0.5015	2.2250
+huntington	Huntington disease	South	2021	asr	0.7805	0.4138	1.4724
+huntington	Huntington disease	South	2022	asr	0.7755	0.4172	1.4414
+huntington	Huntington disease	South	2023	asr	1.5396	0.8728	2.7157
+huntington	Huntington disease	South	2024	asr	0.7420	0.4122	1.3357
+huntington	Huntington disease	Southeast	2000	asr	0.5374	0.1738	1.6618
+huntington	Huntington disease	Southeast	2001	asr	0.4367	0.1087	1.7546
+huntington	Huntington disease	Southeast	2002	asr	0.3110	0.0628	1.5410
+huntington	Huntington disease	Southeast	2003	asr	1.8456	0.6305	5.4022
+huntington	Huntington disease	Southeast	2004	asr	0.4343	0.1288	1.4642
+huntington	Huntington disease	Southeast	2005	asr	1.6260	0.5290	4.9981
+huntington	Huntington disease	Southeast	2006	asr	0.9477	0.4135	2.1724
+huntington	Huntington disease	Southeast	2007	asr	0.9176	0.3998	2.1061
+huntington	Huntington disease	Southeast	2008	asr	0.9871	0.4076	2.3906
+huntington	Huntington disease	Southeast	2009	asr	0.9492	0.4343	2.0744
+huntington	Huntington disease	Southeast	2010	asr	1.0090	0.4935	2.0630
+huntington	Huntington disease	Southeast	2011	asr	0.8632	0.4142	1.7989
+huntington	Huntington disease	Southeast	2012	asr	0.5631	0.2753	1.1516
+huntington	Huntington disease	Southeast	2013	asr	1.2225	0.6512	2.2950
+huntington	Huntington disease	Southeast	2014	asr	1.3646	0.7507	2.4806
+huntington	Huntington disease	Southeast	2015	asr	1.3333	0.7269	2.4456
+huntington	Huntington disease	Southeast	2016	asr	1.2691	0.7578	2.1253
+huntington	Huntington disease	Southeast	2017	asr	0.9612	0.5429	1.7018
+huntington	Huntington disease	Southeast	2018	asr	0.6748	0.3981	1.1437
+huntington	Huntington disease	Southeast	2019	asr	0.9313	0.5671	1.5295
+huntington	Huntington disease	Southeast	2020	asr	1.4991	0.9429	2.3833
+huntington	Huntington disease	Southeast	2021	asr	1.0881	0.7214	1.6412
+huntington	Huntington disease	Southeast	2022	asr	0.7853	0.5097	1.2097
+huntington	Huntington disease	Southeast	2023	asr	0.9038	0.5939	1.3754
+huntington	Huntington disease	Southeast	2024	asr	0.7883	0.5304	1.1716
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2000	asr	0.6542	0.5427	0.7887
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2001	asr	0.6672	0.5569	0.7995
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2002	asr	0.8097	0.6769	0.9686
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2003	asr	0.7428	0.6258	0.8816
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2004	asr	0.7942	0.6749	0.9347
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2005	asr	0.7470	0.6381	0.8745
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2006	asr	0.7302	0.6278	0.8493
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2007	asr	0.8023	0.6930	0.9288
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2008	asr	0.6175	0.5345	0.7134
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2009	asr	0.7288	0.6384	0.8320
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2010	asr	0.7065	0.6163	0.8098
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2011	asr	0.6866	0.6046	0.7797
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2012	asr	0.7521	0.6651	0.8506
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2013	asr	0.7604	0.6743	0.8573
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2014	asr	0.7783	0.6919	0.8754
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2015	asr	0.7346	0.6556	0.8231
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2016	asr	0.7000	0.6271	0.7814
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2017	asr	0.7643	0.6862	0.8513
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2018	asr	0.7451	0.6714	0.8269
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2019	asr	0.7249	0.6554	0.8018
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2020	asr	0.6900	0.6243	0.7626
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2021	asr	0.6810	0.6186	0.7497
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2022	asr	0.6499	0.5906	0.7150
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2023	asr	0.7367	0.6712	0.8086
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2024	asr	0.6814	0.6216	0.7471
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2000	asr	0.3079	0.1358	0.6978
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2001	asr	0.8071	0.4289	1.5188
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2002	asr	0.9554	0.5153	1.7713
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2003	asr	0.8550	0.4288	1.7048
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2004	asr	0.9191	0.4967	1.7006
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2005	asr	0.7607	0.4438	1.3037
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2006	asr	0.7602	0.4052	1.4263
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2007	asr	0.7935	0.4676	1.3465
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2008	asr	0.6083	0.3524	1.0502
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2009	asr	0.4405	0.2636	0.7363
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2010	asr	0.5562	0.3307	0.9357
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2011	asr	0.5665	0.3422	0.9377
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2012	asr	1.1526	0.7391	1.7975
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2013	asr	0.9870	0.6511	1.4961
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2014	asr	1.0085	0.6497	1.5655
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2015	asr	0.7968	0.5309	1.1961
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2016	asr	0.9828	0.6607	1.4618
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2017	asr	0.7089	0.4854	1.0353
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2018	asr	0.7167	0.4839	1.0614
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2019	asr	0.6339	0.4384	0.9166
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2020	asr	0.6630	0.4706	0.9339
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2021	asr	0.9457	0.6756	1.3239
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2022	asr	0.9124	0.6517	1.2775
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2023	asr	0.7155	0.5093	1.0052
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2024	asr	0.8054	0.5573	1.1638
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2000	asr	0.1268	0.0157	1.0234
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2001	asr	0.1549	0.0192	1.2513
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2002	asr	0.7393	0.2318	2.3572
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2003	asr	0.3603	0.1099	1.1812
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2004	asr	1.4538	0.4666	4.5300
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2005	asr	0.7818	0.3132	1.9515
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2006	asr	1.6704	0.4558	6.1218
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2007	asr	0.6374	0.2206	1.8421
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2008	asr	0.7370	0.3187	1.7046
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2009	asr	0.5867	0.2726	1.2631
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2010	asr	0.5280	0.2550	1.0931
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2011	asr	0.8598	0.3652	2.0245
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2012	asr	0.9499	0.5259	1.7157
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2013	asr	0.7114	0.3600	1.4056
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2014	asr	0.6611	0.3722	1.1741
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2015	asr	1.0179	0.5506	1.8820
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2016	asr	0.5176	0.2647	1.0122
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2017	asr	0.6830	0.3825	1.2196
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2018	asr	0.9017	0.5406	1.5042
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2019	asr	0.4461	0.2592	0.7680
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2020	asr	0.8862	0.5503	1.4272
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2021	asr	0.7822	0.4796	1.2757
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2022	asr	0.8011	0.5178	1.2393
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2023	asr	0.6047	0.3718	0.9836
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2024	asr	0.7028	0.4471	1.1047
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2000	asr	0.6838	0.3670	1.2740
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2001	asr	0.9072	0.5181	1.5885
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2002	asr	0.7502	0.4326	1.3009
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2003	asr	0.7264	0.4227	1.2482
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2004	asr	0.8702	0.5449	1.3898
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2005	asr	0.6058	0.3947	0.9297
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2006	asr	0.7669	0.4926	1.1938
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2007	asr	0.6413	0.4277	0.9616
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2008	asr	0.7042	0.4959	1.0001
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2009	asr	0.7325	0.5292	1.0140
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2010	asr	0.6172	0.4305	0.8849
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2011	asr	0.6478	0.4687	0.8954
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2012	asr	0.7073	0.5170	0.9676
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2013	asr	0.6058	0.4500	0.8156
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2014	asr	0.6914	0.5166	0.9253
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2015	asr	0.6968	0.5350	0.9075
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2016	asr	0.7939	0.6111	1.0313
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2017	asr	0.9801	0.7632	1.2587
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2018	asr	0.7576	0.5983	0.9593
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2019	asr	0.6764	0.5407	0.8463
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2020	asr	0.6625	0.5254	0.8354
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2021	asr	0.6195	0.4975	0.7715
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2022	asr	0.7298	0.5901	0.9025
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2023	asr	0.6609	0.5358	0.8153
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2024	asr	0.6639	0.5399	0.8164
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2000	asr	0.6703	0.4575	0.9823
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2001	asr	0.6324	0.4377	0.9139
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2002	asr	0.7459	0.5157	1.0789
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2003	asr	0.6738	0.4729	0.9601
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2004	asr	0.8769	0.6286	1.2233
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2005	asr	0.6155	0.4271	0.8870
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2006	asr	0.7057	0.5018	0.9925
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2007	asr	0.8042	0.5650	1.1447
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2008	asr	0.7252	0.5264	0.9989
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2009	asr	0.7685	0.5704	1.0355
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2010	asr	0.6951	0.5104	0.9466
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2011	asr	0.5333	0.4020	0.7076
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2012	asr	0.7265	0.5431	0.9718
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2013	asr	0.8549	0.6398	1.1423
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2014	asr	0.8410	0.6346	1.1146
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2015	asr	0.7837	0.5944	1.0332
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2016	asr	0.6092	0.4712	0.7877
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2017	asr	0.6026	0.4529	0.8016
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2018	asr	0.5907	0.4574	0.7627
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2019	asr	0.8469	0.6664	1.0763
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2020	asr	0.7829	0.6148	0.9968
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2021	asr	0.5796	0.4621	0.7269
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2022	asr	0.4945	0.3963	0.6170
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2023	asr	0.6650	0.5374	0.8229
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2024	asr	0.7061	0.5769	0.8643
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2000	asr	0.7024	0.5505	0.8963
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2001	asr	0.6388	0.5008	0.8148
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2002	asr	0.8330	0.6532	1.0622
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2003	asr	0.7854	0.6265	0.9846
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2004	asr	0.7009	0.5614	0.8751
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2005	asr	0.8116	0.6566	1.0033
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2006	asr	0.7046	0.5800	0.8559
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2007	asr	0.8488	0.7015	1.0270
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2008	asr	0.5440	0.4447	0.6654
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2009	asr	0.7622	0.6353	0.9145
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2010	asr	0.7701	0.6398	0.9269
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2011	asr	0.7563	0.6358	0.8995
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2012	asr	0.7093	0.5994	0.8393
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2013	asr	0.7459	0.6333	0.8785
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2014	asr	0.7635	0.6510	0.8955
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2015	asr	0.7053	0.6030	0.8251
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2016	asr	0.6628	0.5699	0.7709
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2017	asr	0.7485	0.6467	0.8664
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2018	asr	0.7806	0.6752	0.9025
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2019	asr	0.7405	0.6418	0.8544
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2020	asr	0.6655	0.5785	0.7655
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2021	asr	0.6895	0.6022	0.7894
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2022	asr	0.6440	0.5601	0.7404
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2023	asr	0.8060	0.7062	0.9199
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2024	asr	0.6543	0.5736	0.7463
+multiple_sclerosis	Multiple sclerosis	Brazil	2000	asr	0.9750	0.7675	1.2386
+multiple_sclerosis	Multiple sclerosis	Brazil	2001	asr	1.2913	1.0006	1.6666
+multiple_sclerosis	Multiple sclerosis	Brazil	2002	asr	1.3295	1.0392	1.7010
+multiple_sclerosis	Multiple sclerosis	Brazil	2003	asr	1.4569	1.1422	1.8585
+multiple_sclerosis	Multiple sclerosis	Brazil	2004	asr	1.3074	1.0342	1.6529
+multiple_sclerosis	Multiple sclerosis	Brazil	2005	asr	1.5478	1.2187	1.9658
+multiple_sclerosis	Multiple sclerosis	Brazil	2006	asr	1.1523	0.9225	1.4395
+multiple_sclerosis	Multiple sclerosis	Brazil	2007	asr	1.2371	0.9796	1.5622
+multiple_sclerosis	Multiple sclerosis	Brazil	2008	asr	1.1402	0.9115	1.4261
+multiple_sclerosis	Multiple sclerosis	Brazil	2009	asr	1.1932	0.9424	1.5108
+multiple_sclerosis	Multiple sclerosis	Brazil	2010	asr	1.1415	0.9142	1.4253
+multiple_sclerosis	Multiple sclerosis	Brazil	2011	asr	1.2620	1.0153	1.5685
+multiple_sclerosis	Multiple sclerosis	Brazil	2012	asr	1.3977	1.1281	1.7318
+multiple_sclerosis	Multiple sclerosis	Brazil	2013	asr	1.6142	1.2764	2.0415
+multiple_sclerosis	Multiple sclerosis	Brazil	2014	asr	1.1933	0.9554	1.4905
+multiple_sclerosis	Multiple sclerosis	Brazil	2015	asr	1.3168	1.0465	1.6567
+multiple_sclerosis	Multiple sclerosis	Brazil	2016	asr	1.3317	1.0529	1.6845
+multiple_sclerosis	Multiple sclerosis	Brazil	2017	asr	1.2571	0.9950	1.5883
+multiple_sclerosis	Multiple sclerosis	Brazil	2018	asr	1.2025	0.9646	1.4992
+multiple_sclerosis	Multiple sclerosis	Brazil	2019	asr	1.4297	1.1191	1.8266
+multiple_sclerosis	Multiple sclerosis	Brazil	2020	asr	1.3739	1.0853	1.7393
+multiple_sclerosis	Multiple sclerosis	Brazil	2021	asr	1.2218	0.9726	1.5348
+multiple_sclerosis	Multiple sclerosis	Brazil	2022	asr	1.3815	1.1014	1.7327
+multiple_sclerosis	Multiple sclerosis	Brazil	2023	asr	1.1587	0.9272	1.4478
+multiple_sclerosis	Multiple sclerosis	Brazil	2024	asr	1.1552	0.9262	1.4408
+multiple_sclerosis	Multiple sclerosis	Center-West	2000	asr	0.7212	0.2473	2.1030
+multiple_sclerosis	Multiple sclerosis	Center-West	2001	asr	1.1204	0.3405	3.6864
+multiple_sclerosis	Multiple sclerosis	Center-West	2002	asr	0.7137	0.2718	1.8740
+multiple_sclerosis	Multiple sclerosis	Center-West	2003	asr	1.7829	0.6867	4.6293
+multiple_sclerosis	Multiple sclerosis	Center-West	2004	asr	1.1991	0.6016	2.3902
+multiple_sclerosis	Multiple sclerosis	Center-West	2005	asr	1.3026	0.5772	2.9399
+multiple_sclerosis	Multiple sclerosis	Center-West	2006	asr	0.4886	0.1964	1.2154
+multiple_sclerosis	Multiple sclerosis	Center-West	2007	asr	0.8997	0.3918	2.0656
+multiple_sclerosis	Multiple sclerosis	Center-West	2008	asr	1.3062	0.5657	3.0159
+multiple_sclerosis	Multiple sclerosis	Center-West	2009	asr	1.0328	0.4658	2.2901
+multiple_sclerosis	Multiple sclerosis	Center-West	2010	asr	1.3876	0.5987	3.2159
+multiple_sclerosis	Multiple sclerosis	Center-West	2011	asr	1.2440	0.6302	2.4557
+multiple_sclerosis	Multiple sclerosis	Center-West	2012	asr	1.0587	0.5615	1.9963
+multiple_sclerosis	Multiple sclerosis	Center-West	2013	asr	1.0900	0.4658	2.5507
+multiple_sclerosis	Multiple sclerosis	Center-West	2014	asr	1.6032	0.7599	3.3826
+multiple_sclerosis	Multiple sclerosis	Center-West	2015	asr	2.5864	1.0756	6.2193
+multiple_sclerosis	Multiple sclerosis	Center-West	2016	asr	1.2002	0.5080	2.8355
+multiple_sclerosis	Multiple sclerosis	Center-West	2017	asr	1.9014	0.8772	4.1217
+multiple_sclerosis	Multiple sclerosis	Center-West	2018	asr	5.5036	1.6418	18.4491
+multiple_sclerosis	Multiple sclerosis	Center-West	2019	asr	1.3104	0.5303	3.2381
+multiple_sclerosis	Multiple sclerosis	Center-West	2020	asr	1.0234	0.4948	2.1167
+multiple_sclerosis	Multiple sclerosis	Center-West	2021	asr	1.4828	0.6969	3.1554
+multiple_sclerosis	Multiple sclerosis	Center-West	2022	asr	1.8634	0.8739	3.9731
+multiple_sclerosis	Multiple sclerosis	Center-West	2023	asr	2.3018	0.8871	5.9727
+multiple_sclerosis	Multiple sclerosis	Center-West	2024	asr	1.3929	0.6046	3.2089
+multiple_sclerosis	Multiple sclerosis	North	2000	asr	0.4199	0.0963	1.8313
+multiple_sclerosis	Multiple sclerosis	North	2001	asr	1.6432	0.3107	8.6906
+multiple_sclerosis	Multiple sclerosis	North	2002	asr	0.8599	0.2549	2.9011
+multiple_sclerosis	Multiple sclerosis	North	2003	asr	3.2703	0.6679	16.0120
+multiple_sclerosis	Multiple sclerosis	North	2004	asr	3.5432	0.8771	14.3136
+multiple_sclerosis	Multiple sclerosis	North	2005	asr	0.9252	0.2711	3.1575
+multiple_sclerosis	Multiple sclerosis	North	2006	asr	0.7143	0.2290	2.2276
+multiple_sclerosis	Multiple sclerosis	North	2007	asr	0.7323	0.1566	3.4253
+multiple_sclerosis	Multiple sclerosis	North	2008	asr	1.3377	0.4535	3.9458
+multiple_sclerosis	Multiple sclerosis	North	2009	asr	0.7945	0.1670	3.7794
+multiple_sclerosis	Multiple sclerosis	North	2010	asr	0.8482	0.2280	3.1551
+multiple_sclerosis	Multiple sclerosis	North	2011	asr	0.8183	0.2147	3.1196
+multiple_sclerosis	Multiple sclerosis	North	2012	asr	0.9958	0.3862	2.5675
+multiple_sclerosis	Multiple sclerosis	North	2013	asr	1.2383	0.4263	3.5968
+multiple_sclerosis	Multiple sclerosis	North	2014	asr	0.3950	0.1458	1.0699
+multiple_sclerosis	Multiple sclerosis	North	2015	asr	1.0301	0.4222	2.5130
+multiple_sclerosis	Multiple sclerosis	North	2016	asr	0.8988	0.3592	2.2490
+multiple_sclerosis	Multiple sclerosis	North	2017	asr	1.6580	0.5864	4.6882
+multiple_sclerosis	Multiple sclerosis	North	2018	asr	0.7245	0.2861	1.8351
+multiple_sclerosis	Multiple sclerosis	North	2019	asr	0.6684	0.2342	1.9080
+multiple_sclerosis	Multiple sclerosis	North	2020	asr	0.6132	0.2353	1.5980
+multiple_sclerosis	Multiple sclerosis	North	2021	asr	0.8300	0.2191	3.1444
+multiple_sclerosis	Multiple sclerosis	North	2022	asr	0.9904	0.2827	3.4694
+multiple_sclerosis	Multiple sclerosis	North	2023	asr	0.7212	0.2764	1.8815
+multiple_sclerosis	Multiple sclerosis	North	2024	asr	1.0584	0.3520	3.1824
+multiple_sclerosis	Multiple sclerosis	Northeast	2000	asr	0.9011	0.4611	1.7606
+multiple_sclerosis	Multiple sclerosis	Northeast	2001	asr	1.8371	0.8901	3.7918
+multiple_sclerosis	Multiple sclerosis	Northeast	2002	asr	5.0833	1.9044	13.5686
+multiple_sclerosis	Multiple sclerosis	Northeast	2003	asr	1.9838	1.0019	3.9280
+multiple_sclerosis	Multiple sclerosis	Northeast	2004	asr	1.6490	0.8372	3.2483
+multiple_sclerosis	Multiple sclerosis	Northeast	2005	asr	1.0447	0.5932	1.8401
+multiple_sclerosis	Multiple sclerosis	Northeast	2006	asr	1.9288	1.0875	3.4209
+multiple_sclerosis	Multiple sclerosis	Northeast	2007	asr	1.1469	0.6484	2.0285
+multiple_sclerosis	Multiple sclerosis	Northeast	2008	asr	1.1670	0.7062	1.9283
+multiple_sclerosis	Multiple sclerosis	Northeast	2009	asr	1.2704	0.7556	2.1359
+multiple_sclerosis	Multiple sclerosis	Northeast	2010	asr	1.0682	0.6448	1.7696
+multiple_sclerosis	Multiple sclerosis	Northeast	2011	asr	1.8543	1.0582	3.2492
+multiple_sclerosis	Multiple sclerosis	Northeast	2012	asr	1.9345	1.1697	3.1995
+multiple_sclerosis	Multiple sclerosis	Northeast	2013	asr	2.0606	1.1514	3.6877
+multiple_sclerosis	Multiple sclerosis	Northeast	2014	asr	0.8806	0.5303	1.4623
+multiple_sclerosis	Multiple sclerosis	Northeast	2015	asr	1.0197	0.5890	1.7656
+multiple_sclerosis	Multiple sclerosis	Northeast	2016	asr	1.3657	0.8061	2.3140
+multiple_sclerosis	Multiple sclerosis	Northeast	2017	asr	1.0590	0.6314	1.7762
+multiple_sclerosis	Multiple sclerosis	Northeast	2018	asr	0.9133	0.5487	1.5201
+multiple_sclerosis	Multiple sclerosis	Northeast	2019	asr	1.6140	0.9420	2.7654
+multiple_sclerosis	Multiple sclerosis	Northeast	2020	asr	0.9713	0.5523	1.7080
+multiple_sclerosis	Multiple sclerosis	Northeast	2021	asr	1.1267	0.6550	1.9380
+multiple_sclerosis	Multiple sclerosis	Northeast	2022	asr	1.5348	0.8410	2.8010
+multiple_sclerosis	Multiple sclerosis	Northeast	2023	asr	0.9225	0.5622	1.5137
+multiple_sclerosis	Multiple sclerosis	Northeast	2024	asr	1.0658	0.6324	1.7962
+multiple_sclerosis	Multiple sclerosis	South	2000	asr	1.0849	0.6563	1.7932
+multiple_sclerosis	Multiple sclerosis	South	2001	asr	1.1613	0.7042	1.9151
+multiple_sclerosis	Multiple sclerosis	South	2002	asr	1.1692	0.7086	1.9292
+multiple_sclerosis	Multiple sclerosis	South	2003	asr	1.1715	0.7434	1.8463
+multiple_sclerosis	Multiple sclerosis	South	2004	asr	1.0209	0.6091	1.7110
+multiple_sclerosis	Multiple sclerosis	South	2005	asr	1.2687	0.7721	2.0848
+multiple_sclerosis	Multiple sclerosis	South	2006	asr	1.4083	0.8988	2.2067
+multiple_sclerosis	Multiple sclerosis	South	2007	asr	1.3618	0.8602	2.1560
+multiple_sclerosis	Multiple sclerosis	South	2008	asr	1.3782	0.8555	2.2202
+multiple_sclerosis	Multiple sclerosis	South	2009	asr	1.0772	0.6167	1.8816
+multiple_sclerosis	Multiple sclerosis	South	2010	asr	1.0588	0.6730	1.6658
+multiple_sclerosis	Multiple sclerosis	South	2011	asr	1.1486	0.7212	1.8294
+multiple_sclerosis	Multiple sclerosis	South	2012	asr	1.0065	0.6092	1.6630
+multiple_sclerosis	Multiple sclerosis	South	2013	asr	1.2245	0.7285	2.0581
+multiple_sclerosis	Multiple sclerosis	South	2014	asr	1.5272	0.9637	2.4202
+multiple_sclerosis	Multiple sclerosis	South	2015	asr	1.1341	0.6884	1.8683
+multiple_sclerosis	Multiple sclerosis	South	2016	asr	1.5872	0.9620	2.6189
+multiple_sclerosis	Multiple sclerosis	South	2017	asr	1.0847	0.6556	1.7947
+multiple_sclerosis	Multiple sclerosis	South	2018	asr	1.1089	0.6915	1.7781
+multiple_sclerosis	Multiple sclerosis	South	2019	asr	1.5933	0.8951	2.8360
+multiple_sclerosis	Multiple sclerosis	South	2020	asr	2.1446	1.2152	3.7851
+multiple_sclerosis	Multiple sclerosis	South	2021	asr	0.9440	0.5800	1.5365
+multiple_sclerosis	Multiple sclerosis	South	2022	asr	0.9337	0.5818	1.4983
+multiple_sclerosis	Multiple sclerosis	South	2023	asr	1.1469	0.7231	1.8192
+multiple_sclerosis	Multiple sclerosis	South	2024	asr	1.1523	0.7155	1.8557
+multiple_sclerosis	Multiple sclerosis	Southeast	2000	asr	0.9544	0.6940	1.3124
+multiple_sclerosis	Multiple sclerosis	Southeast	2001	asr	1.1855	0.8392	1.6748
+multiple_sclerosis	Multiple sclerosis	Southeast	2002	asr	1.2671	0.9109	1.7627
+multiple_sclerosis	Multiple sclerosis	Southeast	2003	asr	1.4215	1.0025	2.0155
+multiple_sclerosis	Multiple sclerosis	Southeast	2004	asr	1.2756	0.9210	1.7666
+multiple_sclerosis	Multiple sclerosis	Southeast	2005	asr	2.1437	1.4925	3.0792
+multiple_sclerosis	Multiple sclerosis	Southeast	2006	asr	1.0034	0.7255	1.3878
+multiple_sclerosis	Multiple sclerosis	Southeast	2007	asr	1.3283	0.9441	1.8687
+multiple_sclerosis	Multiple sclerosis	Southeast	2008	asr	0.9994	0.7197	1.3878
+multiple_sclerosis	Multiple sclerosis	Southeast	2009	asr	1.2881	0.9199	1.8036
+multiple_sclerosis	Multiple sclerosis	Southeast	2010	asr	1.2030	0.8676	1.6682
+multiple_sclerosis	Multiple sclerosis	Southeast	2011	asr	1.1800	0.8663	1.6073
+multiple_sclerosis	Multiple sclerosis	Southeast	2012	asr	1.5468	1.1255	2.1258
+multiple_sclerosis	Multiple sclerosis	Southeast	2013	asr	1.7651	1.2678	2.4574
+multiple_sclerosis	Multiple sclerosis	Southeast	2014	asr	1.2771	0.8999	1.8123
+multiple_sclerosis	Multiple sclerosis	Southeast	2015	asr	1.4402	1.0288	2.0162
+multiple_sclerosis	Multiple sclerosis	Southeast	2016	asr	1.3194	0.9246	1.8830
+multiple_sclerosis	Multiple sclerosis	Southeast	2017	asr	1.2994	0.9126	1.8503
+multiple_sclerosis	Multiple sclerosis	Southeast	2018	asr	1.2137	0.8788	1.6763
+multiple_sclerosis	Multiple sclerosis	Southeast	2019	asr	1.4422	1.0095	2.0604
+multiple_sclerosis	Multiple sclerosis	Southeast	2020	asr	1.5564	1.0975	2.2071
+multiple_sclerosis	Multiple sclerosis	Southeast	2021	asr	1.4077	1.0083	1.9652
+multiple_sclerosis	Multiple sclerosis	Southeast	2022	asr	1.5033	1.0884	2.0765
+multiple_sclerosis	Multiple sclerosis	Southeast	2023	asr	1.2445	0.8908	1.7386
+multiple_sclerosis	Multiple sclerosis	Southeast	2024	asr	1.1586	0.8454	1.5879
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2000	asr	0.7542	0.6200	0.9173
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2001	asr	0.7184	0.5963	0.8654
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2002	asr	0.7822	0.6545	0.9348
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2003	asr	0.7771	0.6472	0.9330
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2004	asr	0.6775	0.5631	0.8151
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2005	asr	0.7210	0.5983	0.8688
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2006	asr	0.7136	0.6081	0.8374
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2007	asr	0.6754	0.5752	0.7931
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2008	asr	0.7541	0.6451	0.8816
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2009	asr	0.6577	0.5631	0.7681
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2010	asr	0.7543	0.6494	0.8761
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2011	asr	0.6311	0.5462	0.7293
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2012	asr	0.6655	0.5827	0.7601
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2013	asr	0.7990	0.7083	0.9014
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2014	asr	0.8279	0.7415	0.9244
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2015	asr	0.8866	0.8017	0.9805
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2016	asr	0.8275	0.7531	0.9093
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2017	asr	0.9017	0.8258	0.9845
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2018	asr	0.8448	0.7795	0.9157
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2019	asr	0.9332	0.8671	1.0043
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2020	asr	0.8528	0.7939	0.9161
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2021	asr	0.9543	0.8897	1.0237
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2022	asr	0.9229	0.8618	0.9884
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2023	asr	0.9236	0.8637	0.9877
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2024	asr	0.9313	0.8752	0.9911
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2000	asr	1.0199	0.4656	2.2342
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2001	asr	1.1178	0.5018	2.4902
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2002	asr	1.2095	0.5887	2.4850
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2003	asr	0.5248	0.2647	1.0404
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2004	asr	1.0180	0.4768	2.1733
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2005	asr	0.9608	0.4183	2.2072
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2006	asr	0.4182	0.2075	0.8426
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2007	asr	0.7602	0.3104	1.8622
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2008	asr	0.7123	0.3235	1.5688
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2009	asr	0.7080	0.3751	1.3363
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2010	asr	0.9398	0.4543	1.9442
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2011	asr	0.3156	0.1551	0.6423
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2012	asr	0.6395	0.3554	1.1509
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2013	asr	0.5266	0.2895	0.9581
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2014	asr	0.5253	0.2842	0.9710
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2015	asr	0.4464	0.2439	0.8171
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2016	asr	0.6209	0.3829	1.0068
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2017	asr	0.7751	0.5040	1.1920
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2018	asr	0.3903	0.2265	0.6725
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2019	asr	0.4764	0.3076	0.7379
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2020	asr	0.6859	0.4406	1.0679
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2021	asr	0.6088	0.4007	0.9250
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2022	asr	0.4657	0.2762	0.7851
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2023	asr	0.5324	0.3411	0.8308
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2024	asr	0.5075	0.3317	0.7765
+other_degenerative	Other degenerative diseases of the nervous system	North	2000	asr	0.4595	0.1093	1.9320
+other_degenerative	Other degenerative diseases of the nervous system	North	2001	asr	0.7776	0.1216	4.9742
+other_degenerative	Other degenerative diseases of the nervous system	North	2002	asr	0.3661	0.0925	1.4482
+other_degenerative	Other degenerative diseases of the nervous system	North	2003	asr	0.3723	0.0700	1.9799
+other_degenerative	Other degenerative diseases of the nervous system	North	2004	asr	0.6028	0.1289	2.8183
+other_degenerative	Other degenerative diseases of the nervous system	North	2005	asr	0.8898	0.1458	5.4283
+other_degenerative	Other degenerative diseases of the nervous system	North	2006	asr	0.5596	0.2044	1.5320
+other_degenerative	Other degenerative diseases of the nervous system	North	2007	asr	0.7400	0.2058	2.6606
+other_degenerative	Other degenerative diseases of the nervous system	North	2008	asr	0.4780	0.1434	1.5939
+other_degenerative	Other degenerative diseases of the nervous system	North	2009	asr	0.3646	0.1297	1.0247
+other_degenerative	Other degenerative diseases of the nervous system	North	2010	asr	0.4714	0.1561	1.4236
+other_degenerative	Other degenerative diseases of the nervous system	North	2011	asr	0.7617	0.2676	2.1682
+other_degenerative	Other degenerative diseases of the nervous system	North	2012	asr	0.4294	0.1590	1.1598
+other_degenerative	Other degenerative diseases of the nervous system	North	2013	asr	0.3992	0.1514	1.0526
+other_degenerative	Other degenerative diseases of the nervous system	North	2014	asr	0.4536	0.2078	0.9903
+other_degenerative	Other degenerative diseases of the nervous system	North	2015	asr	0.8998	0.4842	1.6723
+other_degenerative	Other degenerative diseases of the nervous system	North	2016	asr	0.9299	0.5415	1.5969
+other_degenerative	Other degenerative diseases of the nervous system	North	2017	asr	0.6536	0.3917	1.0907
+other_degenerative	Other degenerative diseases of the nervous system	North	2018	asr	0.7389	0.4245	1.2860
+other_degenerative	Other degenerative diseases of the nervous system	North	2019	asr	0.8980	0.5458	1.4776
+other_degenerative	Other degenerative diseases of the nervous system	North	2020	asr	0.7283	0.4257	1.2460
+other_degenerative	Other degenerative diseases of the nervous system	North	2021	asr	1.1225	0.6448	1.9540
+other_degenerative	Other degenerative diseases of the nervous system	North	2022	asr	0.9240	0.5042	1.6935
+other_degenerative	Other degenerative diseases of the nervous system	North	2023	asr	0.8918	0.4854	1.6386
+other_degenerative	Other degenerative diseases of the nervous system	North	2024	asr	0.8336	0.4093	1.6976
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2000	asr	0.5834	0.2793	1.2187
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2001	asr	0.4302	0.2231	0.8298
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2002	asr	0.3475	0.1856	0.6508
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2003	asr	0.7779	0.4323	1.3999
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2004	asr	0.5047	0.2749	0.9266
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2005	asr	0.6501	0.3695	1.1440
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2006	asr	0.3507	0.2160	0.5693
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2007	asr	0.2777	0.1589	0.4853
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2008	asr	0.6097	0.4004	0.9284
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2009	asr	0.3029	0.1821	0.5038
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2010	asr	0.5451	0.3624	0.8201
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2011	asr	0.3983	0.2598	0.6106
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2012	asr	0.3459	0.2306	0.5188
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2013	asr	0.4142	0.2722	0.6302
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2014	asr	0.4666	0.3204	0.6794
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2015	asr	0.5838	0.4197	0.8120
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2016	asr	0.4602	0.3332	0.6357
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2017	asr	0.5777	0.4300	0.7762
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2018	asr	0.5912	0.4464	0.7831
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2019	asr	0.7255	0.5864	0.8975
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2020	asr	0.6858	0.5517	0.8524
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2021	asr	0.7001	0.5743	0.8534
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2022	asr	0.9909	0.8206	1.1965
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2023	asr	0.8512	0.6958	1.0414
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2024	asr	0.6773	0.5655	0.8112
+other_degenerative	Other degenerative diseases of the nervous system	South	2000	asr	0.9111	0.6187	1.3418
+other_degenerative	Other degenerative diseases of the nervous system	South	2001	asr	0.9297	0.6627	1.3044
+other_degenerative	Other degenerative diseases of the nervous system	South	2002	asr	0.7889	0.5752	1.0819
+other_degenerative	Other degenerative diseases of the nervous system	South	2003	asr	0.7460	0.5471	1.0173
+other_degenerative	Other degenerative diseases of the nervous system	South	2004	asr	0.8215	0.5926	1.1387
+other_degenerative	Other degenerative diseases of the nervous system	South	2005	asr	0.6233	0.4451	0.8729
+other_degenerative	Other degenerative diseases of the nervous system	South	2006	asr	0.8572	0.6515	1.1277
+other_degenerative	Other degenerative diseases of the nervous system	South	2007	asr	0.8274	0.6511	1.0515
+other_degenerative	Other degenerative diseases of the nervous system	South	2008	asr	1.0681	0.8311	1.3726
+other_degenerative	Other degenerative diseases of the nervous system	South	2009	asr	1.0899	0.8512	1.3957
+other_degenerative	Other degenerative diseases of the nervous system	South	2010	asr	1.0006	0.7948	1.2597
+other_degenerative	Other degenerative diseases of the nervous system	South	2011	asr	0.8580	0.6946	1.0598
+other_degenerative	Other degenerative diseases of the nervous system	South	2012	asr	0.8238	0.6814	0.9960
+other_degenerative	Other degenerative diseases of the nervous system	South	2013	asr	1.0992	0.9278	1.3022
+other_degenerative	Other degenerative diseases of the nervous system	South	2014	asr	1.1265	0.9670	1.3123
+other_degenerative	Other degenerative diseases of the nervous system	South	2015	asr	1.0394	0.9082	1.1896
+other_degenerative	Other degenerative diseases of the nervous system	South	2016	asr	0.9713	0.8580	1.0995
+other_degenerative	Other degenerative diseases of the nervous system	South	2017	asr	1.0494	0.9316	1.1822
+other_degenerative	Other degenerative diseases of the nervous system	South	2018	asr	1.0255	0.9215	1.1413
+other_degenerative	Other degenerative diseases of the nervous system	South	2019	asr	1.1100	1.0029	1.2285
+other_degenerative	Other degenerative diseases of the nervous system	South	2020	asr	0.9974	0.9051	1.0991
+other_degenerative	Other degenerative diseases of the nervous system	South	2021	asr	1.1381	1.0330	1.2538
+other_degenerative	Other degenerative diseases of the nervous system	South	2022	asr	1.0052	0.9125	1.1074
+other_degenerative	Other degenerative diseases of the nervous system	South	2023	asr	1.0295	0.9410	1.1262
+other_degenerative	Other degenerative diseases of the nervous system	South	2024	asr	1.0842	0.9979	1.1780
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2000	asr	0.6706	0.5194	0.8659
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2001	asr	0.6096	0.4742	0.7837
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2002	asr	0.8764	0.6815	1.1270
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2003	asr	0.8089	0.6192	1.0567
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2004	asr	0.5672	0.4381	0.7343
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2005	asr	0.7188	0.5562	0.9291
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2006	asr	0.7774	0.6120	0.9874
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2007	asr	0.6533	0.5041	0.8468
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2008	asr	0.5845	0.4535	0.7533
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2009	asr	0.4966	0.3846	0.6412
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2010	asr	0.5821	0.4533	0.7475
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2011	asr	0.5383	0.4171	0.6948
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2012	asr	0.6064	0.4778	0.7698
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2013	asr	0.6300	0.5073	0.7824
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2014	asr	0.6427	0.5261	0.7851
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2015	asr	0.7874	0.6501	0.9536
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2016	asr	0.7483	0.6210	0.9016
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2017	asr	0.8071	0.6846	0.9515
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2018	asr	0.6649	0.5731	0.7715
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2019	asr	0.7863	0.6865	0.9005
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2020	asr	0.6962	0.6105	0.7938
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2021	asr	0.8079	0.7095	0.9198
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2022	asr	0.7850	0.6968	0.8844
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2023	asr	0.7938	0.7018	0.8978
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2024	asr	0.8207	0.7292	0.9237
 parkinson	Parkinson disease	Brazil	2000	asr	0.5526	0.4882	0.6256
 parkinson	Parkinson disease	Brazil	2001	asr	0.5619	0.5005	0.6309
 parkinson	Parkinson disease	Brazil	2002	asr	0.5757	0.5147	0.6439
@@ -599,6 +1199,306 @@ parkinson	Parkinson disease	Southeast	2021	asr	0.4724	0.4348	0.5132
 parkinson	Parkinson disease	Southeast	2022	asr	0.4973	0.4598	0.5379
 parkinson	Parkinson disease	Southeast	2023	asr	0.5205	0.4825	0.5615
 parkinson	Parkinson disease	Southeast	2024	asr	0.4946	0.4591	0.5329
+unspecified_dementia	Unspecified dementia	Brazil	2000	asr	0.9485	0.8086	1.1127
+unspecified_dementia	Unspecified dementia	Brazil	2001	asr	1.1284	0.9716	1.3104
+unspecified_dementia	Unspecified dementia	Brazil	2002	asr	1.0592	0.9309	1.2053
+unspecified_dementia	Unspecified dementia	Brazil	2003	asr	1.0232	0.9059	1.1557
+unspecified_dementia	Unspecified dementia	Brazil	2004	asr	1.0919	0.9699	1.2292
+unspecified_dementia	Unspecified dementia	Brazil	2005	asr	1.1217	0.9960	1.2634
+unspecified_dementia	Unspecified dementia	Brazil	2006	asr	1.1047	0.9924	1.2297
+unspecified_dementia	Unspecified dementia	Brazil	2007	asr	1.0603	0.9578	1.1738
+unspecified_dementia	Unspecified dementia	Brazil	2008	asr	1.0972	0.9965	1.2081
+unspecified_dementia	Unspecified dementia	Brazil	2009	asr	1.1151	1.0208	1.2180
+unspecified_dementia	Unspecified dementia	Brazil	2010	asr	1.2186	1.1215	1.3240
+unspecified_dementia	Unspecified dementia	Brazil	2011	asr	1.1092	1.0253	1.1999
+unspecified_dementia	Unspecified dementia	Brazil	2012	asr	1.1145	1.0215	1.2161
+unspecified_dementia	Unspecified dementia	Brazil	2013	asr	1.1016	1.0114	1.1998
+unspecified_dementia	Unspecified dementia	Brazil	2014	asr	1.1368	1.0412	1.2411
+unspecified_dementia	Unspecified dementia	Brazil	2015	asr	0.9847	0.9007	1.0765
+unspecified_dementia	Unspecified dementia	Brazil	2016	asr	1.1483	1.0530	1.2522
+unspecified_dementia	Unspecified dementia	Brazil	2017	asr	1.2009	1.1016	1.3093
+unspecified_dementia	Unspecified dementia	Brazil	2018	asr	1.0506	0.9715	1.1362
+unspecified_dementia	Unspecified dementia	Brazil	2019	asr	1.0888	1.0130	1.1704
+unspecified_dementia	Unspecified dementia	Brazil	2020	asr	1.1015	1.0150	1.1953
+unspecified_dementia	Unspecified dementia	Brazil	2021	asr	1.1701	1.0868	1.2597
+unspecified_dementia	Unspecified dementia	Brazil	2022	asr	1.1951	1.1167	1.2789
+unspecified_dementia	Unspecified dementia	Brazil	2023	asr	1.2119	1.1347	1.2944
+unspecified_dementia	Unspecified dementia	Brazil	2024	asr	1.1330	1.0677	1.2022
+unspecified_dementia	Unspecified dementia	Center-West	2000	asr	0.5485	0.1288	2.3353
+unspecified_dementia	Unspecified dementia	Center-West	2001	asr	2.0348	0.6363	6.5075
+unspecified_dementia	Unspecified dementia	Center-West	2002	asr	1.2821	0.5972	2.7525
+unspecified_dementia	Unspecified dementia	Center-West	2003	asr	1.4211	0.5234	3.8587
+unspecified_dementia	Unspecified dementia	Center-West	2004	asr	0.6421	0.3090	1.3344
+unspecified_dementia	Unspecified dementia	Center-West	2005	asr	2.2933	0.8289	6.3446
+unspecified_dementia	Unspecified dementia	Center-West	2006	asr	0.7492	0.3801	1.4765
+unspecified_dementia	Unspecified dementia	Center-West	2007	asr	1.3207	0.7138	2.4436
+unspecified_dementia	Unspecified dementia	Center-West	2008	asr	1.4743	0.8486	2.5613
+unspecified_dementia	Unspecified dementia	Center-West	2009	asr	1.2048	0.7009	2.0709
+unspecified_dementia	Unspecified dementia	Center-West	2010	asr	1.7200	1.0660	2.7753
+unspecified_dementia	Unspecified dementia	Center-West	2011	asr	0.9383	0.6191	1.4220
+unspecified_dementia	Unspecified dementia	Center-West	2012	asr	0.8405	0.5314	1.3295
+unspecified_dementia	Unspecified dementia	Center-West	2013	asr	0.8791	0.5667	1.3636
+unspecified_dementia	Unspecified dementia	Center-West	2014	asr	1.2861	0.8561	1.9321
+unspecified_dementia	Unspecified dementia	Center-West	2015	asr	1.3382	0.7885	2.2710
+unspecified_dementia	Unspecified dementia	Center-West	2016	asr	1.0521	0.7205	1.5363
+unspecified_dementia	Unspecified dementia	Center-West	2017	asr	1.2588	0.9193	1.7236
+unspecified_dementia	Unspecified dementia	Center-West	2018	asr	1.2558	0.9051	1.7424
+unspecified_dementia	Unspecified dementia	Center-West	2019	asr	1.3258	0.9463	1.8577
+unspecified_dementia	Unspecified dementia	Center-West	2020	asr	1.1893	0.7664	1.8456
+unspecified_dementia	Unspecified dementia	Center-West	2021	asr	0.9936	0.7370	1.3396
+unspecified_dementia	Unspecified dementia	Center-West	2022	asr	1.3201	0.9735	1.7901
+unspecified_dementia	Unspecified dementia	Center-West	2023	asr	1.2516	0.9711	1.6131
+unspecified_dementia	Unspecified dementia	Center-West	2024	asr	1.3671	1.0192	1.8338
+unspecified_dementia	Unspecified dementia	North	2000	asr			
+unspecified_dementia	Unspecified dementia	North	2001	asr	2.3939	0.2503	22.8975
+unspecified_dementia	Unspecified dementia	North	2002	asr	inf		
+unspecified_dementia	Unspecified dementia	North	2003	asr	inf		
+unspecified_dementia	Unspecified dementia	North	2004	asr	1.3306	0.2216	7.9915
+unspecified_dementia	Unspecified dementia	North	2005	asr	inf		
+unspecified_dementia	Unspecified dementia	North	2006	asr	2.8313	0.5931	13.5165
+unspecified_dementia	Unspecified dementia	North	2007	asr	3.0274	0.8248	11.1123
+unspecified_dementia	Unspecified dementia	North	2008	asr	0.8016	0.3279	1.9599
+unspecified_dementia	Unspecified dementia	North	2009	asr	1.5742	0.5713	4.3376
+unspecified_dementia	Unspecified dementia	North	2010	asr	0.4551	0.1387	1.4933
+unspecified_dementia	Unspecified dementia	North	2011	asr	1.3534	0.4334	4.2264
+unspecified_dementia	Unspecified dementia	North	2012	asr	1.3566	0.4870	3.7787
+unspecified_dementia	Unspecified dementia	North	2013	asr	1.7974	0.7687	4.2029
+unspecified_dementia	Unspecified dementia	North	2014	asr	2.6659	1.0662	6.6656
+unspecified_dementia	Unspecified dementia	North	2015	asr	0.4963	0.2662	0.9254
+unspecified_dementia	Unspecified dementia	North	2016	asr	1.0467	0.4912	2.2305
+unspecified_dementia	Unspecified dementia	North	2017	asr	1.1850	0.6561	2.1403
+unspecified_dementia	Unspecified dementia	North	2018	asr	1.2243	0.5367	2.7932
+unspecified_dementia	Unspecified dementia	North	2019	asr	1.1614	0.6825	1.9764
+unspecified_dementia	Unspecified dementia	North	2020	asr	1.5603	0.9687	2.5132
+unspecified_dementia	Unspecified dementia	North	2021	asr	1.1066	0.7456	1.6424
+unspecified_dementia	Unspecified dementia	North	2022	asr	0.8636	0.5517	1.3520
+unspecified_dementia	Unspecified dementia	North	2023	asr	1.4697	0.9650	2.2384
+unspecified_dementia	Unspecified dementia	North	2024	asr	1.6264	1.0695	2.4733
+unspecified_dementia	Unspecified dementia	Northeast	2000	asr	0.8966	0.3706	2.1694
+unspecified_dementia	Unspecified dementia	Northeast	2001	asr	1.5492	0.6707	3.5783
+unspecified_dementia	Unspecified dementia	Northeast	2002	asr	1.1402	0.5699	2.2810
+unspecified_dementia	Unspecified dementia	Northeast	2003	asr	1.0370	0.5985	1.7968
+unspecified_dementia	Unspecified dementia	Northeast	2004	asr	1.0832	0.6282	1.8678
+unspecified_dementia	Unspecified dementia	Northeast	2005	asr	0.7715	0.4858	1.2251
+unspecified_dementia	Unspecified dementia	Northeast	2006	asr	1.0388	0.7462	1.4460
+unspecified_dementia	Unspecified dementia	Northeast	2007	asr	0.8896	0.6502	1.2172
+unspecified_dementia	Unspecified dementia	Northeast	2008	asr	1.0760	0.8050	1.4381
+unspecified_dementia	Unspecified dementia	Northeast	2009	asr	1.4057	1.0763	1.8360
+unspecified_dementia	Unspecified dementia	Northeast	2010	asr	1.3462	1.0417	1.7395
+unspecified_dementia	Unspecified dementia	Northeast	2011	asr	1.2352	1.0025	1.5218
+unspecified_dementia	Unspecified dementia	Northeast	2012	asr	1.1228	0.8630	1.4608
+unspecified_dementia	Unspecified dementia	Northeast	2013	asr	1.2763	1.0084	1.6153
+unspecified_dementia	Unspecified dementia	Northeast	2014	asr	1.1373	0.9219	1.4031
+unspecified_dementia	Unspecified dementia	Northeast	2015	asr	1.0875	0.8865	1.3341
+unspecified_dementia	Unspecified dementia	Northeast	2016	asr	1.2192	0.9808	1.5157
+unspecified_dementia	Unspecified dementia	Northeast	2017	asr	1.2310	0.9875	1.5346
+unspecified_dementia	Unspecified dementia	Northeast	2018	asr	1.1746	0.9659	1.4285
+unspecified_dementia	Unspecified dementia	Northeast	2019	asr	0.9616	0.8223	1.1245
+unspecified_dementia	Unspecified dementia	Northeast	2020	asr	1.0682	0.8781	1.2996
+unspecified_dementia	Unspecified dementia	Northeast	2021	asr	1.1272	0.9466	1.3422
+unspecified_dementia	Unspecified dementia	Northeast	2022	asr	1.1597	0.9941	1.3528
+unspecified_dementia	Unspecified dementia	Northeast	2023	asr	1.1213	0.9668	1.3004
+unspecified_dementia	Unspecified dementia	Northeast	2024	asr	1.0601	0.9353	1.2016
+unspecified_dementia	Unspecified dementia	South	2000	asr	0.8251	0.5577	1.2207
+unspecified_dementia	Unspecified dementia	South	2001	asr	0.9579	0.6651	1.3796
+unspecified_dementia	Unspecified dementia	South	2002	asr	0.9215	0.6304	1.3469
+unspecified_dementia	Unspecified dementia	South	2003	asr	0.9941	0.7132	1.3857
+unspecified_dementia	Unspecified dementia	South	2004	asr	1.1832	0.8126	1.7228
+unspecified_dementia	Unspecified dementia	South	2005	asr	0.9235	0.6548	1.3023
+unspecified_dementia	Unspecified dementia	South	2006	asr	1.1019	0.7952	1.5269
+unspecified_dementia	Unspecified dementia	South	2007	asr	1.0012	0.7404	1.3537
+unspecified_dementia	Unspecified dementia	South	2008	asr	1.2786	0.9328	1.7526
+unspecified_dementia	Unspecified dementia	South	2009	asr	0.9140	0.7009	1.1919
+unspecified_dementia	Unspecified dementia	South	2010	asr	1.0301	0.8054	1.3174
+unspecified_dementia	Unspecified dementia	South	2011	asr	0.8337	0.6504	1.0688
+unspecified_dementia	Unspecified dementia	South	2012	asr	1.0135	0.6067	1.6930
+unspecified_dementia	Unspecified dementia	South	2013	asr	1.1475	0.6862	1.9189
+unspecified_dementia	Unspecified dementia	South	2014	asr	0.7903	0.3542	1.7635
+unspecified_dementia	Unspecified dementia	South	2015	asr	0.7178	0.3787	1.3603
+unspecified_dementia	Unspecified dementia	South	2016	asr	1.2532	0.6666	2.3562
+unspecified_dementia	Unspecified dementia	South	2017	asr	0.7604	0.4340	1.3324
+unspecified_dementia	Unspecified dementia	South	2018	asr	1.0885	0.7808	1.5174
+unspecified_dementia	Unspecified dementia	South	2019	asr	1.5047	0.9634	2.3499
+unspecified_dementia	Unspecified dementia	South	2020	asr	0.9760	0.6320	1.5072
+unspecified_dementia	Unspecified dementia	South	2021	asr	1.0509	0.7616	1.4502
+unspecified_dementia	Unspecified dementia	South	2022	asr	1.1838	0.9698	1.4449
+unspecified_dementia	Unspecified dementia	South	2023	asr	1.2578	0.9838	1.6081
+unspecified_dementia	Unspecified dementia	South	2024	asr	0.9948	0.7913	1.2507
+unspecified_dementia	Unspecified dementia	Southeast	2000	asr	0.9000	0.7527	1.0762
+unspecified_dementia	Unspecified dementia	Southeast	2001	asr	1.0323	0.8720	1.2221
+unspecified_dementia	Unspecified dementia	Southeast	2002	asr	0.9757	0.8466	1.1246
+unspecified_dementia	Unspecified dementia	Southeast	2003	asr	0.9204	0.8038	1.0540
+unspecified_dementia	Unspecified dementia	Southeast	2004	asr	1.0113	0.8877	1.1522
+unspecified_dementia	Unspecified dementia	Southeast	2005	asr	1.0654	0.9325	1.2172
+unspecified_dementia	Unspecified dementia	Southeast	2006	asr	1.0314	0.9119	1.1666
+unspecified_dementia	Unspecified dementia	Southeast	2007	asr	0.9986	0.8878	1.1233
+unspecified_dementia	Unspecified dementia	Southeast	2008	asr	0.9967	0.8919	1.1137
+unspecified_dementia	Unspecified dementia	Southeast	2009	asr	1.0248	0.9250	1.1353
+unspecified_dementia	Unspecified dementia	Southeast	2010	asr	1.1386	1.0341	1.2538
+unspecified_dementia	Unspecified dementia	Southeast	2011	asr	1.0660	0.9714	1.1699
+unspecified_dementia	Unspecified dementia	Southeast	2012	asr	1.0606	0.9630	1.1682
+unspecified_dementia	Unspecified dementia	Southeast	2013	asr	1.0134	0.9206	1.1155
+unspecified_dementia	Unspecified dementia	Southeast	2014	asr	1.0660	0.9635	1.1794
+unspecified_dementia	Unspecified dementia	Southeast	2015	asr	0.9328	0.8406	1.0351
+unspecified_dementia	Unspecified dementia	Southeast	2016	asr	1.0910	0.9873	1.2055
+unspecified_dementia	Unspecified dementia	Southeast	2017	asr	1.1676	1.0551	1.2921
+unspecified_dementia	Unspecified dementia	Southeast	2018	asr	0.9588	0.8740	1.0518
+unspecified_dementia	Unspecified dementia	Southeast	2019	asr	1.0582	0.9702	1.1543
+unspecified_dementia	Unspecified dementia	Southeast	2020	asr	1.0572	0.9603	1.1639
+unspecified_dementia	Unspecified dementia	Southeast	2021	asr	1.1792	1.0774	1.2905
+unspecified_dementia	Unspecified dementia	Southeast	2022	asr	1.1704	1.0735	1.2761
+unspecified_dementia	Unspecified dementia	Southeast	2023	asr	1.1942	1.0995	1.2970
+unspecified_dementia	Unspecified dementia	Southeast	2024	asr	1.1114	1.0322	1.1966
+vascular_dementia	Vascular dementia	Brazil	2000	asr	0.7559	0.4388	1.3020
+vascular_dementia	Vascular dementia	Brazil	2001	asr	0.5690	0.3632	0.8915
+vascular_dementia	Vascular dementia	Brazil	2002	asr	0.6834	0.4682	0.9973
+vascular_dementia	Vascular dementia	Brazil	2003	asr	0.7001	0.4816	1.0179
+vascular_dementia	Vascular dementia	Brazil	2004	asr	0.8533	0.5982	1.2172
+vascular_dementia	Vascular dementia	Brazil	2005	asr	0.9639	0.7101	1.3085
+vascular_dementia	Vascular dementia	Brazil	2006	asr	1.0199	0.7863	1.3228
+vascular_dementia	Vascular dementia	Brazil	2007	asr	0.9772	0.7469	1.2784
+vascular_dementia	Vascular dementia	Brazil	2008	asr	1.0010	0.7766	1.2901
+vascular_dementia	Vascular dementia	Brazil	2009	asr	0.8219	0.6389	1.0572
+vascular_dementia	Vascular dementia	Brazil	2010	asr	0.9260	0.7231	1.1859
+vascular_dementia	Vascular dementia	Brazil	2011	asr	0.7729	0.6198	0.9638
+vascular_dementia	Vascular dementia	Brazil	2012	asr	0.9784	0.7539	1.2696
+vascular_dementia	Vascular dementia	Brazil	2013	asr	0.8616	0.6684	1.1107
+vascular_dementia	Vascular dementia	Brazil	2014	asr	0.6999	0.5503	0.8901
+vascular_dementia	Vascular dementia	Brazil	2015	asr	1.1277	0.8936	1.4232
+vascular_dementia	Vascular dementia	Brazil	2016	asr	0.8532	0.6843	1.0639
+vascular_dementia	Vascular dementia	Brazil	2017	asr	0.9293	0.7377	1.1707
+vascular_dementia	Vascular dementia	Brazil	2018	asr	0.9435	0.7552	1.1788
+vascular_dementia	Vascular dementia	Brazil	2019	asr	0.8636	0.7074	1.0543
+vascular_dementia	Vascular dementia	Brazil	2020	asr	0.8901	0.7088	1.1179
+vascular_dementia	Vascular dementia	Brazil	2021	asr	0.8455	0.6734	1.0615
+vascular_dementia	Vascular dementia	Brazil	2022	asr	0.6454	0.5361	0.7771
+vascular_dementia	Vascular dementia	Brazil	2023	asr	0.8658	0.7219	1.0382
+vascular_dementia	Vascular dementia	Brazil	2024	asr	0.8573	0.7097	1.0355
+vascular_dementia	Vascular dementia	Center-West	2000	asr	inf		
+vascular_dementia	Vascular dementia	Center-West	2001	asr	0.0000		
+vascular_dementia	Vascular dementia	Center-West	2002	asr	inf		
+vascular_dementia	Vascular dementia	Center-West	2003	asr	0.6566	0.0594	7.2626
+vascular_dementia	Vascular dementia	Center-West	2004	asr	0.6329	0.1754	2.2831
+vascular_dementia	Vascular dementia	Center-West	2005	asr	0.8523	0.1202	6.0434
+vascular_dementia	Vascular dementia	Center-West	2006	asr	3.8529	0.4247	34.9559
+vascular_dementia	Vascular dementia	Center-West	2007	asr	0.2528	0.0260	2.4548
+vascular_dementia	Vascular dementia	Center-West	2008	asr	4.1227	0.4800	35.4130
+vascular_dementia	Vascular dementia	Center-West	2009	asr	1.1087	0.1816	6.7677
+vascular_dementia	Vascular dementia	Center-West	2010	asr	1.2172	0.3437	4.3107
+vascular_dementia	Vascular dementia	Center-West	2011	asr	0.4061	0.1496	1.1023
+vascular_dementia	Vascular dementia	Center-West	2012	asr	1.1861	0.1980	7.1071
+vascular_dementia	Vascular dementia	Center-West	2013	asr	2.8482	0.7820	10.3732
+vascular_dementia	Vascular dementia	Center-West	2014	asr	1.2686	0.4482	3.5906
+vascular_dementia	Vascular dementia	Center-West	2015	asr	0.8798	0.2947	2.6270
+vascular_dementia	Vascular dementia	Center-West	2016	asr	0.5673	0.2946	1.0925
+vascular_dementia	Vascular dementia	Center-West	2017	asr	1.5445	0.6073	3.9279
+vascular_dementia	Vascular dementia	Center-West	2018	asr	1.4524	0.7733	2.7278
+vascular_dementia	Vascular dementia	Center-West	2019	asr	0.8820	0.4466	1.7418
+vascular_dementia	Vascular dementia	Center-West	2020	asr	0.9753	0.4721	2.0149
+vascular_dementia	Vascular dementia	Center-West	2021	asr	1.0514	0.5895	1.8752
+vascular_dementia	Vascular dementia	Center-West	2022	asr	0.6716	0.4288	1.0518
+vascular_dementia	Vascular dementia	Center-West	2023	asr	0.9265	0.6034	1.4225
+vascular_dementia	Vascular dementia	Center-West	2024	asr	1.2563	0.6958	2.2683
+vascular_dementia	Vascular dementia	North	2000	asr	0.7970	0.0498	12.7601
+vascular_dementia	Vascular dementia	North	2001	asr	0.0000		
+vascular_dementia	Vascular dementia	North	2002	asr			
+vascular_dementia	Vascular dementia	North	2003	asr	0.5368	0.0338	8.5357
+vascular_dementia	Vascular dementia	North	2004	asr			
+vascular_dementia	Vascular dementia	North	2005	asr	inf		
+vascular_dementia	Vascular dementia	North	2006	asr	1.0114	0.0630	16.2417
+vascular_dementia	Vascular dementia	North	2007	asr	0.0000		
+vascular_dementia	Vascular dementia	North	2008	asr	0.0000		
+vascular_dementia	Vascular dementia	North	2009	asr	0.0000		
+vascular_dementia	Vascular dementia	North	2010	asr	0.2698	0.0278	2.6140
+vascular_dementia	Vascular dementia	North	2011	asr	0.0000		
+vascular_dementia	Vascular dementia	North	2012	asr	0.3482	0.0311	3.8942
+vascular_dementia	Vascular dementia	North	2013	asr	0.0000		
+vascular_dementia	Vascular dementia	North	2014	asr	0.8931	0.1735	4.5976
+vascular_dementia	Vascular dementia	North	2015	asr	1.0724	0.2399	4.7943
+vascular_dementia	Vascular dementia	North	2016	asr	1.6179	0.1467	17.8440
+vascular_dementia	Vascular dementia	North	2017	asr	0.9500	0.2099	4.3006
+vascular_dementia	Vascular dementia	North	2018	asr	inf		
+vascular_dementia	Vascular dementia	North	2019	asr	1.7315	0.1550	19.3371
+vascular_dementia	Vascular dementia	North	2020	asr	1.0464	0.2746	3.9871
+vascular_dementia	Vascular dementia	North	2021	asr	1.0651	0.2789	4.0671
+vascular_dementia	Vascular dementia	North	2022	asr	0.5249	0.0872	3.1599
+vascular_dementia	Vascular dementia	North	2023	asr	0.9050	0.2419	3.3850
+vascular_dementia	Vascular dementia	North	2024	asr	1.0020	0.3010	3.3364
+vascular_dementia	Vascular dementia	Northeast	2000	asr			
+vascular_dementia	Vascular dementia	Northeast	2001	asr	0.4766	0.0788	2.8820
+vascular_dementia	Vascular dementia	Northeast	2002	asr	1.1031	0.2065	5.8929
+vascular_dementia	Vascular dementia	Northeast	2003	asr	0.8282	0.2101	3.2642
+vascular_dementia	Vascular dementia	Northeast	2004	asr	3.5000	0.7427	16.4928
+vascular_dementia	Vascular dementia	Northeast	2005	asr	3.3871	0.4255	26.9651
+vascular_dementia	Vascular dementia	Northeast	2006	asr	3.2418	1.2418	8.4629
+vascular_dementia	Vascular dementia	Northeast	2007	asr	2.0173	0.7656	5.3160
+vascular_dementia	Vascular dementia	Northeast	2008	asr	0.9508	0.4393	2.0580
+vascular_dementia	Vascular dementia	Northeast	2009	asr	1.2550	0.4524	3.4816
+vascular_dementia	Vascular dementia	Northeast	2010	asr	1.3123	0.5596	3.0775
+vascular_dementia	Vascular dementia	Northeast	2011	asr	1.3532	0.5976	3.0642
+vascular_dementia	Vascular dementia	Northeast	2012	asr	0.8063	0.3881	1.6748
+vascular_dementia	Vascular dementia	Northeast	2013	asr	1.0338	0.4363	2.4498
+vascular_dementia	Vascular dementia	Northeast	2014	asr	1.0280	0.5001	2.1132
+vascular_dementia	Vascular dementia	Northeast	2015	asr	1.3044	0.6905	2.4641
+vascular_dementia	Vascular dementia	Northeast	2016	asr	0.5268	0.2948	0.9414
+vascular_dementia	Vascular dementia	Northeast	2017	asr	0.9840	0.5640	1.7170
+vascular_dementia	Vascular dementia	Northeast	2018	asr	0.7032	0.4133	1.1965
+vascular_dementia	Vascular dementia	Northeast	2019	asr	0.8539	0.5529	1.3186
+vascular_dementia	Vascular dementia	Northeast	2020	asr	0.7031	0.3812	1.2970
+vascular_dementia	Vascular dementia	Northeast	2021	asr	1.0658	0.6208	1.8297
+vascular_dementia	Vascular dementia	Northeast	2022	asr	0.6877	0.4688	1.0089
+vascular_dementia	Vascular dementia	Northeast	2023	asr	0.9015	0.6106	1.3309
+vascular_dementia	Vascular dementia	Northeast	2024	asr	0.7058	0.4484	1.1109
+vascular_dementia	Vascular dementia	South	2000	asr	0.1595	0.0330	0.7719
+vascular_dementia	Vascular dementia	South	2001	asr	0.5773	0.2334	1.4278
+vascular_dementia	Vascular dementia	South	2002	asr	0.9467	0.3864	2.3200
+vascular_dementia	Vascular dementia	South	2003	asr	0.4929	0.1923	1.2633
+vascular_dementia	Vascular dementia	South	2004	asr	0.8852	0.3676	2.1314
+vascular_dementia	Vascular dementia	South	2005	asr	1.2547	0.6182	2.5463
+vascular_dementia	Vascular dementia	South	2006	asr	0.6956	0.3832	1.2627
+vascular_dementia	Vascular dementia	South	2007	asr	1.1582	0.5698	2.3543
+vascular_dementia	Vascular dementia	South	2008	asr	0.6389	0.3331	1.2254
+vascular_dementia	Vascular dementia	South	2009	asr	0.7640	0.4261	1.3699
+vascular_dementia	Vascular dementia	South	2010	asr	1.3931	0.6499	2.9863
+vascular_dementia	Vascular dementia	South	2011	asr	0.7981	0.4622	1.3782
+vascular_dementia	Vascular dementia	South	2012	asr	2.0060	0.5365	7.5002
+vascular_dementia	Vascular dementia	South	2013	asr	0.9948	0.4527	2.1863
+vascular_dementia	Vascular dementia	South	2014	asr	inf		
+vascular_dementia	Vascular dementia	South	2015	asr	0.8868	0.3235	2.4312
+vascular_dementia	Vascular dementia	South	2016	asr	0.6296	0.2210	1.7942
+vascular_dementia	Vascular dementia	South	2017	asr	0.7918	0.3931	1.5950
+vascular_dementia	Vascular dementia	South	2018	asr	1.1948	0.5884	2.4262
+vascular_dementia	Vascular dementia	South	2019	asr	0.6148	0.2743	1.3781
+vascular_dementia	Vascular dementia	South	2020	asr	0.8104	0.3512	1.8701
+vascular_dementia	Vascular dementia	South	2021	asr	0.6540	0.2319	1.8444
+vascular_dementia	Vascular dementia	South	2022	asr	0.4992	0.2380	1.0471
+vascular_dementia	Vascular dementia	South	2023	asr	0.6893	0.3294	1.4427
+vascular_dementia	Vascular dementia	South	2024	asr	1.1935	0.5789	2.4607
+vascular_dementia	Vascular dementia	Southeast	2000	asr	0.9383	0.5016	1.7554
+vascular_dementia	Vascular dementia	Southeast	2001	asr	0.6459	0.3705	1.1259
+vascular_dementia	Vascular dementia	Southeast	2002	asr	0.5627	0.3653	0.8670
+vascular_dementia	Vascular dementia	Southeast	2003	asr	0.7157	0.4629	1.1066
+vascular_dementia	Vascular dementia	Southeast	2004	asr	0.7404	0.4821	1.1371
+vascular_dementia	Vascular dementia	Southeast	2005	asr	0.7475	0.5230	1.0683
+vascular_dementia	Vascular dementia	Southeast	2006	asr	0.8100	0.5890	1.1138
+vascular_dementia	Vascular dementia	Southeast	2007	asr	0.8671	0.6349	1.1841
+vascular_dementia	Vascular dementia	Southeast	2008	asr	0.9822	0.7280	1.3252
+vascular_dementia	Vascular dementia	Southeast	2009	asr	0.7545	0.5630	1.0113
+vascular_dementia	Vascular dementia	Southeast	2010	asr	0.7967	0.5984	1.0609
+vascular_dementia	Vascular dementia	Southeast	2011	asr	0.7216	0.5545	0.9391
+vascular_dementia	Vascular dementia	Southeast	2012	asr	0.9297	0.6928	1.2476
+vascular_dementia	Vascular dementia	Southeast	2013	asr	0.7462	0.5561	1.0014
+vascular_dementia	Vascular dementia	Southeast	2014	asr	0.5887	0.4500	0.7704
+vascular_dementia	Vascular dementia	Southeast	2015	asr	1.0792	0.8220	1.4169
+vascular_dementia	Vascular dementia	Southeast	2016	asr	0.9942	0.7590	1.3022
+vascular_dementia	Vascular dementia	Southeast	2017	asr	0.8644	0.6469	1.1551
+vascular_dementia	Vascular dementia	Southeast	2018	asr	0.8649	0.6466	1.1568
+vascular_dementia	Vascular dementia	Southeast	2019	asr	0.8614	0.6702	1.1070
+vascular_dementia	Vascular dementia	Southeast	2020	asr	0.9122	0.6887	1.2083
+vascular_dementia	Vascular dementia	Southeast	2021	asr	0.7583	0.5636	1.0203
+vascular_dementia	Vascular dementia	Southeast	2022	asr	0.6535	0.5041	0.8472
+vascular_dementia	Vascular dementia	Southeast	2023	asr	0.8625	0.6695	1.1111
+vascular_dementia	Vascular dementia	Southeast	2024	asr	0.8047	0.6336	1.0221
 alzheimer	Alzheimer disease	Brazil	2000	asr_trunc	1.1048	0.9968	1.2245
 alzheimer	Alzheimer disease	Brazil	2001	asr_trunc	1.1507	1.0489	1.2625
 alzheimer	Alzheimer disease	Brazil	2002	asr_trunc	1.0814	0.9956	1.1745
@@ -1049,6 +1949,606 @@ dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	2021	asr_trun
 dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	2022	asr_trunc	1.0115	0.9687	1.0562
 dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	2023	asr_trunc	1.0347	0.9900	1.0814
 dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	2024	asr_trunc	1.0503	1.0080	1.0944
+huntington	Huntington disease	Brazil	2000	asr_trunc	0.9752	0.0893	10.6468
+huntington	Huntington disease	Brazil	2001	asr_trunc	0.0000		
+huntington	Huntington disease	Brazil	2002	asr_trunc	0.0000		
+huntington	Huntington disease	Brazil	2003	asr_trunc	2.0866	0.3873	11.2408
+huntington	Huntington disease	Brazil	2004	asr_trunc	0.6412	0.1380	2.9797
+huntington	Huntington disease	Brazil	2005	asr_trunc	4.9297	0.5755	42.2305
+huntington	Huntington disease	Brazil	2006	asr_trunc	0.7708	0.2411	2.4636
+huntington	Huntington disease	Brazil	2007	asr_trunc	1.1801	0.3227	4.3156
+huntington	Huntington disease	Brazil	2008	asr_trunc	0.6843	0.2358	1.9861
+huntington	Huntington disease	Brazil	2009	asr_trunc	1.3889	0.5040	3.8273
+huntington	Huntington disease	Brazil	2010	asr_trunc	0.6470	0.2110	1.9843
+huntington	Huntington disease	Brazil	2011	asr_trunc	1.5226	0.5425	4.2730
+huntington	Huntington disease	Brazil	2012	asr_trunc	0.7452	0.3222	1.7234
+huntington	Huntington disease	Brazil	2013	asr_trunc	1.2949	0.6232	2.6904
+huntington	Huntington disease	Brazil	2014	asr_trunc	1.2242	0.6020	2.4896
+huntington	Huntington disease	Brazil	2015	asr_trunc	1.9422	0.9415	4.0066
+huntington	Huntington disease	Brazil	2016	asr_trunc	1.7189	0.9358	3.1572
+huntington	Huntington disease	Brazil	2017	asr_trunc	1.4341	0.7262	2.8323
+huntington	Huntington disease	Brazil	2018	asr_trunc	1.1827	0.5635	2.4823
+huntington	Huntington disease	Brazil	2019	asr_trunc	0.6443	0.3839	1.0814
+huntington	Huntington disease	Brazil	2020	asr_trunc	2.2507	1.2416	4.0798
+huntington	Huntington disease	Brazil	2021	asr_trunc	0.7080	0.4429	1.1319
+huntington	Huntington disease	Brazil	2022	asr_trunc	0.7671	0.4892	1.2030
+huntington	Huntington disease	Brazil	2023	asr_trunc	0.9632	0.6205	1.4953
+huntington	Huntington disease	Brazil	2024	asr_trunc	1.0018	0.6612	1.5178
+huntington	Huntington disease	Center-West	2000	asr_trunc			
+huntington	Huntington disease	Center-West	2001	asr_trunc			
+huntington	Huntington disease	Center-West	2002	asr_trunc			
+huntington	Huntington disease	Center-West	2003	asr_trunc	inf		
+huntington	Huntington disease	Center-West	2004	asr_trunc			
+huntington	Huntington disease	Center-West	2005	asr_trunc	inf		
+huntington	Huntington disease	Center-West	2006	asr_trunc	0.0000		
+huntington	Huntington disease	Center-West	2007	asr_trunc	0.0000		
+huntington	Huntington disease	Center-West	2008	asr_trunc			
+huntington	Huntington disease	Center-West	2009	asr_trunc	inf		
+huntington	Huntington disease	Center-West	2010	asr_trunc			
+huntington	Huntington disease	Center-West	2011	asr_trunc	0.0000		
+huntington	Huntington disease	Center-West	2012	asr_trunc	1.4886	0.1332	16.6371
+huntington	Huntington disease	Center-West	2013	asr_trunc	2.5758	0.2650	25.0349
+huntington	Huntington disease	Center-West	2014	asr_trunc	0.0000		
+huntington	Huntington disease	Center-West	2015	asr_trunc	inf		
+huntington	Huntington disease	Center-West	2016	asr_trunc	5.4288	0.6542	45.0491
+huntington	Huntington disease	Center-West	2017	asr_trunc	0.0000		
+huntington	Huntington disease	Center-West	2018	asr_trunc	inf		
+huntington	Huntington disease	Center-West	2019	asr_trunc	2.8105	0.2894	27.2930
+huntington	Huntington disease	Center-West	2020	asr_trunc	inf		
+huntington	Huntington disease	Center-West	2021	asr_trunc	2.1528	0.4176	11.0984
+huntington	Huntington disease	Center-West	2022	asr_trunc	0.5246	0.0844	3.2603
+huntington	Huntington disease	Center-West	2023	asr_trunc	2.2080	0.2273	21.4466
+huntington	Huntington disease	Center-West	2024	asr_trunc	0.5417	0.1294	2.2682
+huntington	Huntington disease	North	2000	asr_trunc			
+huntington	Huntington disease	North	2001	asr_trunc			
+huntington	Huntington disease	North	2002	asr_trunc			
+huntington	Huntington disease	North	2003	asr_trunc			
+huntington	Huntington disease	North	2004	asr_trunc			
+huntington	Huntington disease	North	2005	asr_trunc			
+huntington	Huntington disease	North	2006	asr_trunc			
+huntington	Huntington disease	North	2007	asr_trunc			
+huntington	Huntington disease	North	2008	asr_trunc			
+huntington	Huntington disease	North	2009	asr_trunc			
+huntington	Huntington disease	North	2010	asr_trunc			
+huntington	Huntington disease	North	2011	asr_trunc			
+huntington	Huntington disease	North	2012	asr_trunc			
+huntington	Huntington disease	North	2013	asr_trunc	1.4014	0.0876	22.4161
+huntington	Huntington disease	North	2014	asr_trunc			
+huntington	Huntington disease	North	2015	asr_trunc			
+huntington	Huntington disease	North	2016	asr_trunc			
+huntington	Huntington disease	North	2017	asr_trunc			
+huntington	Huntington disease	North	2018	asr_trunc	inf		
+huntington	Huntington disease	North	2019	asr_trunc	3.4462	0.3541	33.5401
+huntington	Huntington disease	North	2020	asr_trunc	0.0000		
+huntington	Huntington disease	North	2021	asr_trunc	0.0000		
+huntington	Huntington disease	North	2022	asr_trunc	4.5287	0.5263	38.9690
+huntington	Huntington disease	North	2023	asr_trunc	inf		
+huntington	Huntington disease	North	2024	asr_trunc	0.0000		
+huntington	Huntington disease	Northeast	2000	asr_trunc			
+huntington	Huntington disease	Northeast	2001	asr_trunc			
+huntington	Huntington disease	Northeast	2002	asr_trunc			
+huntington	Huntington disease	Northeast	2003	asr_trunc	inf		
+huntington	Huntington disease	Northeast	2004	asr_trunc			
+huntington	Huntington disease	Northeast	2005	asr_trunc	0.0000		
+huntington	Huntington disease	Northeast	2006	asr_trunc	0.0000		
+huntington	Huntington disease	Northeast	2007	asr_trunc			
+huntington	Huntington disease	Northeast	2008	asr_trunc	0.7566	0.0688	8.3143
+huntington	Huntington disease	Northeast	2009	asr_trunc	inf		
+huntington	Huntington disease	Northeast	2010	asr_trunc			
+huntington	Huntington disease	Northeast	2011	asr_trunc			
+huntington	Huntington disease	Northeast	2012	asr_trunc	inf		
+huntington	Huntington disease	Northeast	2013	asr_trunc	inf		
+huntington	Huntington disease	Northeast	2014	asr_trunc	1.7903	0.3407	9.4064
+huntington	Huntington disease	Northeast	2015	asr_trunc	3.3333	0.3706	29.9854
+huntington	Huntington disease	Northeast	2016	asr_trunc	2.2965	0.4438	11.8849
+huntington	Huntington disease	Northeast	2017	asr_trunc	6.4008	0.7488	54.7139
+huntington	Huntington disease	Northeast	2018	asr_trunc	inf		
+huntington	Huntington disease	Northeast	2019	asr_trunc	0.5096	0.1477	1.7580
+huntington	Huntington disease	Northeast	2020	asr_trunc	8.2559	1.0457	65.1832
+huntington	Huntington disease	Northeast	2021	asr_trunc	0.2321	0.0424	1.2700
+huntington	Huntington disease	Northeast	2022	asr_trunc	0.5201	0.1665	1.6253
+huntington	Huntington disease	Northeast	2023	asr_trunc	0.7464	0.2945	1.8915
+huntington	Huntington disease	Northeast	2024	asr_trunc	0.8730	0.3464	2.2003
+huntington	Huntington disease	South	2000	asr_trunc			
+huntington	Huntington disease	South	2001	asr_trunc			
+huntington	Huntington disease	South	2002	asr_trunc			
+huntington	Huntington disease	South	2003	asr_trunc	inf		
+huntington	Huntington disease	South	2004	asr_trunc	0.9367	0.1317	6.6619
+huntington	Huntington disease	South	2005	asr_trunc	inf		
+huntington	Huntington disease	South	2006	asr_trunc	inf		
+huntington	Huntington disease	South	2007	asr_trunc	inf		
+huntington	Huntington disease	South	2008	asr_trunc	0.3003	0.0312	2.8867
+huntington	Huntington disease	South	2009	asr_trunc	1.6393	0.2894	9.2844
+huntington	Huntington disease	South	2010	asr_trunc	0.0000		
+huntington	Huntington disease	South	2011	asr_trunc	inf		
+huntington	Huntington disease	South	2012	asr_trunc	0.6594	0.1095	3.9728
+huntington	Huntington disease	South	2013	asr_trunc	0.7224	0.1750	2.9819
+huntington	Huntington disease	South	2014	asr_trunc	0.8774	0.2314	3.3264
+huntington	Huntington disease	South	2015	asr_trunc	2.4196	0.6349	9.2214
+huntington	Huntington disease	South	2016	asr_trunc	1.7419	0.4448	6.8223
+huntington	Huntington disease	South	2017	asr_trunc	1.3486	0.3907	4.6544
+huntington	Huntington disease	South	2018	asr_trunc	2.2165	0.4428	11.0943
+huntington	Huntington disease	South	2019	asr_trunc	0.4449	0.1581	1.2522
+huntington	Huntington disease	South	2020	asr_trunc	3.5733	0.7443	17.1562
+huntington	Huntington disease	South	2021	asr_trunc	1.2267	0.4655	3.2326
+huntington	Huntington disease	South	2022	asr_trunc	1.1011	0.4070	2.9788
+huntington	Huntington disease	South	2023	asr_trunc	0.6234	0.2416	1.6087
+huntington	Huntington disease	South	2024	asr_trunc	1.4572	0.4366	4.8634
+huntington	Huntington disease	Southeast	2000	asr_trunc	0.9797	0.0892	10.7661
+huntington	Huntington disease	Southeast	2001	asr_trunc	0.0000		
+huntington	Huntington disease	Southeast	2002	asr_trunc	0.0000		
+huntington	Huntington disease	Southeast	2003	asr_trunc	0.7513	0.0995	5.6741
+huntington	Huntington disease	Southeast	2004	asr_trunc	0.2726	0.0243	3.0614
+huntington	Huntington disease	Southeast	2005	asr_trunc	inf		
+huntington	Huntington disease	Southeast	2006	asr_trunc	0.6751	0.1493	3.0526
+huntington	Huntington disease	Southeast	2007	asr_trunc	0.9317	0.1984	4.3755
+huntington	Huntington disease	Southeast	2008	asr_trunc	0.9672	0.2157	4.3364
+huntington	Huntington disease	Southeast	2009	asr_trunc	0.8078	0.2104	3.1014
+huntington	Huntington disease	Southeast	2010	asr_trunc	1.0359	0.2858	3.7551
+huntington	Huntington disease	Southeast	2011	asr_trunc	0.9432	0.2686	3.3124
+huntington	Huntington disease	Southeast	2012	asr_trunc	0.6094	0.2068	1.7959
+huntington	Huntington disease	Southeast	2013	asr_trunc	1.1815	0.4146	3.3669
+huntington	Huntington disease	Southeast	2014	asr_trunc	1.4509	0.5201	4.0470
+huntington	Huntington disease	Southeast	2015	asr_trunc	1.2963	0.4932	3.4073
+huntington	Huntington disease	Southeast	2016	asr_trunc	1.2051	0.5284	2.7480
+huntington	Huntington disease	Southeast	2017	asr_trunc	1.4252	0.5322	3.8163
+huntington	Huntington disease	Southeast	2018	asr_trunc	0.5526	0.2075	1.4712
+huntington	Huntington disease	Southeast	2019	asr_trunc	0.6349	0.2858	1.4106
+huntington	Huntington disease	Southeast	2020	asr_trunc	1.6700	0.7902	3.5295
+huntington	Huntington disease	Southeast	2021	asr_trunc	0.5719	0.2995	1.0919
+huntington	Huntington disease	Southeast	2022	asr_trunc	0.5983	0.3134	1.1422
+huntington	Huntington disease	Southeast	2023	asr_trunc	1.1376	0.6061	2.1350
+huntington	Huntington disease	Southeast	2024	asr_trunc	1.0763	0.6177	1.8751
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2000	asr_trunc	0.8144	0.6244	1.0623
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2001	asr_trunc	0.7957	0.6171	1.0261
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2002	asr_trunc	0.8753	0.6891	1.1117
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2003	asr_trunc	0.7805	0.6103	0.9982
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2004	asr_trunc	0.8001	0.6388	1.0023
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2005	asr_trunc	0.8999	0.7228	1.1205
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2006	asr_trunc	0.7267	0.5956	0.8867
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2007	asr_trunc	0.9078	0.7445	1.1070
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2008	asr_trunc	0.6121	0.5060	0.7405
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2009	asr_trunc	0.7484	0.6275	0.8926
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2010	asr_trunc	0.8351	0.6940	1.0050
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2011	asr_trunc	0.7640	0.6484	0.9003
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2012	asr_trunc	0.7945	0.6782	0.9307
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2013	asr_trunc	0.8464	0.7264	0.9862
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2014	asr_trunc	0.9151	0.7843	1.0676
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2015	asr_trunc	0.7100	0.6146	0.8202
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2016	asr_trunc	0.7854	0.6823	0.9040
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2017	asr_trunc	0.8223	0.7174	0.9424
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2018	asr_trunc	0.8602	0.7545	0.9806
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2019	asr_trunc	0.7809	0.6901	0.8836
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2020	asr_trunc	0.7626	0.6750	0.8617
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2021	asr_trunc	0.7444	0.6614	0.8378
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2022	asr_trunc	0.6887	0.6146	0.7717
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2023	asr_trunc	0.8245	0.7379	0.9213
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	2024	asr_trunc	0.7286	0.6528	0.8131
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2000	asr_trunc	0.4762	0.1573	1.4420
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2001	asr_trunc	1.0123	0.2899	3.5353
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2002	asr_trunc	0.9106	0.4061	2.0420
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2003	asr_trunc	0.7665	0.2919	2.0126
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2004	asr_trunc	0.8886	0.3407	2.3176
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2005	asr_trunc	0.4383	0.1744	1.1015
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2006	asr_trunc	0.7401	0.3340	1.6399
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2007	asr_trunc	1.0765	0.4771	2.4290
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2008	asr_trunc	0.5107	0.2514	1.0376
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2009	asr_trunc	0.3491	0.1702	0.7162
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2010	asr_trunc	0.6410	0.3150	1.3043
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2011	asr_trunc	0.8226	0.4282	1.5803
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2012	asr_trunc	1.1825	0.6304	2.2182
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2013	asr_trunc	0.9111	0.5488	1.5126
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2014	asr_trunc	1.5287	0.8236	2.8376
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2015	asr_trunc	0.9179	0.5416	1.5558
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2016	asr_trunc	1.1327	0.6759	1.8981
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2017	asr_trunc	0.7038	0.4323	1.1459
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2018	asr_trunc	0.8925	0.5576	1.4284
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2019	asr_trunc	0.7986	0.5076	1.2562
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2020	asr_trunc	0.7169	0.4659	1.1033
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2021	asr_trunc	1.1101	0.7241	1.7018
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2022	asr_trunc	0.9591	0.6353	1.4480
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2023	asr_trunc	0.6268	0.4209	0.9333
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	2024	asr_trunc	0.8814	0.5849	1.3283
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2000	asr_trunc	0.0000		
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2001	asr_trunc	0.0000		
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2002	asr_trunc	0.5390	0.0489	5.9439
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2003	asr_trunc	0.2361	0.0245	2.2713
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2004	asr_trunc	5.7277	0.6402	51.2445
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2005	asr_trunc	0.2944	0.0328	2.6427
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2006	asr_trunc	3.3977	0.3452	33.4438
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2007	asr_trunc	1.0548	0.1486	7.4900
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2008	asr_trunc	1.2328	0.2675	5.6806
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2009	asr_trunc	0.4643	0.1330	1.6204
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2010	asr_trunc	0.4242	0.0740	2.4300
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2011	asr_trunc	0.9860	0.1386	7.0124
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2012	asr_trunc	1.0885	0.4279	2.7692
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2013	asr_trunc	1.2553	0.4175	3.7742
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2014	asr_trunc	0.9855	0.3844	2.5268
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2015	asr_trunc	0.8240	0.3145	2.1589
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2016	asr_trunc	0.1654	0.0464	0.5897
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2017	asr_trunc	0.5163	0.2198	1.2127
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2018	asr_trunc	1.4800	0.6403	3.4205
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2019	asr_trunc	0.2256	0.0847	0.6006
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2020	asr_trunc	2.0146	0.9438	4.3003
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2021	asr_trunc	0.6810	0.3268	1.4191
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2022	asr_trunc	0.8311	0.4470	1.5450
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2023	asr_trunc	0.5664	0.2661	1.2058
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	2024	asr_trunc	0.7577	0.3797	1.5118
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2000	asr_trunc	0.8698	0.3373	2.2429
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2001	asr_trunc	0.8632	0.3851	1.9351
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2002	asr_trunc	0.6076	0.2867	1.2878
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2003	asr_trunc	0.6540	0.2682	1.5947
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2004	asr_trunc	0.8791	0.4129	1.8716
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2005	asr_trunc	0.9717	0.4759	1.9842
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2006	asr_trunc	0.5714	0.2958	1.1040
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2007	asr_trunc	0.5973	0.3227	1.1057
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2008	asr_trunc	0.8016	0.4693	1.3692
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2009	asr_trunc	0.7137	0.4446	1.1456
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2010	asr_trunc	0.7719	0.4567	1.3047
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2011	asr_trunc	0.7470	0.4780	1.1675
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2012	asr_trunc	0.6922	0.4496	1.0658
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2013	asr_trunc	0.7245	0.4827	1.0874
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2014	asr_trunc	0.8257	0.5659	1.2046
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2015	asr_trunc	0.6227	0.4318	0.8981
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2016	asr_trunc	0.8893	0.6217	1.2722
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2017	asr_trunc	1.0961	0.7667	1.5672
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2018	asr_trunc	0.9331	0.6808	1.2790
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2019	asr_trunc	0.7403	0.5523	0.9923
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2020	asr_trunc	0.7174	0.5285	0.9736
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2021	asr_trunc	0.7163	0.5358	0.9576
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2022	asr_trunc	0.8306	0.6364	1.0840
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2023	asr_trunc	0.7353	0.5616	0.9627
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	2024	asr_trunc	0.7079	0.5464	0.9171
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2000	asr_trunc	0.9499	0.5227	1.7263
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2001	asr_trunc	0.7215	0.4153	1.2534
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2002	asr_trunc	0.9759	0.5954	1.5993
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2003	asr_trunc	0.7876	0.4758	1.3037
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2004	asr_trunc	0.8180	0.5223	1.2811
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2005	asr_trunc	0.7121	0.4270	1.1877
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2006	asr_trunc	0.7476	0.4759	1.1746
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2007	asr_trunc	0.7955	0.4797	1.3191
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2008	asr_trunc	0.7169	0.4805	1.0694
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2009	asr_trunc	0.9722	0.6548	1.4434
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2010	asr_trunc	0.9282	0.6223	1.3843
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2011	asr_trunc	0.5614	0.3937	0.8005
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2012	asr_trunc	0.7754	0.5365	1.1207
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2013	asr_trunc	0.8863	0.6231	1.2608
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2014	asr_trunc	0.7826	0.5443	1.1252
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2015	asr_trunc	0.7854	0.5596	1.1024
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2016	asr_trunc	0.7092	0.5189	0.9692
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2017	asr_trunc	0.6552	0.4612	0.9308
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2018	asr_trunc	0.6256	0.4569	0.8565
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2019	asr_trunc	0.8556	0.6474	1.1307
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2020	asr_trunc	0.8236	0.6162	1.1007
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2021	asr_trunc	0.6048	0.4596	0.7959
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2022	asr_trunc	0.5308	0.4123	0.6833
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2023	asr_trunc	0.7784	0.6084	0.9958
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	2024	asr_trunc	0.7845	0.6207	0.9914
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2000	asr_trunc	0.8125	0.5845	1.1295
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2001	asr_trunc	0.8024	0.5830	1.1045
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2002	asr_trunc	0.8771	0.6380	1.2059
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2003	asr_trunc	0.8008	0.5840	1.0982
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2004	asr_trunc	0.7113	0.5302	0.9541
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2005	asr_trunc	1.0108	0.7675	1.3312
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2006	asr_trunc	0.7118	0.5551	0.9128
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2007	asr_trunc	0.9561	0.7500	1.2189
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2008	asr_trunc	0.5284	0.4090	0.6828
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2009	asr_trunc	0.7512	0.5949	0.9486
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2010	asr_trunc	0.8365	0.6554	1.0677
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2011	asr_trunc	0.8283	0.6671	1.0284
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2012	asr_trunc	0.7594	0.6179	0.9333
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2013	asr_trunc	0.8303	0.6768	1.0185
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2014	asr_trunc	0.9173	0.7467	1.1269
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2015	asr_trunc	0.6751	0.5574	0.8177
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2016	asr_trunc	0.7762	0.6417	0.9388
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2017	asr_trunc	0.8306	0.6957	0.9916
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2018	asr_trunc	0.8863	0.7422	1.0584
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2019	asr_trunc	0.7976	0.6725	0.9461
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2020	asr_trunc	0.7172	0.6087	0.8452
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2021	asr_trunc	0.7593	0.6465	0.8917
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2022	asr_trunc	0.6664	0.5671	0.7831
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2023	asr_trunc	0.9160	0.7856	1.0681
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	2024	asr_trunc	0.6851	0.5868	0.7999
+multiple_sclerosis	Multiple sclerosis	Brazil	2000	asr_trunc	0.7632	0.5548	1.0498
+multiple_sclerosis	Multiple sclerosis	Brazil	2001	asr_trunc	1.1924	0.8587	1.6560
+multiple_sclerosis	Multiple sclerosis	Brazil	2002	asr_trunc	1.0416	0.7390	1.4680
+multiple_sclerosis	Multiple sclerosis	Brazil	2003	asr_trunc	1.6063	1.1364	2.2706
+multiple_sclerosis	Multiple sclerosis	Brazil	2004	asr_trunc	1.0098	0.7224	1.4113
+multiple_sclerosis	Multiple sclerosis	Brazil	2005	asr_trunc	1.3496	0.9805	1.8575
+multiple_sclerosis	Multiple sclerosis	Brazil	2006	asr_trunc	0.9422	0.6780	1.3093
+multiple_sclerosis	Multiple sclerosis	Brazil	2007	asr_trunc	0.9835	0.6959	1.3900
+multiple_sclerosis	Multiple sclerosis	Brazil	2008	asr_trunc	0.9322	0.6738	1.2896
+multiple_sclerosis	Multiple sclerosis	Brazil	2009	asr_trunc	1.2354	0.8660	1.7623
+multiple_sclerosis	Multiple sclerosis	Brazil	2010	asr_trunc	0.9790	0.7038	1.3617
+multiple_sclerosis	Multiple sclerosis	Brazil	2011	asr_trunc	1.0682	0.7707	1.4806
+multiple_sclerosis	Multiple sclerosis	Brazil	2012	asr_trunc	1.0148	0.7477	1.3775
+multiple_sclerosis	Multiple sclerosis	Brazil	2013	asr_trunc	1.2076	0.8583	1.6990
+multiple_sclerosis	Multiple sclerosis	Brazil	2014	asr_trunc	1.3241	0.9609	1.8247
+multiple_sclerosis	Multiple sclerosis	Brazil	2015	asr_trunc	1.4217	0.9939	2.0337
+multiple_sclerosis	Multiple sclerosis	Brazil	2016	asr_trunc	1.4514	1.0291	2.0471
+multiple_sclerosis	Multiple sclerosis	Brazil	2017	asr_trunc	1.1946	0.8624	1.6548
+multiple_sclerosis	Multiple sclerosis	Brazil	2018	asr_trunc	1.0064	0.7293	1.3889
+multiple_sclerosis	Multiple sclerosis	Brazil	2019	asr_trunc	1.5521	1.0707	2.2499
+multiple_sclerosis	Multiple sclerosis	Brazil	2020	asr_trunc	1.1848	0.8491	1.6532
+multiple_sclerosis	Multiple sclerosis	Brazil	2021	asr_trunc	1.2754	0.9270	1.7547
+multiple_sclerosis	Multiple sclerosis	Brazil	2022	asr_trunc	1.3970	1.0173	1.9185
+multiple_sclerosis	Multiple sclerosis	Brazil	2023	asr_trunc	1.1174	0.8210	1.5208
+multiple_sclerosis	Multiple sclerosis	Brazil	2024	asr_trunc	1.3483	0.9862	1.8435
+multiple_sclerosis	Multiple sclerosis	Center-West	2000	asr_trunc	0.5695	0.1268	2.5570
+multiple_sclerosis	Multiple sclerosis	Center-West	2001	asr_trunc	0.4033	0.0364	4.4677
+multiple_sclerosis	Multiple sclerosis	Center-West	2002	asr_trunc	1.4321	0.3157	6.4971
+multiple_sclerosis	Multiple sclerosis	Center-West	2003	asr_trunc	2.4010	0.6159	9.3605
+multiple_sclerosis	Multiple sclerosis	Center-West	2004	asr_trunc	1.1842	0.4128	3.3971
+multiple_sclerosis	Multiple sclerosis	Center-West	2005	asr_trunc	1.4008	0.4518	4.3435
+multiple_sclerosis	Multiple sclerosis	Center-West	2006	asr_trunc	0.4294	0.0831	2.2191
+multiple_sclerosis	Multiple sclerosis	Center-West	2007	asr_trunc	0.6323	0.2156	1.8546
+multiple_sclerosis	Multiple sclerosis	Center-West	2008	asr_trunc	2.5272	0.4997	12.7806
+multiple_sclerosis	Multiple sclerosis	Center-West	2009	asr_trunc	1.4882	0.4796	4.6185
+multiple_sclerosis	Multiple sclerosis	Center-West	2010	asr_trunc	0.7636	0.1885	3.0929
+multiple_sclerosis	Multiple sclerosis	Center-West	2011	asr_trunc	1.2523	0.4987	3.1451
+multiple_sclerosis	Multiple sclerosis	Center-West	2012	asr_trunc	0.5872	0.2207	1.5625
+multiple_sclerosis	Multiple sclerosis	Center-West	2013	asr_trunc	0.3682	0.0740	1.8333
+multiple_sclerosis	Multiple sclerosis	Center-West	2014	asr_trunc	1.1613	0.4520	2.9839
+multiple_sclerosis	Multiple sclerosis	Center-West	2015	asr_trunc	6.8115	0.8593	53.9933
+multiple_sclerosis	Multiple sclerosis	Center-West	2016	asr_trunc	1.0889	0.3732	3.1773
+multiple_sclerosis	Multiple sclerosis	Center-West	2017	asr_trunc	1.6969	0.6107	4.7147
+multiple_sclerosis	Multiple sclerosis	Center-West	2018	asr_trunc	2.1920	0.5780	8.3134
+multiple_sclerosis	Multiple sclerosis	Center-West	2019	asr_trunc	0.5889	0.1633	2.1242
+multiple_sclerosis	Multiple sclerosis	Center-West	2020	asr_trunc	0.9236	0.3407	2.5040
+multiple_sclerosis	Multiple sclerosis	Center-West	2021	asr_trunc	1.8123	0.6160	5.3317
+multiple_sclerosis	Multiple sclerosis	Center-West	2022	asr_trunc	1.3531	0.4415	4.1467
+multiple_sclerosis	Multiple sclerosis	Center-West	2023	asr_trunc	2.7161	0.7237	10.1939
+multiple_sclerosis	Multiple sclerosis	Center-West	2024	asr_trunc	1.9119	0.5026	7.2733
+multiple_sclerosis	Multiple sclerosis	North	2000	asr_trunc	0.0000		
+multiple_sclerosis	Multiple sclerosis	North	2001	asr_trunc	0.4844	0.0439	5.3437
+multiple_sclerosis	Multiple sclerosis	North	2002	asr_trunc	0.5169	0.0844	3.1669
+multiple_sclerosis	Multiple sclerosis	North	2003	asr_trunc	4.0583	0.4683	35.1732
+multiple_sclerosis	Multiple sclerosis	North	2004	asr_trunc	3.0188	0.3325	27.4098
+multiple_sclerosis	Multiple sclerosis	North	2005	asr_trunc	0.5353	0.1204	2.3797
+multiple_sclerosis	Multiple sclerosis	North	2006	asr_trunc	1.1658	0.1948	6.9771
+multiple_sclerosis	Multiple sclerosis	North	2007	asr_trunc	1.0040	0.1411	7.1429
+multiple_sclerosis	Multiple sclerosis	North	2008	asr_trunc	1.6956	0.2984	9.6359
+multiple_sclerosis	Multiple sclerosis	North	2009	asr_trunc	1.0600	0.0663	16.9510
+multiple_sclerosis	Multiple sclerosis	North	2010	asr_trunc	1.1827	0.2366	5.9118
+multiple_sclerosis	Multiple sclerosis	North	2011	asr_trunc	0.3474	0.0313	3.8602
+multiple_sclerosis	Multiple sclerosis	North	2012	asr_trunc	0.7665	0.2146	2.7375
+multiple_sclerosis	Multiple sclerosis	North	2013	asr_trunc	1.3753	0.2468	7.6647
+multiple_sclerosis	Multiple sclerosis	North	2014	asr_trunc	0.2519	0.0501	1.2673
+multiple_sclerosis	Multiple sclerosis	North	2015	asr_trunc	0.8676	0.2276	3.3074
+multiple_sclerosis	Multiple sclerosis	North	2016	asr_trunc	2.5982	0.5115	13.1984
+multiple_sclerosis	Multiple sclerosis	North	2017	asr_trunc	3.1212	0.6013	16.2023
+multiple_sclerosis	Multiple sclerosis	North	2018	asr_trunc	0.7588	0.1805	3.1905
+multiple_sclerosis	Multiple sclerosis	North	2019	asr_trunc	0.5915	0.1708	2.0476
+multiple_sclerosis	Multiple sclerosis	North	2020	asr_trunc	0.5165	0.1288	2.0707
+multiple_sclerosis	Multiple sclerosis	North	2021	asr_trunc	2.5283	0.2600	24.5842
+multiple_sclerosis	Multiple sclerosis	North	2022	asr_trunc	1.6625	0.1487	18.5840
+multiple_sclerosis	Multiple sclerosis	North	2023	asr_trunc	0.4187	0.0995	1.7625
+multiple_sclerosis	Multiple sclerosis	North	2024	asr_trunc	1.0599	0.1749	6.4246
+multiple_sclerosis	Multiple sclerosis	Northeast	2000	asr_trunc	0.5441	0.2171	1.3638
+multiple_sclerosis	Multiple sclerosis	Northeast	2001	asr_trunc	2.2461	0.9211	5.4772
+multiple_sclerosis	Multiple sclerosis	Northeast	2002	asr_trunc	17.3767	2.2602	133.5943
+multiple_sclerosis	Multiple sclerosis	Northeast	2003	asr_trunc	1.8177	0.6824	4.8422
+multiple_sclerosis	Multiple sclerosis	Northeast	2004	asr_trunc	1.4376	0.5155	4.0096
+multiple_sclerosis	Multiple sclerosis	Northeast	2005	asr_trunc	1.0472	0.5306	2.0668
+multiple_sclerosis	Multiple sclerosis	Northeast	2006	asr_trunc	1.4265	0.6298	3.2308
+multiple_sclerosis	Multiple sclerosis	Northeast	2007	asr_trunc	0.8503	0.3790	1.9078
+multiple_sclerosis	Multiple sclerosis	Northeast	2008	asr_trunc	0.8672	0.4177	1.8003
+multiple_sclerosis	Multiple sclerosis	Northeast	2009	asr_trunc	0.9828	0.4730	2.0420
+multiple_sclerosis	Multiple sclerosis	Northeast	2010	asr_trunc	1.0245	0.5325	1.9711
+multiple_sclerosis	Multiple sclerosis	Northeast	2011	asr_trunc	1.8240	0.7838	4.2444
+multiple_sclerosis	Multiple sclerosis	Northeast	2012	asr_trunc	1.2584	0.6211	2.5495
+multiple_sclerosis	Multiple sclerosis	Northeast	2013	asr_trunc	1.1005	0.4480	2.7032
+multiple_sclerosis	Multiple sclerosis	Northeast	2014	asr_trunc	0.7165	0.3458	1.4845
+multiple_sclerosis	Multiple sclerosis	Northeast	2015	asr_trunc	1.3214	0.5156	3.3867
+multiple_sclerosis	Multiple sclerosis	Northeast	2016	asr_trunc	1.7093	0.7900	3.6983
+multiple_sclerosis	Multiple sclerosis	Northeast	2017	asr_trunc	1.1979	0.5732	2.5034
+multiple_sclerosis	Multiple sclerosis	Northeast	2018	asr_trunc	0.9288	0.4361	1.9781
+multiple_sclerosis	Multiple sclerosis	Northeast	2019	asr_trunc	4.2904	1.4124	13.0332
+multiple_sclerosis	Multiple sclerosis	Northeast	2020	asr_trunc	0.5079	0.2139	1.2058
+multiple_sclerosis	Multiple sclerosis	Northeast	2021	asr_trunc	1.0732	0.5108	2.2547
+multiple_sclerosis	Multiple sclerosis	Northeast	2022	asr_trunc	1.8086	0.7287	4.4889
+multiple_sclerosis	Multiple sclerosis	Northeast	2023	asr_trunc	0.5552	0.2583	1.1933
+multiple_sclerosis	Multiple sclerosis	Northeast	2024	asr_trunc	1.1991	0.5670	2.5361
+multiple_sclerosis	Multiple sclerosis	South	2000	asr_trunc	0.9267	0.4705	1.8252
+multiple_sclerosis	Multiple sclerosis	South	2001	asr_trunc	1.1473	0.5887	2.2360
+multiple_sclerosis	Multiple sclerosis	South	2002	asr_trunc	1.1200	0.5782	2.1692
+multiple_sclerosis	Multiple sclerosis	South	2003	asr_trunc	1.1105	0.6103	2.0208
+multiple_sclerosis	Multiple sclerosis	South	2004	asr_trunc	0.7431	0.3813	1.4481
+multiple_sclerosis	Multiple sclerosis	South	2005	asr_trunc	1.0075	0.5250	1.9333
+multiple_sclerosis	Multiple sclerosis	South	2006	asr_trunc	1.3044	0.6853	2.4826
+multiple_sclerosis	Multiple sclerosis	South	2007	asr_trunc	1.4668	0.7328	2.9357
+multiple_sclerosis	Multiple sclerosis	South	2008	asr_trunc	1.0807	0.5593	2.0883
+multiple_sclerosis	Multiple sclerosis	South	2009	asr_trunc	0.8340	0.3676	1.8922
+multiple_sclerosis	Multiple sclerosis	South	2010	asr_trunc	1.0302	0.5063	2.0962
+multiple_sclerosis	Multiple sclerosis	South	2011	asr_trunc	0.8204	0.4415	1.5244
+multiple_sclerosis	Multiple sclerosis	South	2012	asr_trunc	0.4489	0.2153	0.9360
+multiple_sclerosis	Multiple sclerosis	South	2013	asr_trunc	0.8514	0.4150	1.7468
+multiple_sclerosis	Multiple sclerosis	South	2014	asr_trunc	1.4470	0.7301	2.8679
+multiple_sclerosis	Multiple sclerosis	South	2015	asr_trunc	0.9737	0.4588	2.0664
+multiple_sclerosis	Multiple sclerosis	South	2016	asr_trunc	1.2221	0.5911	2.5269
+multiple_sclerosis	Multiple sclerosis	South	2017	asr_trunc	1.1738	0.5823	2.3661
+multiple_sclerosis	Multiple sclerosis	South	2018	asr_trunc	1.4977	0.7298	3.0736
+multiple_sclerosis	Multiple sclerosis	South	2019	asr_trunc	1.2366	0.5598	2.7315
+multiple_sclerosis	Multiple sclerosis	South	2020	asr_trunc	4.3360	1.6506	11.3902
+multiple_sclerosis	Multiple sclerosis	South	2021	asr_trunc	0.8996	0.4543	1.7813
+multiple_sclerosis	Multiple sclerosis	South	2022	asr_trunc	1.2050	0.6312	2.3005
+multiple_sclerosis	Multiple sclerosis	South	2023	asr_trunc	1.0180	0.5525	1.8757
+multiple_sclerosis	Multiple sclerosis	South	2024	asr_trunc	1.1025	0.5875	2.0689
+multiple_sclerosis	Multiple sclerosis	Southeast	2000	asr_trunc	0.7608	0.5039	1.1487
+multiple_sclerosis	Multiple sclerosis	Southeast	2001	asr_trunc	1.0388	0.6720	1.6060
+multiple_sclerosis	Multiple sclerosis	Southeast	2002	asr_trunc	0.7256	0.4575	1.1507
+multiple_sclerosis	Multiple sclerosis	Southeast	2003	asr_trunc	1.7932	1.0649	3.0195
+multiple_sclerosis	Multiple sclerosis	Southeast	2004	asr_trunc	0.9189	0.5752	1.4679
+multiple_sclerosis	Multiple sclerosis	Southeast	2005	asr_trunc	2.0749	1.2279	3.5062
+multiple_sclerosis	Multiple sclerosis	Southeast	2006	asr_trunc	0.6891	0.4257	1.1153
+multiple_sclerosis	Multiple sclerosis	Southeast	2007	asr_trunc	0.9161	0.5339	1.5721
+multiple_sclerosis	Multiple sclerosis	Southeast	2008	asr_trunc	0.7683	0.4792	1.2317
+multiple_sclerosis	Multiple sclerosis	Southeast	2009	asr_trunc	1.6014	0.9367	2.7378
+multiple_sclerosis	Multiple sclerosis	Southeast	2010	asr_trunc	0.9353	0.5651	1.5480
+multiple_sclerosis	Multiple sclerosis	Southeast	2011	asr_trunc	1.0123	0.6089	1.6828
+multiple_sclerosis	Multiple sclerosis	Southeast	2012	asr_trunc	1.5605	0.9744	2.4993
+multiple_sclerosis	Multiple sclerosis	Southeast	2013	asr_trunc	1.5679	0.9694	2.5358
+multiple_sclerosis	Multiple sclerosis	Southeast	2014	asr_trunc	2.1982	1.2853	3.7593
+multiple_sclerosis	Multiple sclerosis	Southeast	2015	asr_trunc	1.5551	0.9338	2.5898
+multiple_sclerosis	Multiple sclerosis	Southeast	2016	asr_trunc	1.5095	0.8916	2.5558
+multiple_sclerosis	Multiple sclerosis	Southeast	2017	asr_trunc	1.0162	0.6236	1.6560
+multiple_sclerosis	Multiple sclerosis	Southeast	2018	asr_trunc	0.8010	0.5054	1.2696
+multiple_sclerosis	Multiple sclerosis	Southeast	2019	asr_trunc	1.8962	1.0695	3.3621
+multiple_sclerosis	Multiple sclerosis	Southeast	2020	asr_trunc	1.1751	0.7263	1.9013
+multiple_sclerosis	Multiple sclerosis	Southeast	2021	asr_trunc	1.4314	0.9005	2.2752
+multiple_sclerosis	Multiple sclerosis	Southeast	2022	asr_trunc	1.3739	0.8913	2.1179
+multiple_sclerosis	Multiple sclerosis	Southeast	2023	asr_trunc	1.5106	0.9466	2.4106
+multiple_sclerosis	Multiple sclerosis	Southeast	2024	asr_trunc	1.4978	0.9574	2.3434
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2000	asr_trunc	0.8466	0.6722	1.0662
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2001	asr_trunc	0.7824	0.6328	0.9673
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2002	asr_trunc	0.8833	0.7139	1.0930
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2003	asr_trunc	0.8768	0.7121	1.0797
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2004	asr_trunc	0.7209	0.5823	0.8925
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2005	asr_trunc	0.8719	0.6935	1.0962
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2006	asr_trunc	0.8460	0.6985	1.0246
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2007	asr_trunc	0.8163	0.6751	0.9869
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2008	asr_trunc	1.0565	0.8703	1.2824
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2009	asr_trunc	0.8378	0.6983	1.0051
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2010	asr_trunc	1.0149	0.8482	1.2143
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2011	asr_trunc	0.8743	0.7366	1.0376
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2012	asr_trunc	0.8369	0.7190	0.9741
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2013	asr_trunc	0.9927	0.8657	1.1383
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2014	asr_trunc	0.9957	0.8811	1.1252
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2015	asr_trunc	1.0272	0.9209	1.1457
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2016	asr_trunc	0.9165	0.8287	1.0136
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2017	asr_trunc	0.9863	0.8979	1.0835
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2018	asr_trunc	0.9512	0.8738	1.0354
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2019	asr_trunc	1.0280	0.9519	1.1102
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2020	asr_trunc	0.9406	0.8732	1.0132
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2021	asr_trunc	1.0382	0.9650	1.1170
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2022	asr_trunc	0.9955	0.9276	1.0684
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2023	asr_trunc	1.0180	0.9499	1.0910
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	2024	asr_trunc	0.9925	0.9314	1.0577
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2000	asr_trunc	1.0601	0.4451	2.5249
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2001	asr_trunc	1.1282	0.4743	2.6834
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2002	asr_trunc	1.6945	0.6699	4.2860
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2003	asr_trunc	0.3606	0.1554	0.8367
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2004	asr_trunc	0.9143	0.3578	2.3364
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2005	asr_trunc	1.0282	0.3813	2.7730
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2006	asr_trunc	0.2218	0.0727	0.6771
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2007	asr_trunc	0.7745	0.2763	2.1707
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2008	asr_trunc	0.5823	0.1932	1.7548
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2009	asr_trunc	0.6625	0.3129	1.4027
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2010	asr_trunc	1.2371	0.4349	3.5195
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2011	asr_trunc	0.3103	0.1173	0.8211
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2012	asr_trunc	0.6090	0.2867	1.2937
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2013	asr_trunc	0.6650	0.3037	1.4558
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2014	asr_trunc	0.5573	0.2531	1.2270
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2015	asr_trunc	0.5682	0.2859	1.1293
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2016	asr_trunc	0.8458	0.4815	1.4858
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2017	asr_trunc	0.8572	0.5103	1.4398
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2018	asr_trunc	0.4861	0.2668	0.8855
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2019	asr_trunc	0.5147	0.3133	0.8458
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2020	asr_trunc	0.7914	0.4863	1.2881
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2021	asr_trunc	0.7855	0.4745	1.3003
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2022	asr_trunc	0.4011	0.2119	0.7593
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2023	asr_trunc	0.6157	0.3713	1.0209
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	2024	asr_trunc	0.6582	0.4163	1.0405
+other_degenerative	Other degenerative diseases of the nervous system	North	2000	asr_trunc	1.2756	0.1978	8.2247
+other_degenerative	Other degenerative diseases of the nervous system	North	2001	asr_trunc	0.7785	0.1219	4.9736
+other_degenerative	Other degenerative diseases of the nervous system	North	2002	asr_trunc	0.3093	0.0562	1.7034
+other_degenerative	Other degenerative diseases of the nervous system	North	2003	asr_trunc	0.6682	0.1043	4.2819
+other_degenerative	Other degenerative diseases of the nervous system	North	2004	asr_trunc	0.6493	0.0897	4.7005
+other_degenerative	Other degenerative diseases of the nervous system	North	2005	asr_trunc			
+other_degenerative	Other degenerative diseases of the nervous system	North	2006	asr_trunc	1.0167	0.3169	3.2619
+other_degenerative	Other degenerative diseases of the nervous system	North	2007	asr_trunc	0.9024	0.1503	5.4184
+other_degenerative	Other degenerative diseases of the nervous system	North	2008	asr_trunc	0.6394	0.1068	3.8276
+other_degenerative	Other degenerative diseases of the nervous system	North	2009	asr_trunc	0.4732	0.1162	1.9266
+other_degenerative	Other degenerative diseases of the nervous system	North	2010	asr_trunc	0.5076	0.1158	2.2245
+other_degenerative	Other degenerative diseases of the nervous system	North	2011	asr_trunc	0.7716	0.2165	2.7498
+other_degenerative	Other degenerative diseases of the nervous system	North	2012	asr_trunc	0.9634	0.2346	3.9559
+other_degenerative	Other degenerative diseases of the nervous system	North	2013	asr_trunc	0.4361	0.1270	1.4970
+other_degenerative	Other degenerative diseases of the nervous system	North	2014	asr_trunc	0.4104	0.1625	1.0365
+other_degenerative	Other degenerative diseases of the nervous system	North	2015	asr_trunc	1.5076	0.6798	3.3433
+other_degenerative	Other degenerative diseases of the nervous system	North	2016	asr_trunc	1.1332	0.6315	2.0334
+other_degenerative	Other degenerative diseases of the nervous system	North	2017	asr_trunc	0.6614	0.3718	1.1767
+other_degenerative	Other degenerative diseases of the nervous system	North	2018	asr_trunc	0.7418	0.3882	1.4175
+other_degenerative	Other degenerative diseases of the nervous system	North	2019	asr_trunc	1.1050	0.6091	2.0044
+other_degenerative	Other degenerative diseases of the nervous system	North	2020	asr_trunc	0.9401	0.5080	1.7398
+other_degenerative	Other degenerative diseases of the nervous system	North	2021	asr_trunc	1.8218	0.8851	3.7501
+other_degenerative	Other degenerative diseases of the nervous system	North	2022	asr_trunc	1.5395	0.6787	3.4921
+other_degenerative	Other degenerative diseases of the nervous system	North	2023	asr_trunc	1.3704	0.6397	2.9360
+other_degenerative	Other degenerative diseases of the nervous system	North	2024	asr_trunc	0.6937	0.3202	1.5026
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2000	asr_trunc	0.8212	0.3090	2.1825
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2001	asr_trunc	0.5757	0.2512	1.3191
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2002	asr_trunc	0.3773	0.1703	0.8356
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2003	asr_trunc	0.9491	0.4808	1.8735
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2004	asr_trunc	0.5423	0.2364	1.2439
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2005	asr_trunc	1.0385	0.4796	2.2486
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2006	asr_trunc	0.5964	0.3154	1.1279
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2007	asr_trunc	0.4000	0.2026	0.7900
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2008	asr_trunc	0.8115	0.4449	1.4801
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2009	asr_trunc	0.4345	0.2245	0.8410
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2010	asr_trunc	1.0610	0.6080	1.8513
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2011	asr_trunc	0.6458	0.3554	1.1736
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2012	asr_trunc	0.5696	0.3407	0.9524
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2013	asr_trunc	0.7450	0.4222	1.3146
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2014	asr_trunc	0.7162	0.4330	1.1845
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2015	asr_trunc	0.9009	0.5952	1.3637
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2016	asr_trunc	0.6724	0.4543	0.9952
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2017	asr_trunc	0.7269	0.5051	1.0461
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2018	asr_trunc	0.8274	0.5897	1.1608
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2019	asr_trunc	1.0347	0.8150	1.3136
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2020	asr_trunc	0.7528	0.5957	0.9514
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2021	asr_trunc	0.9368	0.7505	1.1692
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2022	asr_trunc	1.1992	0.9778	1.4709
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2023	asr_trunc	1.0994	0.8783	1.3761
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	2024	asr_trunc	0.7860	0.6473	0.9544
+other_degenerative	Other degenerative diseases of the nervous system	South	2000	asr_trunc	0.9118	0.5855	1.4197
+other_degenerative	Other degenerative diseases of the nervous system	South	2001	asr_trunc	1.0100	0.6832	1.4930
+other_degenerative	Other degenerative diseases of the nervous system	South	2002	asr_trunc	0.8997	0.6227	1.2997
+other_degenerative	Other degenerative diseases of the nervous system	South	2003	asr_trunc	0.8910	0.6350	1.2504
+other_degenerative	Other degenerative diseases of the nervous system	South	2004	asr_trunc	0.8653	0.6021	1.2435
+other_degenerative	Other degenerative diseases of the nervous system	South	2005	asr_trunc	0.6597	0.4481	0.9714
+other_degenerative	Other degenerative diseases of the nervous system	South	2006	asr_trunc	0.8795	0.6513	1.1875
+other_degenerative	Other degenerative diseases of the nervous system	South	2007	asr_trunc	0.8806	0.6809	1.1389
+other_degenerative	Other degenerative diseases of the nervous system	South	2008	asr_trunc	1.3607	1.0252	1.8061
+other_degenerative	Other degenerative diseases of the nervous system	South	2009	asr_trunc	1.3162	0.9976	1.7367
+other_degenerative	Other degenerative diseases of the nervous system	South	2010	asr_trunc	1.1807	0.9167	1.5207
+other_degenerative	Other degenerative diseases of the nervous system	South	2011	asr_trunc	1.0682	0.8458	1.3492
+other_degenerative	Other degenerative diseases of the nervous system	South	2012	asr_trunc	0.9089	0.7425	1.1127
+other_degenerative	Other degenerative diseases of the nervous system	South	2013	asr_trunc	1.1500	0.9630	1.3733
+other_degenerative	Other degenerative diseases of the nervous system	South	2014	asr_trunc	1.2373	1.0545	1.4518
+other_degenerative	Other degenerative diseases of the nervous system	South	2015	asr_trunc	1.1001	0.9574	1.2641
+other_degenerative	Other degenerative diseases of the nervous system	South	2016	asr_trunc	0.9961	0.8775	1.1308
+other_degenerative	Other degenerative diseases of the nervous system	South	2017	asr_trunc	1.0713	0.9485	1.2099
+other_degenerative	Other degenerative diseases of the nervous system	South	2018	asr_trunc	1.0781	0.9668	1.2022
+other_degenerative	Other degenerative diseases of the nervous system	South	2019	asr_trunc	1.1647	1.0505	1.2913
+other_degenerative	Other degenerative diseases of the nervous system	South	2020	asr_trunc	1.0282	0.9320	1.1343
+other_degenerative	Other degenerative diseases of the nervous system	South	2021	asr_trunc	1.1582	1.0502	1.2773
+other_degenerative	Other degenerative diseases of the nervous system	South	2022	asr_trunc	1.0287	0.9334	1.1338
+other_degenerative	Other degenerative diseases of the nervous system	South	2023	asr_trunc	1.0835	0.9894	1.1866
+other_degenerative	Other degenerative diseases of the nervous system	South	2024	asr_trunc	1.1145	1.0252	1.2116
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2000	asr_trunc	0.7301	0.5417	0.9842
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2001	asr_trunc	0.6376	0.4815	0.8444
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2002	asr_trunc	0.9296	0.6898	1.2527
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2003	asr_trunc	0.9142	0.6690	1.2495
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2004	asr_trunc	0.6033	0.4498	0.8092
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2005	asr_trunc	0.9254	0.6723	1.2739
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2006	asr_trunc	0.9040	0.6758	1.2093
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2007	asr_trunc	0.8116	0.5828	1.1302
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2008	asr_trunc	0.8338	0.6060	1.1472
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2009	asr_trunc	0.5835	0.4328	0.7866
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2010	asr_trunc	0.7663	0.5646	1.0399
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2011	asr_trunc	0.7380	0.5440	1.0013
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2012	asr_trunc	0.7677	0.5818	1.0131
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2013	asr_trunc	0.7936	0.6168	1.0211
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2014	asr_trunc	0.7298	0.5829	0.9137
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2015	asr_trunc	0.8633	0.7000	1.0648
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2016	asr_trunc	0.7610	0.6207	0.9330
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2017	asr_trunc	0.8872	0.7430	1.0595
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2018	asr_trunc	0.7508	0.6415	0.8788
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2019	asr_trunc	0.8029	0.6971	0.9246
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2020	asr_trunc	0.8258	0.7191	0.9483
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2021	asr_trunc	0.8328	0.7288	0.9516
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2022	asr_trunc	0.8595	0.7602	0.9718
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2023	asr_trunc	0.8588	0.7566	0.9749
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	2024	asr_trunc	0.8509	0.7552	0.9587
 parkinson	Parkinson disease	Brazil	2000	asr_trunc	0.5624	0.4958	0.6379
 parkinson	Parkinson disease	Brazil	2001	asr_trunc	0.5506	0.4893	0.6195
 parkinson	Parkinson disease	Brazil	2002	asr_trunc	0.5824	0.5200	0.6522
@@ -1199,3 +2699,303 @@ parkinson	Parkinson disease	Southeast	2021	asr_trunc	0.4725	0.4346	0.5137
 parkinson	Parkinson disease	Southeast	2022	asr_trunc	0.5013	0.4632	0.5425
 parkinson	Parkinson disease	Southeast	2023	asr_trunc	0.5205	0.4823	0.5617
 parkinson	Parkinson disease	Southeast	2024	asr_trunc	0.4968	0.4608	0.5356
+unspecified_dementia	Unspecified dementia	Brazil	2000	asr_trunc	0.9535	0.8106	1.1215
+unspecified_dementia	Unspecified dementia	Brazil	2001	asr_trunc	1.1292	0.9707	1.3136
+unspecified_dementia	Unspecified dementia	Brazil	2002	asr_trunc	1.0869	0.9537	1.2387
+unspecified_dementia	Unspecified dementia	Brazil	2003	asr_trunc	1.0469	0.9253	1.1846
+unspecified_dementia	Unspecified dementia	Brazil	2004	asr_trunc	1.0993	0.9750	1.2394
+unspecified_dementia	Unspecified dementia	Brazil	2005	asr_trunc	1.1423	1.0127	1.2885
+unspecified_dementia	Unspecified dementia	Brazil	2006	asr_trunc	1.1303	1.0139	1.2601
+unspecified_dementia	Unspecified dementia	Brazil	2007	asr_trunc	1.0675	0.9631	1.1832
+unspecified_dementia	Unspecified dementia	Brazil	2008	asr_trunc	1.1084	1.0058	1.2216
+unspecified_dementia	Unspecified dementia	Brazil	2009	asr_trunc	1.1484	1.0499	1.2561
+unspecified_dementia	Unspecified dementia	Brazil	2010	asr_trunc	1.2323	1.1331	1.3402
+unspecified_dementia	Unspecified dementia	Brazil	2011	asr_trunc	1.1239	1.0383	1.2165
+unspecified_dementia	Unspecified dementia	Brazil	2012	asr_trunc	1.1138	1.0202	1.2161
+unspecified_dementia	Unspecified dementia	Brazil	2013	asr_trunc	1.1237	1.0309	1.2249
+unspecified_dementia	Unspecified dementia	Brazil	2014	asr_trunc	1.1403	1.0440	1.2456
+unspecified_dementia	Unspecified dementia	Brazil	2015	asr_trunc	0.9999	0.9141	1.0937
+unspecified_dementia	Unspecified dementia	Brazil	2016	asr_trunc	1.1626	1.0654	1.2686
+unspecified_dementia	Unspecified dementia	Brazil	2017	asr_trunc	1.2203	1.1186	1.3311
+unspecified_dementia	Unspecified dementia	Brazil	2018	asr_trunc	1.0674	0.9865	1.1550
+unspecified_dementia	Unspecified dementia	Brazil	2019	asr_trunc	1.0937	1.0170	1.1763
+unspecified_dementia	Unspecified dementia	Brazil	2020	asr_trunc	1.0972	1.0105	1.1913
+unspecified_dementia	Unspecified dementia	Brazil	2021	asr_trunc	1.1751	1.0911	1.2656
+unspecified_dementia	Unspecified dementia	Brazil	2022	asr_trunc	1.2012	1.1220	1.2860
+unspecified_dementia	Unspecified dementia	Brazil	2023	asr_trunc	1.2171	1.1390	1.3005
+unspecified_dementia	Unspecified dementia	Brazil	2024	asr_trunc	1.1301	1.0648	1.1994
+unspecified_dementia	Unspecified dementia	Center-West	2000	asr_trunc	0.3645	0.0688	1.9302
+unspecified_dementia	Unspecified dementia	Center-West	2001	asr_trunc	1.8836	0.5798	6.1188
+unspecified_dementia	Unspecified dementia	Center-West	2002	asr_trunc	1.3718	0.6256	3.0082
+unspecified_dementia	Unspecified dementia	Center-West	2003	asr_trunc	1.3152	0.4766	3.6296
+unspecified_dementia	Unspecified dementia	Center-West	2004	asr_trunc	0.6421	0.3091	1.3340
+unspecified_dementia	Unspecified dementia	Center-West	2005	asr_trunc	2.2931	0.8290	6.3432
+unspecified_dementia	Unspecified dementia	Center-West	2006	asr_trunc	0.7810	0.3928	1.5528
+unspecified_dementia	Unspecified dementia	Center-West	2007	asr_trunc	1.3414	0.7131	2.5234
+unspecified_dementia	Unspecified dementia	Center-West	2008	asr_trunc	1.6109	0.9101	2.8513
+unspecified_dementia	Unspecified dementia	Center-West	2009	asr_trunc	1.2576	0.7261	2.1783
+unspecified_dementia	Unspecified dementia	Center-West	2010	asr_trunc	1.7103	1.0498	2.7864
+unspecified_dementia	Unspecified dementia	Center-West	2011	asr_trunc	0.9175	0.6043	1.3930
+unspecified_dementia	Unspecified dementia	Center-West	2012	asr_trunc	0.8404	0.5313	1.3293
+unspecified_dementia	Unspecified dementia	Center-West	2013	asr_trunc	0.9015	0.5794	1.4027
+unspecified_dementia	Unspecified dementia	Center-West	2014	asr_trunc	1.2629	0.8395	1.8999
+unspecified_dementia	Unspecified dementia	Center-West	2015	asr_trunc	1.3806	0.7958	2.3949
+unspecified_dementia	Unspecified dementia	Center-West	2016	asr_trunc	1.0978	0.7483	1.6106
+unspecified_dementia	Unspecified dementia	Center-West	2017	asr_trunc	1.2488	0.9095	1.7147
+unspecified_dementia	Unspecified dementia	Center-West	2018	asr_trunc	1.2616	0.9072	1.7545
+unspecified_dementia	Unspecified dementia	Center-West	2019	asr_trunc	1.3086	0.9333	1.8349
+unspecified_dementia	Unspecified dementia	Center-West	2020	asr_trunc	1.1894	0.7665	1.8455
+unspecified_dementia	Unspecified dementia	Center-West	2021	asr_trunc	0.9934	0.7343	1.3439
+unspecified_dementia	Unspecified dementia	Center-West	2022	asr_trunc	1.3201	0.9734	1.7902
+unspecified_dementia	Unspecified dementia	Center-West	2023	asr_trunc	1.2656	0.9812	1.6323
+unspecified_dementia	Unspecified dementia	Center-West	2024	asr_trunc	1.3760	1.0241	1.8488
+unspecified_dementia	Unspecified dementia	North	2000	asr_trunc			
+unspecified_dementia	Unspecified dementia	North	2001	asr_trunc	2.3979	0.2494	23.0542
+unspecified_dementia	Unspecified dementia	North	2002	asr_trunc	inf		
+unspecified_dementia	Unspecified dementia	North	2003	asr_trunc	inf		
+unspecified_dementia	Unspecified dementia	North	2004	asr_trunc	1.3301	0.2212	7.9971
+unspecified_dementia	Unspecified dementia	North	2005	asr_trunc	inf		
+unspecified_dementia	Unspecified dementia	North	2006	asr_trunc	2.8291	0.5931	13.4960
+unspecified_dementia	Unspecified dementia	North	2007	asr_trunc	3.0252	0.8251	11.0911
+unspecified_dementia	Unspecified dementia	North	2008	asr_trunc	0.8016	0.3279	1.9601
+unspecified_dementia	Unspecified dementia	North	2009	asr_trunc	2.0877	0.6597	6.6067
+unspecified_dementia	Unspecified dementia	North	2010	asr_trunc	0.5042	0.1510	1.6838
+unspecified_dementia	Unspecified dementia	North	2011	asr_trunc	1.3540	0.4334	4.2295
+unspecified_dementia	Unspecified dementia	North	2012	asr_trunc	1.3565	0.4869	3.7790
+unspecified_dementia	Unspecified dementia	North	2013	asr_trunc	1.7969	0.7690	4.1983
+unspecified_dementia	Unspecified dementia	North	2014	asr_trunc	2.3369	0.9232	5.9158
+unspecified_dementia	Unspecified dementia	North	2015	asr_trunc	0.4962	0.2660	0.9256
+unspecified_dementia	Unspecified dementia	North	2016	asr_trunc	1.0464	0.4912	2.2293
+unspecified_dementia	Unspecified dementia	North	2017	asr_trunc	1.2602	0.6808	2.3327
+unspecified_dementia	Unspecified dementia	North	2018	asr_trunc	1.2484	0.5259	2.9636
+unspecified_dementia	Unspecified dementia	North	2019	asr_trunc	1.1762	0.6769	2.0437
+unspecified_dementia	Unspecified dementia	North	2020	asr_trunc	1.5601	0.9688	2.5123
+unspecified_dementia	Unspecified dementia	North	2021	asr_trunc	1.1410	0.7635	1.7053
+unspecified_dementia	Unspecified dementia	North	2022	asr_trunc	0.8638	0.5519	1.3521
+unspecified_dementia	Unspecified dementia	North	2023	asr_trunc	1.4787	0.9659	2.2638
+unspecified_dementia	Unspecified dementia	North	2024	asr_trunc	1.6782	1.0987	2.5635
+unspecified_dementia	Unspecified dementia	Northeast	2000	asr_trunc	0.9864	0.3961	2.4562
+unspecified_dementia	Unspecified dementia	Northeast	2001	asr_trunc	1.4197	0.6084	3.3129
+unspecified_dementia	Unspecified dementia	Northeast	2002	asr_trunc	1.1403	0.5691	2.2850
+unspecified_dementia	Unspecified dementia	Northeast	2003	asr_trunc	1.3046	0.7295	2.3332
+unspecified_dementia	Unspecified dementia	Northeast	2004	asr_trunc	1.0390	0.6004	1.7980
+unspecified_dementia	Unspecified dementia	Northeast	2005	asr_trunc	0.8285	0.5147	1.3335
+unspecified_dementia	Unspecified dementia	Northeast	2006	asr_trunc	1.0765	0.7671	1.5107
+unspecified_dementia	Unspecified dementia	Northeast	2007	asr_trunc	0.9025	0.6576	1.2386
+unspecified_dementia	Unspecified dementia	Northeast	2008	asr_trunc	1.0633	0.7942	1.4236
+unspecified_dementia	Unspecified dementia	Northeast	2009	asr_trunc	1.6097	1.2186	2.1265
+unspecified_dementia	Unspecified dementia	Northeast	2010	asr_trunc	1.3363	1.0314	1.7315
+unspecified_dementia	Unspecified dementia	Northeast	2011	asr_trunc	1.2386	1.0048	1.5269
+unspecified_dementia	Unspecified dementia	Northeast	2012	asr_trunc	1.1790	0.9030	1.5394
+unspecified_dementia	Unspecified dementia	Northeast	2013	asr_trunc	1.2999	1.0246	1.6491
+unspecified_dementia	Unspecified dementia	Northeast	2014	asr_trunc	1.1622	0.9402	1.4367
+unspecified_dementia	Unspecified dementia	Northeast	2015	asr_trunc	1.0992	0.8953	1.3496
+unspecified_dementia	Unspecified dementia	Northeast	2016	asr_trunc	1.2373	0.9936	1.5407
+unspecified_dementia	Unspecified dementia	Northeast	2017	asr_trunc	1.2678	1.0144	1.5844
+unspecified_dementia	Unspecified dementia	Northeast	2018	asr_trunc	1.2331	1.0117	1.5028
+unspecified_dementia	Unspecified dementia	Northeast	2019	asr_trunc	0.9644	0.8236	1.1291
+unspecified_dementia	Unspecified dementia	Northeast	2020	asr_trunc	1.0813	0.8873	1.3177
+unspecified_dementia	Unspecified dementia	Northeast	2021	asr_trunc	1.1229	0.9428	1.3373
+unspecified_dementia	Unspecified dementia	Northeast	2022	asr_trunc	1.1756	1.0070	1.3724
+unspecified_dementia	Unspecified dementia	Northeast	2023	asr_trunc	1.1172	0.9626	1.2966
+unspecified_dementia	Unspecified dementia	Northeast	2024	asr_trunc	1.0528	0.9285	1.1937
+unspecified_dementia	Unspecified dementia	South	2000	asr_trunc	0.8066	0.5422	1.1999
+unspecified_dementia	Unspecified dementia	South	2001	asr_trunc	1.0124	0.6983	1.4677
+unspecified_dementia	Unspecified dementia	South	2002	asr_trunc	0.9904	0.6708	1.4624
+unspecified_dementia	Unspecified dementia	South	2003	asr_trunc	0.9676	0.6931	1.3509
+unspecified_dementia	Unspecified dementia	South	2004	asr_trunc	1.2086	0.8277	1.7648
+unspecified_dementia	Unspecified dementia	South	2005	asr_trunc	0.9211	0.6514	1.3025
+unspecified_dementia	Unspecified dementia	South	2006	asr_trunc	1.0894	0.7840	1.5139
+unspecified_dementia	Unspecified dementia	South	2007	asr_trunc	1.0417	0.7672	1.4144
+unspecified_dementia	Unspecified dementia	South	2008	asr_trunc	1.2831	0.9340	1.7628
+unspecified_dementia	Unspecified dementia	South	2009	asr_trunc	0.9135	0.6980	1.1956
+unspecified_dementia	Unspecified dementia	South	2010	asr_trunc	1.0132	0.7910	1.2977
+unspecified_dementia	Unspecified dementia	South	2011	asr_trunc	0.8705	0.6761	1.1206
+unspecified_dementia	Unspecified dementia	South	2012	asr_trunc	0.9776	0.5786	1.6519
+unspecified_dementia	Unspecified dementia	South	2013	asr_trunc	1.1679	0.6849	1.9916
+unspecified_dementia	Unspecified dementia	South	2014	asr_trunc	0.7899	0.3543	1.7611
+unspecified_dementia	Unspecified dementia	South	2015	asr_trunc	0.8109	0.4186	1.5705
+unspecified_dementia	Unspecified dementia	South	2016	asr_trunc	1.2772	0.6665	2.4475
+unspecified_dementia	Unspecified dementia	South	2017	asr_trunc	0.7495	0.4230	1.3280
+unspecified_dementia	Unspecified dementia	South	2018	asr_trunc	1.0882	0.7806	1.5169
+unspecified_dementia	Unspecified dementia	South	2019	asr_trunc	1.4293	0.9137	2.2358
+unspecified_dementia	Unspecified dementia	South	2020	asr_trunc	0.8903	0.5740	1.3808
+unspecified_dementia	Unspecified dementia	South	2021	asr_trunc	1.0968	0.7925	1.5180
+unspecified_dementia	Unspecified dementia	South	2022	asr_trunc	1.1882	0.9725	1.4519
+unspecified_dementia	Unspecified dementia	South	2023	asr_trunc	1.2349	0.9657	1.5792
+unspecified_dementia	Unspecified dementia	South	2024	asr_trunc	0.9754	0.7758	1.2263
+unspecified_dementia	Unspecified dementia	Southeast	2000	asr_trunc	0.9090	0.7579	1.0902
+unspecified_dementia	Unspecified dementia	Southeast	2001	asr_trunc	1.0253	0.8648	1.2155
+unspecified_dementia	Unspecified dementia	Southeast	2002	asr_trunc	0.9930	0.8603	1.1462
+unspecified_dementia	Unspecified dementia	Southeast	2003	asr_trunc	0.9395	0.8189	1.0780
+unspecified_dementia	Unspecified dementia	Southeast	2004	asr_trunc	1.0170	0.8909	1.1609
+unspecified_dementia	Unspecified dementia	Southeast	2005	asr_trunc	1.0809	0.9446	1.2369
+unspecified_dementia	Unspecified dementia	Southeast	2006	asr_trunc	1.0560	0.9321	1.1964
+unspecified_dementia	Unspecified dementia	Southeast	2007	asr_trunc	0.9968	0.8850	1.1228
+unspecified_dementia	Unspecified dementia	Southeast	2008	asr_trunc	1.0061	0.8995	1.1252
+unspecified_dementia	Unspecified dementia	Southeast	2009	asr_trunc	1.0410	0.9387	1.1544
+unspecified_dementia	Unspecified dementia	Southeast	2010	asr_trunc	1.1582	1.0507	1.2767
+unspecified_dementia	Unspecified dementia	Southeast	2011	asr_trunc	1.0775	0.9811	1.1834
+unspecified_dementia	Unspecified dementia	Southeast	2012	asr_trunc	1.0549	0.9572	1.1626
+unspecified_dementia	Unspecified dementia	Southeast	2013	asr_trunc	1.0336	0.9381	1.1388
+unspecified_dementia	Unspecified dementia	Southeast	2014	asr_trunc	1.0700	0.9665	1.1845
+unspecified_dementia	Unspecified dementia	Southeast	2015	asr_trunc	0.9461	0.8520	1.0505
+unspecified_dementia	Unspecified dementia	Southeast	2016	asr_trunc	1.1016	0.9963	1.2179
+unspecified_dementia	Unspecified dementia	Southeast	2017	asr_trunc	1.1853	1.0703	1.3127
+unspecified_dementia	Unspecified dementia	Southeast	2018	asr_trunc	0.9697	0.8836	1.0644
+unspecified_dementia	Unspecified dementia	Southeast	2019	asr_trunc	1.0664	0.9772	1.1638
+unspecified_dementia	Unspecified dementia	Southeast	2020	asr_trunc	1.0525	0.9556	1.1593
+unspecified_dementia	Unspecified dementia	Southeast	2021	asr_trunc	1.1811	1.0788	1.2932
+unspecified_dementia	Unspecified dementia	Southeast	2022	asr_trunc	1.1743	1.0764	1.2812
+unspecified_dementia	Unspecified dementia	Southeast	2023	asr_trunc	1.2037	1.1076	1.3082
+unspecified_dementia	Unspecified dementia	Southeast	2024	asr_trunc	1.1096	1.0303	1.1949
+vascular_dementia	Vascular dementia	Brazil	2000	asr_trunc	0.7578	0.4405	1.3037
+vascular_dementia	Vascular dementia	Brazil	2001	asr_trunc	0.5818	0.3682	0.9196
+vascular_dementia	Vascular dementia	Brazil	2002	asr_trunc	0.6842	0.4690	0.9981
+vascular_dementia	Vascular dementia	Brazil	2003	asr_trunc	0.7042	0.4807	1.0316
+vascular_dementia	Vascular dementia	Brazil	2004	asr_trunc	0.8442	0.5879	1.2122
+vascular_dementia	Vascular dementia	Brazil	2005	asr_trunc	1.0091	0.7381	1.3797
+vascular_dementia	Vascular dementia	Brazil	2006	asr_trunc	1.0344	0.7957	1.3446
+vascular_dementia	Vascular dementia	Brazil	2007	asr_trunc	1.0143	0.7707	1.3348
+vascular_dementia	Vascular dementia	Brazil	2008	asr_trunc	1.0128	0.7844	1.3076
+vascular_dementia	Vascular dementia	Brazil	2009	asr_trunc	0.8447	0.6551	1.0892
+vascular_dementia	Vascular dementia	Brazil	2010	asr_trunc	0.9643	0.7492	1.2412
+vascular_dementia	Vascular dementia	Brazil	2011	asr_trunc	0.7772	0.6223	0.9707
+vascular_dementia	Vascular dementia	Brazil	2012	asr_trunc	0.9588	0.7372	1.2470
+vascular_dementia	Vascular dementia	Brazil	2013	asr_trunc	0.8802	0.6813	1.1372
+vascular_dementia	Vascular dementia	Brazil	2014	asr_trunc	0.7082	0.5555	0.9027
+vascular_dementia	Vascular dementia	Brazil	2015	asr_trunc	1.1511	0.9099	1.4563
+vascular_dementia	Vascular dementia	Brazil	2016	asr_trunc	0.8718	0.6972	1.0902
+vascular_dementia	Vascular dementia	Brazil	2017	asr_trunc	0.9218	0.7308	1.1626
+vascular_dementia	Vascular dementia	Brazil	2018	asr_trunc	0.9594	0.7668	1.2004
+vascular_dementia	Vascular dementia	Brazil	2019	asr_trunc	0.8674	0.7097	1.0601
+vascular_dementia	Vascular dementia	Brazil	2020	asr_trunc	0.8830	0.7014	1.1117
+vascular_dementia	Vascular dementia	Brazil	2021	asr_trunc	0.8455	0.6722	1.0636
+vascular_dementia	Vascular dementia	Brazil	2022	asr_trunc	0.6358	0.5274	0.7665
+vascular_dementia	Vascular dementia	Brazil	2023	asr_trunc	0.8919	0.7414	1.0730
+vascular_dementia	Vascular dementia	Brazil	2024	asr_trunc	0.8560	0.7077	1.0353
+vascular_dementia	Vascular dementia	Center-West	2000	asr_trunc	inf		
+vascular_dementia	Vascular dementia	Center-West	2001	asr_trunc	0.0000		
+vascular_dementia	Vascular dementia	Center-West	2002	asr_trunc	inf		
+vascular_dementia	Vascular dementia	Center-West	2003	asr_trunc	0.6561	0.0595	7.2395
+vascular_dementia	Vascular dementia	Center-West	2004	asr_trunc	0.7114	0.1885	2.6850
+vascular_dementia	Vascular dementia	Center-West	2005	asr_trunc	1.6881	0.1531	18.6111
+vascular_dementia	Vascular dementia	Center-West	2006	asr_trunc	3.8431	0.4253	34.7305
+vascular_dementia	Vascular dementia	Center-West	2007	asr_trunc	0.3553	0.0319	3.9545
+vascular_dementia	Vascular dementia	Center-West	2008	asr_trunc	4.1248	0.4814	35.3418
+vascular_dementia	Vascular dementia	Center-West	2009	asr_trunc	1.1081	0.1819	6.7511
+vascular_dementia	Vascular dementia	Center-West	2010	asr_trunc	1.6134	0.4035	6.4515
+vascular_dementia	Vascular dementia	Center-West	2011	asr_trunc	0.4062	0.1498	1.1016
+vascular_dementia	Vascular dementia	Center-West	2012	asr_trunc	1.1844	0.1979	7.0879
+vascular_dementia	Vascular dementia	Center-West	2013	asr_trunc	4.3088	0.9409	19.7317
+vascular_dementia	Vascular dementia	Center-West	2014	asr_trunc	1.2690	0.4485	3.5906
+vascular_dementia	Vascular dementia	Center-West	2015	asr_trunc	0.8793	0.2944	2.6259
+vascular_dementia	Vascular dementia	Center-West	2016	asr_trunc	0.5947	0.3066	1.1538
+vascular_dementia	Vascular dementia	Center-West	2017	asr_trunc	1.5443	0.6072	3.9277
+vascular_dementia	Vascular dementia	Center-West	2018	asr_trunc	1.4516	0.7732	2.7252
+vascular_dementia	Vascular dementia	Center-West	2019	asr_trunc	0.8818	0.4464	1.7417
+vascular_dementia	Vascular dementia	Center-West	2020	asr_trunc	0.9755	0.4721	2.0159
+vascular_dementia	Vascular dementia	Center-West	2021	asr_trunc	1.0516	0.5895	1.8758
+vascular_dementia	Vascular dementia	Center-West	2022	asr_trunc	0.6895	0.4389	1.0831
+vascular_dementia	Vascular dementia	Center-West	2023	asr_trunc	0.9018	0.5862	1.3875
+vascular_dementia	Vascular dementia	Center-West	2024	asr_trunc	1.2568	0.6962	2.2689
+vascular_dementia	Vascular dementia	North	2000	asr_trunc	0.7936	0.0496	12.6953
+vascular_dementia	Vascular dementia	North	2001	asr_trunc	0.0000		
+vascular_dementia	Vascular dementia	North	2002	asr_trunc			
+vascular_dementia	Vascular dementia	North	2003	asr_trunc	0.5363	0.0335	8.5760
+vascular_dementia	Vascular dementia	North	2004	asr_trunc			
+vascular_dementia	Vascular dementia	North	2005	asr_trunc	inf		
+vascular_dementia	Vascular dementia	North	2006	asr_trunc	1.0088	0.0630	16.1507
+vascular_dementia	Vascular dementia	North	2007	asr_trunc	0.0000		
+vascular_dementia	Vascular dementia	North	2008	asr_trunc	0.0000		
+vascular_dementia	Vascular dementia	North	2009	asr_trunc	0.0000		
+vascular_dementia	Vascular dementia	North	2010	asr_trunc	0.2708	0.0282	2.6013
+vascular_dementia	Vascular dementia	North	2011	asr_trunc	0.0000		
+vascular_dementia	Vascular dementia	North	2012	asr_trunc	0.3485	0.0313	3.8769
+vascular_dementia	Vascular dementia	North	2013	asr_trunc	0.0000		
+vascular_dementia	Vascular dementia	North	2014	asr_trunc	0.8941	0.1738	4.5990
+vascular_dementia	Vascular dementia	North	2015	asr_trunc	1.6237	0.2974	8.8646
+vascular_dementia	Vascular dementia	North	2016	asr_trunc	1.6172	0.1465	17.8461
+vascular_dementia	Vascular dementia	North	2017	asr_trunc	0.9508	0.2103	4.2987
+vascular_dementia	Vascular dementia	North	2018	asr_trunc	inf		
+vascular_dementia	Vascular dementia	North	2019	asr_trunc	1.7231	0.1559	19.0423
+vascular_dementia	Vascular dementia	North	2020	asr_trunc	1.0459	0.2745	3.9850
+vascular_dementia	Vascular dementia	North	2021	asr_trunc	1.0649	0.2792	4.0614
+vascular_dementia	Vascular dementia	North	2022	asr_trunc	0.5258	0.0879	3.1458
+vascular_dementia	Vascular dementia	North	2023	asr_trunc	1.1948	0.2831	5.0419
+vascular_dementia	Vascular dementia	North	2024	asr_trunc	1.0027	0.3014	3.3354
+vascular_dementia	Vascular dementia	Northeast	2000	asr_trunc			
+vascular_dementia	Vascular dementia	Northeast	2001	asr_trunc	0.4749	0.0794	2.8399
+vascular_dementia	Vascular dementia	Northeast	2002	asr_trunc	1.1140	0.2090	5.9388
+vascular_dementia	Vascular dementia	Northeast	2003	asr_trunc	0.8315	0.2106	3.2826
+vascular_dementia	Vascular dementia	Northeast	2004	asr_trunc	2.7473	0.5710	13.2196
+vascular_dementia	Vascular dementia	Northeast	2005	asr_trunc	3.3781	0.4280	26.6653
+vascular_dementia	Vascular dementia	Northeast	2006	asr_trunc	3.1112	1.1949	8.1008
+vascular_dementia	Vascular dementia	Northeast	2007	asr_trunc	1.7776	0.6706	4.7119
+vascular_dementia	Vascular dementia	Northeast	2008	asr_trunc	0.9489	0.4385	2.0534
+vascular_dementia	Vascular dementia	Northeast	2009	asr_trunc	1.2541	0.4528	3.4733
+vascular_dementia	Vascular dementia	Northeast	2010	asr_trunc	1.1721	0.4968	2.7655
+vascular_dementia	Vascular dementia	Northeast	2011	asr_trunc	1.3514	0.5980	3.0536
+vascular_dementia	Vascular dementia	Northeast	2012	asr_trunc	0.6006	0.2790	1.2932
+vascular_dementia	Vascular dementia	Northeast	2013	asr_trunc	1.0369	0.4377	2.4564
+vascular_dementia	Vascular dementia	Northeast	2014	asr_trunc	1.0271	0.5000	2.1097
+vascular_dementia	Vascular dementia	Northeast	2015	asr_trunc	1.4182	0.7397	2.7191
+vascular_dementia	Vascular dementia	Northeast	2016	asr_trunc	0.5043	0.2806	0.9062
+vascular_dementia	Vascular dementia	Northeast	2017	asr_trunc	0.9283	0.5313	1.6219
+vascular_dementia	Vascular dementia	Northeast	2018	asr_trunc	0.7393	0.4320	1.2650
+vascular_dementia	Vascular dementia	Northeast	2019	asr_trunc	0.8200	0.5309	1.2666
+vascular_dementia	Vascular dementia	Northeast	2020	asr_trunc	0.6940	0.3712	1.2974
+vascular_dementia	Vascular dementia	Northeast	2021	asr_trunc	0.9558	0.5552	1.6454
+vascular_dementia	Vascular dementia	Northeast	2022	asr_trunc	0.6971	0.4736	1.0261
+vascular_dementia	Vascular dementia	Northeast	2023	asr_trunc	0.9056	0.6117	1.3408
+vascular_dementia	Vascular dementia	Northeast	2024	asr_trunc	0.7233	0.4559	1.1475
+vascular_dementia	Vascular dementia	South	2000	asr_trunc	0.1601	0.0333	0.7709
+vascular_dementia	Vascular dementia	South	2001	asr_trunc	0.5772	0.2333	1.4276
+vascular_dementia	Vascular dementia	South	2002	asr_trunc	0.9460	0.3862	2.3172
+vascular_dementia	Vascular dementia	South	2003	asr_trunc	0.3622	0.1287	1.0196
+vascular_dementia	Vascular dementia	South	2004	asr_trunc	0.9679	0.3907	2.3978
+vascular_dementia	Vascular dementia	South	2005	asr_trunc	1.2545	0.6184	2.5451
+vascular_dementia	Vascular dementia	South	2006	asr_trunc	0.7265	0.3973	1.3282
+vascular_dementia	Vascular dementia	South	2007	asr_trunc	1.3839	0.6513	2.9406
+vascular_dementia	Vascular dementia	South	2008	asr_trunc	0.6389	0.3332	1.2248
+vascular_dementia	Vascular dementia	South	2009	asr_trunc	0.7553	0.4158	1.3719
+vascular_dementia	Vascular dementia	South	2010	asr_trunc	1.3052	0.6054	2.8140
+vascular_dementia	Vascular dementia	South	2011	asr_trunc	0.7924	0.4544	1.3820
+vascular_dementia	Vascular dementia	South	2012	asr_trunc	2.0046	0.5359	7.4992
+vascular_dementia	Vascular dementia	South	2013	asr_trunc	0.9943	0.4523	2.1860
+vascular_dementia	Vascular dementia	South	2014	asr_trunc	inf		
+vascular_dementia	Vascular dementia	South	2015	asr_trunc	0.8875	0.3231	2.4378
+vascular_dementia	Vascular dementia	South	2016	asr_trunc	0.4871	0.1647	1.4405
+vascular_dementia	Vascular dementia	South	2017	asr_trunc	0.7925	0.3937	1.5952
+vascular_dementia	Vascular dementia	South	2018	asr_trunc	1.1951	0.5874	2.4315
+vascular_dementia	Vascular dementia	South	2019	asr_trunc	0.6843	0.3001	1.5604
+vascular_dementia	Vascular dementia	South	2020	asr_trunc	0.8949	0.3777	2.1200
+vascular_dementia	Vascular dementia	South	2021	asr_trunc	0.7746	0.2651	2.2636
+vascular_dementia	Vascular dementia	South	2022	asr_trunc	0.5001	0.2389	1.0466
+vascular_dementia	Vascular dementia	South	2023	asr_trunc	0.6897	0.3304	1.4399
+vascular_dementia	Vascular dementia	South	2024	asr_trunc	1.1939	0.5797	2.4591
+vascular_dementia	Vascular dementia	Southeast	2000	asr_trunc	0.9392	0.5024	1.7556
+vascular_dementia	Vascular dementia	Southeast	2001	asr_trunc	0.6535	0.3686	1.1588
+vascular_dementia	Vascular dementia	Southeast	2002	asr_trunc	0.5631	0.3657	0.8670
+vascular_dementia	Vascular dementia	Southeast	2003	asr_trunc	0.7529	0.4838	1.1715
+vascular_dementia	Vascular dementia	Southeast	2004	asr_trunc	0.7177	0.4664	1.1044
+vascular_dementia	Vascular dementia	Southeast	2005	asr_trunc	0.7725	0.5370	1.1113
+vascular_dementia	Vascular dementia	Southeast	2006	asr_trunc	0.8222	0.5970	1.1322
+vascular_dementia	Vascular dementia	Southeast	2007	asr_trunc	0.8795	0.6422	1.2044
+vascular_dementia	Vascular dementia	Southeast	2008	asr_trunc	0.9972	0.7364	1.3504
+vascular_dementia	Vascular dementia	Southeast	2009	asr_trunc	0.7825	0.5821	1.0518
+vascular_dementia	Vascular dementia	Southeast	2010	asr_trunc	0.8459	0.6320	1.1321
+vascular_dementia	Vascular dementia	Southeast	2011	asr_trunc	0.7280	0.5586	0.9488
+vascular_dementia	Vascular dementia	Southeast	2012	asr_trunc	0.9423	0.7013	1.2661
+vascular_dementia	Vascular dementia	Southeast	2013	asr_trunc	0.7571	0.5628	1.0185
+vascular_dementia	Vascular dementia	Southeast	2014	asr_trunc	0.5946	0.4528	0.7809
+vascular_dementia	Vascular dementia	Southeast	2015	asr_trunc	1.0800	0.8222	1.4187
+vascular_dementia	Vascular dementia	Southeast	2016	asr_trunc	1.0347	0.7865	1.3612
+vascular_dementia	Vascular dementia	Southeast	2017	asr_trunc	0.8644	0.6456	1.1572
+vascular_dementia	Vascular dementia	Southeast	2018	asr_trunc	0.8768	0.6546	1.1743
+vascular_dementia	Vascular dementia	Southeast	2019	asr_trunc	0.8702	0.6755	1.1209
+vascular_dementia	Vascular dementia	Southeast	2020	asr_trunc	0.8884	0.6691	1.1796
+vascular_dementia	Vascular dementia	Southeast	2021	asr_trunc	0.7704	0.5717	1.0383
+vascular_dementia	Vascular dementia	Southeast	2022	asr_trunc	0.6259	0.4825	0.8120
+vascular_dementia	Vascular dementia	Southeast	2023	asr_trunc	0.9143	0.7065	1.1832
+vascular_dementia	Vascular dementia	Southeast	2024	asr_trunc	0.7939	0.6244	1.0094

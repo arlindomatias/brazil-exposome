@@ -190,6 +190,203 @@ dementia_any_mention	Non-Alzheimer dementia, any mention	South	female	1	2000	201
 dementia_any_mention	Non-Alzheimer dementia, any mention	South	female	2	2010	2013	-5.0327	-9.2744	-0.5926	0.0290
 dementia_any_mention	Non-Alzheimer dementia, any mention	South	female	3	2013	2019	17.1781	14.9062	19.4949	0.0000
 dementia_any_mention	Non-Alzheimer dementia, any mention	South	female	4	2019	2024	2.9440	1.0919	4.8300	0.0036
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	1	2000	2009	4.8518	4.2337	5.4736	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	2	2009	2022	2.8708	2.5798	3.1628	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	3	2022	2024	-0.1593	-2.2935	2.0216	0.8789
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	1	2000	2002	-3.4010	-9.7995	3.4515	0.3039
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	2	2002	2008	6.4048	4.8965	7.9348	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	3	2008	2024	2.8521	2.4970	3.2084	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	1	2000	2013	4.4496	3.8857	5.0166	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	2	2013	2024	1.9348	1.4427	2.4293	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	all	1	2000	2012	9.3591	6.0442	12.7776	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	all	2	2012	2024	3.7301	1.8150	5.6812	0.0005
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	male	1	2000	2024	5.3014	3.9332	6.6877	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	North	female	1	2000	2024	5.7547	3.8257	7.7197	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	1	2000	2008	12.0073	9.5430	14.5270	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	2	2008	2019	6.3130	5.3422	7.2927	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	3	2019	2024	1.7348	-0.1918	3.6986	0.0751
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	male	1	2000	2009	12.7151	9.9871	15.5108	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	male	2	2009	2024	4.9091	4.0658	5.7592	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	female	1	2000	2017	8.3962	7.3280	9.4751	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	female	2	2017	2024	1.4422	-0.3339	3.2500	0.1066
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	all	1	2000	2021	3.3502	2.6732	4.0316	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	all	2	2021	2024	-7.3641	-11.7289	-2.7835	0.0034
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	male	1	2000	2020	3.1909	2.1040	4.2895	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	male	2	2020	2024	-4.4325	-9.3602	0.7630	0.0894
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	female	1	2000	2024	2.8274	1.6382	4.0306	0.0001
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	1	2000	2006	5.2212	3.6337	6.8330	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	2	2006	2017	2.8133	2.2575	3.3721	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	3	2017	2024	0.8269	0.0064	1.6542	0.0484
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	male	1	2000	2016	3.4513	2.8365	4.0697	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	male	2	2016	2024	1.1501	0.1346	2.1758	0.0282
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	female	1	2000	2017	3.2867	2.5837	3.9946	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	female	2	2017	2024	0.1336	-1.3165	1.6051	0.8508
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	1	2000	2020	1.5401	0.8544	2.2306	0.0001
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	2	2020	2024	7.2201	3.7430	10.8138	0.0003
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	male	1	2000	2024	2.4979	1.6733	3.3292	0.0000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	female	1	2000	2022	1.4431	0.7413	2.1499	0.0003
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	female	2	2022	2024	13.8319	4.8004	23.6417	0.0038
+multiple_sclerosis	Multiple sclerosis	Brazil	all	1	2000	2012	-0.5729	-1.3358	0.1959	0.1350
+multiple_sclerosis	Multiple sclerosis	Brazil	all	2	2012	2019	-4.6828	-5.8771	-3.4733	0.0000
+multiple_sclerosis	Multiple sclerosis	Brazil	all	3	2019	2024	0.5930	-1.6502	2.8874	0.5896
+multiple_sclerosis	Multiple sclerosis	Brazil	male	1	2000	2024	-2.0836	-2.6685	-1.4953	0.0000
+multiple_sclerosis	Multiple sclerosis	Brazil	female	1	2000	2005	2.8516	0.7374	5.0101	0.0113
+multiple_sclerosis	Multiple sclerosis	Brazil	female	2	2005	2009	-5.7820	-7.9840	-3.5272	0.0001
+multiple_sclerosis	Multiple sclerosis	Brazil	female	3	2009	2012	6.7784	3.5153	10.1443	0.0004
+multiple_sclerosis	Multiple sclerosis	Brazil	female	4	2012	2016	-8.0583	-9.9644	-6.1119	0.0000
+multiple_sclerosis	Multiple sclerosis	Brazil	female	5	2016	2024	-1.3300	-2.3946	-0.2538	0.0189
+multiple_sclerosis	Multiple sclerosis	North	all	1	2000	2015	2.2091	-0.1985	4.6747	0.0704
+multiple_sclerosis	Multiple sclerosis	North	all	2	2015	2024	-6.7869	-10.3775	-3.0524	0.0013
+multiple_sclerosis	Multiple sclerosis	North	male	1	2000	2015	3.6091	-0.0124	7.3618	0.0507
+multiple_sclerosis	Multiple sclerosis	North	male	2	2015	2024	-6.6975	-11.7924	-1.3084	0.0180
+multiple_sclerosis	Multiple sclerosis	North	female	1	2000	2024	-2.1293	-4.1268	-0.0901	0.0415
+multiple_sclerosis	Multiple sclerosis	Northeast	all	1	2000	2008	6.7650	4.1312	9.4655	0.0000
+multiple_sclerosis	Multiple sclerosis	Northeast	all	2	2008	2024	-2.7570	-3.6954	-1.8095	0.0000
+multiple_sclerosis	Multiple sclerosis	Northeast	male	1	2000	2002	-41.2970	-58.6095	-16.7431	0.0048
+multiple_sclerosis	Multiple sclerosis	Northeast	male	2	2002	2005	49.6056	24.9546	79.1198	0.0002
+multiple_sclerosis	Multiple sclerosis	Northeast	male	3	2005	2024	-1.4142	-2.8423	0.0350	0.0552
+multiple_sclerosis	Multiple sclerosis	Northeast	female	1	2000	2012	4.3196	2.2520	6.4290	0.0003
+multiple_sclerosis	Multiple sclerosis	Northeast	female	2	2012	2015	-13.9420	-19.5551	-7.9371	0.0002
+multiple_sclerosis	Multiple sclerosis	Northeast	female	3	2015	2024	-1.5829	-4.3493	1.2635	0.2560
+multiple_sclerosis	Multiple sclerosis	Center-West	all	1	2000	2004	20.5694	6.6918	36.2521	0.0045
+multiple_sclerosis	Multiple sclerosis	Center-West	all	2	2004	2024	-3.5183	-4.9346	-2.0810	0.0001
+multiple_sclerosis	Multiple sclerosis	Center-West	male	1	2000	2004	17.5272	0.0664	38.0347	0.0491
+multiple_sclerosis	Multiple sclerosis	Center-West	male	2	2004	2024	-5.0254	-7.0470	-2.9599	0.0001
+multiple_sclerosis	Multiple sclerosis	Center-West	female	1	2000	2004	25.4258	7.3942	46.4849	0.0063
+multiple_sclerosis	Multiple sclerosis	Center-West	female	2	2004	2024	-2.5670	-4.2707	-0.8329	0.0059
+multiple_sclerosis	Multiple sclerosis	Southeast	all	1	2000	2024	-2.2959	-2.7714	-1.8181	0.0000
+multiple_sclerosis	Multiple sclerosis	Southeast	male	1	2000	2024	-2.6868	-3.4476	-1.9201	0.0000
+multiple_sclerosis	Multiple sclerosis	Southeast	female	1	2000	2024	-2.1543	-2.7701	-1.5346	0.0000
+multiple_sclerosis	Multiple sclerosis	South	all	1	2000	2024	-2.6841	-3.4072	-1.9557	0.0000
+multiple_sclerosis	Multiple sclerosis	South	male	1	2000	2024	-2.5982	-3.4910	-1.6971	0.0000
+multiple_sclerosis	Multiple sclerosis	South	female	1	2000	2024	-2.6924	-3.5401	-1.8373	0.0000
+huntington	Huntington disease	Brazil	all	1	2000	2016	10.7231	9.2314	12.2351	0.0000
+huntington	Huntington disease	Brazil	all	2	2016	2024	6.0880	4.3326	7.8730	0.0000
+huntington	Huntington disease	Brazil	male	1	2000	2024	9.0280	8.1213	9.9424	0.0000
+huntington	Huntington disease	Brazil	female	1	2000	2016	11.9546	9.5289	14.4340	0.0000
+huntington	Huntington disease	Brazil	female	2	2016	2024	3.7748	1.0271	6.5973	0.0091
+huntington	Huntington disease	Southeast	all	1	2000	2024	7.6959	6.7637	8.6363	0.0000
+huntington	Huntington disease	Southeast	male	1	2000	2024	7.5576	6.6157	8.5079	0.0000
+huntington	Huntington disease	Southeast	female	1	2000	2024	7.5722	5.7944	9.3800	0.0000
+huntington	Huntington disease	South	all	1	2000	2008	21.7224	13.5881	30.4392	0.0000
+huntington	Huntington disease	South	all	2	2008	2024	5.4217	3.7932	7.0757	0.0000
+huntington	Huntington disease	South	female	1	2000	2024	6.8654	4.6452	9.1326	0.0000
+vascular_dementia	Vascular dementia	Brazil	all	1	2000	2006	19.8598	13.3807	26.7092	0.0000
+vascular_dementia	Vascular dementia	Brazil	all	2	2006	2021	-0.5326	-1.7102	0.6591	0.3598
+vascular_dementia	Vascular dementia	Brazil	all	3	2021	2024	8.1369	1.1923	15.5582	0.0233
+vascular_dementia	Vascular dementia	Brazil	male	1	2000	2006	13.5160	5.7969	21.7982	0.0012
+vascular_dementia	Vascular dementia	Brazil	male	2	2006	2024	0.9056	-0.3443	2.1712	0.1474
+vascular_dementia	Vascular dementia	Brazil	female	1	2000	2006	24.5954	17.8609	31.7147	0.0000
+vascular_dementia	Vascular dementia	Brazil	female	2	2006	2021	-0.9660	-2.0829	0.1636	0.0892
+vascular_dementia	Vascular dementia	Brazil	female	3	2021	2024	8.1139	1.4320	15.2359	0.0192
+vascular_dementia	Vascular dementia	Center-West	all	1	2000	2024	10.5033	7.5176	13.5719	0.0000
+vascular_dementia	Vascular dementia	Southeast	all	1	2000	2008	14.0669	10.3419	17.9177	0.0000
+vascular_dementia	Vascular dementia	Southeast	all	2	2008	2021	-3.0072	-4.2331	-1.7656	0.0001
+vascular_dementia	Vascular dementia	Southeast	all	3	2021	2024	6.7557	-0.0142	13.9839	0.0504
+vascular_dementia	Vascular dementia	Southeast	male	1	2000	2007	13.6713	7.8880	19.7647	0.0000
+vascular_dementia	Vascular dementia	Southeast	male	2	2007	2024	-1.5931	-2.8133	-0.3576	0.0141
+vascular_dementia	Vascular dementia	Southeast	female	1	2000	2007	18.2339	12.6643	24.0787	0.0000
+vascular_dementia	Vascular dementia	Southeast	female	2	2007	2024	-1.7055	-2.7726	-0.6267	0.0036
+vascular_dementia	Vascular dementia	South	all	1	2000	2006	16.1054	2.3982	31.6475	0.0221
+vascular_dementia	Vascular dementia	South	all	2	2006	2024	-6.2671	-8.8215	-3.6411	0.0001
+vascular_dementia	Vascular dementia	South	female	1	2000	2005	30.3055	8.2026	56.9235	0.0074
+vascular_dementia	Vascular dementia	South	female	2	2005	2024	-6.1639	-8.7030	-3.5540	0.0001
+unspecified_dementia	Unspecified dementia	Brazil	all	1	2000	2011	8.5569	6.6183	10.5307	0.0000
+unspecified_dementia	Unspecified dementia	Brazil	all	2	2011	2015	-10.4727	-13.4717	-7.3697	0.0000
+unspecified_dementia	Unspecified dementia	Brazil	all	3	2015	2024	5.9495	4.3236	7.6009	0.0000
+unspecified_dementia	Unspecified dementia	Brazil	male	1	2000	2011	7.9823	6.0144	9.9867	0.0000
+unspecified_dementia	Unspecified dementia	Brazil	male	2	2011	2014	-10.5716	-14.9406	-5.9783	0.0002
+unspecified_dementia	Unspecified dementia	Brazil	male	3	2014	2021	1.9965	-0.3324	4.3799	0.0887
+unspecified_dementia	Unspecified dementia	Brazil	male	4	2021	2024	11.6380	6.0223	17.5511	0.0003
+unspecified_dementia	Unspecified dementia	Brazil	female	1	2000	2011	8.9848	7.0306	10.9746	0.0000
+unspecified_dementia	Unspecified dementia	Brazil	female	2	2011	2015	-11.0564	-14.0217	-7.9889	0.0000
+unspecified_dementia	Unspecified dementia	Brazil	female	3	2015	2024	6.3756	4.7550	8.0212	0.0000
+unspecified_dementia	Unspecified dementia	Northeast	all	1	2000	2009	26.5236	17.9772	35.6891	0.0000
+unspecified_dementia	Unspecified dementia	Northeast	all	2	2009	2021	3.2780	1.0818	5.5220	0.0054
+unspecified_dementia	Unspecified dementia	Northeast	all	3	2021	2024	19.7644	10.6368	29.6450	0.0001
+unspecified_dementia	Unspecified dementia	Northeast	male	1	2000	2007	33.5224	18.9751	49.8484	0.0000
+unspecified_dementia	Unspecified dementia	Northeast	male	2	2007	2022	5.1654	3.1022	7.2699	0.0000
+unspecified_dementia	Unspecified dementia	Northeast	male	3	2022	2024	24.9008	9.2219	42.8304	0.0026
+unspecified_dementia	Unspecified dementia	Northeast	female	1	2000	2009	28.4939	20.1951	37.3657	0.0000
+unspecified_dementia	Unspecified dementia	Northeast	female	2	2009	2021	2.7991	0.7752	4.8636	0.0091
+unspecified_dementia	Unspecified dementia	Northeast	female	3	2021	2024	19.9533	11.4099	29.1519	0.0001
+unspecified_dementia	Unspecified dementia	Center-West	all	1	2000	2024	5.4185	3.5615	7.3089	0.0000
+unspecified_dementia	Unspecified dementia	Center-West	male	1	2000	2024	4.9429	2.8964	7.0301	0.0000
+unspecified_dementia	Unspecified dementia	Center-West	female	1	2000	2024	5.5787	3.6478	7.5455	0.0000
+unspecified_dementia	Unspecified dementia	Southeast	all	1	2000	2011	7.1985	5.6943	8.7241	0.0000
+unspecified_dementia	Unspecified dementia	Southeast	all	2	2011	2015	-9.0479	-11.6468	-6.3726	0.0000
+unspecified_dementia	Unspecified dementia	Southeast	all	3	2015	2022	2.1704	0.3225	4.0523	0.0238
+unspecified_dementia	Unspecified dementia	Southeast	all	4	2022	2024	13.1872	6.0128	20.8472	0.0009
+unspecified_dementia	Unspecified dementia	Southeast	male	1	2000	2011	6.4076	4.6921	8.1513	0.0000
+unspecified_dementia	Unspecified dementia	Southeast	male	2	2011	2015	-7.8965	-10.9697	-4.7173	0.0001
+unspecified_dementia	Unspecified dementia	Southeast	male	3	2015	2022	0.7579	-1.3965	2.9594	0.4711
+unspecified_dementia	Unspecified dementia	Southeast	male	4	2022	2024	14.4112	5.8571	23.6566	0.0020
+unspecified_dementia	Unspecified dementia	Southeast	female	1	2000	2011	7.7440	6.1728	9.3385	0.0000
+unspecified_dementia	Unspecified dementia	Southeast	female	2	2011	2015	-9.7578	-12.4097	-7.0256	0.0000
+unspecified_dementia	Unspecified dementia	Southeast	female	3	2015	2022	3.0146	1.1115	4.9535	0.0037
+unspecified_dementia	Unspecified dementia	Southeast	female	4	2022	2024	12.6224	5.3326	20.4168	0.0016
+unspecified_dementia	Unspecified dementia	South	all	1	2000	2011	4.5336	-0.1551	9.4424	0.0574
+unspecified_dementia	Unspecified dementia	South	all	2	2011	2014	-55.9878	-64.1888	-45.9087	0.0000
+unspecified_dementia	Unspecified dementia	South	all	3	2014	2022	33.8156	22.8839	45.7198	0.0000
+unspecified_dementia	Unspecified dementia	South	all	4	2022	2024	-9.6722	-29.3167	15.4319	0.3937
+unspecified_dementia	Unspecified dementia	South	male	1	2000	2011	4.4760	-0.4885	9.6881	0.0752
+unspecified_dementia	Unspecified dementia	South	male	2	2011	2014	-51.5479	-60.4690	-40.6136	0.0000
+unspecified_dementia	Unspecified dementia	South	male	3	2014	2024	23.3546	15.0355	32.2753	0.0000
+unspecified_dementia	Unspecified dementia	South	female	1	2000	2011	4.6935	-0.1862	9.8117	0.0586
+unspecified_dementia	Unspecified dementia	South	female	2	2011	2014	-56.3410	-64.6832	-46.0283	0.0000
+unspecified_dementia	Unspecified dementia	South	female	3	2014	2022	35.5714	24.3136	47.8487	0.0000
+unspecified_dementia	Unspecified dementia	South	female	4	2022	2024	-12.1002	-31.5486	12.8739	0.2917
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	all	1	2000	2010	1.6147	0.4579	2.7848	0.0086
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	all	2	2010	2019	12.2812	11.3817	13.1879	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	all	3	2019	2024	3.9769	2.7380	5.2307	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	male	1	2000	2010	1.8724	0.7237	3.0343	0.0028
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	male	2	2010	2019	10.6947	9.7905	11.6064	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	male	3	2019	2024	3.7924	2.4635	5.1386	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	female	1	2000	2011	1.2523	-0.2296	2.7563	0.0928
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	female	2	2011	2014	20.1908	15.6104	24.9526	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	female	3	2014	2019	12.6994	10.6391	14.7979	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	Brazil	female	4	2019	2024	4.4788	2.9347	6.0460	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	North	all	1	2000	2013	4.5964	0.5704	8.7836	0.0270
+other_degenerative	Other degenerative diseases of the nervous system	North	all	2	2013	2016	38.6891	24.8656	54.0428	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	North	all	3	2016	2024	-8.2642	-11.8377	-4.5458	0.0002
+other_degenerative	Other degenerative diseases of the nervous system	North	male	1	2000	2018	8.6125	6.0254	11.2628	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	North	male	2	2018	2024	-11.2425	-16.7586	-5.3610	0.0009
+other_degenerative	Other degenerative diseases of the nervous system	North	female	1	2000	2013	4.7833	0.1583	9.6219	0.0432
+other_degenerative	Other degenerative diseases of the nervous system	North	female	2	2013	2016	53.5143	37.1357	71.8490	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	North	female	3	2016	2024	-7.3935	-10.7669	-3.8927	0.0004
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	all	1	2000	2016	6.3445	4.6599	8.0561	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	all	2	2016	2019	20.1211	13.7558	26.8426	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	all	3	2019	2024	5.9392	2.5074	9.4859	0.0016
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	male	1	2000	2024	7.2402	6.3674	8.1200	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	female	1	2000	2013	4.8076	1.5481	8.1718	0.0058
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	female	2	2013	2022	17.7026	14.6281	20.8596	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	Northeast	female	3	2022	2024	-6.4217	-15.7859	3.9837	0.2033
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	all	1	2000	2024	2.0244	0.9359	3.1246	0.0008
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	male	1	2000	2024	2.8708	1.6574	4.0986	0.0001
+other_degenerative	Other degenerative diseases of the nervous system	Center-West	female	1	2000	2024	0.7343	-0.7615	2.2527	0.3222
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	all	1	2000	2011	-2.4599	-3.4455	-1.4642	0.0001
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	all	2	2011	2020	10.4807	9.4702	11.5005	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	all	3	2020	2024	3.7978	1.8180	5.8160	0.0007
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	male	1	2000	2012	-1.1114	-2.2193	0.0091	0.0517
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	male	2	2012	2020	10.0066	8.6065	11.4247	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	male	3	2020	2024	2.6178	0.0327	5.2697	0.0474
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	female	1	2000	2011	-3.7126	-5.1825	-2.2200	0.0001
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	female	2	2011	2019	12.9694	11.2248	14.7413	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	Southeast	female	3	2019	2024	5.4388	3.2004	7.7257	0.0001
+other_degenerative	Other degenerative diseases of the nervous system	South	all	1	2000	2011	6.2808	4.4604	8.1330	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	South	all	2	2011	2015	20.4840	16.8775	24.2018	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	South	all	3	2015	2019	11.6450	8.9301	14.4275	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	South	all	4	2019	2022	-0.7683	-3.6965	2.2489	0.5912
+other_degenerative	Other degenerative diseases of the nervous system	South	all	5	2022	2024	11.8320	6.8586	17.0369	0.0001
+other_degenerative	Other degenerative diseases of the nervous system	South	male	1	2000	2010	4.7250	2.5375	6.9593	0.0002
+other_degenerative	Other degenerative diseases of the nervous system	South	male	2	2010	2018	15.6556	13.8337	17.5067	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	South	male	3	2018	2022	1.3955	-1.1771	4.0350	0.2710
+other_degenerative	Other degenerative diseases of the nervous system	South	male	4	2022	2024	9.6459	3.7899	15.8322	0.0025
+other_degenerative	Other degenerative diseases of the nervous system	South	female	1	2000	2011	6.6323	4.2035	9.1177	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	South	female	2	2011	2014	24.7527	18.4698	31.3688	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	South	female	3	2014	2019	12.8304	10.0959	15.6328	0.0000
+other_degenerative	Other degenerative diseases of the nervous system	South	female	4	2019	2022	-1.2412	-4.6922	2.3346	0.4657
+other_degenerative	Other degenerative diseases of the nervous system	South	female	5	2022	2024	12.6159	6.5984	18.9731	0.0003
 ill_defined	Ill-defined causes (R00-R99)	Brazil	all	1	2000	2004	-5.0589	-6.9756	-3.1028	0.0001
 ill_defined	Ill-defined causes (R00-R99)	Brazil	all	2	2004	2007	-17.2957	-19.2259	-15.3193	0.0000
 ill_defined	Ill-defined causes (R00-R99)	Brazil	all	3	2007	2018	-3.8684	-4.5385	-3.1937	0.0000

@@ -755,6 +755,22 @@ outcomes:
       source: any_mention
       any: [F01, F02, F03, G310, G311, G318]
       exclude_any: [G30, F00]
+    # More neurological outcomes (user request 2026-12-06, underlying cause, 3-character codes as the death table).
+    # Deaths 2000-2024: G12 28,059; F03 56,427; G31 40,229; G35 7,788; F01 6,804; G10 2,184. G12 at 3 characters also
+    # holds the spinal muscular atrophies (mostly infants); in adults it is mostly motor neuron disease (G12.2, ALS).
+    # Multiple sclerosis is demyelinating, not neurodegenerative in the strict sense: kept as a neurological comparator.
+    # F01, F03 and G31 are components of `dementia`.
+    motor_neuron: {label: "Motor neuron disease and spinal muscular atrophy", codes: [G12]}
+    multiple_sclerosis: {label: "Multiple sclerosis", codes: [G35]}
+    huntington: {label: "Huntington disease", codes: [G10]}
+    vascular_dementia: {label: "Vascular dementia", codes: [F01]}
+    unspecified_dementia: {label: "Unspecified dementia", codes: [F03]}
+    other_degenerative: {label: "Other degenerative diseases of the nervous system", codes: [G31]}
+  # SMR map figures (plots/<group>/<stem>.png): stem -> outcomes (columns). Split 2026-12-06 when the outcome list grew.
+  smr_maps:
+    outcome_smr_map: [dementia, alzheimer, parkinson, dementia_any_mention]
+    outcome_smr_map_more: [motor_neuron, multiple_sclerosis, huntington, vascular_dementia, unspecified_dementia,
+                           other_degenerative]
   # Change and trend designs (user request 2026-12-05: "avaliamos a mudança ao invés do estado final, mitigando efeitos
   # regionais"). Approach 1 (change): deaths of the final period / both periods, offset log(E_final / E_initial), so
   # exp(beta) = ratio of SMR_final / SMR_initial per SD of the exposure. Approach 2 (trend): annual deaths 2000-2024,
@@ -803,9 +819,12 @@ outcomes:
     age_max: 89
     first_year: 2000
     last_year: 2024
-    series: [dementia, alzheimer, parkinson, dementia_any_mention, ill_defined]
+    series: [dementia, alzheimer, parkinson, dementia_any_mention, motor_neuron, multiple_sclerosis, ill_defined]
     areas: [Brazil, North, Northeast, Center-West, Southeast, South]
     sexes: [male, female]
+    # Areas x series with fewer deaths at ages 60-89 over 2000-2024 are not fitted (my choice 2026-12-06: North motor
+    # neuron disease, 363 deaths, gave a 140%/yr local drift and an implausible age curve).
+    min_deaths: 1000
   # SMR by population-weighted fifths of municipal socioeconomic variables (scripts/outcomes/smr_by_fifth.py; user
   # request 2026-12-06, "SMR by income / education fifths per period"). Each map period is paired with the census year
   # at or before its start (my choice: the exposome precedes the deaths). Fifths over Brazil and within each region.
