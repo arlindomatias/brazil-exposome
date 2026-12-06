@@ -38,6 +38,14 @@ d_all = pd.read_csv(sm.input.deaths, sep="\t", dtype={"mun": str, "cause": str, 
 d_all = d_all[d_all["year"].between(first, last)]
 mc_all = pd.read_csv(sm.input.multiple, sep="\t", dtype={"mun": str, "sex": int, "age_group": "float"})
 pop_all = pd.read_csv(sm.input.population, sep="\t", dtype={"mun": str})
+# Sex-specific run (rule outcome_observed_expected_sex, param `sex` = male / female): deaths and population of that sex
+# only, so the national rates, expected deaths and SMR are within sex (the ill-defined registry output is then
+# sex-specific too and is not used downstream). Default: both sexes.
+SEX = getattr(sm.params, "sex", "all")
+if SEX != "all":
+    code = {"male": 1, "female": 2}[SEX]
+    d_all, mc_all, pop_all = (t[t["sex"] == code] for t in (d_all, mc_all, pop_all))
+    print(f"sex-specific run: {SEX}", file=sys.stderr)
 
 
 def smooth(t):

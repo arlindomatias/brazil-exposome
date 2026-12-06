@@ -86,6 +86,8 @@ rule all:
         "plots/neurodegenerative_diseases/apc_effects_sex.png",
         "plots/neurodegenerative_diseases/smr_by_fifth.png",
         "plots/neurodegenerative_diseases/smr_fifth_ratio_regions.png",
+        "plots/neurodegenerative_diseases/asr_sex_ratio.png",
+        "plots/neurodegenerative_diseases/exwas_sex_comparison.png",
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -1387,6 +1389,92 @@ rule outcome_observed_expected:
         "envs/timeseries.yaml"
     script:
         "scripts/outcomes/observed_expected.py"
+
+
+rule outcome_observed_expected_sex:
+    """Observed and expected deaths within one sex (national rates of that sex), for the sex-stratified analyses."""
+    wildcard_constraints:
+        sex="male|female",
+    input:
+        deaths="data/deaths_municipality_sex_age_cause.tsv.gz",
+        multiple="data/neurodegenerative_diseases/deaths_multiple_cause.tsv.gz",
+        population="data/population_municipality_sex_age.tsv.gz",
+        coordinates="data/municipality_coordinates.tsv",
+        regions="data/uf_regions.tsv",
+    output:
+        observed_expected="data/neurodegenerative_diseases/outcome_observed_expected_{sex}.tsv",
+        annual="data/neurodegenerative_diseases/outcome_observed_expected_annual_{sex}.tsv.gz",
+        registry=temp("data/neurodegenerative_diseases/outcome_ill_defined_annual_{sex}.tsv.gz"),
+        summary="results/neurodegenerative_diseases/outcome_summary_{sex}.tsv",
+        rates="results/neurodegenerative_diseases/outcome_national_rates_{sex}.tsv",
+    params:
+        sex="{sex}",
+    log:
+        "logs/neurodegenerative_diseases/outcome_observed_expected_{sex}.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/outcomes/observed_expected.py"
+
+
+rule exwas_outcomes_change_sex:
+    """Change and trend ExWAS within one sex (registration adjuster: ill-defined causes of both sexes)."""
+    wildcard_constraints:
+        sex="male|female",
+    input:
+        observed_expected="data/neurodegenerative_diseases/outcome_observed_expected_{sex}.tsv",
+        annual="data/neurodegenerative_diseases/outcome_observed_expected_annual_{sex}.tsv.gz",
+        registry="data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz",
+        exposome="results/exposome_long.tsv",
+        coordinates="data/municipality_coordinates.tsv",
+        variables="scripts/exposome/map_variables.py",
+    output:
+        "results/neurodegenerative_diseases/exwas_outcomes_change_{sex}.tsv",
+    log:
+        "logs/neurodegenerative_diseases/exwas_outcomes_change_{sex}.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/outcomes/exwas_outcomes_change.py"
+
+
+rule outcome_sex_comparison:
+    """Men vs women: ExWAS heterogeneity, regional SMR and municipal SMR correlation, female / male ASR ratio."""
+    input:
+        exwas_male="results/neurodegenerative_diseases/exwas_outcomes_change_male.tsv",
+        exwas_female="results/neurodegenerative_diseases/exwas_outcomes_change_female.tsv",
+        summary_male="results/neurodegenerative_diseases/outcome_summary_male.tsv",
+        summary_female="results/neurodegenerative_diseases/outcome_summary_female.tsv",
+        oe_male="data/neurodegenerative_diseases/outcome_observed_expected_male.tsv",
+        oe_female="data/neurodegenerative_diseases/outcome_observed_expected_female.tsv",
+        asr="results/neurodegenerative_diseases/asr_by_year.tsv",
+    output:
+        exwas="results/neurodegenerative_diseases/exwas_sex_heterogeneity.tsv",
+        smr="results/neurodegenerative_diseases/smr_by_sex.tsv",
+        asr_ratio="results/neurodegenerative_diseases/asr_sex_ratio.tsv",
+    log:
+        "logs/neurodegenerative_diseases/outcome_sex_comparison.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/outcomes/sex_comparison.py"
+
+
+rule plot_outcome_sex_comparison:
+    """Female / male ASR ratio over time and the ExWAS RR of women vs men."""
+    input:
+        asr_ratio="results/neurodegenerative_diseases/asr_sex_ratio.tsv",
+        exwas="results/neurodegenerative_diseases/exwas_sex_heterogeneity.tsv",
+        style="scripts/mortality/plot_style.py",
+    output:
+        asr_ratio="plots/neurodegenerative_diseases/asr_sex_ratio.png",
+        exwas="plots/neurodegenerative_diseases/exwas_sex_comparison.png",
+    log:
+        "logs/neurodegenerative_diseases/plot_outcome_sex_comparison.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/outcomes/plot_sex_comparison.py"
 
 
 rule plot_outcomes:
