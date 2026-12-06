@@ -896,6 +896,22 @@ outcomes:
   variance_explained:
     folds: 10
     seed: 20261206
+  # Mixtures (quantile g-computation, scripts/outcomes/exwas_change_mixtures.py; user request 2026-12-06): every member of
+  # a set in quartiles (0-3) in one change model; psi = RR when the whole set rises by one quartile. `reverse`: members
+  # turned around so that higher = more deprivation / less health-care supply (my choice, so the members of a set
+  # point the same way). Sets: my choice from the map groups ("all" = every analysis exposure).
+  mixtures:
+    quantiles: 4
+    reverse: [income_per_capita, garbage_collection, primary_education, higher_education, formal_work,
+              urban_population, hospital_beds, doctors, mammography_ratio, pap_smear_ratio, vaccination_coverage]
+    sets:
+      socioeconomic: [poverty, income_per_capita, inadequate_water_sewage, garbage_collection, illiteracy,
+                      primary_education, higher_education, formal_work, urban_population]
+      health_care: [hospital_beds, doctors, distance_icu_km, distance_ct_km, distance_oncology_km, mammography_ratio,
+                    pap_smear_ratio, vaccination_coverage]
+      environment: [pm25, no2, fire_hotspots, pesticide_poisoning, temperature, rainfall, humidity, radiation,
+                    altitude_mean, agriculture, pasture, natural_forest, mining_area, urban_area]
+      exposome: all
   # Control outcomes for the change ExWAS (user request 2026-12-06, "controles negativos"): outcomes outside the
   # neurological set, ages 60+ (the age of dementia deaths; my choice), refitted with the same model, periods, adjuster
   # and exposome. If dementia's socioeconomic RRs were only the general catching-up of registration, certification

@@ -140,6 +140,7 @@ rule all:
         "results/neurodegenerative_diseases/admissions_hospital_outcomes.tsv",
         "results/neurodegenerative_diseases/exwas_source_concordance.tsv",
         "results/neurodegenerative_diseases/exwas_negative_controls.tsv",
+        "plots/neurodegenerative_diseases/exwas_mixtures.png",
         "results/sinasc_births_summary.tsv",
         f"plots/{config['births']['group']}/birth_outcome_map.png",
         f"plots/{config['births']['group']}/births_exwas_change.png",
@@ -2060,6 +2061,32 @@ for SRC, SIN in OUT_SOURCES.items():
         script:
             "scripts/outcomes/exwas_change_variance.py"
 
+    for MIX, MIXDEF, MIXOE, MIXREG in (
+            ("", None, "outcome_observed_expected", "outcome_ill_defined_annual"),
+            ("_controls", control_defs(SRC), "outcome_observed_expected_controls", "outcome_ill_defined_annual_controls")):
+        rule:
+            name: oname("exwas_change_mixtures" + MIX, SRC)
+            # Quantile g-computation of exposure sets (outcomes.mixtures) in the change model.
+            input:
+                observed_expected=P(f"data/neurodegenerative_diseases/{MIXOE}.tsv"),
+                registry=P(f"data/neurodegenerative_diseases/{MIXREG}.tsv.gz"),
+                exposome="results/exposome_census_mean.tsv",
+                coordinates="data/municipality_coordinates.tsv",
+                variables="scripts/exposome/map_variables.py",
+                design="scripts/outcomes/change_design.py",
+            output:
+                mixtures=P(f"results/neurodegenerative_diseases/exwas_outcomes_change_mixtures{MIX}.tsv"),
+                weights=P(f"results/neurodegenerative_diseases/exwas_outcomes_change_mixture_weights{MIX}.tsv"),
+            params:
+                source=SRC,
+                **({"definitions": MIXDEF} if MIXDEF else {}),
+            log:
+                P(f"logs/neurodegenerative_diseases/exwas_outcomes_change_mixtures{MIX}.log"),
+            conda:
+                "envs/timeseries.yaml"
+            script:
+                "scripts/outcomes/exwas_change_mixtures.py"
+
     rule:
         name: oname("plot_exwas_change_followup", SRC)
         # Exposure-response curves and variance explained of the change ExWAS.
@@ -2334,6 +2361,28 @@ rule exwas_negative_controls:
         "envs/report.yaml"
     script:
         "scripts/outcomes/negative_controls.py"
+
+
+rule exwas_mixtures_summary:
+    """Figure of the qgcomp mixtures of both sources (outcomes and control outcomes)."""
+    input:
+        deaths="results/neurodegenerative_diseases/exwas_outcomes_change_mixtures.tsv",
+        deaths_controls="results/neurodegenerative_diseases/exwas_outcomes_change_mixtures_controls.tsv",
+        admissions="results/neurodegenerative_diseases/admissions_exwas_outcomes_change_mixtures.tsv",
+        admissions_controls="results/neurodegenerative_diseases/admissions_exwas_outcomes_change_mixtures_controls.tsv",
+        deaths_weights="results/neurodegenerative_diseases/exwas_outcomes_change_mixture_weights.tsv",
+        admissions_weights="results/neurodegenerative_diseases/admissions_exwas_outcomes_change_mixture_weights.tsv",
+        style="scripts/mortality/plot_style.py",
+    output:
+        "plots/neurodegenerative_diseases/exwas_mixtures.png",
+    params:
+        weight_outcomes=["dementia", "alzheimer"],
+    log:
+        "logs/neurodegenerative_diseases/exwas_mixtures_summary.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/outcomes/plot_exwas_mixtures.py"
 
 
 CONC_VERSIONS = ["all"] + [f"restricted_{x}" for x in config["outcomes"]["exwas"]["restrict_ill_defined"]]

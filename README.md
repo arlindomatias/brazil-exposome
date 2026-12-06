@@ -230,6 +230,20 @@ associated with mortality above the level expected for the municipality's age an
   education, +0.08 / +0.12): the same geography, largely. Admissions: everything explains 0.13 for dementia and ~0 for
   Alzheimer, and nothing transfers between states. Rare outcomes (Huntington, MS, motor neuron) have little
   extra-binomial variance and the models overfit (negative cross-validated R2).
+- **Mixtures** (user request 2026-12-06; quantile g-computation as in the cancer project; config `outcomes.mixtures`;
+  rules `{admissions_,}exwas_change_mixtures{,_controls}`, `exwas_mixtures_summary` →
+  `results/neurodegenerative_diseases/{,admissions_}exwas_outcomes_change_{mixtures,mixture_weights}{,_controls}.tsv`,
+  `plots/neurodegenerative_diseases/exwas_mixtures.png`). Every member of a set in quartiles in one change model
+  (adjuster, state, clustered CI), members oriented so that higher = more deprivation / less health-care supply;
+  psi = RR of the change when the whole set rises by one quartile. Socioeconomic deprivation (poverty, income,
+  sanitation, garbage, illiteracy, schooling, formal work, urban population): dementia / Alzheimer deaths psi 1.29 /
+  1.37, admissions 1.95 / 1.73, against 1.06–1.15 for the control outcomes (all causes 1.08, ischaemic heart 1.15,
+  cancer 1.11) and 1.02 for Parkinson: the joint socioeconomic effect is specific to dementia, about 2–4 times the
+  general one on the log scale. Within the set the weights are unstable (collinear members swap sign between
+  sources), so no single member stands out; income, higher education and illiteracy carry most of the positive weight
+  for deaths. Less health-care supply: dementia / Alzheimer deaths 1.22 / 1.24 (controls 1.06–1.10). The environment
+  set goes the other way (dementia 0.80, Alzheimer 0.69: rural, forested, rainy places, collinear with the
+  socioeconomic axis), and the whole-exposome mixture is unstable (wide CIs: strongly correlated members cancel).
 - **Control outcomes** (user request 2026-12-06; config `outcomes.negative_controls`, rules
   `{admissions_,}outcome_observed_expected_controls`, `{admissions_,}exwas_outcomes_change_controls`,
   `sih_admissions_cause_controls`, `exwas_negative_controls` → `results/neurodegenerative_diseases/exwas_negative_controls{,_rr}.tsv`,

@@ -1,0 +1,211 @@
+outcome	set	exposure	label	reversed	coef	rr_per_quantile	weight
+ischaemic_heart	socioeconomic	poverty	Poverty	False	-0.04167	0.95919	-0.51782
+ischaemic_heart	socioeconomic	income_per_capita	Income per capita	True	0.041003	1.0419	0.1568
+ischaemic_heart	socioeconomic	inadequate_water_sewage	Inadequate water and sewage	False	0.008794	1.0088	0.03363
+ischaemic_heart	socioeconomic	garbage_collection	Garbage collection	True	0.042594	1.0435	0.16289
+ischaemic_heart	socioeconomic	illiteracy	Illiteracy, 15+	False	0.09229	1.0967	0.35293
+ischaemic_heart	socioeconomic	primary_education	Primary education, 25+	True	-0.038801	0.96194	-0.48218
+ischaemic_heart	socioeconomic	higher_education	Higher education, 25+	True	0.06641	1.0687	0.25396
+ischaemic_heart	socioeconomic	formal_work	Formal work	True	0.0067365	1.0068	0.025762
+ischaemic_heart	socioeconomic	urban_population	Urban population	True	0.0036656	1.0037	0.014018
+ischaemic_heart	health_care	hospital_beds	Hospital beds	True	0.033072	1.0336	0.19604
+ischaemic_heart	health_care	doctors	Doctors	True	0.019182	1.0194	0.11371
+ischaemic_heart	health_care	distance_icu_km	Distance to ICU beds	False	0.038163	1.0389	0.22622
+ischaemic_heart	health_care	distance_ct_km	Distance to a CT scanner	False	0.023085	1.0234	0.13684
+ischaemic_heart	health_care	distance_oncology_km	Distance to an oncology centre	False	0.035629	1.0363	0.2112
+ischaemic_heart	health_care	mammography_ratio	Mammograms (SUS)	True	0.016611	1.0168	0.098469
+ischaemic_heart	health_care	pap_smear_ratio	Pap smears (SUS)	True	0.0029545	1.003	0.017514
+ischaemic_heart	health_care	vaccination_coverage	Infant vaccination	True	-0.023913	0.97637	-1
+ischaemic_heart	environment	pm25	PM2.5	False	-0.0092296	0.99081	-0.025514
+ischaemic_heart	environment	no2	NO2	False	-0.027079	0.97328	-0.074856
+ischaemic_heart	environment	fire_hotspots	Fire hotspots	False	0.012484	1.0126	0.10104
+ischaemic_heart	environment	pesticide_poisoning	Pesticide poisoning	False	-0.017598	0.98256	-0.048647
+ischaemic_heart	environment	temperature	Mean temperature	False	0.021615	1.0218	0.17495
+ischaemic_heart	environment	rainfall	Rainfall	False	-0.011619	0.98845	-0.032118
+ischaemic_heart	environment	humidity	Relative humidity	False	-0.03466	0.96593	-0.095812
+ischaemic_heart	environment	radiation	Solar radiation	False	-0.12947	0.87856	-0.3579
+ischaemic_heart	environment	altitude_mean	Mean altitude	False	-0.031709	0.96879	-0.087655
+ischaemic_heart	environment	agriculture	Agriculture	False	0.029906	1.0304	0.24206
+ischaemic_heart	environment	pasture	Pasture	False	0.031438	1.0319	0.25446
+ischaemic_heart	environment	natural_forest	Natural forest and savanna	False	0.028104	1.0285	0.22748
+ischaemic_heart	environment	mining_area	Mining area	False	-0.035138	0.96547	-0.097134
+ischaemic_heart	environment	urban_area	Urban area	False	-0.065247	0.93684	-0.18036
+ischaemic_heart	exposome	altitude_mean	Mean altitude	False	-0.025224	0.97509	-0.048228
+ischaemic_heart	exposome	temperature	Mean temperature	False	0.038435	1.0392	0.085201
+ischaemic_heart	exposome	humidity	Relative humidity	False	-0.014968	0.98514	-0.028619
+ischaemic_heart	exposome	radiation	Solar radiation	False	-0.11521	0.89118	-0.22028
+ischaemic_heart	exposome	rainfall	Rainfall	False	0.00076509	1.0008	0.001696
+ischaemic_heart	exposome	income_per_capita	Income per capita	True	0.031744	1.0323	0.070369
+ischaemic_heart	exposome	poverty	Poverty	False	-0.067045	0.93515	-0.12819
+ischaemic_heart	exposome	garbage_collection	Garbage collection	True	0.041364	1.0422	0.091695
+ischaemic_heart	exposome	inadequate_water_sewage	Inadequate water and sewage	False	-0.032459	0.96806	-0.062062
+ischaemic_heart	exposome	illiteracy	Illiteracy, 15+	False	0.071147	1.0737	0.15772
+ischaemic_heart	exposome	primary_education	Primary education, 25+	True	-0.025264	0.97505	-0.048304
+ischaemic_heart	exposome	higher_education	Higher education, 25+	True	0.067981	1.0703	0.1507
+ischaemic_heart	exposome	aged_65_plus	Population aged 65+	False	-0.018949	0.98123	-0.03623
+ischaemic_heart	exposome	population_density	Population density	False	-0.032991	0.96755	-0.063079
+ischaemic_heart	exposome	formal_work	Formal work	True	-0.0040785	0.99593	-0.007798
+ischaemic_heart	exposome	urban_population	Urban population	True	-2.4623e-05	0.99998	-4.7078e-05
+ischaemic_heart	exposome	race_brown	Brown (parda)	False	-0.05557	0.94595	-0.10625
+ischaemic_heart	exposome	race_white	White	False	-0.055159	0.94634	-0.10546
+ischaemic_heart	exposome	race_black	Black (preta)	False	0.0090358	1.0091	0.02003
+ischaemic_heart	exposome	race_indigenous	Indigenous	False	0.0066241	1.0066	0.014684
+ischaemic_heart	exposome	race_asian	Asian (amarela)	False	0.0083671	1.0084	0.018548
+ischaemic_heart	exposome	hospital_beds	Hospital beds	True	0.0072161	1.0072	0.015996
+ischaemic_heart	exposome	vaccination_coverage	Infant vaccination	True	-0.0063408	0.99368	-0.012123
+ischaemic_heart	exposome	obesity_adults	Adult obesity	False	0.0098064	1.0099	0.021738
+ischaemic_heart	exposome	pap_smear_ratio	Pap smears (SUS)	True	0.0013754	1.0014	0.0030488
+ischaemic_heart	exposome	mammography_ratio	Mammograms (SUS)	True	0.0034781	1.0035	0.0077102
+ischaemic_heart	exposome	doctors	Doctors	True	-0.0075111	0.99252	-0.014361
+ischaemic_heart	exposome	distance_icu_km	Distance to ICU beds	False	0.039341	1.0401	0.087208
+ischaemic_heart	exposome	distance_ct_km	Distance to a CT scanner	False	0.0053043	1.0053	0.011758
+ischaemic_heart	exposome	distance_oncology_km	Distance to an oncology centre	False	0.022464	1.0227	0.049797
+ischaemic_heart	exposome	agriculture	Agriculture	False	0.026708	1.0271	0.059206
+ischaemic_heart	exposome	pasture	Pasture	False	0.028899	1.0293	0.064062
+ischaemic_heart	exposome	natural_forest	Natural forest and savanna	False	0.014745	1.0149	0.032686
+ischaemic_heart	exposome	urban_area	Urban area	False	0.01631	1.0164	0.036155
+ischaemic_heart	exposome	mining_area	Mining area	False	-0.024624	0.97568	-0.047082
+ischaemic_heart	exposome	pm25	PM2.5	False	-0.0018817	0.99812	-0.0035978
+ischaemic_heart	exposome	no2	NO2	False	-0.025612	0.97471	-0.048969
+ischaemic_heart	exposome	fire_hotspots	Fire hotspots	False	-0.0004436	0.99956	-0.00084816
+ischaemic_heart	exposome	pesticide_poisoning	Pesticide poisoning	False	-0.0096624	0.99038	-0.018474
+cancer	socioeconomic	poverty	Poverty	False	-0.003239	0.99677	-0.055541
+cancer	socioeconomic	income_per_capita	Income per capita	True	-0.02592	0.97441	-0.44447
+cancer	socioeconomic	inadequate_water_sewage	Inadequate water and sewage	False	0.03979	1.0406	0.20209
+cancer	socioeconomic	garbage_collection	Garbage collection	True	0.038029	1.0388	0.19315
+cancer	socioeconomic	illiteracy	Illiteracy, 15+	False	0.073195	1.0759	0.37176
+cancer	socioeconomic	primary_education	Primary education, 25+	True	-0.023097	0.97717	-0.39606
+cancer	socioeconomic	higher_education	Higher education, 25+	True	-0.006061	0.99396	-0.10393
+cancer	socioeconomic	formal_work	Formal work	True	0.02936	1.0298	0.14912
+cancer	socioeconomic	urban_population	Urban population	True	0.016516	1.0167	0.083886
+cancer	health_care	hospital_beds	Hospital beds	True	0.013631	1.0137	0.12043
+cancer	health_care	doctors	Doctors	True	0.024465	1.0248	0.21614
+cancer	health_care	distance_icu_km	Distance to ICU beds	False	0.023993	1.0243	0.21197
+cancer	health_care	distance_ct_km	Distance to a CT scanner	False	0.00055058	1.0006	0.0048644
+cancer	health_care	distance_oncology_km	Distance to an oncology centre	False	0.050548	1.0518	0.44659
+cancer	health_care	mammography_ratio	Mammograms (SUS)	True	-0.0072411	0.99279	-0.19737
+cancer	health_care	pap_smear_ratio	Pap smears (SUS)	True	-0.027121	0.97324	-0.73926
+cancer	health_care	vaccination_coverage	Infant vaccination	True	-0.0023249	0.99768	-0.06337
+cancer	environment	pm25	PM2.5	False	-0.012621	0.98746	-0.045138
+cancer	environment	no2	NO2	False	-0.033076	0.96747	-0.11829
+cancer	environment	fire_hotspots	Fire hotspots	False	0.02362	1.0239	0.37625
+cancer	environment	pesticide_poisoning	Pesticide poisoning	False	-0.0020344	0.99797	-0.0072758
+cancer	environment	temperature	Mean temperature	False	-0.076017	0.9268	-0.27186
+cancer	environment	rainfall	Rainfall	False	-0.013966	0.98613	-0.049946
+cancer	environment	humidity	Relative humidity	False	-0.044042	0.95691	-0.15751
+cancer	environment	radiation	Solar radiation	False	-0.0199	0.9803	-0.071169
+cancer	environment	altitude_mean	Mean altitude	False	-0.0088999	0.99114	-0.031829
+cancer	environment	agriculture	Agriculture	False	-0.00051093	0.99949	-0.0018273
+cancer	environment	pasture	Pasture	False	0.039158	1.0399	0.62375
+cancer	environment	natural_forest	Natural forest and savanna	False	-0.015995	0.98413	-0.057203
+cancer	environment	mining_area	Mining area	False	-0.018585	0.98159	-0.066467
+cancer	environment	urban_area	Urban area	False	-0.033969	0.9666	-0.12149
+cancer	exposome	altitude_mean	Mean altitude	False	0.0023267	1.0023	0.0089411
+cancer	exposome	temperature	Mean temperature	False	-0.042831	0.95807	-0.13215
+cancer	exposome	humidity	Relative humidity	False	-0.0027256	0.99728	-0.0084094
+cancer	exposome	radiation	Solar radiation	False	-0.0018064	0.9982	-0.0055732
+cancer	exposome	rainfall	Rainfall	False	-0.021101	0.97912	-0.065104
+cancer	exposome	income_per_capita	Income per capita	True	-0.016048	0.98408	-0.049515
+cancer	exposome	poverty	Poverty	False	-0.02505	0.97526	-0.077288
+cancer	exposome	garbage_collection	Garbage collection	True	0.049227	1.0505	0.18917
+cancer	exposome	inadequate_water_sewage	Inadequate water and sewage	False	0.0112	1.0113	0.043038
+cancer	exposome	illiteracy	Illiteracy, 15+	False	0.019683	1.0199	0.075637
+cancer	exposome	primary_education	Primary education, 25+	True	-0.019536	0.98065	-0.060274
+cancer	exposome	higher_education	Higher education, 25+	True	-0.013452	0.98664	-0.041503
+cancer	exposome	aged_65_plus	Population aged 65+	False	-0.0071885	0.99284	-0.022179
+cancer	exposome	population_density	Population density	False	-0.010266	0.98979	-0.031674
+cancer	exposome	formal_work	Formal work	True	-0.0049297	0.99508	-0.01521
+cancer	exposome	urban_population	Urban population	True	-0.01196	0.98811	-0.036902
+cancer	exposome	race_brown	Brown (parda)	False	-0.014345	0.98576	-0.044259
+cancer	exposome	race_white	White	False	-0.019423	0.98076	-0.059927
+cancer	exposome	race_black	Black (preta)	False	-0.0052384	0.99478	-0.016162
+cancer	exposome	race_indigenous	Indigenous	False	0.0049743	1.005	0.019115
+cancer	exposome	race_asian	Asian (amarela)	False	-0.0033488	0.99666	-0.010332
+cancer	exposome	hospital_beds	Hospital beds	True	0.017029	1.0172	0.065438
+cancer	exposome	vaccination_coverage	Infant vaccination	True	0.0041365	1.0041	0.015896
+cancer	exposome	obesity_adults	Adult obesity	False	-0.017812	0.98235	-0.054956
+cancer	exposome	pap_smear_ratio	Pap smears (SUS)	True	-0.030894	0.96958	-0.095317
+cancer	exposome	mammography_ratio	Mammograms (SUS)	True	0.0016534	1.0017	0.0063536
+cancer	exposome	doctors	Doctors	True	0.018801	1.019	0.072248
+cancer	exposome	distance_icu_km	Distance to ICU beds	False	0.011786	1.0119	0.045293
+cancer	exposome	distance_ct_km	Distance to a CT scanner	False	0.0065605	1.0066	0.025211
+cancer	exposome	distance_oncology_km	Distance to an oncology centre	False	0.040467	1.0413	0.15551
+cancer	exposome	agriculture	Agriculture	False	-0.0042237	0.99579	-0.013032
+cancer	exposome	pasture	Pasture	False	0.043677	1.0446	0.16784
+cancer	exposome	natural_forest	Natural forest and savanna	False	-0.018535	0.98164	-0.057185
+cancer	exposome	urban_area	Urban area	False	-0.0092441	0.9908	-0.028521
+cancer	exposome	mining_area	Mining area	False	-0.01247	0.98761	-0.038475
+cancer	exposome	pm25	PM2.5	False	0.0026196	1.0026	0.010067
+cancer	exposome	no2	NO2	False	-0.01055	0.98951	-0.032549
+cancer	exposome	fire_hotspots	Fire hotspots	False	0.026086	1.0264	0.10024
+cancer	exposome	pesticide_poisoning	Pesticide poisoning	False	-0.001136	0.99886	-0.0035049
+injuries	socioeconomic	poverty	Poverty	False	0.026999	1.0274	0.22603
+injuries	socioeconomic	income_per_capita	Income per capita	True	0.033426	1.034	0.27984
+injuries	socioeconomic	inadequate_water_sewage	Inadequate water and sewage	False	-0.021327	0.9789	-0.51438
+injuries	socioeconomic	garbage_collection	Garbage collection	True	0.043937	1.0449	0.36783
+injuries	socioeconomic	illiteracy	Illiteracy, 15+	False	0.0044536	1.0045	0.037285
+injuries	socioeconomic	primary_education	Primary education, 25+	True	0.0060797	1.0061	0.050898
+injuries	socioeconomic	higher_education	Higher education, 25+	True	0.004552	1.0046	0.038109
+injuries	socioeconomic	formal_work	Formal work	True	-0.010929	0.98913	-0.2636
+injuries	socioeconomic	urban_population	Urban population	True	-0.0092052	0.99084	-0.22202
+injuries	health_care	hospital_beds	Hospital beds	True	-0.0097441	0.9903	-0.50798
+injuries	health_care	doctors	Doctors	True	0.0076807	1.0077	0.07745
+injuries	health_care	distance_icu_km	Distance to ICU beds	False	0.026889	1.0273	0.27114
+injuries	health_care	distance_ct_km	Distance to a CT scanner	False	0.027078	1.0274	0.27305
+injuries	health_care	distance_oncology_km	Distance to an oncology centre	False	0.016914	1.0171	0.17056
+injuries	health_care	mammography_ratio	Mammograms (SUS)	True	0.0046958	1.0047	0.047351
+injuries	health_care	pap_smear_ratio	Pap smears (SUS)	True	0.015911	1.016	0.16045
+injuries	health_care	vaccination_coverage	Infant vaccination	True	-0.009438	0.99061	-0.49202
+injuries	environment	pm25	PM2.5	False	0.017004	1.0171	0.20509
+injuries	environment	no2	NO2	False	0.003661	1.0037	0.044157
+injuries	environment	fire_hotspots	Fire hotspots	False	0.0059178	1.0059	0.071377
+injuries	environment	pesticide_poisoning	Pesticide poisoning	False	-0.025746	0.97458	-0.21877
+injuries	environment	temperature	Mean temperature	False	0.01636	1.0165	0.19732
+injuries	environment	rainfall	Rainfall	False	-0.0048233	0.99519	-0.040984
+injuries	environment	humidity	Relative humidity	False	0.00041526	1.0004	0.0050086
+injuries	environment	radiation	Solar radiation	False	0.017203	1.0174	0.20749
+injuries	environment	altitude_mean	Mean altitude	False	-0.027587	0.97279	-0.23441
+injuries	environment	agriculture	Agriculture	False	0.0089627	1.009	0.1081
+injuries	environment	pasture	Pasture	False	-0.0043614	0.99565	-0.03706
+injuries	environment	natural_forest	Natural forest and savanna	False	0.0043013	1.0043	0.05188
+injuries	environment	mining_area	Mining area	False	0.0090844	1.0091	0.10957
+injuries	environment	urban_area	Urban area	False	-0.055168	0.94633	-0.46877
+injuries	exposome	altitude_mean	Mean altitude	False	-0.0093527	0.99069	-0.032347
+injuries	exposome	temperature	Mean temperature	False	0.010517	1.0106	0.035563
+injuries	exposome	humidity	Relative humidity	False	0.016999	1.0171	0.057483
+injuries	exposome	radiation	Solar radiation	False	0.019617	1.0198	0.066338
+injuries	exposome	rainfall	Rainfall	False	-0.0033272	0.99668	-0.011507
+injuries	exposome	income_per_capita	Income per capita	True	0.019176	1.0194	0.064844
+injuries	exposome	poverty	Poverty	False	-0.0008633	0.99914	-0.0029858
+injuries	exposome	garbage_collection	Garbage collection	True	0.029328	1.0298	0.099178
+injuries	exposome	inadequate_water_sewage	Inadequate water and sewage	False	-0.0054064	0.99461	-0.018698
+injuries	exposome	illiteracy	Illiteracy, 15+	False	-0.010724	0.98933	-0.03709
+injuries	exposome	primary_education	Primary education, 25+	True	-0.0095127	0.99053	-0.0329
+injuries	exposome	higher_education	Higher education, 25+	True	0.021213	1.0214	0.071736
+injuries	exposome	aged_65_plus	Population aged 65+	False	0.015269	1.0154	0.051632
+injuries	exposome	population_density	Population density	False	-0.035391	0.96523	-0.1224
+injuries	exposome	formal_work	Formal work	True	0.00076264	1.0008	0.002579
+injuries	exposome	urban_population	Urban population	True	-0.020969	0.97925	-0.072522
+injuries	exposome	race_brown	Brown (parda)	False	-0.028525	0.97188	-0.098657
+injuries	exposome	race_white	White	False	-0.074545	0.92817	-0.25782
+injuries	exposome	race_black	Black (preta)	False	-0.007763	0.99227	-0.026849
+injuries	exposome	race_indigenous	Indigenous	False	-0.0062115	0.99381	-0.021483
+injuries	exposome	race_asian	Asian (amarela)	False	-0.010188	0.98986	-0.035237
+injuries	exposome	hospital_beds	Hospital beds	True	-0.01393	0.98617	-0.048178
+injuries	exposome	vaccination_coverage	Infant vaccination	True	0.0021339	1.0021	0.007216
+injuries	exposome	obesity_adults	Adult obesity	False	-0.0016034	0.9984	-0.0055455
+injuries	exposome	pap_smear_ratio	Pap smears (SUS)	True	0.0087013	1.0087	0.029424
+injuries	exposome	mammography_ratio	Mammograms (SUS)	True	0.010916	1.011	0.036913
+injuries	exposome	doctors	Doctors	True	-0.001703	0.9983	-0.0058898
+injuries	exposome	distance_icu_km	Distance to ICU beds	False	0.029321	1.0298	0.099153
+injuries	exposome	distance_ct_km	Distance to a CT scanner	False	0.012128	1.0122	0.041013
+injuries	exposome	distance_oncology_km	Distance to an oncology centre	False	0.015831	1.016	0.053535
+injuries	exposome	agriculture	Agriculture	False	0.014947	1.0151	0.050544
+injuries	exposome	pasture	Pasture	False	-0.01412	0.98598	-0.048835
+injuries	exposome	natural_forest	Natural forest and savanna	False	-0.0050342	0.99498	-0.017411
+injuries	exposome	urban_area	Urban area	False	0.011315	1.0114	0.038263
+injuries	exposome	mining_area	Mining area	False	0.029905	1.0304	0.10113
+injuries	exposome	pm25	PM2.5	False	0.014249	1.0144	0.048184
+injuries	exposome	no2	NO2	False	0.013388	1.0135	0.045273
+injuries	exposome	fire_hotspots	Fire hotspots	False	-0.011946	0.98813	-0.041314
+injuries	exposome	pesticide_poisoning	Pesticide poisoning	False	-0.018023	0.98214	-0.062332

@@ -1,0 +1,841 @@
+outcome	set	exposure	label	reversed	coef	rr_per_quantile	weight
+dementia	socioeconomic	poverty	Poverty	False	-0.017185	0.98296	-0.14324
+dementia	socioeconomic	income_per_capita	Income per capita	True	0.11234	1.1189	0.29761
+dementia	socioeconomic	inadequate_water_sewage	Inadequate water and sewage	False	0.049	1.0502	0.12982
+dementia	socioeconomic	garbage_collection	Garbage collection	True	0.041624	1.0425	0.11027
+dementia	socioeconomic	illiteracy	Illiteracy, 15+	False	0.058921	1.0607	0.1561
+dementia	socioeconomic	primary_education	Primary education, 25+	True	-0.085559	0.918	-0.71316
+dementia	socioeconomic	higher_education	Higher education, 25+	True	0.081144	1.0845	0.21497
+dementia	socioeconomic	formal_work	Formal work	True	0.034435	1.035	0.091229
+dementia	socioeconomic	urban_population	Urban population	True	-0.017228	0.98292	-0.1436
+dementia	health_care	hospital_beds	Hospital beds	True	0.077971	1.0811	0.38442
+dementia	health_care	doctors	Doctors	True	0.057768	1.0595	0.28481
+dementia	health_care	distance_icu_km	Distance to ICU beds	False	0.0013166	1.0013	0.0064912
+dementia	health_care	distance_ct_km	Distance to a CT scanner	False	0.027204	1.0276	0.13412
+dementia	health_care	distance_oncology_km	Distance to an oncology centre	False	0.02062	1.0208	0.10166
+dementia	health_care	mammography_ratio	Mammograms (SUS)	True	0.011762	1.0118	0.057992
+dementia	health_care	pap_smear_ratio	Pap smears (SUS)	True	0.0061856	1.0062	0.030497
+dementia	health_care	vaccination_coverage	Infant vaccination	True	-0.0076752	0.99235	-1
+dementia	environment	pm25	PM2.5	False	-0.082724	0.9206	-0.23936
+dementia	environment	no2	NO2	False	0.0039984	1.004	0.032566
+dementia	environment	fire_hotspots	Fire hotspots	False	0.01944	1.0196	0.15833
+dementia	environment	pesticide_poisoning	Pesticide poisoning	False	-0.048083	0.95305	-0.13913
+dementia	environment	temperature	Mean temperature	False	-0.080972	0.92222	-0.23429
+dementia	environment	rainfall	Rainfall	False	0.028986	1.0294	0.23609
+dementia	environment	humidity	Relative humidity	False	-0.037558	0.96314	-0.10867
+dementia	environment	radiation	Solar radiation	False	-0.017828	0.98233	-0.051586
+dementia	environment	altitude_mean	Mean altitude	False	-0.0060195	0.994	-0.017417
+dementia	environment	agriculture	Agriculture	False	-0.0045101	0.9955	-0.01305
+dementia	environment	pasture	Pasture	False	0.042514	1.0434	0.34627
+dementia	environment	natural_forest	Natural forest and savanna	False	0.027839	1.0282	0.22674
+dementia	environment	mining_area	Mining area	False	-0.0007038	0.9993	-0.0020364
+dementia	environment	urban_area	Urban area	False	-0.067203	0.93501	-0.19445
+dementia	exposome	altitude_mean	Mean altitude	False	-0.0062549	0.99376	-0.014242
+dementia	exposome	temperature	Mean temperature	False	-0.021382	0.97884	-0.048687
+dementia	exposome	humidity	Relative humidity	False	-0.0096909	0.99036	-0.022066
+dementia	exposome	radiation	Solar radiation	False	0.027713	1.0281	0.041229
+dementia	exposome	rainfall	Rainfall	False	0.074846	1.0777	0.11135
+dementia	exposome	income_per_capita	Income per capita	True	0.14402	1.1549	0.21425
+dementia	exposome	poverty	Poverty	False	-0.013391	0.9867	-0.03049
+dementia	exposome	garbage_collection	Garbage collection	True	0.023721	1.024	0.035289
+dementia	exposome	inadequate_water_sewage	Inadequate water and sewage	False	0.032849	1.0334	0.04887
+dementia	exposome	illiteracy	Illiteracy, 15+	False	0.075669	1.0786	0.11257
+dementia	exposome	primary_education	Primary education, 25+	True	-0.073846	0.92881	-0.16815
+dementia	exposome	higher_education	Higher education, 25+	True	0.039823	1.0406	0.059245
+dementia	exposome	aged_65_plus	Population aged 65+	False	-0.059477	0.94226	-0.13543
+dementia	exposome	population_density	Population density	False	-0.019906	0.98029	-0.045325
+dementia	exposome	formal_work	Formal work	True	0.037613	1.0383	0.055957
+dementia	exposome	urban_population	Urban population	True	-0.02397	0.97632	-0.054579
+dementia	exposome	race_brown	Brown (parda)	False	-0.045299	0.95571	-0.10315
+dementia	exposome	race_white	White	False	0.03311	1.0337	0.049257
+dementia	exposome	race_black	Black (preta)	False	0.0039458	1.004	0.0058701
+dementia	exposome	race_indigenous	Indigenous	False	0.021405	1.0216	0.031844
+dementia	exposome	race_asian	Asian (amarela)	False	-0.012024	0.98805	-0.027379
+dementia	exposome	hospital_beds	Hospital beds	True	0.028469	1.0289	0.042353
+dementia	exposome	vaccination_coverage	Infant vaccination	True	-0.0058225	0.99419	-0.013258
+dementia	exposome	obesity_adults	Adult obesity	False	-0.023833	0.97645	-0.054267
+dementia	exposome	pap_smear_ratio	Pap smears (SUS)	True	0.0086512	1.0087	0.01287
+dementia	exposome	mammography_ratio	Mammograms (SUS)	True	0.013245	1.0133	0.019704
+dementia	exposome	doctors	Doctors	True	0.0070689	1.0071	0.010516
+dementia	exposome	distance_icu_km	Distance to ICU beds	False	-0.012156	0.98792	-0.027678
+dementia	exposome	distance_ct_km	Distance to a CT scanner	False	0.020648	1.0209	0.030718
+dementia	exposome	distance_oncology_km	Distance to an oncology centre	False	0.0040778	1.0041	0.0060666
+dementia	exposome	agriculture	Agriculture	False	-0.023163	0.9771	-0.052741
+dementia	exposome	pasture	Pasture	False	0.047627	1.0488	0.070855
+dementia	exposome	natural_forest	Natural forest and savanna	False	-0.0047952	0.99522	-0.010918
+dementia	exposome	urban_area	Urban area	False	-0.0049913	0.99502	-0.011365
+dementia	exposome	mining_area	Mining area	False	-0.0027062	0.9973	-0.006162
+dementia	exposome	pm25	PM2.5	False	-0.053229	0.94816	-0.1212
+dementia	exposome	no2	NO2	False	0.025622	1.026	0.038118
+dementia	exposome	fire_hotspots	Fire hotspots	False	0.0020591	1.0021	0.0030634
+dementia	exposome	pesticide_poisoning	Pesticide poisoning	False	-0.023244	0.97702	-0.052926
+alzheimer	socioeconomic	poverty	Poverty	False	-0.024052	0.97623	-0.24728
+alzheimer	socioeconomic	income_per_capita	Income per capita	True	0.10006	1.1052	0.24165
+alzheimer	socioeconomic	inadequate_water_sewage	Inadequate water and sewage	False	0.054765	1.0563	0.13226
+alzheimer	socioeconomic	garbage_collection	Garbage collection	True	0.037895	1.0386	0.091517
+alzheimer	socioeconomic	illiteracy	Illiteracy, 15+	False	0.064341	1.0665	0.15539
+alzheimer	socioeconomic	primary_education	Primary education, 25+	True	-0.063111	0.93884	-0.64885
+alzheimer	socioeconomic	higher_education	Higher education, 25+	True	0.10658	1.1125	0.25739
+alzheimer	socioeconomic	formal_work	Formal work	True	0.050432	1.0517	0.1218
+alzheimer	socioeconomic	urban_population	Urban population	True	-0.010103	0.98995	-0.10387
+alzheimer	health_care	hospital_beds	Hospital beds	True	0.073854	1.0766	0.29764
+alzheimer	health_care	doctors	Doctors	True	0.088356	1.0924	0.35609
+alzheimer	health_care	distance_icu_km	Distance to ICU beds	False	-0.006564	0.99346	-0.18523
+alzheimer	health_care	distance_ct_km	Distance to a CT scanner	False	0.025341	1.0257	0.10213
+alzheimer	health_care	distance_oncology_km	Distance to an oncology centre	False	0.031263	1.0318	0.126
+alzheimer	health_care	mammography_ratio	Mammograms (SUS)	True	0.029313	1.0297	0.11814
+alzheimer	health_care	pap_smear_ratio	Pap smears (SUS)	True	-0.011699	0.98837	-0.33012
+alzheimer	health_care	vaccination_coverage	Infant vaccination	True	-0.017175	0.98297	-0.48466
+alzheimer	environment	pm25	PM2.5	False	-0.071652	0.93085	-0.15499
+alzheimer	environment	no2	NO2	False	-0.027233	0.97313	-0.058906
+alzheimer	environment	fire_hotspots	Fire hotspots	False	0.032314	1.0328	0.3635
+alzheimer	environment	pesticide_poisoning	Pesticide poisoning	False	-0.041711	0.95915	-0.090223
+alzheimer	environment	temperature	Mean temperature	False	-0.1109	0.89503	-0.23988
+alzheimer	environment	rainfall	Rainfall	False	-0.0024372	0.99757	-0.0052718
+alzheimer	environment	humidity	Relative humidity	False	-0.04282	0.95808	-0.09262
+alzheimer	environment	radiation	Solar radiation	False	-0.031274	0.96921	-0.067646
+alzheimer	environment	altitude_mean	Mean altitude	False	-0.041495	0.95935	-0.089756
+alzheimer	environment	agriculture	Agriculture	False	0.0085306	1.0086	0.095961
+alzheimer	environment	pasture	Pasture	False	0.030441	1.0309	0.34243
+alzheimer	environment	natural_forest	Natural forest and savanna	False	0.017611	1.0178	0.19811
+alzheimer	environment	mining_area	Mining area	False	-0.0089509	0.99109	-0.019361
+alzheimer	environment	urban_area	Urban area	False	-0.083844	0.91957	-0.18136
+alzheimer	exposome	altitude_mean	Mean altitude	False	-0.036354	0.9643	-0.074562
+alzheimer	exposome	temperature	Mean temperature	False	-0.075674	0.92712	-0.15521
+alzheimer	exposome	humidity	Relative humidity	False	-0.016944	0.9832	-0.034752
+alzheimer	exposome	radiation	Solar radiation	False	0.014328	1.0144	0.02135
+alzheimer	exposome	rainfall	Rainfall	False	0.043403	1.0444	0.064674
+alzheimer	exposome	income_per_capita	Income per capita	True	0.14633	1.1576	0.21805
+alzheimer	exposome	poverty	Poverty	False	-0.040141	0.96065	-0.082331
+alzheimer	exposome	garbage_collection	Garbage collection	True	0.018966	1.0191	0.028262
+alzheimer	exposome	inadequate_water_sewage	Inadequate water and sewage	False	0.0074504	1.0075	0.011102
+alzheimer	exposome	illiteracy	Illiteracy, 15+	False	0.059284	1.0611	0.088339
+alzheimer	exposome	primary_education	Primary education, 25+	True	-0.065769	0.93635	-0.13489
+alzheimer	exposome	higher_education	Higher education, 25+	True	0.066897	1.0692	0.099683
+alzheimer	exposome	aged_65_plus	Population aged 65+	False	-0.063284	0.93868	-0.1298
+alzheimer	exposome	population_density	Population density	False	-0.0096138	0.99043	-0.019718
+alzheimer	exposome	formal_work	Formal work	True	0.064744	1.0669	0.096474
+alzheimer	exposome	urban_population	Urban population	True	-0.0046953	0.99532	-0.0096301
+alzheimer	exposome	race_brown	Brown (parda)	False	0.034644	1.0353	0.051623
+alzheimer	exposome	race_white	White	False	0.077878	1.081	0.11605
+alzheimer	exposome	race_black	Black (preta)	False	0.0027628	1.0028	0.0041168
+alzheimer	exposome	race_indigenous	Indigenous	False	-0.01018	0.98987	-0.02088
+alzheimer	exposome	race_asian	Asian (amarela)	False	-0.0030863	0.99692	-0.00633
+alzheimer	exposome	hospital_beds	Hospital beds	True	0.016465	1.0166	0.024534
+alzheimer	exposome	vaccination_coverage	Infant vaccination	True	0.0035014	1.0035	0.0052174
+alzheimer	exposome	obesity_adults	Adult obesity	False	-0.024929	0.97538	-0.051129
+alzheimer	exposome	pap_smear_ratio	Pap smears (SUS)	True	-0.010932	0.98913	-0.022422
+alzheimer	exposome	mammography_ratio	Mammograms (SUS)	True	0.042892	1.0438	0.063913
+alzheimer	exposome	doctors	Doctors	True	0.02208	1.0223	0.032902
+alzheimer	exposome	distance_icu_km	Distance to ICU beds	False	-0.010352	0.9897	-0.021231
+alzheimer	exposome	distance_ct_km	Distance to a CT scanner	False	0.0018026	1.0018	0.0026861
+alzheimer	exposome	distance_oncology_km	Distance to an oncology centre	False	0.016016	1.0161	0.023865
+alzheimer	exposome	agriculture	Agriculture	False	-0.012053	0.98802	-0.024721
+alzheimer	exposome	pasture	Pasture	False	0.014144	1.0142	0.021075
+alzheimer	exposome	natural_forest	Natural forest and savanna	False	-0.031172	0.96931	-0.063934
+alzheimer	exposome	urban_area	Urban area	False	0.0067099	1.0067	0.0099984
+alzheimer	exposome	mining_area	Mining area	False	0.0081311	1.0082	0.012116
+alzheimer	exposome	pm25	PM2.5	False	-0.055005	0.94648	-0.11282
+alzheimer	exposome	no2	NO2	False	-0.0073783	0.99265	-0.015133
+alzheimer	exposome	fire_hotspots	Fire hotspots	False	0.0026665	1.0027	0.0039733
+alzheimer	exposome	pesticide_poisoning	Pesticide poisoning	False	-0.0099998	0.99005	-0.02051
+parkinson	socioeconomic	poverty	Poverty	False	0.028559	1.029	0.21402
+parkinson	socioeconomic	income_per_capita	Income per capita	True	0.0064846	1.0065	0.048595
+parkinson	socioeconomic	inadequate_water_sewage	Inadequate water and sewage	False	0.02375	1.024	0.17798
+parkinson	socioeconomic	garbage_collection	Garbage collection	True	0.029514	1.03	0.22118
+parkinson	socioeconomic	illiteracy	Illiteracy, 15+	False	0.009694	1.0097	0.072647
+parkinson	socioeconomic	primary_education	Primary education, 25+	True	-0.010508	0.98955	-0.090066
+parkinson	socioeconomic	higher_education	Higher education, 25+	True	0.035438	1.0361	0.26557
+parkinson	socioeconomic	formal_work	Formal work	True	-0.061564	0.94029	-0.52767
+parkinson	socioeconomic	urban_population	Urban population	True	-0.044599	0.95638	-0.38226
+parkinson	health_care	hospital_beds	Hospital beds	True	0.028597	1.029	0.22843
+parkinson	health_care	doctors	Doctors	True	-0.024686	0.97562	-0.1899
+parkinson	health_care	distance_icu_km	Distance to ICU beds	False	-0.047914	0.95322	-0.36859
+parkinson	health_care	distance_ct_km	Distance to a CT scanner	False	0.06602	1.0682	0.52735
+parkinson	health_care	distance_oncology_km	Distance to an oncology centre	False	-0.017976	0.98218	-0.13828
+parkinson	health_care	mammography_ratio	Mammograms (SUS)	True	-0.026175	0.97416	-0.20135
+parkinson	health_care	pap_smear_ratio	Pap smears (SUS)	True	0.030574	1.031	0.24422
+parkinson	health_care	vaccination_coverage	Infant vaccination	True	-0.013243	0.98684	-0.10187
+parkinson	environment	pm25	PM2.5	False	-0.0088908	0.99115	-0.6722
+parkinson	environment	no2	NO2	False	-0.0014205	0.99858	-0.1074
+parkinson	environment	fire_hotspots	Fire hotspots	False	0.022637	1.0229	0.11144
+parkinson	environment	pesticide_poisoning	Pesticide poisoning	False	0.011185	1.0112	0.055066
+parkinson	environment	temperature	Mean temperature	False	0.045653	1.0467	0.22476
+parkinson	environment	rainfall	Rainfall	False	0.015258	1.0154	0.075117
+parkinson	environment	humidity	Relative humidity	False	0.024034	1.0243	0.11832
+parkinson	environment	radiation	Solar radiation	False	0.032114	1.0326	0.1581
+parkinson	environment	altitude_mean	Mean altitude	False	0.0072305	1.0073	0.035597
+parkinson	environment	agriculture	Agriculture	False	0.0059904	1.006	0.029491
+parkinson	environment	pasture	Pasture	False	0.0097445	1.0098	0.047973
+parkinson	environment	natural_forest	Natural forest and savanna	False	0.011112	1.0112	0.054705
+parkinson	environment	mining_area	Mining area	False	-0.0029151	0.99709	-0.2204
+parkinson	environment	urban_area	Urban area	False	0.018164	1.0183	0.089426
+parkinson	exposome	altitude_mean	Mean altitude	False	0.0074474	1.0075	0.013536
+parkinson	exposome	temperature	Mean temperature	False	0.033518	1.0341	0.060919
+parkinson	exposome	humidity	Relative humidity	False	0.024208	1.0245	0.043998
+parkinson	exposome	radiation	Solar radiation	False	0.063239	1.0653	0.11494
+parkinson	exposome	rainfall	Rainfall	False	-0.0014561	0.99854	-0.00311
+parkinson	exposome	income_per_capita	Income per capita	True	0.027034	1.0274	0.049135
+parkinson	exposome	poverty	Poverty	False	0.036033	1.0367	0.06549
+parkinson	exposome	garbage_collection	Garbage collection	True	0.030867	1.0313	0.056101
+parkinson	exposome	inadequate_water_sewage	Inadequate water and sewage	False	0.021709	1.0219	0.039456
+parkinson	exposome	illiteracy	Illiteracy, 15+	False	0.045403	1.0464	0.08252
+parkinson	exposome	primary_education	Primary education, 25+	True	-0.014941	0.98517	-0.031912
+parkinson	exposome	higher_education	Higher education, 25+	True	0.0083643	1.0084	0.015202
+parkinson	exposome	aged_65_plus	Population aged 65+	False	-0.032505	0.96802	-0.069427
+parkinson	exposome	population_density	Population density	False	-0.00062877	0.99937	-0.001343
+parkinson	exposome	formal_work	Formal work	True	-0.055163	0.94633	-0.11782
+parkinson	exposome	urban_population	Urban population	True	-0.033328	0.96722	-0.071185
+parkinson	exposome	race_brown	Brown (parda)	False	-0.1016	0.90339	-0.21701
+parkinson	exposome	race_white	White	False	-0.04382	0.95713	-0.093594
+parkinson	exposome	race_black	Black (preta)	False	-0.013079	0.98701	-0.027935
+parkinson	exposome	race_indigenous	Indigenous	False	-0.00037479	0.99963	-0.00080052
+parkinson	exposome	race_asian	Asian (amarela)	False	0.032592	1.0331	0.059237
+parkinson	exposome	hospital_beds	Hospital beds	True	0.023136	1.0234	0.04205
+parkinson	exposome	vaccination_coverage	Infant vaccination	True	0.009681	1.0097	0.017595
+parkinson	exposome	obesity_adults	Adult obesity	False	-0.014318	0.98578	-0.030582
+parkinson	exposome	pap_smear_ratio	Pap smears (SUS)	True	0.01789	1.0181	0.032515
+parkinson	exposome	mammography_ratio	Mammograms (SUS)	True	-0.0095371	0.99051	-0.02037
+parkinson	exposome	doctors	Doctors	True	-0.03745	0.96324	-0.07999
+parkinson	exposome	distance_icu_km	Distance to ICU beds	False	-0.046793	0.95428	-0.099945
+parkinson	exposome	distance_ct_km	Distance to a CT scanner	False	0.084813	1.0885	0.15415
+parkinson	exposome	distance_oncology_km	Distance to an oncology centre	False	-0.033679	0.96688	-0.071935
+parkinson	exposome	agriculture	Agriculture	False	0.013069	1.0132	0.023752
+parkinson	exposome	pasture	Pasture	False	0.019079	1.0193	0.034676
+parkinson	exposome	natural_forest	Natural forest and savanna	False	0.019593	1.0198	0.03561
+parkinson	exposome	urban_area	Urban area	False	-0.0039274	0.99608	-0.0083886
+parkinson	exposome	mining_area	Mining area	False	0.0079472	1.008	0.014444
+parkinson	exposome	pm25	PM2.5	False	0.019479	1.0197	0.035403
+parkinson	exposome	no2	NO2	False	-0.017306	0.98284	-0.036964
+parkinson	exposome	fire_hotspots	Fire hotspots	False	-0.0082805	0.99175	-0.017686
+parkinson	exposome	pesticide_poisoning	Pesticide poisoning	False	0.0051048	1.0051	0.0092779
+dementia_any_mention	socioeconomic	poverty	Poverty	False	-0.18248	0.8332	-0.44453
+dementia_any_mention	socioeconomic	income_per_capita	Income per capita	True	0.21046	1.2342	0.39996
+dementia_any_mention	socioeconomic	inadequate_water_sewage	Inadequate water and sewage	False	0.13169	1.1408	0.25026
+dementia_any_mention	socioeconomic	garbage_collection	Garbage collection	True	0.017978	1.0181	0.034166
+dementia_any_mention	socioeconomic	illiteracy	Illiteracy, 15+	False	0.12331	1.1312	0.23434
+dementia_any_mention	socioeconomic	primary_education	Primary education, 25+	True	-0.17696	0.83782	-0.43107
+dementia_any_mention	socioeconomic	higher_education	Higher education, 25+	True	0.028516	1.0289	0.054192
+dementia_any_mention	socioeconomic	formal_work	Formal work	True	0.014255	1.0144	0.02709
+dementia_any_mention	socioeconomic	urban_population	Urban population	True	-0.051065	0.95022	-0.1244
+dementia_any_mention	health_care	hospital_beds	Hospital beds	True	0.060467	1.0623	0.25279
+dementia_any_mention	health_care	doctors	Doctors	True	0.037764	1.0385	0.15788
+dementia_any_mention	health_care	distance_icu_km	Distance to ICU beds	False	0.042462	1.0434	0.17752
+dementia_any_mention	health_care	distance_ct_km	Distance to a CT scanner	False	0.021171	1.0214	0.08851
+dementia_any_mention	health_care	distance_oncology_km	Distance to an oncology centre	False	-0.050976	0.9503	-0.47421
+dementia_any_mention	health_care	mammography_ratio	Mammograms (SUS)	True	-0.056519	0.94505	-0.52579
+dementia_any_mention	health_care	pap_smear_ratio	Pap smears (SUS)	True	0.051437	1.0528	0.21504
+dementia_any_mention	health_care	vaccination_coverage	Infant vaccination	True	0.025894	1.0262	0.10826
+dementia_any_mention	environment	pm25	PM2.5	False	-0.13137	0.87689	-0.27353
+dementia_any_mention	environment	no2	NO2	False	0.048901	1.0501	0.115
+dementia_any_mention	environment	fire_hotspots	Fire hotspots	False	-0.0060998	0.99392	-0.0127
+dementia_any_mention	environment	pesticide_poisoning	Pesticide poisoning	False	0.0089814	1.009	0.021122
+dementia_any_mention	environment	temperature	Mean temperature	False	-0.012753	0.98733	-0.026554
+dementia_any_mention	environment	rainfall	Rainfall	False	0.15503	1.1677	0.36458
+dementia_any_mention	environment	humidity	Relative humidity	False	-0.10909	0.89665	-0.22715
+dementia_any_mention	environment	radiation	Solar radiation	False	-0.091189	0.91285	-0.18987
+dementia_any_mention	environment	altitude_mean	Mean altitude	False	0.086443	1.0903	0.20329
+dementia_any_mention	environment	agriculture	Agriculture	False	-0.10649	0.89898	-0.22173
+dementia_any_mention	environment	pasture	Pasture	False	0.10076	1.106	0.23695
+dementia_any_mention	environment	natural_forest	Natural forest and savanna	False	0.025112	1.0254	0.059056
+dementia_any_mention	environment	mining_area	Mining area	False	-0.013627	0.98647	-0.028372
+dementia_any_mention	environment	urban_area	Urban area	False	-0.0096567	0.99039	-0.020106
+dementia_any_mention	exposome	altitude_mean	Mean altitude	False	0.072824	1.0755	0.046593
+dementia_any_mention	exposome	temperature	Mean temperature	False	0.16485	1.1792	0.10547
+dementia_any_mention	exposome	humidity	Relative humidity	False	-0.035182	0.96543	-0.026804
+dementia_any_mention	exposome	radiation	Solar radiation	False	-0.080742	0.92243	-0.061515
+dementia_any_mention	exposome	rainfall	Rainfall	False	0.19518	1.2155	0.12488
+dementia_any_mention	exposome	income_per_capita	Income per capita	True	0.11173	1.1182	0.071486
+dementia_any_mention	exposome	poverty	Poverty	False	-0.079814	0.92329	-0.060809
+dementia_any_mention	exposome	garbage_collection	Garbage collection	True	-0.044279	0.95669	-0.033735
+dementia_any_mention	exposome	inadequate_water_sewage	Inadequate water and sewage	False	0.14811	1.1596	0.094762
+dementia_any_mention	exposome	illiteracy	Illiteracy, 15+	False	0.2294	1.2579	0.14677
+dementia_any_mention	exposome	primary_education	Primary education, 25+	True	-0.10026	0.9046	-0.076384
+dementia_any_mention	exposome	higher_education	Higher education, 25+	True	0.035258	1.0359	0.022558
+dementia_any_mention	exposome	aged_65_plus	Population aged 65+	False	-0.057396	0.94422	-0.043729
+dementia_any_mention	exposome	population_density	Population density	False	-0.081766	0.92149	-0.062296
+dementia_any_mention	exposome	formal_work	Formal work	True	-0.012469	0.98761	-0.0094998
+dementia_any_mention	exposome	urban_population	Urban population	True	-0.11343	0.89277	-0.086417
+dementia_any_mention	exposome	race_brown	Brown (parda)	False	-0.17028	0.84343	-0.12973
+dementia_any_mention	exposome	race_white	White	False	-0.082824	0.92051	-0.063102
+dementia_any_mention	exposome	race_black	Black (preta)	False	-0.016603	0.98353	-0.012649
+dementia_any_mention	exposome	race_indigenous	Indigenous	False	0.068835	1.0713	0.044041
+dementia_any_mention	exposome	race_asian	Asian (amarela)	False	-0.0065452	0.99348	-0.0049867
+dementia_any_mention	exposome	hospital_beds	Hospital beds	True	0.022377	1.0226	0.014317
+dementia_any_mention	exposome	vaccination_coverage	Infant vaccination	True	-0.024886	0.97542	-0.01896
+dementia_any_mention	exposome	obesity_adults	Adult obesity	False	-0.041753	0.95911	-0.03181
+dementia_any_mention	exposome	pap_smear_ratio	Pap smears (SUS)	True	0.077706	1.0808	0.049717
+dementia_any_mention	exposome	mammography_ratio	Mammograms (SUS)	True	-0.057395	0.94422	-0.043728
+dementia_any_mention	exposome	doctors	Doctors	True	0.002	1.002	0.0012796
+dementia_any_mention	exposome	distance_icu_km	Distance to ICU beds	False	0.010625	1.0107	0.0067978
+dementia_any_mention	exposome	distance_ct_km	Distance to a CT scanner	False	0.030005	1.0305	0.019197
+dementia_any_mention	exposome	distance_oncology_km	Distance to an oncology centre	False	-0.063841	0.93815	-0.048639
+dementia_any_mention	exposome	agriculture	Agriculture	False	-0.074603	0.92811	-0.056838
+dementia_any_mention	exposome	pasture	Pasture	False	0.16038	1.174	0.10261
+dementia_any_mention	exposome	natural_forest	Natural forest and savanna	False	0.057928	1.0596	0.037063
+dementia_any_mention	exposome	urban_area	Urban area	False	-0.025539	0.97478	-0.019457
+dementia_any_mention	exposome	mining_area	Mining area	False	-0.045809	0.95522	-0.034901
+dementia_any_mention	exposome	pm25	PM2.5	False	-0.097137	0.90743	-0.074007
+dementia_any_mention	exposome	no2	NO2	False	0.10984	1.1161	0.070278
+dementia_any_mention	exposome	fire_hotspots	Fire hotspots	False	0.063976	1.0661	0.040932
+dementia_any_mention	exposome	pesticide_poisoning	Pesticide poisoning	False	0.0019374	1.0019	0.0012396
+motor_neuron	socioeconomic	poverty	Poverty	False	0.074936	1.0778	0.27832
+motor_neuron	socioeconomic	income_per_capita	Income per capita	True	0.056205	1.0578	0.20876
+motor_neuron	socioeconomic	inadequate_water_sewage	Inadequate water and sewage	False	0.0035945	1.0036	0.013351
+motor_neuron	socioeconomic	garbage_collection	Garbage collection	True	-0.011829	0.98824	-0.20423
+motor_neuron	socioeconomic	illiteracy	Illiteracy, 15+	False	0.094296	1.0989	0.35023
+motor_neuron	socioeconomic	primary_education	Primary education, 25+	True	-0.027127	0.97324	-0.46835
+motor_neuron	socioeconomic	higher_education	Higher education, 25+	True	-0.018965	0.98121	-0.32742
+motor_neuron	socioeconomic	formal_work	Formal work	True	0.020639	1.0209	0.076657
+motor_neuron	socioeconomic	urban_population	Urban population	True	0.019567	1.0198	0.072676
+motor_neuron	health_care	hospital_beds	Hospital beds	True	0.031865	1.0324	0.19532
+motor_neuron	health_care	doctors	Doctors	True	0.024784	1.0251	0.15191
+motor_neuron	health_care	distance_icu_km	Distance to ICU beds	False	0.097489	1.1024	0.59755
+motor_neuron	health_care	distance_ct_km	Distance to a CT scanner	False	0.007166	1.0072	0.043923
+motor_neuron	health_care	distance_oncology_km	Distance to an oncology centre	False	-0.015807	0.98432	-0.21836
+motor_neuron	health_care	mammography_ratio	Mammograms (SUS)	True	-0.0071364	0.99289	-0.098583
+motor_neuron	health_care	pap_smear_ratio	Pap smears (SUS)	True	0.0018447	1.0018	0.011307
+motor_neuron	health_care	vaccination_coverage	Infant vaccination	True	-0.049446	0.95176	-0.68306
+motor_neuron	environment	pm25	PM2.5	False	-0.0034239	0.99658	-0.010987
+motor_neuron	environment	no2	NO2	False	0.011002	1.0111	0.078515
+motor_neuron	environment	fire_hotspots	Fire hotspots	False	0.041735	1.0426	0.29783
+motor_neuron	environment	pesticide_poisoning	Pesticide poisoning	False	-0.028236	0.97216	-0.090606
+motor_neuron	environment	temperature	Mean temperature	False	-0.065766	0.93635	-0.21103
+motor_neuron	environment	rainfall	Rainfall	False	0.011751	1.0118	0.083856
+motor_neuron	environment	humidity	Relative humidity	False	-0.026532	0.97382	-0.085137
+motor_neuron	environment	radiation	Solar radiation	False	-0.015148	0.98497	-0.048607
+motor_neuron	environment	altitude_mean	Mean altitude	False	-0.053091	0.94829	-0.17036
+motor_neuron	environment	agriculture	Agriculture	False	0.011643	1.0117	0.083086
+motor_neuron	environment	pasture	Pasture	False	0.047691	1.0488	0.34033
+motor_neuron	environment	natural_forest	Natural forest and savanna	False	0.016309	1.0164	0.11639
+motor_neuron	environment	mining_area	Mining area	False	-0.025952	0.97438	-0.083277
+motor_neuron	environment	urban_area	Urban area	False	-0.09349	0.91075	-0.29999
+motor_neuron	exposome	altitude_mean	Mean altitude	False	-0.047577	0.95354	-0.078207
+motor_neuron	exposome	temperature	Mean temperature	False	-0.097531	0.90707	-0.16032
+motor_neuron	exposome	humidity	Relative humidity	False	-0.024981	0.97533	-0.041064
+motor_neuron	exposome	radiation	Solar radiation	False	0.017156	1.0173	0.03266
+motor_neuron	exposome	rainfall	Rainfall	False	0.027418	1.0278	0.052197
+motor_neuron	exposome	income_per_capita	Income per capita	True	0.084744	1.0884	0.16133
+motor_neuron	exposome	poverty	Poverty	False	0.034148	1.0347	0.065007
+motor_neuron	exposome	garbage_collection	Garbage collection	True	-0.033806	0.96676	-0.05557
+motor_neuron	exposome	inadequate_water_sewage	Inadequate water and sewage	False	-0.0035621	0.99644	-0.0058554
+motor_neuron	exposome	illiteracy	Illiteracy, 15+	False	0.072947	1.0757	0.13887
+motor_neuron	exposome	primary_education	Primary education, 25+	True	-0.0043704	0.99564	-0.007184
+motor_neuron	exposome	higher_education	Higher education, 25+	True	-0.099519	0.90527	-0.16359
+motor_neuron	exposome	aged_65_plus	Population aged 65+	False	-0.011584	0.98848	-0.019041
+motor_neuron	exposome	population_density	Population density	False	0.00026311	1.0003	0.00050089
+motor_neuron	exposome	formal_work	Formal work	True	0.036805	1.0375	0.070067
+motor_neuron	exposome	urban_population	Urban population	True	0.0025258	1.0025	0.0048083
+motor_neuron	exposome	race_brown	Brown (parda)	False	-0.013474	0.98662	-0.022149
+motor_neuron	exposome	race_white	White	False	-0.087658	0.91607	-0.14409
+motor_neuron	exposome	race_black	Black (preta)	False	-0.0055228	0.99449	-0.0090784
+motor_neuron	exposome	race_indigenous	Indigenous	False	-0.010602	0.98945	-0.017428
+motor_neuron	exposome	race_asian	Asian (amarela)	False	-0.01964	0.98055	-0.032284
+motor_neuron	exposome	hospital_beds	Hospital beds	True	0.041521	1.0424	0.079044
+motor_neuron	exposome	vaccination_coverage	Infant vaccination	True	-0.027341	0.97303	-0.044944
+motor_neuron	exposome	obesity_adults	Adult obesity	False	-0.013305	0.98678	-0.021871
+motor_neuron	exposome	pap_smear_ratio	Pap smears (SUS)	True	0.010188	1.0102	0.019395
+motor_neuron	exposome	mammography_ratio	Mammograms (SUS)	True	-0.0013234	0.99868	-0.0021754
+motor_neuron	exposome	doctors	Doctors	True	-0.0057943	0.99422	-0.0095247
+motor_neuron	exposome	distance_icu_km	Distance to ICU beds	False	0.098987	1.1041	0.18844
+motor_neuron	exposome	distance_ct_km	Distance to a CT scanner	False	-0.011657	0.98841	-0.019162
+motor_neuron	exposome	distance_oncology_km	Distance to an oncology centre	False	-0.036484	0.96417	-0.059973
+motor_neuron	exposome	agriculture	Agriculture	False	0.0035867	1.0036	0.0068281
+motor_neuron	exposome	pasture	Pasture	False	0.024161	1.0245	0.045996
+motor_neuron	exposome	natural_forest	Natural forest and savanna	False	-0.0075057	0.99252	-0.012338
+motor_neuron	exposome	urban_area	Urban area	False	-0.012362	0.98771	-0.020321
+motor_neuron	exposome	mining_area	Mining area	False	0.0057022	1.0057	0.010855
+motor_neuron	exposome	pm25	PM2.5	False	0.010351	1.0104	0.019705
+motor_neuron	exposome	no2	NO2	False	0.030835	1.0313	0.058702
+motor_neuron	exposome	fire_hotspots	Fire hotspots	False	0.023948	1.0242	0.045591
+motor_neuron	exposome	pesticide_poisoning	Pesticide poisoning	False	-0.032747	0.96778	-0.053829
+multiple_sclerosis	socioeconomic	poverty	Poverty	False	-0.056139	0.94541	-0.17049
+multiple_sclerosis	socioeconomic	income_per_capita	Income per capita	True	-0.12628	0.88137	-0.3835
+multiple_sclerosis	socioeconomic	inadequate_water_sewage	Inadequate water and sewage	False	-0.097967	0.90668	-0.29752
+multiple_sclerosis	socioeconomic	garbage_collection	Garbage collection	True	0.082783	1.0863	0.21397
+multiple_sclerosis	socioeconomic	illiteracy	Illiteracy, 15+	False	0.14688	1.1582	0.37963
+multiple_sclerosis	socioeconomic	primary_education	Primary education, 25+	True	-0.010532	0.98952	-0.031984
+multiple_sclerosis	socioeconomic	higher_education	Higher education, 25+	True	0.074558	1.0774	0.19271
+multiple_sclerosis	socioeconomic	formal_work	Formal work	True	0.082677	1.0862	0.21369
+multiple_sclerosis	socioeconomic	urban_population	Urban population	True	-0.038366	0.96236	-0.11651
+multiple_sclerosis	health_care	hospital_beds	Hospital beds	True	-0.1153	0.89109	-0.57757
+multiple_sclerosis	health_care	doctors	Doctors	True	0.10169	1.107	0.51784
+multiple_sclerosis	health_care	distance_icu_km	Distance to ICU beds	False	0.061826	1.0638	0.31484
+multiple_sclerosis	health_care	distance_ct_km	Distance to a CT scanner	False	-0.070968	0.93149	-0.35549
+multiple_sclerosis	health_care	distance_oncology_km	Distance to an oncology centre	False	0.022902	1.0232	0.11663
+multiple_sclerosis	health_care	mammography_ratio	Mammograms (SUS)	True	-0.013365	0.98672	-0.066945
+multiple_sclerosis	health_care	pap_smear_ratio	Pap smears (SUS)	True	0.0049844	1.005	0.025383
+multiple_sclerosis	health_care	vaccination_coverage	Infant vaccination	True	0.0049704	1.005	0.025312
+multiple_sclerosis	environment	pm25	PM2.5	False	0.16489	1.1793	0.4782
+multiple_sclerosis	environment	no2	NO2	False	0.021364	1.0216	0.061956
+multiple_sclerosis	environment	fire_hotspots	Fire hotspots	False	-0.00040452	0.9996	-0.00091198
+multiple_sclerosis	environment	pesticide_poisoning	Pesticide poisoning	False	0.029726	1.0302	0.086206
+multiple_sclerosis	environment	temperature	Mean temperature	False	0.037298	1.038	0.10817
+multiple_sclerosis	environment	rainfall	Rainfall	False	0.012628	1.0127	0.036622
+multiple_sclerosis	environment	humidity	Relative humidity	False	-0.081247	0.92197	-0.18317
+multiple_sclerosis	environment	radiation	Solar radiation	False	-0.20431	0.81521	-0.46061
+multiple_sclerosis	environment	altitude_mean	Mean altitude	False	0.020863	1.0211	0.060504
+multiple_sclerosis	environment	agriculture	Agriculture	False	0.037339	1.038	0.10829
+multiple_sclerosis	environment	pasture	Pasture	False	0.02071	1.0209	0.06006
+multiple_sclerosis	environment	natural_forest	Natural forest and savanna	False	-0.0065993	0.99342	-0.014878
+multiple_sclerosis	environment	mining_area	Mining area	False	-0.06559	0.93651	-0.14787
+multiple_sclerosis	environment	urban_area	Urban area	False	-0.085415	0.91813	-0.19256
+multiple_sclerosis	exposome	altitude_mean	Mean altitude	False	0.022671	1.0229	0.015733
+multiple_sclerosis	exposome	temperature	Mean temperature	False	0.0072054	1.0072	0.0050002
+multiple_sclerosis	exposome	humidity	Relative humidity	False	-0.050762	0.95051	-0.049414
+multiple_sclerosis	exposome	radiation	Solar radiation	False	-0.19204	0.82528	-0.18694
+multiple_sclerosis	exposome	rainfall	Rainfall	False	0.020417	1.0206	0.014168
+multiple_sclerosis	exposome	income_per_capita	Income per capita	True	-0.1009	0.90402	-0.098223
+multiple_sclerosis	exposome	poverty	Poverty	False	-0.055735	0.94579	-0.054256
+multiple_sclerosis	exposome	garbage_collection	Garbage collection	True	0.13937	1.1495	0.096716
+multiple_sclerosis	exposome	inadequate_water_sewage	Inadequate water and sewage	False	-0.057867	0.94378	-0.056331
+multiple_sclerosis	exposome	illiteracy	Illiteracy, 15+	False	0.088054	1.092	0.061105
+multiple_sclerosis	exposome	primary_education	Primary education, 25+	True	-0.024419	0.97588	-0.02377
+multiple_sclerosis	exposome	higher_education	Higher education, 25+	True	0.13611	1.1458	0.094457
+multiple_sclerosis	exposome	aged_65_plus	Population aged 65+	False	-0.012376	0.9877	-0.012047
+multiple_sclerosis	exposome	population_density	Population density	False	-0.013668	0.98642	-0.013305
+multiple_sclerosis	exposome	formal_work	Formal work	True	0.043876	1.0449	0.030448
+multiple_sclerosis	exposome	urban_population	Urban population	True	-0.069684	0.93269	-0.067834
+multiple_sclerosis	exposome	race_brown	Brown (parda)	False	0.12017	1.1277	0.083391
+multiple_sclerosis	exposome	race_white	White	False	0.31507	1.3704	0.21864
+multiple_sclerosis	exposome	race_black	Black (preta)	False	0.097689	1.1026	0.067792
+multiple_sclerosis	exposome	race_indigenous	Indigenous	False	0.019274	1.0195	0.013375
+multiple_sclerosis	exposome	race_asian	Asian (amarela)	False	0.04334	1.0443	0.030076
+multiple_sclerosis	exposome	hospital_beds	Hospital beds	True	-0.12626	0.88139	-0.12291
+multiple_sclerosis	exposome	vaccination_coverage	Infant vaccination	True	-0.0056267	0.99439	-0.0054773
+multiple_sclerosis	exposome	obesity_adults	Adult obesity	False	0.028443	1.0289	0.019738
+multiple_sclerosis	exposome	pap_smear_ratio	Pap smears (SUS)	True	-0.046065	0.95498	-0.044843
+multiple_sclerosis	exposome	mammography_ratio	Mammograms (SUS)	True	0.0041291	1.0041	0.0028654
+multiple_sclerosis	exposome	doctors	Doctors	True	0.072463	1.0752	0.050286
+multiple_sclerosis	exposome	distance_icu_km	Distance to ICU beds	False	0.032685	1.0332	0.022682
+multiple_sclerosis	exposome	distance_ct_km	Distance to a CT scanner	False	-0.086312	0.91731	-0.084021
+multiple_sclerosis	exposome	distance_oncology_km	Distance to an oncology centre	False	-0.015303	0.98481	-0.014897
+multiple_sclerosis	exposome	agriculture	Agriculture	False	0.020737	1.021	0.01439
+multiple_sclerosis	exposome	pasture	Pasture	False	0.014532	1.0146	0.010085
+multiple_sclerosis	exposome	natural_forest	Natural forest and savanna	False	-0.0068145	0.99321	-0.0066336
+multiple_sclerosis	exposome	urban_area	Urban area	False	-0.075942	0.92687	-0.073927
+multiple_sclerosis	exposome	mining_area	Mining area	False	-0.087497	0.91622	-0.085174
+multiple_sclerosis	exposome	pm25	PM2.5	False	0.13376	1.1431	0.092823
+multiple_sclerosis	exposome	no2	NO2	False	0.033577	1.0341	0.023301
+multiple_sclerosis	exposome	fire_hotspots	Fire hotspots	False	0.031292	1.0318	0.021715
+multiple_sclerosis	exposome	pesticide_poisoning	Pesticide poisoning	False	0.016157	1.0163	0.011212
+huntington	socioeconomic	poverty	Poverty	False	0.3384	1.4027	0.36647
+huntington	socioeconomic	income_per_capita	Income per capita	True	-0.064106	0.93791	-0.080291
+huntington	socioeconomic	inadequate_water_sewage	Inadequate water and sewage	False	0.21523	1.2402	0.23308
+huntington	socioeconomic	garbage_collection	Garbage collection	True	-0.21307	0.8081	-0.26686
+huntington	socioeconomic	illiteracy	Illiteracy, 15+	False	-0.34736	0.70655	-0.43505
+huntington	socioeconomic	primary_education	Primary education, 25+	True	0.36816	1.4451	0.39869
+huntington	socioeconomic	higher_education	Higher education, 25+	True	-0.12909	0.8789	-0.16168
+huntington	socioeconomic	formal_work	Formal work	True	0.0016203	1.0016	0.0017546
+huntington	socioeconomic	urban_population	Urban population	True	-0.044808	0.95618	-0.05612
+huntington	health_care	hospital_beds	Hospital beds	True	0.090452	1.0947	0.1579
+huntington	health_care	doctors	Doctors	True	0.21913	1.245	0.38253
+huntington	health_care	distance_icu_km	Distance to ICU beds	False	-0.036981	0.96369	-0.23218
+huntington	health_care	distance_ct_km	Distance to a CT scanner	False	0.063018	1.065	0.11001
+huntington	health_care	distance_oncology_km	Distance to an oncology centre	False	-0.039942	0.96085	-0.25076
+huntington	health_care	mammography_ratio	Mammograms (SUS)	True	-0.082357	0.92094	-0.51706
+huntington	health_care	pap_smear_ratio	Pap smears (SUS)	True	0.036092	1.0368	0.063006
+huntington	health_care	vaccination_coverage	Infant vaccination	True	0.16415	1.1784	0.28655
+huntington	environment	pm25	PM2.5	False	0.061623	1.0636	0.097428
+huntington	environment	no2	NO2	False	-0.20914	0.81128	-0.24474
+huntington	environment	fire_hotspots	Fire hotspots	False	-0.0039179	0.99609	-0.0045848
+huntington	environment	pesticide_poisoning	Pesticide poisoning	False	-0.063341	0.93862	-0.074122
+huntington	environment	temperature	Mean temperature	False	-0.18985	0.82708	-0.22216
+huntington	environment	rainfall	Rainfall	False	0.21606	1.2412	0.3416
+huntington	environment	humidity	Relative humidity	False	-0.010119	0.98993	-0.011841
+huntington	environment	radiation	Solar radiation	False	0.15449	1.1671	0.24425
+huntington	environment	altitude_mean	Mean altitude	False	-0.17834	0.83666	-0.2087
+huntington	environment	agriculture	Agriculture	False	-0.06639	0.93577	-0.07769
+huntington	environment	pasture	Pasture	False	-0.092721	0.91145	-0.1085
+huntington	environment	natural_forest	Natural forest and savanna	False	0.072886	1.0756	0.11523
+huntington	environment	mining_area	Mining area	False	0.12744	1.1359	0.20149
+huntington	environment	urban_area	Urban area	False	-0.040729	0.96009	-0.047662
+huntington	exposome	altitude_mean	Mean altitude	False	-0.26582	0.76658	-0.083746
+huntington	exposome	temperature	Mean temperature	False	-0.39303	0.67501	-0.12382
+huntington	exposome	humidity	Relative humidity	False	0.0035465	1.0036	0.00071078
+huntington	exposome	radiation	Solar radiation	False	0.34305	1.4092	0.068753
+huntington	exposome	rainfall	Rainfall	False	0.13152	1.1406	0.026358
+huntington	exposome	income_per_capita	Income per capita	True	-0.14993	0.86077	-0.047235
+huntington	exposome	poverty	Poverty	False	0.43512	1.5451	0.087205
+huntington	exposome	garbage_collection	Garbage collection	True	-0.1459	0.86425	-0.045963
+huntington	exposome	inadequate_water_sewage	Inadequate water and sewage	False	0.29645	1.3451	0.059414
+huntington	exposome	illiteracy	Illiteracy, 15+	False	-0.16276	0.8498	-0.051275
+huntington	exposome	primary_education	Primary education, 25+	True	0.58976	1.8036	0.1182
+huntington	exposome	higher_education	Higher education, 25+	True	-0.2689	0.76422	-0.084717
+huntington	exposome	aged_65_plus	Population aged 65+	False	0.16209	1.176	0.032485
+huntington	exposome	population_density	Population density	False	0.47839	1.6135	0.095878
+huntington	exposome	formal_work	Formal work	True	-0.24882	0.77972	-0.078389
+huntington	exposome	urban_population	Urban population	True	-0.031771	0.96873	-0.010009
+huntington	exposome	race_brown	Brown (parda)	False	0.76712	2.1536	0.15374
+huntington	exposome	race_white	White	False	0.76664	2.1525	0.15365
+huntington	exposome	race_black	Black (preta)	False	-0.17681	0.83794	-0.055702
+huntington	exposome	race_indigenous	Indigenous	False	-0.00071208	0.99929	-0.00022434
+huntington	exposome	race_asian	Asian (amarela)	False	-0.054228	0.94722	-0.017084
+huntington	exposome	hospital_beds	Hospital beds	True	0.18132	1.1988	0.036339
+huntington	exposome	vaccination_coverage	Infant vaccination	True	0.13381	1.1432	0.026817
+huntington	exposome	obesity_adults	Adult obesity	False	-0.067958	0.9343	-0.02141
+huntington	exposome	pap_smear_ratio	Pap smears (SUS)	True	0.069181	1.0716	0.013865
+huntington	exposome	mammography_ratio	Mammograms (SUS)	True	-0.1216	0.88551	-0.038308
+huntington	exposome	doctors	Doctors	True	0.29522	1.3434	0.059166
+huntington	exposome	distance_icu_km	Distance to ICU beds	False	-0.17692	0.83785	-0.055736
+huntington	exposome	distance_ct_km	Distance to a CT scanner	False	0.060933	1.0628	0.012212
+huntington	exposome	distance_oncology_km	Distance to an oncology centre	False	-0.088793	0.91504	-0.027974
+huntington	exposome	agriculture	Agriculture	False	-0.12002	0.8869	-0.037813
+huntington	exposome	pasture	Pasture	False	-0.17114	0.8427	-0.053917
+huntington	exposome	natural_forest	Natural forest and savanna	False	0.027807	1.0282	0.0055729
+huntington	exposome	urban_area	Urban area	False	-0.17815	0.83681	-0.056126
+huntington	exposome	mining_area	Mining area	False	0.13112	1.1401	0.026278
+huntington	exposome	pm25	PM2.5	False	0.081449	1.0849	0.016324
+huntington	exposome	no2	NO2	False	-0.29953	0.74117	-0.094365
+huntington	exposome	fire_hotspots	Fire hotspots	False	0.035101	1.0357	0.0070348
+huntington	exposome	pesticide_poisoning	Pesticide poisoning	False	-0.051379	0.94992	-0.016186
+vascular_dementia	socioeconomic	poverty	Poverty	False	0.013216	1.0133	0.028455
+vascular_dementia	socioeconomic	income_per_capita	Income per capita	True	0.32286	1.3811	0.69514
+vascular_dementia	socioeconomic	inadequate_water_sewage	Inadequate water and sewage	False	-0.041677	0.95918	-0.096236
+vascular_dementia	socioeconomic	garbage_collection	Garbage collection	True	-0.17785	0.83707	-0.41066
+vascular_dementia	socioeconomic	illiteracy	Illiteracy, 15+	False	0.057943	1.0597	0.12476
+vascular_dementia	socioeconomic	primary_education	Primary education, 25+	True	-0.18087	0.83454	-0.41765
+vascular_dementia	socioeconomic	higher_education	Higher education, 25+	True	0.044744	1.0458	0.096338
+vascular_dementia	socioeconomic	formal_work	Formal work	True	0.025687	1.026	0.055307
+vascular_dementia	socioeconomic	urban_population	Urban population	True	-0.032677	0.96785	-0.075454
+vascular_dementia	health_care	hospital_beds	Hospital beds	True	0.052846	1.0543	0.080907
+vascular_dementia	health_care	doctors	Doctors	True	-0.038268	0.96246	-0.41165
+vascular_dementia	health_care	distance_icu_km	Distance to ICU beds	False	0.025868	1.0262	0.039604
+vascular_dementia	health_care	distance_ct_km	Distance to a CT scanner	False	0.26978	1.3097	0.41303
+vascular_dementia	health_care	distance_oncology_km	Distance to an oncology centre	False	-0.025605	0.97472	-0.27543
+vascular_dementia	health_care	mammography_ratio	Mammograms (SUS)	True	0.02527	1.0256	0.038688
+vascular_dementia	health_care	pap_smear_ratio	Pap smears (SUS)	True	-0.029091	0.97133	-0.31293
+vascular_dementia	health_care	vaccination_coverage	Infant vaccination	True	0.2794	1.3223	0.42777
+vascular_dementia	environment	pm25	PM2.5	False	0.058993	1.0608	0.050824
+vascular_dementia	environment	no2	NO2	False	-0.13294	0.87552	-0.24403
+vascular_dementia	environment	fire_hotspots	Fire hotspots	False	-0.076454	0.9264	-0.14034
+vascular_dementia	environment	pesticide_poisoning	Pesticide poisoning	False	-0.11849	0.88826	-0.21749
+vascular_dementia	environment	temperature	Mean temperature	False	0.33319	1.3954	0.28706
+vascular_dementia	environment	rainfall	Rainfall	False	-0.029318	0.97111	-0.053816
+vascular_dementia	environment	humidity	Relative humidity	False	-0.13911	0.87014	-0.25535
+vascular_dementia	environment	radiation	Solar radiation	False	-0.0089	0.99114	-0.016337
+vascular_dementia	environment	altitude_mean	Mean altitude	False	0.47325	1.6052	0.40772
+vascular_dementia	environment	agriculture	Agriculture	False	-0.017092	0.98305	-0.031375
+vascular_dementia	environment	pasture	Pasture	False	0.10145	1.1068	0.087401
+vascular_dementia	environment	natural_forest	Natural forest and savanna	False	-0.022479	0.97777	-0.041263
+vascular_dementia	environment	mining_area	Mining area	False	0.18996	1.2092	0.16366
+vascular_dementia	environment	urban_area	Urban area	False	0.0038785	1.0039	0.0033415
+vascular_dementia	exposome	altitude_mean	Mean altitude	False	0.049078	1.0503	0.022991
+vascular_dementia	exposome	temperature	Mean temperature	False	0.049383	1.0506	0.023134
+vascular_dementia	exposome	humidity	Relative humidity	False	-0.23616	0.78965	-0.085693
+vascular_dementia	exposome	radiation	Solar radiation	False	0.089734	1.0939	0.042037
+vascular_dementia	exposome	rainfall	Rainfall	False	0.033655	1.0342	0.015766
+vascular_dementia	exposome	income_per_capita	Income per capita	True	0.060235	1.0621	0.028218
+vascular_dementia	exposome	poverty	Poverty	False	0.21028	1.234	0.098509
+vascular_dementia	exposome	garbage_collection	Garbage collection	True	-0.15309	0.85806	-0.055549
+vascular_dementia	exposome	inadequate_water_sewage	Inadequate water and sewage	False	-0.0021621	0.99784	-0.00078454
+vascular_dementia	exposome	illiteracy	Illiteracy, 15+	False	0.11051	1.1168	0.051769
+vascular_dementia	exposome	primary_education	Primary education, 25+	True	-0.29622	0.74362	-0.10749
+vascular_dementia	exposome	higher_education	Higher education, 25+	True	0.13697	1.1468	0.064166
+vascular_dementia	exposome	aged_65_plus	Population aged 65+	False	-0.08509	0.91843	-0.030876
+vascular_dementia	exposome	population_density	Population density	False	-0.095157	0.90923	-0.034529
+vascular_dementia	exposome	formal_work	Formal work	True	-0.022253	0.97799	-0.0080747
+vascular_dementia	exposome	urban_population	Urban population	True	-0.1854	0.83077	-0.067273
+vascular_dementia	exposome	race_brown	Brown (parda)	False	-0.19262	0.8248	-0.069894
+vascular_dementia	exposome	race_white	White	False	-0.43681	0.64609	-0.1585
+vascular_dementia	exposome	race_black	Black (preta)	False	-0.23331	0.79191	-0.084658
+vascular_dementia	exposome	race_indigenous	Indigenous	False	0.18951	1.2087	0.088778
+vascular_dementia	exposome	race_asian	Asian (amarela)	False	-0.13053	0.87763	-0.047363
+vascular_dementia	exposome	hospital_beds	Hospital beds	True	0.03223	1.0328	0.015099
+vascular_dementia	exposome	vaccination_coverage	Infant vaccination	True	0.10187	1.1072	0.047723
+vascular_dementia	exposome	obesity_adults	Adult obesity	False	-0.17257	0.8415	-0.062619
+vascular_dementia	exposome	pap_smear_ratio	Pap smears (SUS)	True	0.10847	1.1146	0.050813
+vascular_dementia	exposome	mammography_ratio	Mammograms (SUS)	True	-0.00059155	0.99941	-0.00021465
+vascular_dementia	exposome	doctors	Doctors	True	-0.182	0.8336	-0.06604
+vascular_dementia	exposome	distance_icu_km	Distance to ICU beds	False	-0.11587	0.89059	-0.042044
+vascular_dementia	exposome	distance_ct_km	Distance to a CT scanner	False	0.35034	1.4196	0.16412
+vascular_dementia	exposome	distance_oncology_km	Distance to an oncology centre	False	-0.018435	0.98173	-0.0066895
+vascular_dementia	exposome	agriculture	Agriculture	False	0.073119	1.0759	0.034254
+vascular_dementia	exposome	pasture	Pasture	False	0.26312	1.301	0.12326
+vascular_dementia	exposome	natural_forest	Natural forest and savanna	False	0.033112	1.0337	0.015512
+vascular_dementia	exposome	urban_area	Urban area	False	-0.19206	0.82526	-0.069689
+vascular_dementia	exposome	mining_area	Mining area	False	0.060145	1.062	0.028176
+vascular_dementia	exposome	pm25	PM2.5	False	0.10804	1.1141	0.050611
+vascular_dementia	exposome	no2	NO2	False	-0.0055658	0.99445	-0.0020196
+vascular_dementia	exposome	fire_hotspots	Fire hotspots	False	0.050011	1.0513	0.023429
+vascular_dementia	exposome	pesticide_poisoning	Pesticide poisoning	False	0.024823	1.0251	0.011629
+unspecified_dementia	socioeconomic	poverty	Poverty	False	-0.1075	0.89808	-0.32538
+unspecified_dementia	socioeconomic	income_per_capita	Income per capita	True	0.26572	1.3044	0.41577
+unspecified_dementia	socioeconomic	inadequate_water_sewage	Inadequate water and sewage	False	0.19625	1.2168	0.30707
+unspecified_dementia	socioeconomic	garbage_collection	Garbage collection	True	0.075559	1.0785	0.11823
+unspecified_dementia	socioeconomic	illiteracy	Illiteracy, 15+	False	0.050804	1.0521	0.079492
+unspecified_dementia	socioeconomic	primary_education	Primary education, 25+	True	-0.10036	0.90451	-0.30377
+unspecified_dementia	socioeconomic	higher_education	Higher education, 25+	True	-0.12252	0.88469	-0.37084
+unspecified_dementia	socioeconomic	formal_work	Formal work	True	0.010175	1.0102	0.01592
+unspecified_dementia	socioeconomic	urban_population	Urban population	True	0.040596	1.0414	0.06352
+unspecified_dementia	health_care	hospital_beds	Hospital beds	True	0.038205	1.0389	0.078151
+unspecified_dementia	health_care	doctors	Doctors	True	0.14119	1.1516	0.2888
+unspecified_dementia	health_care	distance_icu_km	Distance to ICU beds	False	-0.049795	0.95142	-0.29602
+unspecified_dementia	health_care	distance_ct_km	Distance to a CT scanner	False	0.11986	1.1273	0.24517
+unspecified_dementia	health_care	distance_oncology_km	Distance to an oncology centre	False	0.028977	1.0294	0.059273
+unspecified_dementia	health_care	mammography_ratio	Mammograms (SUS)	True	-0.037582	0.96312	-0.22341
+unspecified_dementia	health_care	pap_smear_ratio	Pap smears (SUS)	True	-0.080839	0.92234	-0.48057
+unspecified_dementia	health_care	vaccination_coverage	Infant vaccination	True	0.16064	1.1743	0.3286
+unspecified_dementia	environment	pm25	PM2.5	False	-0.39934	0.67076	-0.30836
+unspecified_dementia	environment	no2	NO2	False	-0.012664	0.98742	-0.0097788
+unspecified_dementia	environment	fire_hotspots	Fire hotspots	False	-0.13275	0.87568	-0.10251
+unspecified_dementia	environment	pesticide_poisoning	Pesticide poisoning	False	-0.092758	0.91141	-0.071624
+unspecified_dementia	environment	temperature	Mean temperature	False	-0.25926	0.77162	-0.20019
+unspecified_dementia	environment	rainfall	Rainfall	False	0.44963	1.5677	0.56883
+unspecified_dementia	environment	humidity	Relative humidity	False	-0.24046	0.78627	-0.18567
+unspecified_dementia	environment	radiation	Solar radiation	False	-0.052342	0.949	-0.040416
+unspecified_dementia	environment	altitude_mean	Mean altitude	False	0.073435	1.0762	0.092904
+unspecified_dementia	environment	agriculture	Agriculture	False	0.013613	1.0137	0.017222
+unspecified_dementia	environment	pasture	Pasture	False	0.15758	1.1707	0.19935
+unspecified_dementia	environment	natural_forest	Natural forest and savanna	False	0.087976	1.092	0.1113
+unspecified_dementia	environment	mining_area	Mining area	False	0.0082132	1.0082	0.010391
+unspecified_dementia	environment	urban_area	Urban area	False	-0.10549	0.89988	-0.081456
+unspecified_dementia	exposome	altitude_mean	Mean altitude	False	0.15801	1.1712	0.06228
+unspecified_dementia	exposome	temperature	Mean temperature	False	0.23912	1.2701	0.094251
+unspecified_dementia	exposome	humidity	Relative humidity	False	-0.0013207	0.99868	-0.00060314
+unspecified_dementia	exposome	radiation	Solar radiation	False	0.021472	1.0217	0.0084633
+unspecified_dementia	exposome	rainfall	Rainfall	False	0.32495	1.384	0.12808
+unspecified_dementia	exposome	income_per_capita	Income per capita	True	0.38296	1.4666	0.15095
+unspecified_dementia	exposome	poverty	Poverty	False	-0.11402	0.89224	-0.052073
+unspecified_dementia	exposome	garbage_collection	Garbage collection	True	0.030849	1.0313	0.012159
+unspecified_dementia	exposome	inadequate_water_sewage	Inadequate water and sewage	False	0.25361	1.2887	0.099963
+unspecified_dementia	exposome	illiteracy	Illiteracy, 15+	False	0.15804	1.1712	0.062295
+unspecified_dementia	exposome	primary_education	Primary education, 25+	True	-0.039597	0.96118	-0.018083
+unspecified_dementia	exposome	higher_education	Higher education, 25+	True	-0.20605	0.81379	-0.0941
+unspecified_dementia	exposome	aged_65_plus	Population aged 65+	False	-0.20383	0.8156	-0.093087
+unspecified_dementia	exposome	population_density	Population density	False	-0.22601	0.79771	-0.10322
+unspecified_dementia	exposome	formal_work	Formal work	True	-0.26048	0.77068	-0.11895
+unspecified_dementia	exposome	urban_population	Urban population	True	-0.058853	0.94285	-0.026877
+unspecified_dementia	exposome	race_brown	Brown (parda)	False	0.13912	1.1493	0.054837
+unspecified_dementia	exposome	race_white	White	False	0.14857	1.1602	0.05856
+unspecified_dementia	exposome	race_black	Black (preta)	False	-0.11859	0.88817	-0.054156
+unspecified_dementia	exposome	race_indigenous	Indigenous	False	-0.044975	0.95602	-0.020539
+unspecified_dementia	exposome	race_asian	Asian (amarela)	False	-0.10687	0.89864	-0.048804
+unspecified_dementia	exposome	hospital_beds	Hospital beds	True	-0.062904	0.93903	-0.028727
+unspecified_dementia	exposome	vaccination_coverage	Infant vaccination	True	-0.067596	0.93464	-0.03087
+unspecified_dementia	exposome	obesity_adults	Adult obesity	False	-0.11736	0.88927	-0.053596
+unspecified_dementia	exposome	pap_smear_ratio	Pap smears (SUS)	True	0.036651	1.0373	0.014447
+unspecified_dementia	exposome	mammography_ratio	Mammograms (SUS)	True	0.014828	1.0149	0.0058446
+unspecified_dementia	exposome	doctors	Doctors	True	0.040468	1.0413	0.015951
+unspecified_dementia	exposome	distance_icu_km	Distance to ICU beds	False	-0.11079	0.89513	-0.050596
+unspecified_dementia	exposome	distance_ct_km	Distance to a CT scanner	False	0.144	1.1549	0.05676
+unspecified_dementia	exposome	distance_oncology_km	Distance to an oncology centre	False	0.033947	1.0345	0.01338
+unspecified_dementia	exposome	agriculture	Agriculture	False	-0.12356	0.88377	-0.056427
+unspecified_dementia	exposome	pasture	Pasture	False	0.1468	1.1581	0.057864
+unspecified_dementia	exposome	natural_forest	Natural forest and savanna	False	0.0091186	1.0092	0.0035942
+unspecified_dementia	exposome	urban_area	Urban area	False	0.085483	1.0892	0.033694
+unspecified_dementia	exposome	mining_area	Mining area	False	-0.13501	0.87371	-0.061656
+unspecified_dementia	exposome	pm25	PM2.5	False	-0.17304	0.84111	-0.079022
+unspecified_dementia	exposome	no2	NO2	False	0.11648	1.1235	0.045911
+unspecified_dementia	exposome	fire_hotspots	Fire hotspots	False	0.052556	1.054	0.020716
+unspecified_dementia	exposome	pesticide_poisoning	Pesticide poisoning	False	-0.018867	0.98131	-0.008616
+other_degenerative	socioeconomic	poverty	Poverty	False	-0.10747	0.8981	-0.16207
+other_degenerative	socioeconomic	income_per_capita	Income per capita	True	0.18299	1.2008	0.47527
+other_degenerative	socioeconomic	inadequate_water_sewage	Inadequate water and sewage	False	0.014127	1.0142	0.036692
+other_degenerative	socioeconomic	garbage_collection	Garbage collection	True	-0.077396	0.92552	-0.11672
+other_degenerative	socioeconomic	illiteracy	Illiteracy, 15+	False	-0.27973	0.75599	-0.42185
+other_degenerative	socioeconomic	primary_education	Primary education, 25+	True	-0.074025	0.92865	-0.11163
+other_degenerative	socioeconomic	higher_education	Higher education, 25+	True	0.08387	1.0875	0.21783
+other_degenerative	socioeconomic	formal_work	Formal work	True	0.10404	1.1096	0.27021
+other_degenerative	socioeconomic	urban_population	Urban population	True	-0.12449	0.88295	-0.18773
+other_degenerative	health_care	hospital_beds	Hospital beds	True	0.15562	1.1684	0.4686
+other_degenerative	health_care	doctors	Doctors	True	-0.17886	0.83623	-0.56134
+other_degenerative	health_care	distance_icu_km	Distance to ICU beds	False	0.030881	1.0314	0.092989
+other_degenerative	health_care	distance_ct_km	Distance to a CT scanner	False	-0.026974	0.97339	-0.084659
+other_degenerative	health_care	distance_oncology_km	Distance to an oncology centre	False	-0.11279	0.89334	-0.354
+other_degenerative	health_care	mammography_ratio	Mammograms (SUS)	True	0.039421	1.0402	0.11871
+other_degenerative	health_care	pap_smear_ratio	Pap smears (SUS)	True	0.058558	1.0603	0.17633
+other_degenerative	health_care	vaccination_coverage	Infant vaccination	True	0.047613	1.0488	0.14337
+other_degenerative	environment	pm25	PM2.5	False	0.0027713	1.0028	0.0043122
+other_degenerative	environment	no2	NO2	False	0.058273	1.06	0.090673
+other_degenerative	environment	fire_hotspots	Fire hotspots	False	0.18242	1.2001	0.28385
+other_degenerative	environment	pesticide_poisoning	Pesticide poisoning	False	-0.02641	0.97394	-0.034117
+other_degenerative	environment	temperature	Mean temperature	False	0.099534	1.1047	0.15488
+other_degenerative	environment	rainfall	Rainfall	False	0.1879	1.2067	0.29237
+other_degenerative	environment	humidity	Relative humidity	False	-0.064968	0.9371	-0.083924
+other_degenerative	environment	radiation	Solar radiation	False	-0.38543	0.68016	-0.49789
+other_degenerative	environment	altitude_mean	Mean altitude	False	-0.0070713	0.99295	-0.0091346
+other_degenerative	environment	agriculture	Agriculture	False	-0.17447	0.8399	-0.22538
+other_degenerative	environment	pasture	Pasture	False	0.037612	1.0383	0.058524
+other_degenerative	environment	natural_forest	Natural forest and savanna	False	-0.11578	0.89067	-0.14956
+other_degenerative	environment	mining_area	Mining area	False	0.027252	1.0276	0.042404
+other_degenerative	environment	urban_area	Urban area	False	0.046905	1.048	0.072985
+other_degenerative	exposome	altitude_mean	Mean altitude	False	0.0635	1.0656	0.031984
+other_degenerative	exposome	temperature	Mean temperature	False	0.28153	1.3252	0.1418
+other_degenerative	exposome	humidity	Relative humidity	False	-0.056619	0.94495	-0.03078
+other_degenerative	exposome	radiation	Solar radiation	False	-0.47497	0.6219	-0.25821
+other_degenerative	exposome	rainfall	Rainfall	False	0.17107	1.1866	0.086166
+other_degenerative	exposome	income_per_capita	Income per capita	True	0.25929	1.296	0.1306
+other_degenerative	exposome	poverty	Poverty	False	-0.15858	0.85336	-0.086208
+other_degenerative	exposome	garbage_collection	Garbage collection	True	-0.11149	0.8945	-0.060609
+other_degenerative	exposome	inadequate_water_sewage	Inadequate water and sewage	False	-0.039026	0.96173	-0.021216
+other_degenerative	exposome	illiteracy	Illiteracy, 15+	False	-0.064459	0.93757	-0.035042
+other_degenerative	exposome	primary_education	Primary education, 25+	True	0.040037	1.0408	0.020166
+other_degenerative	exposome	higher_education	Higher education, 25+	True	-0.080412	0.92274	-0.043714
+other_degenerative	exposome	aged_65_plus	Population aged 65+	False	-0.092553	0.9116	-0.050315
+other_degenerative	exposome	population_density	Population density	False	-0.026985	0.97338	-0.01467
+other_degenerative	exposome	formal_work	Formal work	True	0.16299	1.177	0.082096
+other_degenerative	exposome	urban_population	Urban population	True	-0.094	0.91028	-0.051101
+other_degenerative	exposome	race_brown	Brown (parda)	False	0.046261	1.0473	0.023301
+other_degenerative	exposome	race_white	White	False	0.11064	1.117	0.055729
+other_degenerative	exposome	race_black	Black (preta)	False	-0.064889	0.93717	-0.035276
+other_degenerative	exposome	race_indigenous	Indigenous	False	0.17731	1.194	0.08931
+other_degenerative	exposome	race_asian	Asian (amarela)	False	0.10547	1.1112	0.053123
+other_degenerative	exposome	hospital_beds	Hospital beds	True	0.12547	1.1337	0.063199
+other_degenerative	exposome	vaccination_coverage	Infant vaccination	True	0.055037	1.0566	0.027721
+other_degenerative	exposome	obesity_adults	Adult obesity	False	-0.05349	0.94792	-0.029079
+other_degenerative	exposome	pap_smear_ratio	Pap smears (SUS)	True	0.012806	1.0129	0.0064501
+other_degenerative	exposome	mammography_ratio	Mammograms (SUS)	True	0.027158	1.0275	0.013679
+other_degenerative	exposome	doctors	Doctors	True	-0.16466	0.84818	-0.089515
+other_degenerative	exposome	distance_icu_km	Distance to ICU beds	False	-0.013989	0.98611	-0.0076047
+other_degenerative	exposome	distance_ct_km	Distance to a CT scanner	False	0.056468	1.0581	0.028442
+other_degenerative	exposome	distance_oncology_km	Distance to an oncology centre	False	-0.067993	0.93427	-0.036963
+other_degenerative	exposome	agriculture	Agriculture	False	-0.048174	0.95297	-0.026189
+other_degenerative	exposome	pasture	Pasture	False	0.061719	1.0637	0.031087
+other_degenerative	exposome	natural_forest	Natural forest and savanna	False	-0.020794	0.97942	-0.011304
+other_degenerative	exposome	urban_area	Urban area	False	-0.10277	0.90234	-0.055868
+other_degenerative	exposome	mining_area	Mining area	False	0.082899	1.0864	0.041755
+other_degenerative	exposome	pm25	PM2.5	False	-0.019045	0.98114	-0.010353
+other_degenerative	exposome	no2	NO2	False	0.054815	1.0563	0.027609
+other_degenerative	exposome	fire_hotspots	Fire hotspots	False	0.090902	1.0952	0.045786
+other_degenerative	exposome	pesticide_poisoning	Pesticide poisoning	False	-0.08459	0.91889	-0.045986
+epilepsy	socioeconomic	poverty	Poverty	False	0.055535	1.0571	0.48897
+epilepsy	socioeconomic	income_per_capita	Income per capita	True	-0.015744	0.98438	-0.050734
+epilepsy	socioeconomic	inadequate_water_sewage	Inadequate water and sewage	False	-0.028922	0.97149	-0.093195
+epilepsy	socioeconomic	garbage_collection	Garbage collection	True	-0.039394	0.96137	-0.12694
+epilepsy	socioeconomic	illiteracy	Illiteracy, 15+	False	-0.046908	0.95418	-0.15115
+epilepsy	socioeconomic	primary_education	Primary education, 25+	True	-0.01929	0.98089	-0.062159
+epilepsy	socioeconomic	higher_education	Higher education, 25+	True	0.058041	1.0598	0.51103
+epilepsy	socioeconomic	formal_work	Formal work	True	-0.12162	0.88548	-0.39192
+epilepsy	socioeconomic	urban_population	Urban population	True	-0.038451	0.96228	-0.1239
+epilepsy	health_care	hospital_beds	Hospital beds	True	0.044643	1.0457	0.22888
+epilepsy	health_care	doctors	Doctors	True	-0.054649	0.94682	-0.30404
+epilepsy	health_care	distance_icu_km	Distance to ICU beds	False	-0.029934	0.97051	-0.16654
+epilepsy	health_care	distance_ct_km	Distance to a CT scanner	False	0.042338	1.0432	0.21706
+epilepsy	health_care	distance_oncology_km	Distance to an oncology centre	False	-0.067385	0.93484	-0.3749
+epilepsy	health_care	mammography_ratio	Mammograms (SUS)	True	-0.027774	0.97261	-0.15452
+epilepsy	health_care	pap_smear_ratio	Pap smears (SUS)	True	0.058365	1.0601	0.29923
+epilepsy	health_care	vaccination_coverage	Infant vaccination	True	0.049705	1.051	0.25483
+epilepsy	environment	pm25	PM2.5	False	0.025727	1.0261	0.067872
+epilepsy	environment	no2	NO2	False	0.060825	1.0627	0.16047
+epilepsy	environment	fire_hotspots	Fire hotspots	False	0.00047261	1.0005	0.0012468
+epilepsy	environment	pesticide_poisoning	Pesticide poisoning	False	0.021754	1.022	0.057391
+epilepsy	environment	temperature	Mean temperature	False	0.092878	1.0973	0.24503
+epilepsy	environment	rainfall	Rainfall	False	0.054315	1.0558	0.14329
+epilepsy	environment	humidity	Relative humidity	False	0.025062	1.0254	0.06612
+epilepsy	environment	radiation	Solar radiation	False	0.04036	1.0412	0.10648
+epilepsy	environment	altitude_mean	Mean altitude	False	0.011497	1.0116	0.030332
+epilepsy	environment	agriculture	Agriculture	False	-0.066732	0.93545	-0.39699
+epilepsy	environment	pasture	Pasture	False	-0.07486	0.92787	-0.44534
+epilepsy	environment	natural_forest	Natural forest and savanna	False	-0.026503	0.97384	-0.15767
+epilepsy	environment	mining_area	Mining area	False	0.0030242	1.003	0.0079784
+epilepsy	environment	urban_area	Urban area	False	0.043132	1.0441	0.11379
+epilepsy	exposome	altitude_mean	Mean altitude	False	0.012864	1.0129	0.014351
+epilepsy	exposome	temperature	Mean temperature	False	0.068228	1.0706	0.076116
+epilepsy	exposome	humidity	Relative humidity	False	0.017263	1.0174	0.019259
+epilepsy	exposome	radiation	Solar radiation	False	0.034013	1.0346	0.037945
+epilepsy	exposome	rainfall	Rainfall	False	0.033926	1.0345	0.037848
+epilepsy	exposome	income_per_capita	Income per capita	True	-0.01858	0.98159	-0.044409
+epilepsy	exposome	poverty	Poverty	False	0.081204	1.0846	0.090592
+epilepsy	exposome	garbage_collection	Garbage collection	True	-0.035951	0.96469	-0.085928
+epilepsy	exposome	inadequate_water_sewage	Inadequate water and sewage	False	0.00045342	1.0005	0.00050584
+epilepsy	exposome	illiteracy	Illiteracy, 15+	False	0.035142	1.0358	0.039205
+epilepsy	exposome	primary_education	Primary education, 25+	True	-0.0058392	0.99418	-0.013956
+epilepsy	exposome	higher_education	Higher education, 25+	True	-0.0096586	0.99039	-0.023085
+epilepsy	exposome	aged_65_plus	Population aged 65+	False	-0.042069	0.9588	-0.10055
+epilepsy	exposome	population_density	Population density	False	0.076334	1.0793	0.085159
+epilepsy	exposome	formal_work	Formal work	True	-0.11022	0.89564	-0.26343
+epilepsy	exposome	urban_population	Urban population	True	-0.0026135	0.99739	-0.0062465
+epilepsy	exposome	race_brown	Brown (parda)	False	0.058172	1.0599	0.064897
+epilepsy	exposome	race_white	White	False	0.10851	1.1146	0.12106
+epilepsy	exposome	race_black	Black (preta)	False	0.01896	1.0191	0.021152
+epilepsy	exposome	race_indigenous	Indigenous	False	0.022893	1.0232	0.02554
+epilepsy	exposome	race_asian	Asian (amarela)	False	0.069275	1.0717	0.077284
+epilepsy	exposome	hospital_beds	Hospital beds	True	0.054633	1.0562	0.060949
+epilepsy	exposome	vaccination_coverage	Infant vaccination	True	0.02978	1.0302	0.033223
+epilepsy	exposome	obesity_adults	Adult obesity	False	0.012891	1.013	0.014381
+epilepsy	exposome	pap_smear_ratio	Pap smears (SUS)	True	0.012368	1.0124	0.013798
+epilepsy	exposome	mammography_ratio	Mammograms (SUS)	True	0.0014855	1.0015	0.0016572
+epilepsy	exposome	doctors	Doctors	True	-0.010581	0.98947	-0.02529
+epilepsy	exposome	distance_icu_km	Distance to ICU beds	False	-0.0073725	0.99265	-0.017621
+epilepsy	exposome	distance_ct_km	Distance to a CT scanner	False	0.062642	1.0646	0.069885
+epilepsy	exposome	distance_oncology_km	Distance to an oncology centre	False	-0.010736	0.98932	-0.025661
+epilepsy	exposome	agriculture	Agriculture	False	-0.054908	0.94657	-0.13124
+epilepsy	exposome	pasture	Pasture	False	-0.025739	0.97459	-0.06152
+epilepsy	exposome	natural_forest	Natural forest and savanna	False	-0.0013343	0.99867	-0.0031893
+epilepsy	exposome	urban_area	Urban area	False	-0.054513	0.94695	-0.13029
+epilepsy	exposome	mining_area	Mining area	False	-1.0936e-05	0.99999	-2.6139e-05
+epilepsy	exposome	pm25	PM2.5	False	0.026587	1.0269	0.02966
+epilepsy	exposome	no2	NO2	False	0.048435	1.0496	0.054035
+epilepsy	exposome	fire_hotspots	Fire hotspots	False	-0.028265	0.97213	-0.067558
+epilepsy	exposome	pesticide_poisoning	Pesticide poisoning	False	0.010307	1.0104	0.011499
+stroke	socioeconomic	poverty	Poverty	False	0.01336	1.0135	0.11556
+stroke	socioeconomic	income_per_capita	Income per capita	True	0.048514	1.0497	0.41963
+stroke	socioeconomic	inadequate_water_sewage	Inadequate water and sewage	False	-0.018801	0.98138	-0.47463
+stroke	socioeconomic	garbage_collection	Garbage collection	True	0.0040537	1.0041	0.035064
+stroke	socioeconomic	illiteracy	Illiteracy, 15+	False	-0.013205	0.98688	-0.33337
+stroke	socioeconomic	primary_education	Primary education, 25+	True	0.007912	1.0079	0.068437
+stroke	socioeconomic	higher_education	Higher education, 25+	True	0.026613	1.027	0.2302
+stroke	socioeconomic	formal_work	Formal work	True	0.015157	1.0153	0.13111
+stroke	socioeconomic	urban_population	Urban population	True	-0.0076052	0.99242	-0.192
+stroke	health_care	hospital_beds	Hospital beds	True	0.033869	1.0344	0.26197
+stroke	health_care	doctors	Doctors	True	0.0024183	1.0024	0.018705
+stroke	health_care	distance_icu_km	Distance to ICU beds	False	0.0072408	1.0073	0.056005
+stroke	health_care	distance_ct_km	Distance to a CT scanner	False	0.01939	1.0196	0.14997
+stroke	health_care	distance_oncology_km	Distance to an oncology centre	False	0.0037887	1.0038	0.029304
+stroke	health_care	mammography_ratio	Mammograms (SUS)	True	0.027959	1.0284	0.21626
+stroke	health_care	pap_smear_ratio	Pap smears (SUS)	True	0.015472	1.0156	0.11967
+stroke	health_care	vaccination_coverage	Infant vaccination	True	0.01915	1.0193	0.14812
+stroke	environment	pm25	PM2.5	False	0.012556	1.0126	0.2388
+stroke	environment	no2	NO2	False	2.8312e-07	1	5.3845e-06
+stroke	environment	fire_hotspots	Fire hotspots	False	0.00076195	1.0008	0.014491
+stroke	environment	pesticide_poisoning	Pesticide poisoning	False	-0.012049	0.98802	-0.078402
+stroke	environment	temperature	Mean temperature	False	-0.034048	0.96652	-0.22155
+stroke	environment	rainfall	Rainfall	False	-0.031598	0.9689	-0.20561
+stroke	environment	humidity	Relative humidity	False	0.0052638	1.0053	0.10011
+stroke	environment	radiation	Solar radiation	False	0.012149	1.0122	0.23106
+stroke	environment	altitude_mean	Mean altitude	False	-0.0087478	0.99129	-0.056921
+stroke	environment	agriculture	Agriculture	False	-0.022427	0.97782	-0.14593
+stroke	environment	pasture	Pasture	False	-0.013211	0.98688	-0.085961
+stroke	environment	natural_forest	Natural forest and savanna	False	0.013599	1.0137	0.25862
+stroke	environment	mining_area	Mining area	False	0.0082504	1.0083	0.15691
+stroke	environment	urban_area	Urban area	False	-0.031602	0.96889	-0.20563
+stroke	exposome	altitude_mean	Mean altitude	False	-0.017133	0.98301	-0.11758
+stroke	exposome	temperature	Mean temperature	False	-0.036207	0.96444	-0.24849
+stroke	exposome	humidity	Relative humidity	False	-0.0023808	0.99762	-0.016339
+stroke	exposome	radiation	Solar radiation	False	0.036283	1.0369	0.10719
+stroke	exposome	rainfall	Rainfall	False	-0.0097572	0.99029	-0.066962
+stroke	exposome	income_per_capita	Income per capita	True	0.040738	1.0416	0.12035
+stroke	exposome	poverty	Poverty	False	0.018289	1.0185	0.054031
+stroke	exposome	garbage_collection	Garbage collection	True	0.0016626	1.0017	0.0049117
+stroke	exposome	inadequate_water_sewage	Inadequate water and sewage	False	-0.0016922	0.99831	-0.011613
+stroke	exposome	illiteracy	Illiteracy, 15+	False	-0.010357	0.9897	-0.07108
+stroke	exposome	primary_education	Primary education, 25+	True	0.0090606	1.0091	0.026767
+stroke	exposome	higher_education	Higher education, 25+	True	0.017054	1.0172	0.050382
+stroke	exposome	aged_65_plus	Population aged 65+	False	-0.010717	0.98934	-0.07355
+stroke	exposome	population_density	Population density	False	0.016234	1.0164	0.04796
+stroke	exposome	formal_work	Formal work	True	0.027571	1.028	0.081451
+stroke	exposome	urban_population	Urban population	True	0.0074894	1.0075	0.022125
+stroke	exposome	race_brown	Brown (parda)	False	0.01006	1.0101	0.02972
+stroke	exposome	race_white	White	False	0.0036362	1.0036	0.010742
+stroke	exposome	race_black	Black (preta)	False	0.0052844	1.0053	0.015611
+stroke	exposome	race_indigenous	Indigenous	False	0.012628	1.0127	0.037306
+stroke	exposome	race_asian	Asian (amarela)	False	0.0052667	1.0053	0.015559
+stroke	exposome	hospital_beds	Hospital beds	True	0.011223	1.0113	0.033155
+stroke	exposome	vaccination_coverage	Infant vaccination	True	0.0062464	1.0063	0.018453
+stroke	exposome	obesity_adults	Adult obesity	False	0.0016197	1.0016	0.004785
+stroke	exposome	pap_smear_ratio	Pap smears (SUS)	True	0.026148	1.0265	0.077248
+stroke	exposome	mammography_ratio	Mammograms (SUS)	True	0.0096678	1.0097	0.028561
+stroke	exposome	doctors	Doctors	True	-0.019843	0.98035	-0.13618
+stroke	exposome	distance_icu_km	Distance to ICU beds	False	0.0011431	1.0011	0.003377
+stroke	exposome	distance_ct_km	Distance to a CT scanner	False	0.0023193	1.0023	0.0068518
+stroke	exposome	distance_oncology_km	Distance to an oncology centre	False	0.013426	1.0135	0.039664
+stroke	exposome	agriculture	Agriculture	False	-0.014823	0.98529	-0.10173
+stroke	exposome	pasture	Pasture	False	-0.0061811	0.99384	-0.04242
+stroke	exposome	natural_forest	Natural forest and savanna	False	0.0058981	1.0059	0.017424
+stroke	exposome	urban_area	Urban area	False	-0.013614	0.98648	-0.09343
+stroke	exposome	mining_area	Mining area	False	-0.0030062	0.997	-0.020631
+stroke	exposome	pm25	PM2.5	False	0.027452	1.0278	0.081098
+stroke	exposome	no2	NO2	False	0.013106	1.0132	0.038718
+stroke	exposome	fire_hotspots	Fire hotspots	False	0.0088263	1.0089	0.026075
+stroke	exposome	pesticide_poisoning	Pesticide poisoning	False	0.00016472	1.0002	0.00048662
