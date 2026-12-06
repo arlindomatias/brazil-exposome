@@ -84,6 +84,9 @@ from `$DATA`):
 - population by municipality × year × sex × 5-year age group (POPSVS 2000–2024);
 - SIM deaths by municipality × year × sex × 5-year age group × 3-character ICD-10 cause (1996–2024).
 
+A versioned state-level table, `data/population_uf_sex_age_projection.tsv` (IBGE projections, 5-year groups up to
+90+), is the denominator of the age–period–cohort models, which need closed age groups above 80.
+
 ### Maps and summaries of the exposome
 
 A subset of the exposome (28 / 39 / 36 variables with values in 2000 / 2010 / 2022) is drawn as municipal maps.
@@ -123,7 +126,7 @@ agriculture, mining, poisoning) get their own zero class. There is also an altit
 
 | Outcome | Source | Status |
 |---|---|---|
-| Neurodegenerative mortality: dementia (F00–F03, G30, G31), Alzheimer (G30) and Parkinson (G20) as underlying cause; non-Alzheimer dementia (F01–F03, G31.0/.1/.8) on any line of the certificate, deaths with G30/F00 left out | DATASUS SIM (underlying and multiple causes) | **Current.** SMR maps for 2000–2004, 2005–2014 and 2015–2019; change and annual-trend ExWAS (below) |
+| Neurodegenerative mortality: dementia (F00–F03, G30, G31), Alzheimer (G30) and Parkinson (G20) as underlying cause; non-Alzheimer dementia (F01–F03, G31.0/.1/.8) on any line of the certificate, deaths with G30/F00 left out | DATASUS SIM (underlying and multiple causes) | **Current.** Age-standardised rates and joinpoint trends; age–period–cohort models; SMR maps for 2000–2004, 2005–2014 and 2015–2019; SMR by income and illiteracy fifths; change and annual-trend ExWAS; sex-stratified versions (below) |
 | Cancer mortality (ICD-10 C00–C97, 11 sites); SUS cancer cases (Painel-Oncologia) | DATASUS SIM 1996–2024; Painel-Oncologia 2013–2026 | Done and archived (proof of concept) |
 | Deaths of all causes and by cause group (communicable, non-communicable, external, ill-defined) | DATASUS SIM | Planned (all-cause deaths by municipality already in `data/`) |
 | Hospitalisations by cause | DATASUS SIH/SUS | Planned |
@@ -132,11 +135,9 @@ agriculture, mining, poisoning) get their own zero class. There is also an altit
 
 ### Roadmap
 
-1. Neurodegenerative diseases, analyses adapted from the cancer project:
-   - age-standardised rates and joinpoint trends (Brazil, regions);
-   - an age–period–cohort model;
-   - SMR by income and education fifths;
-   - sex-stratified analyses;
+1. Neurodegenerative diseases, analyses adapted from the cancer project. Done (2026-12-06): age-standardised rates
+   and joinpoint trends, age–period–cohort models, SMR by income and illiteracy fifths, sex-stratified analyses.
+   Next:
    - non-linear, variance-explained and replication versions of the change and trend ExWAS;
    - seasonality and immediate cause of death (new SIM extracts);
    - SUS dispensing of Alzheimer and Parkinson drugs (SIA/APAC, CEAF).
@@ -177,6 +178,48 @@ associated with mortality above the level expected for the municipality's age an
   adjustment for the initial SMR (decision 2026-12-05). For dementia and Alzheimer, poverty, illiteracy and
   inadequate sanitation predict a faster rise (registration catching up in poorer municipalities); Parkinson and
   non-Alzheimer dementia (any mention) have no marked effect.
+- **Age-standardised rates and joinpoint trends** (`scripts/outcomes/age_standardised_rates.py`, `joinpoint.py` →
+  `results/neurodegenerative_diseases/asr_by_year.tsv`, `joinpoint_*.tsv`, `plots/neurodegenerative_diseases/asr_joinpoint.png`,
+  `joinpoint_aapc.png`). Yearly direct ASR 2000–2024 (Segi–Doll world standard; also a 60+ truncated ASR, because the
+  standard gives 80+ only 1% of the weight) for Brazil and the regions by sex, with ill-defined causes and all causes
+  as reference series. Deaths of an unknown municipality of a known state count for that state; deaths of unknown
+  age (dementia: 90 of 456,000) are left out. Joinpoint regression of ln ASR (weighted least squares, up to 4
+  joinpoints, BIC selection, as the NCI Joinpoint program but not the program itself), with sensitivity scenarios
+  before COVID-19 and without 2020–2022. Dementia ASR rose from 1.55 to 9.29 per 100,000 (AAPC +7.8%; APC 14.9% in
+  2000–2006, 10.1% in 2006–2010, 4.2% in 2010–2024); Alzheimer +8.9%, Parkinson +4.0%, non-Alzheimer dementia (any
+  mention) +5.6% a year. The North and Northeast rose 11–15% a year against 6% in the Southeast, while ill-defined
+  causes fell (−5.7% a year; Northeast −7.6%): most of the rise is registration and diagnosis catching up, slowing
+  after 2010. The COVID-19 years barely change the AAPC.
+- **Age–period–cohort models** (`scripts/outcomes/apc_model.py` → `results/neurodegenerative_diseases/apc_*.tsv`,
+  `plots/neurodegenerative_diseases/apc_effects.png`, `apc_effects_sex.png`). Three quarters of the dementia deaths
+  happen at 80+, where POPSVS has only an open group, so the models use the IBGE 2024 population projections by state
+  (5-year groups to 90+; at 60+ identical to POPSVS) and a second SIM extraction by state with ages to 90+. Poisson
+  APC model for ages 60–89 (71% of the dementia deaths, 84% of Parkinson; 90+ is open and left out), periods
+  2000–2004 … 2020–2024 and 10 birth cohorts 1915–1960, for Brazil and the regions and for Brazil by sex. Reported as
+  the estimable functions of the NCI APC Web Tool: net and local drifts, period and cohort rate ratios (curvature +
+  net drift, relative to the middle level), longitudinal age curve and curvature tests. Net drift: dementia +5.4% a
+  year, Alzheimer +6.0%, Parkinson +2.8%, ill-defined causes −5.7%. The local drift grows with age (dementia 4.0% at
+  60–64, 8.1% at 85–89), the period rate ratio flattens over time, and the North and Northeast drift at ~10–11% a
+  year against 3.9% in the Southeast. The linear trend cannot be split between period and cohort (the APC
+  identification problem), so the rising cohort rate ratios are not evidence of a generational effect.
+- **SMR by socioeconomic fifth** (`scripts/outcomes/smr_by_fifth.py` → `results/neurodegenerative_diseases/smr_by_fifth.tsv`,
+  `smr_fifth_summary.tsv`, `plots/neurodegenerative_diseases/smr_by_fifth.png`, `smr_fifth_ratio_regions.png`).
+  Municipalities are cut into population-weighted fifths of income per capita and illiteracy of the census year at
+  or before the start of each map period (2000 for 2000–2004 and 2005–2014, 2010 for 2015–2019), over Brazil and
+  within each region. SMR of a fifth = observed / expected deaths, with the % of ill-defined deaths of the fifth, the
+  ratio of the highest to the lowest fifth, and a quasi-Poisson trend per fifth with and without the % ill-defined.
+  The dementia SMR of the richest fifth was 25 times that of the poorest in 2000–2004 (2.09 vs 0.08) and 3.7 times
+  in 2015–2019 (1.46 vs 0.40), while ill-defined causes in the poorest fifth fell from 37% to 9% of deaths. The
+  gradient persists within the South and Southeast (ratio ~2), for Parkinson (3.3) and after the ill-defined
+  adjustment: access to diagnosis and certification, and competing mortality, not a protective effect of poverty.
+- **Sex-stratified analyses** (`scripts/outcomes/sex_comparison.py` → `results/neurodegenerative_diseases/exwas_sex_heterogeneity.tsv`,
+  `smr_by_sex.tsv`, `asr_sex_ratio.tsv`, `plots/neurodegenerative_diseases/asr_sex_ratio.png`,
+  `exwas_sex_comparison.png`). Observed and expected deaths and the change and trend ExWAS refitted within men and
+  within women (national rates of each sex; `*_male`, `*_female` files), then compared with a z test of the
+  difference of the log RR (Benjamini–Hochberg). No exposure differs between the sexes; the RRs correlate at
+  0.97–0.99 for dementia and Alzheimer, and regional SMRs are alike in men and women. The female/male ASR ratio of
+  Alzheimer rose from 1.11 (2000) to 1.25 (2024) and of dementia from 1.00 to 1.19; Parkinson stays near 0.5. At
+  60–89 the dementia rates of men and women are similar: the female excess is in the oldest ages.
 
 ## Data
 
@@ -192,7 +235,8 @@ project (cancer SQLite database, Painel-Oncologia, INMET stations) are listed in
 | **DATASUS SIM**, same files, multiple causes | Deaths with a code anywhere on the certificate (underlying cause, lines A–D and II) by year × municipality of residence × sex × 5-year age group | 1996–2024 → 2000–2024 | Municipality | Rules `sim_multiple_cause_year` + `sim_multiple_cause` → `data/neurodegenerative_diseases/deaths_multiple_cause.tsv.gz` (git-ignored); codes searched as prefixes of each line (config `outcomes.definitions`, source `any_mention`) | Non-Alzheimer dementia on any line: deaths with G30 or F00 anywhere are left out. Certificate lines are blank in ≤ 0.3% of deaths from 2000 on |
 | **DATASUS POPSVS** (Ministry of Health / IBGE estimates) | Resident population by sex and single year of age (0–79, 80+) | 2000–2024 → 2000–2024 | Municipality | Read from the zip files; root exposome: municipal population density, % aged 65+, dependency ratio and sex ratio for 2000, 2010, 2022; analysis copy `data/population_municipality_sex_age.tsv.gz` (municipality × year × sex × 5-year group, 2000–2024; git-ignored, 20 MB), also used for the population pyramids and as the denominator of the outcomes | Starts in 2000, so rates cover 2000–2024; the older 1990s estimates use another method and were not joined (outcome periods start in 2000) |
 | **IBGE Projeções da População**, revision 2024 (`ftp.ibge.gov.br/Projecao_da_Populacao/Projecao_da_Populacao_2024/projecoes_2024_tab1_idade_simples.xlsx`) | Resident population by sex and single year of age (0–89, 90+) | 2000–2070 → 2000–2024 | Brazil, regions, states (states used) | Rule `download_population_projection`; states, men and women kept; 5-year groups up to 90+ → `data/population_uf_sex_age_projection.tsv`; the states add up to the Brazil rows; ages 60+ identical to POPSVS (ratio 1.000 in every state × year) | Used only for the age-period-cohort models of the outcomes, which need closed age groups above 80 (POPSVS stops at 80+; ~75% of dementia deaths happen at 80+) |
-| **Segi–Doll world standard population** | Age weights for direct standardisation | Fixed | — | 85+ merged into 80+ (POPSVS stops at 80+) | `data/standard_population_segi.tsv`; kept from the cancer project for the planned age-standardised rates of the outcomes |
+| **DATASUS SIM**, same files, outcome series by state | Deaths of each outcome and reference series (ill-defined causes, all causes) by year × state of residence × sex × 5-year age group up to 90+ | 1996–2024 → 2000–2024 | State | Rules `sim_outcomes_state_age_year` + `sim_outcomes_state_age` → `data/neurodegenerative_diseases/deaths_state_sex_age.tsv.gz` (git-ignored); same definitions as the municipal outcome counts | For the age–period–cohort models (the municipal table stops at 80+). In 2019, 30% of the dementia deaths were at 90+ |
+| **Segi–Doll world standard population** | Age weights for direct standardisation | Fixed | — | 85+ merged into 80+ (POPSVS stops at 80+) | `data/standard_population_segi.tsv`; kept from the cancer project; used for the age-standardised rates of the outcomes |
 | **Atlas do Desenvolvimento Humano** (PNUD/IPEA/FJP), via **Ipeadata** API | Income per capita, Gini, poverty, illiteracy, primary and higher education, formal work, urban population, inadequate water/sewage, crowding, garbage collection, employment in agriculture/manufacturing/mining, life expectancy | Census years 1991, 2000, 2010 → 2000 and 2010 (socioeconomic layer, 15 series; life expectancy 2000/2010 kept in `data/life_expectancy_municipality.tsv`) | Municipality | JSON series parsed; ratios computed where needed (urban population = urban / total) | 6 municipalities created after 2000 have no value. No municipal update from the 2022 census: 2022 comes from the Census 2022 SIDRA tables (next row). Life expectancy is not part of the exposome (an outcome) |
 | **IPEA Atlas da Vulnerabilidade Social** (IVS), full municipal database downloaded by hand from [ivs.ipea.gov.br](https://ivs.ipea.gov.br/) ("Base de dados e shapes") | Social Vulnerability Index (IVS) and its three dimensions: urban infrastructure, human capital, income and work | Census years 2000 and 2010 → 2000, 2010 (root exposome) | Municipality (5,565) | Streaming read of the .xlsx inside the zip (cells placed by their reference; decimal comma or point; "-" = missing); rows of the municipal level with the totals of colour, sex and urban/rural | No municipal IVS for 2022 (the 2022 IVS uses the PNAD Contínua: states and metropolitan regions). Built from the same census data as the Atlas DH variables: illiteracy, inadequate water/sewage and crowding are identical to the socioeconomic layer (checked) |
 | **CIDACS/Fiocruz Brazilian Deprivation Index (IBP)**, municipal file downloaded by hand after the CIDACS form | IBP score (higher = more deprived; income below 1/2 minimum wage, illiteracy, inadequate housing), decile, quintile | Census 2010 → 2010 | Municipality (5,565) | Score kept as published | Strongly overlaps the socioeconomic layer and the IVS (Spearman 2010: poverty +0.95, illiteracy +0.93, income −0.94, IVS +0.90) |
@@ -271,8 +315,8 @@ pixels; the 300 dpi PNGs stay in `plots/`. While the analyses are being explored
   `logs/`.
 - `data/`, `results/`, `plots/`: the **exposome** at the folder roots (layers, long table, dictionary, maps,
   correlations, MFA, pyramids), plus shared inputs (municipal geography, population and SIM deaths by municipality
-  × sex × age × cause, `standard_population_segi.tsv`, `life_expectancy_municipality.tsv` from the Atlas DH
-  2000/2010).
+  × sex × age × cause, `population_uf_sex_age_projection.tsv` (IBGE projections by state, to 90+),
+  `standard_population_segi.tsv`, `life_expectancy_municipality.tsv` from the Atlas DH 2000/2010).
 - `<folder>/neurodegenerative_diseases/`: the neurodegenerative outcomes. Each future outcome group gets its own
   sub-folder; logs follow the same layout.
 - `data/cancer/`: ready-to-use tables of the archived cancer project:
@@ -298,7 +342,8 @@ snakemake --use-conda reports/report.html   # rebuilds the report (not part of t
 `$DATA` must point to the folder that holds the raw sources, one sub-folder per dataset (`dataset` keys of
 `config.yaml`): `datasus_sim/`, `datasus_pop/`, `datasus_cnes/`, `datasus_sia_tabnet/`, `datasus_pni/`,
 `datasus_sisvan/`, `datasus_sinan/`, `acag_pm25/`, `anenberg_no2/`, `inpe_queimadas/`, `mapbiomas/`, `br_dwgd/`,
-`worldclim/`, `ipea_ivs/`, `cidacs_ibp/`, `ibge_censo_agro/`, `ibge_census_race/`, `sisagua/`, `atlas_desastres/`.
+`worldclim/`, `ipea_ivs/`, `cidacs_ibp/`, `ibge_censo_agro/`, `ibge_census_race/`, `sisagua/`, `atlas_desastres/`,
+`ibge_projecao_populacao/`.
 Most are filled by the download rules. Three were downloaded by hand because their sites refuse automated
 downloads or require a form: the IVS database (`ipea_ivs/`), the IBP file (`cidacs_ibp/`) and the Anenberg NO2
 GeoTIFFs (`anenberg_no2/`). The POPSVS zips were downloaded by hand once (`datasus_pop/POPSVS/`).
