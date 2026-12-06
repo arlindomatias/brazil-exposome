@@ -881,6 +881,13 @@ admissions:
     stroke: {label: "Stroke", codes: [I60, I61, I62, I63, I64]}
   standard_population: data/standard_population_segi.tsv
   min_age_trunc: 60        # truncated ASR (60+) next to the all-age ASR
+  # Change / trend ExWAS (user request 2026-12-06, same models as the deaths, scripts/outcomes/exwas_outcomes_change.py;
+  # exposome years and marking from `outcomes.exwas`). My choices: change 2008-2014 -> 2015-2019 (the first two map
+  # periods, before COVID); trend over every year 2008-2024. Adjuster (in place of % ill-defined deaths): all-cause SUS
+  # admissions O/E of the municipality (access to and dependence on SUS hospitals).
+  change:
+    periods: [[2008, 2014], [2015, 2019]]
+    annual: [2008, 2024]
 
 births:
   # Live-birth outcomes from SINASC (user request 2026-12-06; data/births_municipality_mother_age.tsv.gz and
@@ -913,3 +920,10 @@ births:
     down_syndrome: {label: "Down syndrome (Q90)", codes: [Q90], denominator: births}
   # indicators in the main map figure (the rest in a second figure)
   map_main: [low_weight, preterm, low_apgar5, anomaly]
+  # Change / trend ExWAS (user request 2026-12-06, same models as the deaths). My choices: only years after the 2011
+  # birth-certificate change (gestational age recorded in weeks: preterm jumps 7% -> 12% in 2011), change 2012-2016 ->
+  # 2020-2024, trend 2012-2024. Adjuster (in place of % ill-defined deaths): % of births with an unknown value of the
+  # indicator's field (weight, gestation, Apgar, anomaly).
+  change:
+    periods: [[2012, 2016], [2020, 2024]]
+    annual: [2012, 2024]

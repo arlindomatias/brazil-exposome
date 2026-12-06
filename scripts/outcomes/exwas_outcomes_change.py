@@ -21,6 +21,12 @@ convergence (registration catching up where the SMR started low) but carries reg
 Benjamini-Hochberg within approach x baseline x outcome x exposome year; marked = q < `outcomes.exwas.alpha` and RR >=
 `mark_min_rr` or <= 1 / `mark_min_rr`.
 
+Other outcome sources (SIH admissions, SINASC births) pass `params.settings` = dict(definitions = outcome names,
+periods = the two change periods, annual = [first, last] year of the trend): the inputs then are their period and
+annual observed / expected tables, and `registry` is their adjuster (columns year, mun, [outcome,] num, den: the
+adjuster is 100 x num / den of the municipality, period or year; e.g. all-cause SUS admissions O/E, % of births with an
+unknown value). Without `params.settings` the SIM settings of config `outcomes` are used (registry = % ill-defined).
+
 Output results/neurodegenerative_diseases/exwas_outcomes_change.tsv: approach, baseline, outcome, exposome_year, exposure, label, group,
 transform, n (municipalities), cases (deaths), rr, rr_lo, rr_hi, p, q_bh, marked, baseline_rr (per SD of the initial
 level, version yes), converged.
@@ -43,19 +49,23 @@ from map_variables import map_variables  # noqa: E402
 warnings.simplefilter("ignore")
 ocfg = sm.config["outcomes"]
 ecfg, ccfg = ocfg["exwas"], ocfg["change"]
-(p1a, p1b), (p2a, p2b) = [(int(a), int(b)) for a, b in ccfg["periods"]]
+settings = getattr(sm.params, "settings", None) or {}
+names = list(settings.get("definitions", ocfg["definitions"]))
+(p1a, p1b), (p2a, p2b) = [(int(a), int(b)) for a, b in settings.get("periods", ccfg["periods"])]
 P1, P2 = f"{p1a}-{p1b}", f"{p2a}-{p2b}"
-y0, y1 = (int(y) for y in ccfg["annual"])
+y0, y1 = (int(y) for y in settings.get("annual", ccfg["annual"]))
 unit = float(ccfg["trend_unit"])
 mapped, group_of, short = map_variables(sm.config)
 
 coords = pd.read_csv(sm.input.coordinates, sep="\t", dtype={"mun": str})
 muns = pd.Index(coords["mun"])
 uf = pd.Series(muns.str[:2], index=muns)
-oe = pd.read_csv(sm.input.observed_expected, sep="\t", dtype={"mun": str})
+oe = pd.read_csv(sm.input.observed_expected, sep="\t", dtype={"mun": str}).rename(
+    columns={"indicator": "outcome", "ratio_eb": "smr_eb"})
 ann = pd.read_csv(sm.input.annual, sep="\t", dtype={"mun": str})
 ann = ann[ann["year"].between(y0, y1)]
-reg = pd.read_csv(sm.input.registry, sep="\t", dtype={"mun": str})
+reg_all = pd.read_csv(sm.input.registry, sep="\t", dtype={"mun": str}).rename(
+    columns={"deaths_all": "den", "deaths_ill_defined": "num"})
 long = pd.read_csv(sm.input.exposome, sep="\t", dtype={"mun": str})
 
 
@@ -63,18 +73,22 @@ def z(x):
     return (x - x.mean()) / x.std()
 
 
-def ill_pct(a, b):
-    r = reg[reg["year"].between(a, b)].groupby("mun")[["deaths_all", "deaths_ill_defined"]].sum().reindex(muns)
-    return 100 * r["deaths_ill_defined"] / r["deaths_all"].where(r["deaths_all"] > 0)
+def adjusters(reg):
+    """Change of the adjuster between the two periods, and its annual values (z; missing years -> municipality mean)."""
+    def pct(a, b):
+        r = reg[reg["year"].between(a, b)].groupby("mun")[["den", "num"]].sum().reindex(muns)
+        return 100 * r["num"] / r["den"].where(r["den"] > 0)
+
+    d = pct(p2a, p2b) - pct(p1a, p1b)
+    y = reg[reg["year"].between(y0, y1)].assign(
+        pct=lambda t: 100 * t["num"] / t["den"].where(t["den"] > 0)).pivot(
+        index="mun", columns="year", values="pct").reindex(muns)
+    y = y.apply(lambda r: r.fillna(r.mean()), axis=1).fillna(y.stack().mean())
+    return d, (y - y.stack().mean()) / y.stack().std()
 
 
-d_ill = (ill_pct(p2a, p2b) - ill_pct(p1a, p1b))
-# annual % ill-defined (municipality-year), missing years -> municipality mean, then national z
-ill_y = reg[reg["year"].between(y0, y1)].assign(
-    pct=lambda t: 100 * t["deaths_ill_defined"] / t["deaths_all"].where(t["deaths_all"] > 0)).pivot(
-    index="mun", columns="year", values="pct").reindex(muns)
-ill_y = ill_y.apply(lambda r: r.fillna(r.mean()), axis=1).fillna(ill_y.stack().mean())
-ill_y = (ill_y - ill_y.stack().mean()) / ill_y.stack().std()
+if "outcome" not in reg_all.columns:
+    d_ill, ill_y = adjusters(reg_all)
 years = np.arange(y0, y1 + 1)
 t = (years - years.mean()) / unit
 states = sorted(uf.unique())
@@ -139,7 +153,9 @@ def fit_trend(Y, E, Z, groups, max_iter=50, tol=1e-9):
 
 
 rows = []
-for name in ocfg["definitions"]:
+for name in names:
+    if "outcome" in reg_all.columns:
+        d_ill, ill_y = adjusters(reg_all[reg_all["outcome"] == name])
     a = oe[(oe["outcome"] == name) & (oe["period"] == P1)].set_index("mun").reindex(muns)
     b = oe[(oe["outcome"] == name) & (oe["period"] == P2)].set_index("mun").reindex(muns)
     level = z(np.log(a["smr_eb"]))

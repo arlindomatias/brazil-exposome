@@ -10,7 +10,12 @@ group of 3-character Q codes of data/birth_anomalies_municipality.tsv.gz) and ea
 - codes outside the mesh (incl. xx0000) are left out and counted in the summary.
 Yearly crude proportions for Brazil and regions (mesh municipalities) are written for the trend figure.
 
-Outputs: data/births/birth_observed_expected.tsv (period, indicator, mun, denominator, observed, expected, ratio,
+Per year (for the change / trend ExWAS): observed / expected per municipality with each year's national maternal-age
+proportions, and the % of births with an unknown value of the indicator's field (weight, gestation, Apgar; anomaly
+field for the anomaly indicators) as registration adjuster. Periods = `births.periods` + `births.change.periods`.
+Outputs: data/births/birth_observed_expected_annual.tsv.gz (year, outcome, mun, observed, expected),
+data/births/birth_unknown_annual.tsv.gz (year, mun, outcome, num = births with unknown value, den = births),
+data/births/birth_observed_expected.tsv (period, indicator, mun, denominator, observed, expected, ratio,
 ratio_eb, eb_weight), results/births/birth_outcome_summary.tsv (period x indicator: counts, %, exclusions, EB prior,
 O/E by region), results/births/birth_indicators_by_year.tsv (year, area, indicator, numerator, denominator, pct),
 results/births/birth_national_proportions.tsv (period, indicator, mother_age_group, numerator, denominator, pct).
@@ -23,7 +28,7 @@ import pandas as pd
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
 cfg = sm.config["births"]
-periods = [(int(a), int(b)) for a, b in cfg["periods"]]
+periods = list(dict.fromkeys((int(a), int(b)) for a, b in cfg["periods"] + cfg["change"]["periods"]))
 mesh = pd.read_csv(sm.input.coordinates, sep="\t", dtype={"mun": str})["mun"]
 mesh_set = set(mesh)
 regions = pd.read_csv(sm.input.regions, sep="\t", dtype={"uf": str}).set_index("uf")["region"]
@@ -60,11 +65,22 @@ def smooth(t):
     return m, tau2
 
 
-oe_rows, summary, nat_rows, year_rows = [], [], [], []
+oe_rows, summary, nat_rows, year_rows, ann_rows, reg_rows = [], [], [], [], [], []
 for name, o in cfg["indicators"].items():
     c = counts(name, o)
     inside = c["mun"].isin(mesh_set)
     ci = c[inside].assign(region=lambda t: t["mun"].str[:2].map(regions))
+    # annual observed / expected (national maternal-age proportions of each year), for the trend ExWAS
+    nat_y = ci.groupby(["year", "mother_age_group"])[["numerator", "denominator"]].sum()
+    prop_y = (nat_y["numerator"] / nat_y["denominator"]).fillna(0).rename("prop")
+    a_y = ci.join(prop_y, on=["year", "mother_age_group"]).assign(expected=lambda t: t["denominator"] * t["prop"])
+    ann_rows.append(a_y.groupby(["year", "mun"])[["numerator", "expected"]].sum().rename(
+        columns={"numerator": "observed"}).reset_index().assign(outcome=name))
+    # registration adjuster: % of births with an unknown value of the indicator's field
+    known = o["denominator"] if o["denominator"] != "births" else "anomaly_known"
+    r = b[b["mun"].isin(mesh_set)].groupby(["year", "mun"])[["births", known]].sum()
+    reg_rows.append(pd.DataFrame({"num": r["births"] - r[known], "den": r["births"]}).reset_index().assign(
+        outcome=name))
     y = pd.concat([ci.groupby("year")[["numerator", "denominator"]].sum().assign(area="Brazil"),
                    ci.groupby(["year", "region"])[["numerator", "denominator"]].sum().reset_index("region")
                    .rename(columns={"region": "area"})]).reset_index()
@@ -112,6 +128,11 @@ for name, o in cfg["indicators"].items():
               f"{row['eb_prior_sd']:.3f}; O/E by region " + ", ".join(f"{r} {v:.2f}" for r, v in reg.items()),
               file=sys.stderr)
 
+gz = {"method": "gzip", "compresslevel": 6, "mtime": 0}
+pd.concat(ann_rows)[["year", "outcome", "mun", "observed", "expected"]].to_csv(
+    sm.output.annual, sep="\t", index=False, float_format="%.6g", compression=gz)
+pd.concat(reg_rows)[["year", "mun", "outcome", "num", "den"]].to_csv(sm.output.registry, sep="\t", index=False,
+                                                                       compression=gz)
 oe = pd.concat(oe_rows)
 oe.to_csv(sm.output.observed_expected, sep="\t", index=False, float_format="%.6g")
 pd.DataFrame(summary).to_csv(sm.output.summary, sep="\t", index=False, float_format="%.5g")

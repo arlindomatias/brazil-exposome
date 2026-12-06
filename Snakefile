@@ -81,6 +81,8 @@ rule all:
         "results/sinasc_births_summary.tsv",
         f"plots/{config['admissions']['group']}/admissions_map.png",
         f"plots/{config['births']['group']}/birth_outcome_map.png",
+        f"plots/{config['admissions']['group']}/admissions_exwas_trend.png",
+        f"plots/{config['births']['group']}/births_exwas_trend.png",
         "results/neurodegenerative_diseases/exwas_outcomes_change.tsv",
         "plots/neurodegenerative_diseases/exwas_outcomes_change.png",
         "plots/neurodegenerative_diseases/exwas_outcomes_trend.png",
@@ -1120,6 +1122,8 @@ rule birth_outcomes:
         regions="data/uf_regions.tsv",
     output:
         observed_expected=f"data/{BIRTHS['group']}/birth_observed_expected.tsv",
+        annual=f"data/{BIRTHS['group']}/birth_observed_expected_annual.tsv.gz",
+        registry=f"data/{BIRTHS['group']}/birth_unknown_annual.tsv.gz",
         summary=f"results/{BIRTHS['group']}/birth_outcome_summary.tsv",
         by_year=f"results/{BIRTHS['group']}/birth_indicators_by_year.tsv",
         national=f"results/{BIRTHS['group']}/birth_national_proportions.tsv",
@@ -1171,6 +1175,8 @@ rule admissions_outcomes:
         regions="data/uf_regions.tsv",
     output:
         observed_expected=f"data/{ADM['group']}/admissions_observed_expected.tsv",
+        annual=f"data/{ADM['group']}/admissions_observed_expected_annual.tsv.gz",
+        access=f"data/{ADM['group']}/admissions_all_cause_annual.tsv.gz",
         summary=f"results/{ADM['group']}/admissions_summary.tsv",
         asr=f"results/{ADM['group']}/admissions_asr_by_year.tsv",
     log:
@@ -1205,6 +1211,76 @@ rule plot_admissions:
         "envs/report.yaml"
     script:
         "scripts/hospital/plot_admissions.py"
+
+
+EXWAS_SETS = {
+    "admissions": dict(
+        group=ADM["group"], prefix="admissions", oe="admissions_observed_expected.tsv",
+        annual="admissions_observed_expected_annual.tsv.gz", registry="admissions_all_cause_annual.tsv.gz",
+        settings=dict(definitions=list(ADM["definitions"]), periods=ADM["change"]["periods"],
+                      annual=ADM["change"]["annual"])),
+    "births": dict(
+        group=BIRTHS["group"], prefix="birth", oe="birth_observed_expected.tsv",
+        annual="birth_observed_expected_annual.tsv.gz", registry="birth_unknown_annual.tsv.gz",
+        settings=dict(definitions=list(BIRTHS["indicators"]), periods=BIRTHS["change"]["periods"],
+                      annual=BIRTHS["change"]["annual"])),
+}
+EXWAS_TEXT = {
+    "admissions": dict(labels={k: v["label"] for k, v in ADM["definitions"].items()}, noun="SUS admissions",
+                       ratio="O/E", cases="admissions", adjuster="all-cause SUS admissions O/E",
+                       note="SIH counts only SUS-financed admissions: associations mix disease, access to hospitals and "
+                            "dependence on SUS."),
+    "births": dict(labels={k: v["label"] for k, v in BIRTHS["indicators"].items()}, noun="live-birth outcomes",
+                   ratio="O/E", cases="births with the outcome", standard="proportions by mother's 5-year age",
+                   adjuster="% of births with an unknown value", note="Only years after the 2011 birth-certificate "
+                   "change. Anomaly registration improved a lot: changes partly reflect better recording."),
+}
+
+
+rule exwas_other_change:
+    """Change and trend ExWAS of the SIH admission or SINASC birth outcomes (same models as the deaths)."""
+    wildcard_constraints:
+        kind="admissions|births",
+        group="births|neurodegenerative_diseases",
+    input:
+        observed_expected=lambda w: f"data/{EXWAS_SETS[w.kind]['group']}/{EXWAS_SETS[w.kind]['oe']}",
+        annual=lambda w: f"data/{EXWAS_SETS[w.kind]['group']}/{EXWAS_SETS[w.kind]['annual']}",
+        registry=lambda w: f"data/{EXWAS_SETS[w.kind]['group']}/{EXWAS_SETS[w.kind]['registry']}",
+        exposome="results/exposome_long.tsv",
+        coordinates="data/municipality_coordinates.tsv",
+        variables="scripts/exposome/map_variables.py",
+    output:
+        "results/{group}/{kind}_exwas_change.tsv",
+    params:
+        settings=lambda w: EXWAS_SETS[w.kind]["settings"],
+    log:
+        "logs/{group}/{kind}_exwas_change.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/outcomes/exwas_outcomes_change.py"
+
+
+rule plot_exwas_other_change:
+    """Heatmaps of the change and trend ExWAS of the SIH admission or SINASC birth outcomes."""
+    wildcard_constraints:
+        kind="admissions|births",
+        group="births|neurodegenerative_diseases",
+    input:
+        table="results/{group}/{kind}_exwas_change.tsv",
+        variables="scripts/exposome/map_variables.py",
+        style="scripts/mortality/plot_style.py",
+    output:
+        change="plots/{group}/{kind}_exwas_change.png",
+        trend="plots/{group}/{kind}_exwas_trend.png",
+    params:
+        settings=lambda w: EXWAS_SETS[w.kind]["settings"] | EXWAS_TEXT[w.kind],
+    log:
+        "logs/{group}/plot_{kind}_exwas_change.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/outcomes/plot_outcomes_change.py"
 
 
 # ---------------------------------------------------------------------------------------------------------------

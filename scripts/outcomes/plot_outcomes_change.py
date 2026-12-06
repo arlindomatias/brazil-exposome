@@ -4,6 +4,8 @@ plots/neurodegenerative_diseases/exwas_outcomes_change.png (approach 1, change b
 plots/neurodegenerative_diseases/exwas_outcomes_trend.png (approach 2, annual trend): rows = the mapped exposures grouped by map set, columns =
 outcome x exposome year (x initial-level adjustment, config `outcomes.change.baseline`); colour = log RR per SD (diverging, symmetric around
 1, one scale per figure), text = RR; * = q < alpha and RR beyond the mark threshold (bold); grey = not available.
+Other outcome sources pass `params.settings` (labels = outcome -> label, periods, annual, noun, ratio, cases,
+adjuster, note); defaults = the SIM mortality wording and config `outcomes`.
 """
 import os
 import sys
@@ -24,25 +26,31 @@ import matplotlib.pyplot as plt  # noqa: E402
 ps.apply()
 ocfg = sm.config["outcomes"]
 ecfg, ccfg = ocfg["exwas"], ocfg["change"]
-defs = ocfg["definitions"]
+settings = getattr(sm.params, "settings", None) or {}
+labels = settings.get("labels", {k: v["label"] for k, v in ocfg["definitions"].items()})
 DIV = LinearSegmentedColormap.from_list("div", ps.HEATMAP)
 res = pd.read_csv(sm.input.table, sep="\t")
 mapped, group_of, short = map_variables(sm.config)
-names = list(defs)
+names = list(labels)
 years = [int(y) for y in ecfg["exposome_years"]]
-(p1a, p1b), (p2a, p2b) = ccfg["periods"]
-y0, y1 = ccfg["annual"]
+(p1a, p1b), (p2a, p2b) = settings.get("periods", ccfg["periods"])
+y0, y1 = settings.get("annual", ccfg["annual"])
+NOUN, RATIO, CASES = (settings.get(k, d) for k, d in (("noun", "mortality"), ("ratio", "SMR"), ("cases", "deaths")))
+STD = settings.get("standard", "sex x age rates")
+ADJ = settings.get("adjuster", "% ill-defined causes")
+NOTE = settings.get("note", "Change mostly reflects convergence: municipalities that started low rose most, largely "
+                            "registration catching up.")
 TEXT = {
-    "change": ("Exposome of earlier census years and the CHANGE of mortality between two periods",
-               f"Ratio of SMR {p2a}-{p2b} / SMR {p1a}-{p1b} per 1 SD of the exposure (binomial model of the deaths of the "
-               f"final period out of both, offset log(E final / E initial); each period's expected deaths from its own "
-               f"national sex x age rates, so the change is relative to Brazil; adjusted for the change in % ill-defined "
-               f"causes and state; cluster-robust SE by state)."),
-    "trend": ("Exposome of earlier census years and the annual TREND of mortality",
-              f"Ratio of the SMR change over {ccfg['trend_unit']} years per 1 SD of the exposure (annual deaths {y0}-{y1}, "
-              f"conditional Poisson with municipality fixed effects and state-specific trends; each year's expected "
-              f"deaths from that year's national sex x age rates; adjusted for the annual % ill-defined causes; "
-              f"cluster-robust SE by state)."),
+    "change": (f"Exposome of earlier census years and the CHANGE of {NOUN} between two periods",
+               f"Ratio of {RATIO} {p2a}-{p2b} / {RATIO} {p1a}-{p1b} per 1 SD of the exposure (binomial model of the "
+               f"{CASES} of the final period out of both, offset log(E final / E initial); each period's expected "
+               f"{CASES} from its own national {STD}, so the change is relative to Brazil; adjusted for the change in "
+               f"{ADJ} and state; cluster-robust SE by state)."),
+    "trend": (f"Exposome of earlier census years and the annual TREND of {NOUN}",
+              f"Ratio of the {RATIO} change over {ccfg['trend_unit']} years per 1 SD of the exposure (annual {CASES} "
+              f"{y0}-{y1}, conditional Poisson with municipality fixed effects and state-specific trends; each year's "
+              f"expected {CASES} from that year's national {STD}; adjusted for the annual {ADJ}; cluster-robust SE "
+              f"by state)."),
 }
 
 
@@ -95,7 +103,7 @@ def heatmap(approach, path):
         ax.text(k + (nb - 1) / 2, -1.25 if nb > 1 else -0.7, str(cols[k][1]), ha="center", va="bottom",
                 fontsize=7.5, color=ps.TEXT2)
     for b, o in enumerate(names):
-        ax.text(b * per + (per - 1) / 2, -2.2, textwrap.fill(defs[o]["label"], 22), ha="center", va="bottom",
+        ax.text(b * per + (per - 1) / 2, -2.2, textwrap.fill(labels[o], 22), ha="center", va="bottom",
                 fontsize=8, fontweight="bold", color=ps.TEXT, linespacing=1.2)
     trans = ax.get_yaxis_transform()
     start = 0
@@ -114,11 +122,10 @@ def heatmap(approach, path):
     fig.text(0.012, 1 - 0.15 / H, title, fontsize=12.5, fontweight="bold", color=ps.TEXT, va="top")
     fig.text(0.012, 1 - 0.45 / H, textwrap.fill(
         sub + (f" Columns: exposome census year; '–' without and '+ level' with the initial level (log empirical-Bayes "
-               f"SMR {p1a}-{p1b}) as adjuster." if nb > 1 else
+               f"{RATIO} {p1a}-{p1b}) as adjuster." if nb > 1 else
                " Columns: exposome census year; not adjusted for the initial level.")
         + f" * = Benjamini-Hochberg q < {ecfg['alpha']} and RR >= {ecfg['mark_min_rr']} or <= 1/{ecfg['mark_min_rr']}. "
-        "Change mostly reflects convergence: municipalities that started low rose most, largely registration catching "
-        "up.",
+        + NOTE,
         int(W * 17)), fontsize=7.2, color=ps.TEXT2, va="top", linespacing=1.35)
     fig.savefig(path, dpi=ps.DPI)
     plt.close(fig)

@@ -9,7 +9,12 @@ summary and left out of the rates.
    person-years = expected; ratio O/E and its empirical-Bayes version (Poisson-gamma, global prior, Marshall's moments).
 2. Per year: Segi age-standardised rate per 100,000 (all ages, and 60+ truncated with the Segi weights of those groups
    rescaled), Brazil and regions, with the in-hospital mortality (% of admissions ending in death) and mean stay.
-Outputs: data/<group>/admissions_observed_expected.tsv (period, outcome, mun, observed, expected, ratio, ratio_eb,
+3. Per year: observed / expected per municipality (national sex x age rates of each year) of each outcome and of all
+   SUS admissions (all causes: adjuster of the ExWAS for access to SUS hospitals), for the change / trend ExWAS.
+Periods = `admissions.periods` + `admissions.change.periods`.
+Outputs: data/<group>/admissions_observed_expected_annual.tsv.gz (year, outcome, mun, observed, expected),
+data/<group>/admissions_all_cause_annual.tsv.gz (year, mun, num = all-cause admissions, den = expected),
+data/<group>/admissions_observed_expected.tsv (period, outcome, mun, observed, expected, ratio, ratio_eb,
 eb_weight), results/<group>/admissions_summary.tsv, results/<group>/admissions_asr_by_year.tsv (year, area, outcome,
 admissions, asr, asr_lo, asr_hi, asr_trunc, deaths, in_hospital_mortality_pct, mean_days).
 """
@@ -22,7 +27,7 @@ sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
 cfg = sm.config["admissions"]
 defs = cfg["definitions"]
-periods = [(int(a), int(b)) for a, b in cfg["periods"]]
+periods = list(dict.fromkeys((int(a), int(b)) for a, b in cfg["periods"] + cfg["change"]["periods"]))
 mesh = pd.read_csv(sm.input.coordinates, sep="\t", dtype={"mun": str})["mun"]
 mesh_set = set(mesh)
 regions = pd.read_csv(sm.input.regions, sep="\t", dtype={"uf": str}).set_index("uf")["region"]
@@ -30,12 +35,15 @@ code_of = {c: name for name, o in defs.items() for c in o["codes"]}
 all_codes = set(code_of)
 
 # admissions of the outcome codes, every year (one file at a time)
-parts = []
+parts, allc = [], []
 for path in sm.input.admissions:
     t = pd.read_csv(path, sep="\t", dtype={"mun": str, "diagnosis": str, "age_group": "float"})
     parts.append(t[t["diagnosis"].isin(all_codes)])
+    allc.append(t.groupby(["year", "mun", "sex", "age_group"])["admissions"].sum().reset_index())
 adm = pd.concat(parts, ignore_index=True)
 adm["mun"] = adm["mun"].where(~adm["mun"].str.startswith("53"), "530010")
+allc = pd.concat(allc, ignore_index=True)
+allc["mun"] = allc["mun"].where(~allc["mun"].str.startswith("53"), "530010")
 years = sorted(adm["year"].unique())
 pop = pd.concat([c[c["year"].isin(years)] for c in pd.read_csv(sm.input.population, sep="\t", dtype={"mun": str},
                                                                chunksize=2_000_000)])
@@ -106,6 +114,30 @@ for y0, y1 in periods:
         print(f"{label} {name}: {row['admissions_total']:,} admissions ({row['crude_rate_per_100k_year']:.1f} per "
               f"100,000/yr), in-hospital mortality {row['in_hospital_mortality_pct']:.1f}%; O/E by region "
               + ", ".join(f"{r} {v:.2f}" for r, v in reg.items()), file=sys.stderr)
+
+
+def annual_oe(x):
+    """Observed and expected admissions per municipality and year (national sex x age rates of each year)."""
+    x = x[(x["sex"] != 0) & x["age_group"].notna() & x["mun"].isin(mesh_set)]
+    obs = x.groupby(["year", "sex", "age_group"])["admissions"].sum()
+    nat = pop.groupby(["year", "sex", "age_group"])["population"].sum()
+    rate = (obs.reindex(nat.index).fillna(0) / nat).rename("rate")
+    e = pop.join(rate, on=["year", "sex", "age_group"])
+    e = (e["population"] * e["rate"]).groupby([e["year"], e["mun"]]).sum().rename("expected")
+    o = x.groupby(["year", "mun"])["admissions"].sum().rename("observed")
+    return pd.concat([o, e], axis=1).fillna({"observed": 0}).reset_index()
+
+
+ann = pd.concat([annual_oe(records(name)).assign(outcome=name) for name in defs])
+ann[["year", "outcome", "mun", "observed", "expected"]].to_csv(
+    sm.output.annual, sep="\t", index=False, float_format="%.6g",
+    compression={"method": "gzip", "compresslevel": 6, "mtime": 0})
+# adjuster for the ExWAS: all-cause SUS admissions O/E of the municipality-year (access / dependence on SUS)
+acc = annual_oe(allc).rename(columns={"observed": "num", "expected": "den"})
+acc[["year", "mun", "num", "den"]].to_csv(sm.output.access, sep="\t", index=False, float_format="%.6g",
+                                          compression={"method": "gzip", "compresslevel": 6, "mtime": 0})
+print(f"all-cause admissions O/E (access adjuster): P5 {(acc['num'] / acc['den']).quantile(.05):.2f}, P95 "
+      f"{(acc['num'] / acc['den']).quantile(.95):.2f}", file=sys.stderr)
 pd.concat(oe_rows).to_csv(sm.output.observed_expected, sep="\t", index=False, float_format="%.6g")
 pd.DataFrame(summary).to_csv(sm.output.summary, sep="\t", index=False, float_format="%.5g")
 
