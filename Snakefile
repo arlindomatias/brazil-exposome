@@ -1440,3 +1440,79 @@ rule plot_outcomes_change:
         "envs/report.yaml"
     script:
         "scripts/outcomes/plot_outcomes_change.py"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Report (exploration mode, user decision 2026-12-04: not in `rule all`; built on request with
+# `snakemake --use-conda reports/report.html`)
+# ---------------------------------------------------------------------------------------------------------------
+
+REPORT_FIGURES = (
+    expand("plots/population_pyramid_{year}.png", year=config["pyramids"]["years"])
+    + ["plots/altitude_municipality_map.png"]
+    + expand("plots/{grid}_municipality_map.png", grid=config["maps"]["grids"])
+    + expand("plots/maps_correlation_{year}.png", year=YEARS)
+    + ["plots/maps_mfa_groups.png", "plots/maps_mfa_scores_2d.png",
+       "plots/neurodegenerative_diseases/outcome_smr_map.png",
+       "plots/neurodegenerative_diseases/exwas_outcomes_change.png",
+       "plots/neurodegenerative_diseases/exwas_outcomes_trend.png"]
+)
+
+
+rule session_info:
+    """Python and package versions of the report environment."""
+    output:
+        "reports/sessionInfo.txt",
+    log:
+        "logs/session_info.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/report/session_info.py"
+
+
+rule report:
+    """Self-contained HTML report of the atlas: every step explained, figures embedded (reduced copies), numbers
+    computed from the tables."""
+    input:
+        figures=REPORT_FIGURES,
+        dictionary="results/exposome_dictionary.tsv",
+        dictionary_years="results/exposome_dictionary_years.tsv",
+        long="results/exposome_long.tsv",
+        regions="data/uf_regions.tsv",
+        names="data/municipality_names.tsv",
+        pyramids="results/population_pyramids.tsv",
+        maps_correlation="results/maps_correlation.tsv",
+        maps_correlation_matrix="results/maps_correlation_matrix.tsv",
+        mfa_eigenvalues="results/maps_mfa_eigenvalues.tsv",
+        mfa_groups="results/maps_mfa_groups.tsv",
+        mfa_loadings="results/maps_mfa_loadings.tsv",
+        mfa_rv="results/maps_mfa_rv.tsv",
+        pesticide_sources="results/pesticide_sources_comparison.tsv",
+        outcome_summary="results/neurodegenerative_diseases/outcome_summary.tsv",
+        outcome_quintiles="results/neurodegenerative_diseases/outcome_smr_quintiles.tsv",
+        exwas_change="results/neurodegenerative_diseases/exwas_outcomes_change.tsv",
+        session="reports/sessionInfo.txt",
+        config="config.yaml",
+        envs=sorted(str(p) for p in Path("envs").glob("*.yaml")),
+        builder="scripts/html_report.py",
+        code=[
+            "scripts/population/plot_population_pyramids.py",
+            "scripts/geo/plot_altitude_map.py",
+            "scripts/exposome/plot_grid_map.py",
+            "scripts/exposome/plot_maps_correlation.py",
+            "scripts/exposome/plot_maps_mfa.py",
+            "scripts/exposome/plot_maps_mfa_2d.py",
+            "scripts/outcomes/plot_outcomes.py",
+            "scripts/outcomes/plot_outcomes_change.py",
+        ],
+    output:
+        "reports/report.html",
+    params:
+        max_width=2000,     # pixels of the embedded figure copies (the PNGs in plots/ are not changed)
+    log:
+        "logs/report.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/report/report.py"

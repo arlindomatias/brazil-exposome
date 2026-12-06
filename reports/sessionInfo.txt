@@ -1,0 +1,8 @@
+Python 3.12.16 (/home/arlindo/github/brazil-exposome/.snakemake/conda/66bc115b26aadf7364f61d3aa8d1e0b1_/bin/python)
+Platform: Linux-7.0.0-44-generic-x86_64-desconhecido-with-glibc2.43
+
+pandas 2.3.3
+numpy 2.3.5
+matplotlib 3.10.9
+pillow 13.0.0
+markdown 3.9
