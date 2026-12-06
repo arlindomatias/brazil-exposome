@@ -1,10 +1,10 @@
-"""Heatmaps of the change and trend ExWAS (Snakemake script; table from scripts/outcomes/exwas_outcomes_change.py).
+"""Heatmap of the change ExWAS (Snakemake script; table from scripts/outcomes/exwas_outcomes_change.py).
 
-plots/neurodegenerative_diseases/exwas_outcomes_change.png (approach 1, change between the two periods of config `outcomes.change.periods`) and
-plots/neurodegenerative_diseases/exwas_outcomes_trend.png (approach 2, annual trend): rows = the mapped exposures grouped by map set, columns =
+plots/neurodegenerative_diseases/exwas_outcomes_change.png (change between the two periods of config
+`outcomes.change.periods`; the annual-trend figure was removed, user decision 2026-12-06): rows = the mapped exposures grouped by map set, columns =
 outcome x exposome year (x initial-level adjustment, config `outcomes.change.baseline`); colour = log RR per SD (diverging, symmetric around
 1, one scale per figure), text = RR; * = q < alpha and RR beyond the mark threshold (bold); grey = not available.
-Other outcome sources pass `params.settings` (labels = outcome -> label, periods, annual, noun, ratio, cases,
+Other outcome sources pass `params.settings` (labels = outcome -> label, periods, noun, ratio, cases,
 adjuster, note); defaults = the SIM mortality wording and config `outcomes`.
 """
 import os
@@ -45,7 +45,6 @@ if grouped:
     names = sorted(names, key=lambda n: CATS.index(cat_of[n]))
 years = [int(y) for y in ecfg["exposome_years"]]
 (p1a, p1b), (p2a, p2b) = settings.get("periods", ccfg["periods"])
-y0, y1 = settings.get("annual", ccfg["annual"])
 NOUN, RATIO, CASES = (settings.get(k, d) for k, d in (("noun", T["noun"]), ("ratio", T["ratio"]),
                                                       ("cases", T["unit"])))
 STD = settings.get("standard", "sex x age rates")
@@ -60,11 +59,6 @@ TEXT = {
                f"{CASES} of the final period out of both, offset log(E final / E initial); each period's expected "
                f"{CASES} from its own national {STD}, so the change is relative to Brazil; adjusted for the change in "
                f"{ADJ} and state; cluster-robust SE by state)."),
-    "trend": (f"Exposome of earlier census years and the annual TREND of {NOUN}",
-              f"Ratio of the {RATIO} change over {ccfg['trend_unit']} years per 1 SD of the exposure (annual {CASES} "
-              f"{y0}-{y1}, conditional Poisson with municipality fixed effects and state-specific trends; each year's "
-              f"expected {CASES} from that year's national {STD}; adjusted for the annual {ADJ}; cluster-robust SE "
-              f"by state)."),
 }
 
 
@@ -159,8 +153,4 @@ def heatmap(approach, path):
 
 # <figure name="exwas_outcomes_change">
 heatmap("change", sm.output.change)
-# </figure>
-
-# <figure name="exwas_outcomes_trend">
-heatmap("trend", sm.output.trend)
 # </figure>

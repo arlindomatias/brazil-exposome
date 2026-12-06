@@ -1,6 +1,6 @@
 """Sex-stratified comparison of the outcomes (Snakemake script).
 
-1. ExWAS heterogeneity: the change and trend ExWAS fitted within men and within women (rule exwas_outcomes_change_sex,
+1. ExWAS heterogeneity: the change ExWAS fitted within men and within women (rule exwas_outcomes_change_sex,
    expected deaths from the national rates of each sex) are merged per approach x outcome x exposome year x exposure;
    ratio of the RR women / men and z test of the difference of the log RR (SE from the 95% CI, the two sexes treated as
    independent samples), Benjamini-Hochberg within approach x outcome x exposome year (converged models only).

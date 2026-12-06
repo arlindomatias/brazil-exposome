@@ -801,18 +801,16 @@ outcomes:
     outcome_smr_map: [dementia, alzheimer, parkinson, dementia_any_mention]
     outcome_smr_map_more: [motor_neuron, huntington, vascular_dementia, unspecified_dementia, other_degenerative]
     outcome_smr_map_comparators: [multiple_sclerosis, epilepsy, stroke]
-  # Change and trend designs (user request 2026-12-05: "avaliamos a mudança ao invés do estado final, mitigando efeitos
-  # regionais"). Approach 1 (change): deaths of the final period / both periods, offset log(E_final / E_initial), so
-  # exp(beta) = ratio of SMR_final / SMR_initial per SD of the exposure. Approach 2 (trend): annual deaths 2000-2024,
-  # conditional Poisson with municipality fixed effects and state-specific trends, exp(beta) = ratio of the SMR change
-  # over `trend_unit` years per SD (exposure x year interaction). Expected deaths from the national rates of each
-  # period / year (change relative to Brazil, not the national growth of dementia registration). Both with and without
-  # the initial level (log EB SMR of the initial period, z) as adjuster; user decision 2026-12-05: from now on only
-  # WITHOUT the initial level (`baseline: [no]`).
+  # Change design (user request 2026-12-05: "avaliamos a mudança ao invés do estado final, mitigando efeitos
+  # regionais"): deaths of the final period / both periods, offset log(E_final / E_initial), so exp(beta) = ratio of
+  # SMR_final / SMR_initial per SD of the exposure; expected deaths from the national rates of each period (change
+  # relative to Brazil, not the national growth of dementia registration). User decision 2026-12-05: only WITHOUT the
+  # initial level (`baseline: [no]`). User decision 2026-12-06: only the change design (the annual-trend conditional
+  # Poisson model was removed: its results made less sense) and periods 2000-2005 -> 2015-2024 (2000-2010 overlapped
+  # too much with the final period). `annual`: years of the annual observed / expected and registration tables.
   change:
-    periods: [[2000, 2010], [2015, 2024]]
+    periods: [[2000, 2005], [2015, 2024]]
     annual: [2000, 2024]
-    trend_unit: 10
     baseline: [no]          # [no, yes] to add the version adjusted for the initial level
   # Yearly age-standardised rates (scripts/outcomes/age_standardised_rates.py; user choice 2026-12-06: ASR + joinpoint
   # for Brazil and regions). Direct method, Segi-Doll world standard (same groups as POPSVS, 80+ open); years from 2000
@@ -890,9 +888,10 @@ admissions:
   # Map periods (my choice, 2026-12-06): stop before COVID-19 as the death maps (user decision for the deaths); SIH
   # reduced files start in 2008. The 2020-2024 period of the first admission maps was dropped.
   map_periods: [[2008, 2014], [2015, 2019]]
-  # Change / trend ExWAS (my choices): change 2008-2014 -> 2015-2019; trend over every year 2008-2024.
+  # Change ExWAS: 2008-2010 -> 2015-2019 (user decision 2026-12-06: the first choice 2008-2014 was too close to the
+  # final period; trend model removed as for the deaths). `annual`: years of the annual tables.
   change:
-    periods: [[2008, 2014], [2015, 2019]]
+    periods: [[2008, 2010], [2015, 2019]]
     annual: [2008, 2024]
   asr:
     years: [2008, 2024]
@@ -944,10 +943,9 @@ births:
     down_syndrome: {label: "Down syndrome (Q90)", codes: [Q90], denominator: births}
   # indicators in the main map figure (the rest in a second figure)
   map_main: [low_weight, preterm, low_apgar5, anomaly]
-  # Change / trend ExWAS (user request 2026-12-06, same models as the deaths). My choices: only years after the 2011
-  # birth-certificate change (gestational age recorded in weeks: preterm jumps 7% -> 12% in 2011), change 2012-2016 ->
-  # 2020-2024, trend 2012-2024. Adjuster (in place of % ill-defined deaths): % of births with an unknown value of the
+  # Change ExWAS (user request 2026-12-06, same model as the deaths; trend model removed 2026-12-06). My choices: only
+  # years after the 2011 birth-certificate change (gestational age recorded in weeks: preterm jumps 7% -> 12% in
+  # 2011), change 2012-2016 -> 2020-2024. Adjuster (in place of % ill-defined deaths): % of births with an unknown value of the
   # indicator's field (weight, gestation, Apgar, anomaly).
   change:
     periods: [[2012, 2016], [2020, 2024]]
-    annual: [2012, 2024]

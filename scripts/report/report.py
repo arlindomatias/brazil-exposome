@@ -419,7 +419,7 @@ figure(f"plots/{NEURO}/outcome_smr_map.png",
        "Empirical Bayes SMR in quintiles, rows = periods, columns = outcomes. Cut points are computed for each "
        "outcome × period (printed under each map), because every period has its own national level.")
 
-r.h3("Change and trend ExWAS")
+r.h3("Change ExWAS")
 ch = outcomes["change"]
 p1, p2 = ch["periods"]
 alpha = outcomes["exwas"]["alpha"]
@@ -427,14 +427,9 @@ mark = outcomes["exwas"]["mark_min_rr"]
 r.md(f"""An exposome-wide association study (ExWAS) of the **change** of each outcome, rather than its level,
 asks whether the exposome of earlier census years ({', '.join(map(str, outcomes['exwas']['exposome_years']))})
 predicts where mortality above the age-expected level grew or fell. One model per outcome × exposome year ×
-mapped variable (z-scored; log first when very skewed):
-
-1. **Change** between {p1[0]}–{p1[1]} and {p2[0]}–{p2[1]}: binomial model of the deaths of the second period out of
-   both, offset log(E₂ / E₁), adjusted for the change in the % of ill-defined causes of all deaths (registration
-   quality) and state fixed effects, standard errors clustered by state. RR = ratio of SMR₂ / SMR₁ per SD.
-2. **Trend** over {ch['annual'][0]}–{ch['annual'][1]}: conditional Poisson model of the annual deaths with
-   municipality fixed effects and state-specific trends, adjusted for the annual % of ill-defined causes. RR =
-   ratio of the SMR change over {ch['trend_unit']} years per SD.
+mapped variable (z-scored; log first when very skewed). **Change** between {p1[0]}–{p1[1]} and {p2[0]}–{p2[1]}: binomial model of the deaths of the second period out of
+both, offset log(E₂ / E₁), adjusted for the change in the % of ill-defined causes of all deaths (registration
+quality) and state fixed effects, standard errors clustered by state. RR = ratio of SMR₂ / SMR₁ per SD.
 
 Benjamini–Hochberg within outcome × exposome year; an effect is marked when q < {alpha} and RR ≥ {mark} or ≤
 1/{mark}. The models are not adjusted for the initial SMR (that adjustment invites regression to the mean).""")
@@ -460,7 +455,7 @@ def ex_text(approach, outcome_key, k=3):
 
 r.md(f"""With the {yr} exposome, the change in dementia and Alzheimer mortality follows the poverty / sanitation /
 education axis in the direction of **faster growth in poorer municipalities**: change, dementia: {ex_text('change', 'dementia')};
-Alzheimer: {ex_text('change', 'alzheimer')}. The trend model agrees (dementia: {ex_text('trend', 'dementia')}).
+Alzheimer: {ex_text('change', 'alzheimer')}.
 Parkinson disease and non-Alzheimer dementia on any line of the certificate have
 {int(cnt[cnt['outcome'].isin([labels['parkinson'], labels['dementia_any_mention']])]['marked'].sum())} marked effects
 in all. Read together with the SMR maps, this is mainly **registration catching up** where certification of
@@ -468,9 +463,6 @@ dementia was poorest, not evidence that deprivation causes a faster rise in deme
 figure(f"plots/{NEURO}/exwas_outcomes_change.png",
        f"Change ExWAS ({p1[0]}–{p1[1]} → {p2[0]}–{p2[1]}): RR per SD of each mapped variable, columns = outcome × "
        f"exposome year; * = marked.")
-figure(f"plots/{NEURO}/exwas_outcomes_trend.png",
-       f"Trend ExWAS ({ch['annual'][0]}–{ch['annual'][1]}): RR of the SMR change over {ch['trend_unit']} years per SD; "
-       f"* = marked.")
 
 # ---- Next steps ---------------------------------------------------------------------------------------------------
 r.h2("Limitations and next steps")
@@ -499,7 +491,7 @@ outputs = [
     ("results/pesticide_sources_comparison.tsv", "SISAGUA vs Censo Agropecuário"),
     (f"results/{NEURO}/outcome_summary.tsv, outcome_national_rates.tsv, outcome_smr_quintiles.tsv",
      "Neurodegenerative outcomes: deaths, national rates, SMR quintiles"),
-    (f"results/{NEURO}/exwas_outcomes_change.tsv, plots/{NEURO}/*.png", "Change and trend ExWAS, SMR maps"),
+    (f"results/{NEURO}/exwas_outcomes_change.tsv, plots/{NEURO}/*.png", "Change ExWAS, SMR maps"),
 ]
 r.appendix(outputs, env_files=sorted(inp.envs), config_files=[inp.config], session_file=inp.session)
 r.write(sm.output[0])

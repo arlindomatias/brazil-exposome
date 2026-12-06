@@ -85,7 +85,7 @@ def outcome_targets(source):
     g = "neurodegenerative_diseases"
     files = [f"plots/{g}/{s}.png" for s in config["outcomes"]["smr_maps"]] + [
         f"results/{g}/exwas_outcomes_change.tsv", f"plots/{g}/exwas_outcomes_change.png",
-        f"plots/{g}/exwas_outcomes_trend.png", f"plots/{g}/asr_joinpoint.png", f"plots/{g}/joinpoint_aapc.png",
+        f"plots/{g}/asr_joinpoint.png", f"plots/{g}/joinpoint_aapc.png",
         f"plots/{g}/apc_effects.png", f"plots/{g}/apc_effects_sex.png", f"plots/{g}/smr_by_fifth.png",
         f"plots/{g}/smr_fifth_ratio_regions.png", f"plots/{g}/asr_sex_ratio.png",
         f"plots/{g}/exwas_sex_comparison.png"]
@@ -124,7 +124,7 @@ rule all:
         "results/neurodegenerative_diseases/admissions_hospital_outcomes.tsv",
         "results/sinasc_births_summary.tsv",
         f"plots/{config['births']['group']}/birth_outcome_map.png",
-        f"plots/{config['births']['group']}/births_exwas_trend.png",
+        f"plots/{config['births']['group']}/births_exwas_change.png",
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -1258,9 +1258,8 @@ rule admissions_hospital_outcomes:
 EXWAS_SETS = {
     "births": dict(
         group=BIRTHS["group"], prefix="birth", oe="birth_observed_expected.tsv",
-        annual="birth_observed_expected_annual.tsv.gz", registry="birth_unknown_annual.tsv.gz",
-        settings=dict(definitions=list(BIRTHS["indicators"]), periods=BIRTHS["change"]["periods"],
-                      annual=BIRTHS["change"]["annual"])),
+        registry="birth_unknown_annual.tsv.gz",
+        settings=dict(definitions=list(BIRTHS["indicators"]), periods=BIRTHS["change"]["periods"])),
 }
 EXWAS_TEXT = {
     "births": dict(labels={k: v["label"] for k, v in BIRTHS["indicators"].items()}, noun="live-birth outcomes",
@@ -1271,13 +1270,12 @@ EXWAS_TEXT = {
 
 
 rule exwas_other_change:
-    """Change and trend ExWAS of the SIH admission or SINASC birth outcomes (same models as the deaths)."""
+    """Change ExWAS of the SINASC birth outcomes (same model as the deaths)."""
     wildcard_constraints:
         kind="births",
         group="births",
     input:
         observed_expected=lambda w: f"data/{EXWAS_SETS[w.kind]['group']}/{EXWAS_SETS[w.kind]['oe']}",
-        annual=lambda w: f"data/{EXWAS_SETS[w.kind]['group']}/{EXWAS_SETS[w.kind]['annual']}",
         registry=lambda w: f"data/{EXWAS_SETS[w.kind]['group']}/{EXWAS_SETS[w.kind]['registry']}",
         exposome="results/exposome_long.tsv",
         coordinates="data/municipality_coordinates.tsv",
@@ -1295,7 +1293,7 @@ rule exwas_other_change:
 
 
 rule plot_exwas_other_change:
-    """Heatmaps of the change and trend ExWAS of the SIH admission or SINASC birth outcomes."""
+    """Heatmap of the change ExWAS of the SINASC birth outcomes."""
     wildcard_constraints:
         kind="births",
         group="births",
@@ -1305,7 +1303,6 @@ rule plot_exwas_other_change:
         style="scripts/mortality/plot_style.py",
     output:
         change="plots/{group}/{kind}_exwas_change.png",
-        trend="plots/{group}/{kind}_exwas_trend.png",
     params:
         settings=lambda w: EXWAS_SETS[w.kind]["settings"] | EXWAS_TEXT[w.kind],
     log:
@@ -1837,10 +1834,9 @@ for SRC, SIN in OUT_SOURCES.items():
 
     rule:
         name: oname("exwas_outcomes_change", SRC)
-        # Exposome vs change of the outcomes: two periods (binomial) and annual trend (conditional Poisson).
+        # Exposome vs change of the outcomes between two periods (binomial; trend model removed 2026-12-06).
         input:
             observed_expected=P("data/neurodegenerative_diseases/outcome_observed_expected.tsv"),
-            annual=P("data/neurodegenerative_diseases/outcome_observed_expected_annual.tsv.gz"),
             registry=P("data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz"),
             exposome="results/exposome_long.tsv",
             coordinates="data/municipality_coordinates.tsv",
@@ -1858,12 +1854,11 @@ for SRC, SIN in OUT_SOURCES.items():
 
     rule:
         name: oname("exwas_outcomes_change_sex", SRC)
-        # Change and trend ExWAS within one sex (registration adjuster of both sexes).
+        # Change ExWAS within one sex (registration adjuster of both sexes).
         wildcard_constraints:
             sex="male|female",
         input:
             observed_expected=P("data/neurodegenerative_diseases/outcome_observed_expected_{sex}.tsv"),
-            annual=P("data/neurodegenerative_diseases/outcome_observed_expected_annual_{sex}.tsv.gz"),
             registry=P("data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz"),
             exposome="results/exposome_long.tsv",
             coordinates="data/municipality_coordinates.tsv",
@@ -1881,14 +1876,13 @@ for SRC, SIN in OUT_SOURCES.items():
 
     rule:
         name: oname("plot_outcomes_change", SRC)
-        # Heatmaps of the change (two periods) and trend (annual) ExWAS.
+        # Heatmap of the change ExWAS (two periods).
         input:
             table=P("results/neurodegenerative_diseases/exwas_outcomes_change.tsv"),
             variables="scripts/exposome/map_variables.py",
             style="scripts/mortality/plot_style.py",
         output:
             change=P("plots/neurodegenerative_diseases/exwas_outcomes_change.png"),
-            trend=P("plots/neurodegenerative_diseases/exwas_outcomes_trend.png"),
         params:
             source=SRC,
         log:
@@ -2124,8 +2118,7 @@ REPORT_FIGURES = (
     + expand("plots/maps_correlation_{year}.png", year=YEARS)
     + ["plots/maps_mfa_groups.png", "plots/maps_mfa_scores_2d.png",
        "plots/neurodegenerative_diseases/outcome_smr_map.png",
-       "plots/neurodegenerative_diseases/exwas_outcomes_change.png",
-       "plots/neurodegenerative_diseases/exwas_outcomes_trend.png"]
+       "plots/neurodegenerative_diseases/exwas_outcomes_change.png"]
 )
 
 

@@ -2,7 +2,7 @@
 
 - asr_ratio: female / male ratio of the yearly age-standardised rate (Segi), one panel per outcome (5 per row), Brazil
   (with 95% CI band) and regions; dashed = Brazil ratio of the 60+ truncated ASR;
-- exwas: RR per SD in women vs men for every exposure (log scales), one panel per outcome x approach (change, trend),
+- exwas: RR per SD in women vs men for every exposure (log scales), one panel per outcome (change ExWAS),
   4 panels per row;
   colour = exposome year; filled = marked in at least one sex; ringed in red = heterogeneous between sexes (q < alpha),
   labelled.
@@ -143,7 +143,7 @@ handles += [Line2D([], [], marker="o", markerfacecolor="white", markeredgecolor=
 H = fig.get_size_inches()[1]
 fig.legend(handles=handles, loc="upper left", ncol=len(handles), frameon=False, fontsize=9,
            bbox_to_anchor=(0.005, 1 - 0.55 / H))
-fig.suptitle(f"Change and trend ExWAS of {T['noun']} fitted separately in men and women", x=0.01, y=1 - 0.05 / H, ha="left",
+fig.suptitle(f"Change ExWAS of {T['noun']} fitted separately in men and women", x=0.01, y=1 - 0.05 / H, ha="left",
              fontsize=13, fontweight="bold", color=ps.TEXT)
 fig.text(0.01, 1 - 0.45 / H, f"Each point = one exposure · diagonal = same RR in both sexes · expected {T['unit']} from each "
          "sex's national rates", fontsize=9, color=ps.TEXT2)
