@@ -106,6 +106,21 @@ def fit_change(y2, n, off, X, groups):
     return r.params, r.bse, bool(r.converged)
 
 
+# Optional restriction to municipalities with good death registration (params.restrict = max % ill-defined, user
+# request 2026-12-06 "restrição"): % of all deaths with an ill-defined cause (R00-R99) over the INITIAL change period,
+# from input.quality (the death registry: year, mun, deaths_all, deaths_ill_defined), the same rule for every source.
+restrict = getattr(sm.params, "restrict", None)
+keep = pd.Series(True, index=muns)
+if restrict is not None:
+    q = pd.read_csv(sm.input.quality, sep="\t", dtype={"mun": str})
+    q = q[q["year"].between(p1a, p1b)].groupby("mun")[["deaths_ill_defined", "deaths_all"]].sum().reindex(muns)
+    pct = 100 * q["deaths_ill_defined"] / q["deaths_all"].where(q["deaths_all"] > 0)
+    keep = pct < float(restrict)
+    print(f"restricted to municipalities with < {restrict}% ill-defined deaths in {P1}: {int(keep.sum())} of "
+          f"{len(muns)}; kept % by region " + ", ".join(
+              f"{r} {v:.0f}" for r, v in (keep.groupby(uf.str[0].map(dict(zip("12345", ["N", "NE", "SE", "S", "CW"])))
+                                                        .to_numpy()).mean() * 100).items()), file=sys.stderr)
+
 rows = []
 for name in names:
     if "outcome" in reg_all.columns:
@@ -114,7 +129,7 @@ for name in names:
     b = oe[(oe["outcome"] == name) & (oe["period"] == P2)].set_index("mun").reindex(muns)
     level = z(np.log(a["smr_eb"]))
     n12 = a["observed"] + b["observed"]
-    base1 = (n12 > 0) & d_ill.notna() & (a["expected"] > 0) & (b["expected"] > 0)
+    base1 = (n12 > 0) & d_ill.notna() & (a["expected"] > 0) & (b["expected"] > 0) & keep
     print(f"{name}: change {P1} -> {P2}: {int(a['observed'].sum()):,} -> {int(b['observed'].sum()):,} {UNIT}, "
           f"{int(base1.sum())} municipalities; Spearman(log SMR change, initial level) "
           f"{np.log(b['smr_eb'] / a['smr_eb']).corr(level, method='spearman'):.2f}", file=sys.stderr)

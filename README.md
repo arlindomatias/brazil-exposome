@@ -195,6 +195,21 @@ associated with mortality above the level expected for the municipality's age an
   collection, formal work and urban population a slower one: registration catching up in poorer municipalities.
   Vascular dementia shows the same axis (poverty RR 1.6). Parkinson and multiple sclerosis have no marked effect;
   epilepsy deaths rise faster in richer, more urban municipalities (illiteracy RR 0.82).
+- **Robustness: registration-quality restriction and death / admission concordance** (user request 2026-12-06;
+  rules `exwas_outcomes_change_restricted` (both sources, wildcard = % limit) and `exwas_source_concordance` →
+  `results/neurodegenerative_diseases/{,admissions_}exwas_outcomes_change_restricted_{10,5}.tsv`,
+  `exwas_source_concordance{,_pairs}.tsv`, `plots/neurodegenerative_diseases/{,admissions_}exwas_outcomes_change_restricted_{10,5}.png`,
+  `exwas_source_concordance{,_restricted_10,_restricted_5}.png`). The change ExWAS is refitted only in municipalities
+  with < 10% (2,296 municipalities for deaths: 79% of the South, 11% of the Northeast) or < 5% (1,002) of all deaths
+  from ill-defined causes in the initial period (death registry for both sources). The socioeconomic axis does not
+  weaken in well-registered municipalities: dementia / Alzheimer death RR for poverty 1.38 / 1.51 (all) → 1.50 / 1.73
+  (< 10%) → 1.38 / 1.75 (< 5%), inadequate sanitation 1.35 / 1.42 → 1.74 / 2.00. So it is not only the catching-up of
+  ill-defined deaths; diagnosis and certification of dementia (instead of another defined cause) and competing
+  mortality remain possible. Deaths and SUS admissions, two independent systems, agree for dementia and Alzheimer
+  (log RR correlation 0.86 / 0.89; 4 / 7 exposures marked in both in the same direction: poverty, illiteracy,
+  sanitation, formal work; none opposite), also after the restriction (0.91 / 0.94). For the other outcomes they do
+  not agree (Parkinson 0.17, multiple sclerosis 0.06, stroke 0.07; motor neuron disease −0.57): their change
+  associations are specific to one system.
 - **Age-standardised rates and joinpoint trends** (`scripts/outcomes/age_standardised_rates.py`, `joinpoint.py` →
   `results/neurodegenerative_diseases/asr_by_year.tsv`, `joinpoint_*.tsv`, `plots/neurodegenerative_diseases/asr_joinpoint.png`,
   `joinpoint_aapc.png`). Yearly direct ASR 2000–2024 (Segi–Doll world standard; also a 60+ truncated ASR, because the

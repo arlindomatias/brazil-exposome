@@ -56,8 +56,13 @@ NOTE = settings.get("note", "Change mostly reflects convergence: municipalities 
                             "registration catching up." if ocfg["source"] == "deaths" else
                     "SAR = standardised admission ratio. SIH counts only SUS-financed admissions: associations mix "
                     "disease, access to hospitals and dependence on SUS.")
+RESTRICT = getattr(sm.params, "restrict", None)   # registration-quality restriction (exwas_outcomes_change_restricted)
+if RESTRICT is not None:
+    NOTE = (f"Only municipalities with < {RESTRICT}% of all deaths from ill-defined causes (R00-R99) in {p1a}-{p1b} "
+            f"(good death registration from the start). " + NOTE)
 TEXT = {
-    "change": (f"Exposome of earlier census years and the CHANGE of {NOUN} between two periods",
+    "change": (f"Exposome of earlier census years and the CHANGE of {NOUN} between two periods"
+               + (f" (municipalities with < {RESTRICT}% ill-defined deaths)" if RESTRICT is not None else ""),
                f"Ratio of {RATIO} {p2a}-{p2b} / {RATIO} {p1a}-{p1b} per 1 SD of the exposure (binomial model of the "
                f"{CASES} of the final period out of both, offset log(E final / E initial); each period's expected "
                f"{CASES} from its own national {STD}, so the change is relative to Brazil; adjusted for the change in "

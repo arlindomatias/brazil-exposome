@@ -1,0 +1,1405 @@
+version	outcome	exposome_year	exposure	label	rr_deaths	q_bh_deaths	marked_deaths	rr_admissions	q_bh_admissions	marked_admissions	class
+all	dementia	2000-2010	altitude_mean	Mean altitude	1.0547	0.08215	False	1.2873	0.15147	False	none
+all	dementia	2000-2010	temperature	Mean temperature	0.93832	0.17932	False	0.65751	0.29964	False	none
+all	dementia	2000-2010	humidity	Relative humidity	0.97971	0.6952	False	0.89541	0.69594	False	none
+all	dementia	2000-2010	radiation	Solar radiation	0.99753	0.95009	False	1.1289	0.72758	False	none
+all	dementia	2000-2010	rainfall	Rainfall	0.9868	0.84091	False	1.0309	0.93252	False	none
+all	dementia	2000-2010	income_per_capita	Income per capita	0.93942	0.046878	False	0.83318	0.070603	False	none
+all	dementia	2000-2010	poverty	Poverty	1.3795	5.4401e-05	True	2.5011	0.0059332	True	replicated
+all	dementia	2000-2010	garbage_collection	Garbage collection	0.73066	0.001408	True	0.5134	0.06931	False	one_same
+all	dementia	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.3507	0.00023688	True	2.9211	0.028958	True	replicated
+all	dementia	2000-2010	illiteracy	Illiteracy, 15+	1.3257	5.4401e-05	True	1.888	0.028958	True	replicated
+all	dementia	2000-2010	primary_education	Primary education, 25+	0.9079	0.0042989	True	0.78468	0.056376	False	one_same
+all	dementia	2000-2010	higher_education	Higher education, 25+	0.88865	0.0008883	True	0.83569	0.13228	False	one_same
+all	dementia	2000-2010	aged_65_plus	Population aged 65+	0.945	0.21276	False	1.1804	0.16198	False	none
+all	dementia	2000-2010	population_density	Population density	0.95609	0.18001	False	0.79247	0.01992	True	one_same
+all	dementia	2000-2010	formal_work	Formal work	0.82906	0.0017924	True	0.62072	0.01851	True	replicated
+all	dementia	2000-2010	urban_population	Urban population	0.87291	0.00071977	True	0.67394	0.061291	False	one_same
+all	dementia	2000-2010	race_brown	Brown (parda)	1.1623	5.4401e-05	True	0.91008	0.7651	False	one_opposite
+all	dementia	2000-2010	race_white	White	0.87771	0.0012417	True	0.99755	0.99395	False	one_same
+all	dementia	2000-2010	race_black	Black (preta)	1.0083	0.83864	False	0.99336	0.99395	False	none
+all	dementia	2000-2010	race_indigenous	Indigenous	0.99804	0.95009	False	0.9988	0.99395	False	none
+all	dementia	2000-2010	race_asian	Asian (amarela)	0.9713	0.1558	False	0.89076	0.29964	False	none
+all	dementia	2000-2010	hospital_beds	Hospital beds	0.89657	0.00019821	True	1.1405	0.076157	False	one_opposite
+all	dementia	2000-2010	vaccination_coverage	Infant vaccination	1.0597	0.025173	False	1.0229	0.93252	False	none
+all	dementia	2000-2010	obesity_adults	Adult obesity	0.9224	0.041453	False	0.92871	0.13228	False	none
+all	dementia	2000-2010	pap_smear_ratio	Pap smears (SUS)	1.0767	0.085613	False	1.2347	0.11281	False	none
+all	dementia	2000-2010	mammography_ratio	Mammograms (SUS)	0.96695	0.57909	False	0.91606	0.27256	False	none
+all	dementia	2000-2010	doctors	Doctors	0.92752	0.0044505	False	0.92411	0.43503	False	none
+all	dementia	2000-2010	distance_icu_km	Distance to ICU beds	1.0769	8.4622e-05	False	1.2185	0.001313	True	one_same
+all	dementia	2000-2010	distance_ct_km	Distance to a CT scanner	1.0765	0.00011619	False	1.2285	0.0024239	True	one_same
+all	dementia	2000-2010	distance_oncology_km	Distance to an oncology centre	1.059	0.017168	False	1.1687	0.012999	True	one_same
+all	dementia	2000-2010	agriculture	Agriculture	0.99589	0.83864	False	1.1125	0.137	False	none
+all	dementia	2000-2010	pasture	Pasture	1.0558	0.51066	False	1.3691	0.18437	False	none
+all	dementia	2000-2010	natural_forest	Natural forest and savanna	1.0646	0.025173	False	0.9979	0.99395	False	none
+all	dementia	2000-2010	urban_area	Urban area	0.9689	0.18001	False	0.84177	0.01992	True	one_same
+all	dementia	2000-2010	mining_area	Mining area	1.0053	0.6952	False	0.93283	0.35295	False	none
+all	dementia	2000-2010	pm25	PM2.5	0.94354	0.60168	False	0.62119	0.094974	False	none
+all	dementia	2000-2010	no2	NO2	0.96577	0.29539	False	0.82788	0.068725	False	none
+all	dementia	2000-2010	fire_hotspots	Fire hotspots	1.0269	0.43905	False	1.1228	0.53707	False	none
+all	dementia	2000-2010	pesticide_poisoning	Pesticide poisoning	0.95397	0.00023688	False	0.90762	0.69594	False	none
+all	alzheimer	2000-2010	altitude_mean	Mean altitude	1.0355	0.045994	False	1.2552	0.21815	False	none
+all	alzheimer	2000-2010	temperature	Mean temperature	0.96522	0.087783	False	0.69894	0.21902	False	none
+all	alzheimer	2000-2010	humidity	Relative humidity	0.9566	0.21334	False	0.88354	0.50767	False	none
+all	alzheimer	2000-2010	radiation	Solar radiation	1.0453	0.22455	False	1.0175	0.93307	False	none
+all	alzheimer	2000-2010	rainfall	Rainfall	0.94001	0.16708	False	0.94486	0.87143	False	none
+all	alzheimer	2000-2010	income_per_capita	Income per capita	0.91119	1.1146e-11	False	0.84994	0.028166	True	one_same
+all	alzheimer	2000-2010	poverty	Poverty	1.5069	8.5216e-18	True	2.5938	0.00052415	True	replicated
+all	alzheimer	2000-2010	garbage_collection	Garbage collection	0.6887	1.0152e-08	True	0.39382	0.0025536	True	replicated
+all	alzheimer	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.4183	2.0114e-08	True	3.3128	0.0017741	True	replicated
+all	alzheimer	2000-2010	illiteracy	Illiteracy, 15+	1.4304	6.8543e-24	True	2.2598	0.00075729	True	replicated
+all	alzheimer	2000-2010	primary_education	Primary education, 25+	0.87685	5.8384e-15	True	0.81165	0.026899	True	replicated
+all	alzheimer	2000-2010	higher_education	Higher education, 25+	0.85674	1.1792e-23	True	0.82589	0.028166	True	replicated
+all	alzheimer	2000-2010	aged_65_plus	Population aged 65+	0.9497	0.086117	False	1.2812	7.9051e-07	True	one_opposite
+all	alzheimer	2000-2010	population_density	Population density	0.93039	0.00029008	False	0.85558	0.161	False	none
+all	alzheimer	2000-2010	formal_work	Formal work	0.78715	6.4899e-11	True	0.65664	0.0049396	True	replicated
+all	alzheimer	2000-2010	urban_population	Urban population	0.83218	5.152e-12	True	0.70028	0.086545	False	one_same
+all	alzheimer	2000-2010	race_brown	Brown (parda)	1.1678	0.00013947	True	0.96828	0.93307	False	one_opposite
+all	alzheimer	2000-2010	race_white	White	0.87953	0.0017643	True	1.0821	0.88984	False	one_opposite
+all	alzheimer	2000-2010	race_black	Black (preta)	0.98865	0.62354	False	0.91418	0.83461	False	none
+all	alzheimer	2000-2010	race_indigenous	Indigenous	0.98245	0.45617	False	0.84352	0.14997	False	none
+all	alzheimer	2000-2010	race_asian	Asian (amarela)	0.9483	0.0013117	False	0.90516	0.019487	True	one_same
+all	alzheimer	2000-2010	hospital_beds	Hospital beds	0.87685	2.4322e-08	True	1.0066	0.96501	False	one_opposite
+all	alzheimer	2000-2010	vaccination_coverage	Infant vaccination	1.0946	9.8837e-09	False	0.98291	0.93307	False	none
+all	alzheimer	2000-2010	obesity_adults	Adult obesity	0.9126	0.00013947	False	0.7982	0.030203	True	one_same
+all	alzheimer	2000-2010	pap_smear_ratio	Pap smears (SUS)	1.1051	0.0006157	True	1.2067	0.32087	False	one_same
+all	alzheimer	2000-2010	mammography_ratio	Mammograms (SUS)	0.9435	0.087961	False	0.73782	7.9051e-07	True	one_same
+all	alzheimer	2000-2010	doctors	Doctors	0.88869	7.735e-09	True	0.96629	0.87143	False	one_same
+all	alzheimer	2000-2010	distance_icu_km	Distance to ICU beds	1.0969	2.2059e-09	False	1.2654	3.0516e-05	True	one_same
+all	alzheimer	2000-2010	distance_ct_km	Distance to a CT scanner	1.0976	3.9015e-09	False	1.2687	0.0014541	True	one_same
+all	alzheimer	2000-2010	distance_oncology_km	Distance to an oncology centre	1.0762	1.5893e-08	False	1.1399	0.028166	True	one_same
+all	alzheimer	2000-2010	agriculture	Agriculture	1.037	0.070057	False	0.84259	0.019487	True	one_opposite
+all	alzheimer	2000-2010	pasture	Pasture	1.0683	0.1852	False	1.473	0.028166	True	one_same
+all	alzheimer	2000-2010	natural_forest	Natural forest and savanna	1.0514	0.21334	False	1.2737	0.23952	False	none
+all	alzheimer	2000-2010	urban_area	Urban area	0.9499	0.00024941	False	0.8963	0.21436	False	none
+all	alzheimer	2000-2010	mining_area	Mining area	1.0036	0.74944	False	0.94345	0.20694	False	none
+all	alzheimer	2000-2010	pm25	PM2.5	0.91199	0.13511	False	0.78423	0.4928	False	none
+all	alzheimer	2000-2010	no2	NO2	0.93975	0.0017736	False	0.8886	0.32087	False	none
+all	alzheimer	2000-2010	fire_hotspots	Fire hotspots	1.044	0.022046	False	1.1598	0.50882	False	none
+all	alzheimer	2000-2010	pesticide_poisoning	Pesticide poisoning	0.96536	0.068585	False	0.85544	0.028166	True	one_same
+all	parkinson	2000-2010	altitude_mean	Mean altitude	0.99076	0.98373	False	1.1923	0.17762	False	none
+all	parkinson	2000-2010	temperature	Mean temperature	1.031	0.98373	False	0.7104	0.17351	False	none
+all	parkinson	2000-2010	humidity	Relative humidity	1.0054	0.98373	False	0.98153	0.91758	False	none
+all	parkinson	2000-2010	radiation	Solar radiation	1.027	0.98373	False	0.82094	0.4765	False	none
+all	parkinson	2000-2010	rainfall	Rainfall	1.0117	0.98373	False	0.94594	0.91211	False	none
+all	parkinson	2000-2010	income_per_capita	Income per capita	0.99169	0.98373	False	0.99148	0.91758	False	none
+all	parkinson	2000-2010	poverty	Poverty	0.99895	0.98373	False	1.4288	0.05903	False	none
+all	parkinson	2000-2010	garbage_collection	Garbage collection	0.90389	0.24795	False	0.73404	0.05903	False	none
+all	parkinson	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.0572	0.98373	False	1.4836	0.0046416	True	one_same
+all	parkinson	2000-2010	illiteracy	Illiteracy, 15+	1.0067	0.98373	False	1.2985	0.18275	False	none
+all	parkinson	2000-2010	primary_education	Primary education, 25+	0.99853	0.98373	False	0.9403	0.6155	False	none
+all	parkinson	2000-2010	higher_education	Higher education, 25+	0.98622	0.98373	False	0.94445	0.72609	False	none
+all	parkinson	2000-2010	aged_65_plus	Population aged 65+	0.93959	0.47013	False	1.0676	0.6155	False	none
+all	parkinson	2000-2010	population_density	Population density	0.99961	0.98373	False	0.98564	0.91758	False	none
+all	parkinson	2000-2010	formal_work	Formal work	1.0305	0.98373	False	0.8103	0.17351	False	none
+all	parkinson	2000-2010	urban_population	Urban population	1.0235	0.96979	False	0.84406	0.10701	False	none
+all	parkinson	2000-2010	race_brown	Brown (parda)	1.0571	0.98373	False	1.0829	0.91211	False	none
+all	parkinson	2000-2010	race_white	White	0.95544	0.98373	False	0.89024	0.83326	False	none
+all	parkinson	2000-2010	race_black	Black (preta)	0.99917	0.98373	False	1.0522	0.82636	False	none
+all	parkinson	2000-2010	race_indigenous	Indigenous	0.99818	0.98373	False	1.0734	0.6155	False	none
+all	parkinson	2000-2010	race_asian	Asian (amarela)	1.0009	0.98373	False	1.0063	0.91758	False	none
+all	parkinson	2000-2010	hospital_beds	Hospital beds	0.97489	0.87798	False	0.95925	0.72609	False	none
+all	parkinson	2000-2010	vaccination_coverage	Infant vaccination	0.9948	0.98373	False	0.90235	0.27459	False	none
+all	parkinson	2000-2010	obesity_adults	Adult obesity	0.98996	0.98373	False	0.88469	0.10701	False	none
+all	parkinson	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.96645	0.87798	False	0.92156	0.50334	False	none
+all	parkinson	2000-2010	mammography_ratio	Mammograms (SUS)	1.0121	0.98373	False	0.78723	0.0046416	True	one_opposite
+all	parkinson	2000-2010	doctors	Doctors	1.0109	0.98373	False	0.9861	0.91758	False	none
+all	parkinson	2000-2010	distance_icu_km	Distance to ICU beds	0.99037	0.98373	False	1.1317	0.054807	False	none
+all	parkinson	2000-2010	distance_ct_km	Distance to a CT scanner	1.0022	0.98373	False	1.1794	0.0042572	True	one_same
+all	parkinson	2000-2010	distance_oncology_km	Distance to an oncology centre	0.99787	0.98373	False	1.0493	0.6155	False	none
+all	parkinson	2000-2010	agriculture	Agriculture	1.0114	0.98373	False	0.83434	0.0085987	True	one_opposite
+all	parkinson	2000-2010	pasture	Pasture	1.0115	0.98373	False	1.0433	0.91211	False	none
+all	parkinson	2000-2010	natural_forest	Natural forest and savanna	0.99915	0.98373	False	1.1767	0.27459	False	none
+all	parkinson	2000-2010	urban_area	Urban area	1.0018	0.98373	False	0.99268	0.91758	False	none
+all	parkinson	2000-2010	mining_area	Mining area	1.0209	0.24795	False	0.99935	0.99253	False	none
+all	parkinson	2000-2010	pm25	PM2.5	0.92493	0.47013	False	1.0381	0.91758	False	none
+all	parkinson	2000-2010	no2	NO2	0.98957	0.98373	False	1.0091	0.91758	False	none
+all	parkinson	2000-2010	fire_hotspots	Fire hotspots	1.0277	0.87798	False	1.1513	0.22576	False	none
+all	parkinson	2000-2010	pesticide_poisoning	Pesticide poisoning	1.006	0.98373	False	0.90341	0.17351	False	none
+all	dementia_any_mention	2000-2010	altitude_mean	Mean altitude	1.1113	0.31709	False	1.3227	0.28325	False	none
+all	dementia_any_mention	2000-2010	temperature	Mean temperature	0.88093	0.62959	False	0.62433	0.39165	False	none
+all	dementia_any_mention	2000-2010	humidity	Relative humidity	1.0324	0.92613	False	1.0625	0.92417	False	none
+all	dementia_any_mention	2000-2010	radiation	Solar radiation	0.90064	0.65323	False	0.92403	0.87719	False	none
+all	dementia_any_mention	2000-2010	rainfall	Rainfall	1.1565	0.56511	False	1.0182	0.99504	False	none
+all	dementia_any_mention	2000-2010	income_per_capita	Income per capita	1.0011	0.98588	False	0.9105	0.22492	False	none
+all	dementia_any_mention	2000-2010	poverty	Poverty	1.124	0.92613	False	1.6622	0.17108	False	none
+all	dementia_any_mention	2000-2010	garbage_collection	Garbage collection	0.77552	0.61005	False	0.71265	0.22426	False	none
+all	dementia_any_mention	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.275	0.61005	False	1.7766	0.22492	False	none
+all	dementia_any_mention	2000-2010	illiteracy	Illiteracy, 15+	1.1306	0.92613	False	1.269	0.39165	False	none
+all	dementia_any_mention	2000-2010	primary_education	Primary education, 25+	0.97888	0.92613	False	0.90091	0.59657	False	none
+all	dementia_any_mention	2000-2010	higher_education	Higher education, 25+	0.96476	0.92613	False	0.93977	0.6859	False	none
+all	dementia_any_mention	2000-2010	aged_65_plus	Population aged 65+	0.94172	0.92613	False	0.97329	0.93953	False	none
+all	dementia_any_mention	2000-2010	population_density	Population density	1.0181	0.92613	False	0.88977	0.46416	False	none
+all	dementia_any_mention	2000-2010	formal_work	Formal work	0.93967	0.92613	False	0.83147	0.46416	False	none
+all	dementia_any_mention	2000-2010	urban_population	Urban population	0.97105	0.92613	False	0.84508	0.66748	False	none
+all	dementia_any_mention	2000-2010	race_brown	Brown (parda)	1.1343	0.032062	True	0.99477	0.99504	False	one_opposite
+all	dementia_any_mention	2000-2010	race_white	White	0.8807	0.21641	False	0.92257	0.87719	False	none
+all	dementia_any_mention	2000-2010	race_black	Black (preta)	1.0523	0.92613	False	0.99436	0.99504	False	none
+all	dementia_any_mention	2000-2010	race_indigenous	Indigenous	0.96706	0.92613	False	1.1334	0.64522	False	none
+all	dementia_any_mention	2000-2010	race_asian	Asian (amarela)	1.0532	0.088691	False	0.88722	0.31575	False	none
+all	dementia_any_mention	2000-2010	hospital_beds	Hospital beds	0.95617	0.82033	False	1.0735	0.86198	False	none
+all	dementia_any_mention	2000-2010	vaccination_coverage	Infant vaccination	0.99238	0.9587	False	0.98553	0.99504	False	none
+all	dementia_any_mention	2000-2010	obesity_adults	Adult obesity	0.94458	0.92613	False	0.9618	0.82398	False	none
+all	dementia_any_mention	2000-2010	pap_smear_ratio	Pap smears (SUS)	1.0109	0.9587	False	1.0535	0.87719	False	none
+all	dementia_any_mention	2000-2010	mammography_ratio	Mammograms (SUS)	1.0345	0.92613	False	0.92872	0.87719	False	none
+all	dementia_any_mention	2000-2010	doctors	Doctors	1.0354	0.92613	False	1.0047	0.99504	False	none
+all	dementia_any_mention	2000-2010	distance_icu_km	Distance to ICU beds	1.0285	0.92613	False	1.0879	0.39165	False	none
+all	dementia_any_mention	2000-2010	distance_ct_km	Distance to a CT scanner	1.0249	0.92613	False	1.0803	0.54451	False	none
+all	dementia_any_mention	2000-2010	distance_oncology_km	Distance to an oncology centre	1.0116	0.92613	False	1.0828	0.28325	False	none
+all	dementia_any_mention	2000-2010	agriculture	Agriculture	0.91178	0.088691	False	0.98824	0.99504	False	none
+all	dementia_any_mention	2000-2010	pasture	Pasture	1.0139	0.9587	False	1.2485	0.60076	False	none
+all	dementia_any_mention	2000-2010	natural_forest	Natural forest and savanna	1.0932	0.088691	False	1.0595	0.92761	False	none
+all	dementia_any_mention	2000-2010	urban_area	Urban area	1.0124	0.92613	False	0.91359	0.49663	False	none
+all	dementia_any_mention	2000-2010	mining_area	Mining area	1.0077	0.92613	False	1.0027	0.99504	False	none
+all	dementia_any_mention	2000-2010	pm25	PM2.5	1.0449	0.92613	False	0.79849	0.64522	False	none
+all	dementia_any_mention	2000-2010	no2	NO2	1.0204	0.92613	False	0.92028	0.60076	False	none
+all	dementia_any_mention	2000-2010	fire_hotspots	Fire hotspots	0.99517	0.97901	False	1.0969	0.86671	False	none
+all	dementia_any_mention	2000-2010	pesticide_poisoning	Pesticide poisoning	0.9248	0.088691	False	0.99918	0.99504	False	none
+all	motor_neuron	2000-2010	altitude_mean	Mean altitude	0.9923	0.78082	False	1.1126	0.25343	False	none
+all	motor_neuron	2000-2010	temperature	Mean temperature	1.0261	0.6144	False	1.0082	0.95098	False	none
+all	motor_neuron	2000-2010	humidity	Relative humidity	0.96907	0.42864	False	0.87487	0.3536	False	none
+all	motor_neuron	2000-2010	radiation	Solar radiation	1.0763	0.047815	False	1.1159	0.3072	False	none
+all	motor_neuron	2000-2010	rainfall	Rainfall	0.89908	0.0072932	True	1.2266	0.17677	False	one_opposite
+all	motor_neuron	2000-2010	income_per_capita	Income per capita	0.93281	4.8484e-09	False	1.0963	0.1868	False	none
+all	motor_neuron	2000-2010	poverty	Poverty	1.3047	3.9518e-09	True	0.89986	0.31412	False	one_opposite
+all	motor_neuron	2000-2010	garbage_collection	Garbage collection	0.87946	0.086597	False	1.1871	0.31412	False	none
+all	motor_neuron	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.2886	1.4229e-07	True	0.87139	0.22548	False	one_opposite
+all	motor_neuron	2000-2010	illiteracy	Illiteracy, 15+	1.2686	3.1578e-09	True	0.83153	0.098543	False	one_opposite
+all	motor_neuron	2000-2010	primary_education	Primary education, 25+	0.90467	3.9e-09	True	1.1145	0.098543	False	one_opposite
+all	motor_neuron	2000-2010	higher_education	Higher education, 25+	0.90395	4.5702e-10	True	1.0905	0.13708	False	one_opposite
+all	motor_neuron	2000-2010	aged_65_plus	Population aged 65+	1.0016	0.93273	False	0.95863	0.7357	False	none
+all	motor_neuron	2000-2010	population_density	Population density	0.92461	8.5199e-14	False	1.1264	0.17677	False	none
+all	motor_neuron	2000-2010	formal_work	Formal work	0.84329	7.3686e-09	True	1.2191	0.098543	False	one_opposite
+all	motor_neuron	2000-2010	urban_population	Urban population	0.87691	6.0965e-05	True	1.1079	0.19284	False	one_opposite
+all	motor_neuron	2000-2010	race_brown	Brown (parda)	1.0839	0.17582	False	1.2632	0.61134	False	none
+all	motor_neuron	2000-2010	race_white	White	0.9208	0.17689	False	0.8032	0.61134	False	none
+all	motor_neuron	2000-2010	race_black	Black (preta)	0.98685	0.66971	False	0.94662	0.52693	False	none
+all	motor_neuron	2000-2010	race_indigenous	Indigenous	1.0569	0.35716	False	1.1206	0.60654	False	none
+all	motor_neuron	2000-2010	race_asian	Asian (amarela)	0.94424	3.4214e-11	False	1.1503	0.15946	False	none
+all	motor_neuron	2000-2010	hospital_beds	Hospital beds	0.91212	0.016963	False	1.0589	0.61134	False	none
+all	motor_neuron	2000-2010	vaccination_coverage	Infant vaccination	1.1178	0.0029827	True	0.8167	0.01246	True	opposite
+all	motor_neuron	2000-2010	obesity_adults	Adult obesity	0.93667	0.051019	False	1.0706	0.40373	False	none
+all	motor_neuron	2000-2010	pap_smear_ratio	Pap smears (SUS)	1.0897	0.0072932	False	0.85769	0.40373	False	none
+all	motor_neuron	2000-2010	mammography_ratio	Mammograms (SUS)	0.95872	0.22933	False	1.0515	0.61134	False	none
+all	motor_neuron	2000-2010	doctors	Doctors	0.91763	3.5971e-08	False	1.1825	0.098543	False	none
+all	motor_neuron	2000-2010	distance_icu_km	Distance to ICU beds	1.0999	2.4268e-09	False	0.92528	0.098543	False	none
+all	motor_neuron	2000-2010	distance_ct_km	Distance to a CT scanner	1.1038	2.4268e-09	True	0.94362	0.22548	False	one_opposite
+all	motor_neuron	2000-2010	distance_oncology_km	Distance to an oncology centre	1.0581	4.8711e-16	False	0.92891	0.13129	False	none
+all	motor_neuron	2000-2010	agriculture	Agriculture	1.0587	0.09605	False	0.93574	0.31412	False	none
+all	motor_neuron	2000-2010	pasture	Pasture	1.0924	5.537e-07	False	0.82615	0.40373	False	none
+all	motor_neuron	2000-2010	natural_forest	Natural forest and savanna	1.0325	0.61789	False	0.95356	0.7357	False	none
+all	motor_neuron	2000-2010	urban_area	Urban area	0.94759	9.4312e-13	False	1.1027	0.13708	False	none
+all	motor_neuron	2000-2010	mining_area	Mining area	0.99043	0.35716	False	1.1505	0.26371	False	none
+all	motor_neuron	2000-2010	pm25	PM2.5	0.85708	1.0055e-06	True	0.99489	0.97395	False	one_same
+all	motor_neuron	2000-2010	no2	NO2	0.92769	5.2497e-12	False	1.1421	0.1868	False	none
+all	motor_neuron	2000-2010	fire_hotspots	Fire hotspots	1.064	0.001739	False	0.9766	0.8661	False	none
+all	motor_neuron	2000-2010	pesticide_poisoning	Pesticide poisoning	0.97853	0.26458	False	0.82551	0.1868	False	none
+all	multiple_sclerosis	2000-2010	altitude_mean	Mean altitude	1.044	0.88611	False	1.217	0.26366	False	none
+all	multiple_sclerosis	2000-2010	temperature	Mean temperature	0.88172	0.47379	False	0.6274	0.12188	False	none
+all	multiple_sclerosis	2000-2010	humidity	Relative humidity	0.99819	0.99621	False	1.1298	0.78994	False	none
+all	multiple_sclerosis	2000-2010	radiation	Solar radiation	0.91161	0.47379	False	0.66055	0.2786	False	none
+all	multiple_sclerosis	2000-2010	rainfall	Rainfall	1.0094	0.99621	False	1.0108	0.95042	False	none
+all	multiple_sclerosis	2000-2010	income_per_capita	Income per capita	0.99826	0.99621	False	1.046	0.34272	False	none
+all	multiple_sclerosis	2000-2010	poverty	Poverty	1.0561	0.88611	False	1.2393	0.19851	False	none
+all	multiple_sclerosis	2000-2010	garbage_collection	Garbage collection	0.97168	0.99621	False	0.71819	0.13933	False	none
+all	multiple_sclerosis	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.006	0.99621	False	1.28	0.052932	False	none
+all	multiple_sclerosis	2000-2010	illiteracy	Illiteracy, 15+	1.0583	0.88611	False	1.1297	0.55788	False	none
+all	multiple_sclerosis	2000-2010	primary_education	Primary education, 25+	0.97643	0.88611	False	1.0111	0.85788	False	none
+all	multiple_sclerosis	2000-2010	higher_education	Higher education, 25+	0.99986	0.99621	False	0.96941	0.49786	False	none
+all	multiple_sclerosis	2000-2010	aged_65_plus	Population aged 65+	1.0676	0.88611	False	0.85976	9.7156e-05	True	one_opposite
+all	multiple_sclerosis	2000-2010	population_density	Population density	0.97015	0.88611	False	1.146	0.11852	False	none
+all	multiple_sclerosis	2000-2010	formal_work	Formal work	0.93959	0.88611	False	0.95963	0.83734	False	none
+all	multiple_sclerosis	2000-2010	urban_population	Urban population	0.97529	0.88611	False	1.0067	0.94663	False	none
+all	multiple_sclerosis	2000-2010	race_brown	Brown (parda)	0.89166	0.88611	False	1.9029	9.7156e-05	True	one_opposite
+all	multiple_sclerosis	2000-2010	race_white	White	1.0923	0.88611	False	0.51259	6.4424e-05	True	one_opposite
+all	multiple_sclerosis	2000-2010	race_black	Black (preta)	1.0136	0.99621	False	1.343	0.0023446	True	one_same
+all	multiple_sclerosis	2000-2010	race_indigenous	Indigenous	1.0472	0.88611	False	1.1581	0.3829	False	none
+all	multiple_sclerosis	2000-2010	race_asian	Asian (amarela)	1.0537	0.47379	False	1.1163	0.12188	False	none
+all	multiple_sclerosis	2000-2010	hospital_beds	Hospital beds	1.1187	0.54767	False	0.85639	0.11662	False	none
+all	multiple_sclerosis	2000-2010	vaccination_coverage	Infant vaccination	0.9897	0.99621	False	0.95917	0.78994	False	none
+all	multiple_sclerosis	2000-2010	obesity_adults	Adult obesity	0.98482	0.99621	False	0.94834	0.83734	False	none
+all	multiple_sclerosis	2000-2010	pap_smear_ratio	Pap smears (SUS)	1.0364	0.88611	False	0.86718	0.29258	False	none
+all	multiple_sclerosis	2000-2010	mammography_ratio	Mammograms (SUS)	0.97764	0.88611	False	0.87343	0.011402	True	one_same
+all	multiple_sclerosis	2000-2010	doctors	Doctors	0.97905	0.88611	False	1.0379	0.58353	False	none
+all	multiple_sclerosis	2000-2010	distance_icu_km	Distance to ICU beds	1.0167	0.90739	False	0.97912	0.78994	False	none
+all	multiple_sclerosis	2000-2010	distance_ct_km	Distance to a CT scanner	1.0099	0.99621	False	1.0131	0.85788	False	none
+all	multiple_sclerosis	2000-2010	distance_oncology_km	Distance to an oncology centre	1.0202	0.88611	False	0.98288	0.58353	False	none
+all	multiple_sclerosis	2000-2010	agriculture	Agriculture	0.99314	0.99621	False	0.73082	0.013091	True	one_same
+all	multiple_sclerosis	2000-2010	pasture	Pasture	1.0128	0.99621	False	0.81127	0.11662	False	none
+all	multiple_sclerosis	2000-2010	natural_forest	Natural forest and savanna	0.97611	0.99621	False	1.2536	0.23518	False	none
+all	multiple_sclerosis	2000-2010	urban_area	Urban area	0.9866	0.88611	False	1.0941	0.13076	False	none
+all	multiple_sclerosis	2000-2010	mining_area	Mining area	0.968	0.88611	False	1.0535	0.32659	False	none
+all	multiple_sclerosis	2000-2010	pm25	PM2.5	1.1574	0.47379	False	1.4655	0.23	False	none
+all	multiple_sclerosis	2000-2010	no2	NO2	0.98184	0.88611	False	1.1694	0.11662	False	none
+all	multiple_sclerosis	2000-2010	fire_hotspots	Fire hotspots	1.0033	0.99621	False	0.95111	0.85788	False	none
+all	multiple_sclerosis	2000-2010	pesticide_poisoning	Pesticide poisoning	1.057	0.88611	False	0.94805	0.58353	False	none
+all	huntington	2000-2010	altitude_mean	Mean altitude	0.96747	0.91104	False	1.1394	0.73385	False	none
+all	huntington	2000-2010	temperature	Mean temperature	0.92733	0.89456	False	0.57452	0.47542	False	none
+all	huntington	2000-2010	humidity	Relative humidity	1.1896	0.82009	False	1.5314	0.47542	False	none
+all	huntington	2000-2010	radiation	Solar radiation	0.83099	0.82009	False	0.48501	0.36693	False	none
+all	huntington	2000-2010	rainfall	Rainfall	1.4169	0.5467	False	1.6664	0.42252	False	none
+all	huntington	2000-2010	income_per_capita	Income per capita	0.96511	0.89456	False	1.0719	0.47542	False	none
+all	huntington	2000-2010	poverty	Poverty	1.3299	0.82009	False	0.89564	0.78747	False	none
+all	huntington	2000-2010	garbage_collection	Garbage collection	0.97703	0.96755	False	1.6332	0.058765	False	none
+all	huntington	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.2984	0.82009	False	0.77827	0.56733	False	none
+all	huntington	2000-2010	illiteracy	Illiteracy, 15+	1.1935	0.82009	False	0.79583	0.6428	False	none
+all	huntington	2000-2010	primary_education	Primary education, 25+	0.92683	0.82009	False	1.0377	0.78405	False	none
+all	huntington	2000-2010	higher_education	Higher education, 25+	0.92527	0.82009	False	1.0305	0.78722	False	none
+all	huntington	2000-2010	aged_65_plus	Population aged 65+	1.0445	0.89456	False	0.81909	0.47542	False	none
+all	huntington	2000-2010	population_density	Population density	1.024	0.92371	False	1.1358	0.47542	False	none
+all	huntington	2000-2010	formal_work	Formal work	0.78563	0.80944	False	1.0093	0.98825	False	none
+all	huntington	2000-2010	urban_population	Urban population	0.8214	0.74714	False	1.0014	0.98825	False	none
+all	huntington	2000-2010	race_brown	Brown (parda)	1.2327	0.82009	False	0.50775	0.61032	False	none
+all	huntington	2000-2010	race_white	White	0.86738	0.82009	False	1.8139	0.65658	False	none
+all	huntington	2000-2010	race_black	Black (preta)	0.78477	0.5467	False	1.0163	0.98825	False	none
+all	huntington	2000-2010	race_indigenous	Indigenous	1.565	0.13042	False	1.2613	0.61032	False	none
+all	huntington	2000-2010	race_asian	Asian (amarela)	0.99982	0.99783	False	0.91695	0.78722	False	none
+all	huntington	2000-2010	hospital_beds	Hospital beds	0.82926	0.5467	False	1.2142	0.47542	False	none
+all	huntington	2000-2010	vaccination_coverage	Infant vaccination	0.97366	0.89456	False	1.0095	0.98825	False	none
+all	huntington	2000-2010	obesity_adults	Adult obesity	1.0075	0.96755	False	1.1865	0.47542	False	none
+all	huntington	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.97995	0.9583	False	0.82882	0.52605	False	none
+all	huntington	2000-2010	mammography_ratio	Mammograms (SUS)	0.96116	0.89456	False	1.3699	0.47542	False	none
+all	huntington	2000-2010	doctors	Doctors	0.82103	0.13042	False	1.1782	0.47542	False	none
+all	huntington	2000-2010	distance_icu_km	Distance to ICU beds	1.0513	0.82009	False	1.0704	0.47542	False	none
+all	huntington	2000-2010	distance_ct_km	Distance to a CT scanner	1.067	0.82009	False	1.0784	0.56252	False	none
+all	huntington	2000-2010	distance_oncology_km	Distance to an oncology centre	1.0132	0.91159	False	0.85566	0.36693	False	none
+all	huntington	2000-2010	agriculture	Agriculture	0.96458	0.89456	False	0.84986	0.6428	False	none
+all	huntington	2000-2010	pasture	Pasture	0.82392	0.74714	False	0.89572	0.78722	False	none
+all	huntington	2000-2010	natural_forest	Natural forest and savanna	1.1904	0.82009	False	1.2889	0.47542	False	none
+all	huntington	2000-2010	urban_area	Urban area	1.0089	0.96755	False	1.0672	0.47542	False	none
+all	huntington	2000-2010	mining_area	Mining area	1.0084	0.92371	False	0.94908	0.47542	False	none
+all	huntington	2000-2010	pm25	PM2.5	1.3268	0.80944	False	1.4224	0.47542	False	none
+all	huntington	2000-2010	no2	NO2	1.009	0.96755	False	1.1194	0.36693	False	none
+all	huntington	2000-2010	fire_hotspots	Fire hotspots	0.89923	0.82009	False	0.81211	0.47542	False	none
+all	huntington	2000-2010	pesticide_poisoning	Pesticide poisoning	0.8859	0.82009	False	1.3418	0.47542	False	none
+all	vascular_dementia	2000-2010	altitude_mean	Mean altitude	1.2761	0.13564	False	1.1992	0.73132	False	none
+all	vascular_dementia	2000-2010	temperature	Mean temperature	0.78986	0.744	False	0.59687	0.34829	False	none
+all	vascular_dementia	2000-2010	humidity	Relative humidity	0.82308	0.744	False	1.151	0.73132	False	none
+all	vascular_dementia	2000-2010	radiation	Solar radiation	0.97613	0.98955	False	0.77274	0.73132	False	none
+all	vascular_dementia	2000-2010	rainfall	Rainfall	0.92386	0.87069	False	0.69524	0.42654	False	none
+all	vascular_dementia	2000-2010	income_per_capita	Income per capita	0.9983	0.98955	False	0.93458	0.73132	False	none
+all	vascular_dementia	2000-2010	poverty	Poverty	1.57	0.30266	False	2.143	0.30904	False	none
+all	vascular_dementia	2000-2010	garbage_collection	Garbage collection	0.72139	0.30266	False	0.72167	0.5032	False	none
+all	vascular_dementia	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.7807	0.17152	False	2.0252	0.0084434	True	one_same
+all	vascular_dementia	2000-2010	illiteracy	Illiteracy, 15+	1.3871	0.30477	False	1.5502	0.43207	False	none
+all	vascular_dementia	2000-2010	primary_education	Primary education, 25+	0.93081	0.80606	False	0.89767	0.73132	False	none
+all	vascular_dementia	2000-2010	higher_education	Higher education, 25+	0.93463	0.80606	False	0.97699	0.82384	False	none
+all	vascular_dementia	2000-2010	aged_65_plus	Population aged 65+	0.92423	0.80606	False	1.0235	0.90005	False	none
+all	vascular_dementia	2000-2010	population_density	Population density	1.0368	0.93566	False	0.8905	0.73132	False	none
+all	vascular_dementia	2000-2010	formal_work	Formal work	0.74606	0.26991	False	0.74377	0.43207	False	none
+all	vascular_dementia	2000-2010	urban_population	Urban population	0.80927	0.38156	False	0.83004	0.73132	False	none
+all	vascular_dementia	2000-2010	race_brown	Brown (parda)	1.9728	0.037794	True	1.3553	0.34829	False	one_same
+all	vascular_dementia	2000-2010	race_white	White	0.49412	0.063082	False	0.45071	1.4276e-05	True	one_same
+all	vascular_dementia	2000-2010	race_black	Black (preta)	1.2592	0.77832	False	2.0996	0.26823	False	none
+all	vascular_dementia	2000-2010	race_indigenous	Indigenous	1.0585	0.93566	False	1.523	0.34829	False	none
+all	vascular_dementia	2000-2010	race_asian	Asian (amarela)	1.2451	0.037794	True	1.0196	0.86433	False	one_same
+all	vascular_dementia	2000-2010	hospital_beds	Hospital beds	0.95816	0.93566	False	1.1793	0.73132	False	none
+all	vascular_dementia	2000-2010	vaccination_coverage	Infant vaccination	0.86993	0.54452	False	0.89099	0.73132	False	none
+all	vascular_dementia	2000-2010	obesity_adults	Adult obesity	0.88593	0.744	False	0.80509	0.10215	False	none
+all	vascular_dementia	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.95748	0.93566	False	1.112	0.74623	False	none
+all	vascular_dementia	2000-2010	mammography_ratio	Mammograms (SUS)	0.83749	0.54452	False	0.93969	0.86433	False	none
+all	vascular_dementia	2000-2010	doctors	Doctors	0.92248	0.74776	False	1.1649	0.43207	False	none
+all	vascular_dementia	2000-2010	distance_icu_km	Distance to ICU beds	1.1109	0.30266	False	1.113	0.51071	False	none
+all	vascular_dementia	2000-2010	distance_ct_km	Distance to a CT scanner	1.1629	0.17152	False	1.081	0.73132	False	none
+all	vascular_dementia	2000-2010	distance_oncology_km	Distance to an oncology centre	1.0173	0.93566	False	1.0952	0.34829	False	none
+all	vascular_dementia	2000-2010	agriculture	Agriculture	0.92501	0.77832	False	0.95354	0.73132	False	none
+all	vascular_dementia	2000-2010	pasture	Pasture	0.99738	0.98955	False	1.5338	0.73132	False	none
+all	vascular_dementia	2000-2010	natural_forest	Natural forest and savanna	1.0362	0.93566	False	0.87337	0.73132	False	none
+all	vascular_dementia	2000-2010	urban_area	Urban area	1.0184	0.93566	False	0.91569	0.73132	False	none
+all	vascular_dementia	2000-2010	mining_area	Mining area	1.0159	0.93566	False	1.0454	0.73132	False	none
+all	vascular_dementia	2000-2010	pm25	PM2.5	1.0076	0.98955	False	0.62991	0.73132	False	none
+all	vascular_dementia	2000-2010	no2	NO2	1.0616	0.87069	False	0.98531	0.9412	False	none
+all	vascular_dementia	2000-2010	fire_hotspots	Fire hotspots	0.97786	0.98955	False	1.1718	0.73132	False	none
+all	vascular_dementia	2000-2010	pesticide_poisoning	Pesticide poisoning	0.98451	0.93566	False	0.71956	0.071109	False	none
+all	unspecified_dementia	2000-2010	altitude_mean	Mean altitude	1.4168	0.048632	True	1.7878	0.027837	True	replicated
+all	unspecified_dementia	2000-2010	temperature	Mean temperature	0.60591	0.30947	False	0.43915	0.063355	False	none
+all	unspecified_dementia	2000-2010	humidity	Relative humidity	1.0697	0.85074	False	1.3135	0.34963	False	none
+all	unspecified_dementia	2000-2010	radiation	Solar radiation	0.752	0.57864	False	0.7326	0.2524	False	none
+all	unspecified_dementia	2000-2010	rainfall	Rainfall	1.0776	0.83377	False	1.3519	0.34963	False	none
+all	unspecified_dementia	2000-2010	income_per_capita	Income per capita	1.0236	0.86936	False	0.90276	0.73059	False	none
+all	unspecified_dementia	2000-2010	poverty	Poverty	1.5413	0.33895	False	1.6057	0.34963	False	none
+all	unspecified_dementia	2000-2010	garbage_collection	Garbage collection	0.58256	0.30947	False	0.86252	0.83663	False	none
+all	unspecified_dementia	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.746	0.33895	False	1.4455	0.66805	False	none
+all	unspecified_dementia	2000-2010	illiteracy	Illiteracy, 15+	1.3764	0.34538	False	1.1298	0.83663	False	none
+all	unspecified_dementia	2000-2010	primary_education	Primary education, 25+	0.92705	0.79299	False	0.89899	0.80727	False	none
+all	unspecified_dementia	2000-2010	higher_education	Higher education, 25+	0.93614	0.83377	False	0.92203	0.70758	False	none
+all	unspecified_dementia	2000-2010	aged_65_plus	Population aged 65+	0.87116	0.33895	False	0.77278	0.025926	True	one_same
+all	unspecified_dementia	2000-2010	population_density	Population density	1.0635	0.83377	False	0.92689	0.83663	False	none
+all	unspecified_dementia	2000-2010	formal_work	Formal work	0.69436	0.33895	False	0.85229	0.70758	False	none
+all	unspecified_dementia	2000-2010	urban_population	Urban population	0.77936	0.34538	False	0.94021	0.85968	False	none
+all	unspecified_dementia	2000-2010	race_brown	Brown (parda)	1.6494	0.30947	False	1.0308	0.96161	False	none
+all	unspecified_dementia	2000-2010	race_white	White	0.58747	0.30947	False	0.7321	0.2524	False	none
+all	unspecified_dementia	2000-2010	race_black	Black (preta)	1.2182	0.61414	False	1.3909	0.74495	False	none
+all	unspecified_dementia	2000-2010	race_indigenous	Indigenous	0.99846	0.99197	False	0.95859	0.83753	False	none
+all	unspecified_dementia	2000-2010	race_asian	Asian (amarela)	1.3909	0.00042275	True	1.0755	0.29712	False	one_same
+all	unspecified_dementia	2000-2010	hospital_beds	Hospital beds	0.94214	0.5699	False	0.98	0.89381	False	none
+all	unspecified_dementia	2000-2010	vaccination_coverage	Infant vaccination	0.93666	0.85074	False	1.0842	0.83663	False	none
+all	unspecified_dementia	2000-2010	obesity_adults	Adult obesity	0.76469	0.33895	False	0.72373	0.094823	False	none
+all	unspecified_dementia	2000-2010	pap_smear_ratio	Pap smears (SUS)	1.1063	0.7117	False	0.8507	0.70758	False	none
+all	unspecified_dementia	2000-2010	mammography_ratio	Mammograms (SUS)	0.95416	0.86936	False	0.95721	0.83663	False	none
+all	unspecified_dementia	2000-2010	doctors	Doctors	0.9563	0.79299	False	0.94324	0.83663	False	none
+all	unspecified_dementia	2000-2010	distance_icu_km	Distance to ICU beds	1.0887	0.33895	False	0.99302	0.96161	False	none
+all	unspecified_dementia	2000-2010	distance_ct_km	Distance to a CT scanner	1.0958	0.36205	False	0.98226	0.92755	False	none
+all	unspecified_dementia	2000-2010	distance_oncology_km	Distance to an oncology centre	1.0363	0.83377	False	1.0841	0.81392	False	none
+all	unspecified_dementia	2000-2010	agriculture	Agriculture	0.73939	0.051293	False	0.88223	0.027837	True	one_same
+all	unspecified_dementia	2000-2010	pasture	Pasture	0.91327	0.83377	False	1.2137	0.83663	False	none
+all	unspecified_dementia	2000-2010	natural_forest	Natural forest and savanna	1.115	0.33895	False	1.1148	0.83663	False	none
+all	unspecified_dementia	2000-2010	urban_area	Urban area	1.0389	0.83377	False	0.926	0.83663	False	none
+all	unspecified_dementia	2000-2010	mining_area	Mining area	1.0124	0.85074	False	0.94542	0.70758	False	none
+all	unspecified_dementia	2000-2010	pm25	PM2.5	1.1037	0.85074	False	0.78023	0.83663	False	none
+all	unspecified_dementia	2000-2010	no2	NO2	1.1032	0.74898	False	1.0049	0.97424	False	none
+all	unspecified_dementia	2000-2010	fire_hotspots	Fire hotspots	0.79449	0.49217	False	1.0308	0.94806	False	none
+all	unspecified_dementia	2000-2010	pesticide_poisoning	Pesticide poisoning	0.8723	0.010022	True	1.1223	0.83663	False	one_opposite
+all	other_degenerative	2000-2010	altitude_mean	Mean altitude	1.0437	0.8488	False	1.4849	0.51671	False	none
+all	other_degenerative	2000-2010	temperature	Mean temperature	0.80602	0.52617	False	0.59195	0.612	False	none
+all	other_degenerative	2000-2010	humidity	Relative humidity	1.3937	0.051352	False	0.80938	0.69361	False	none
+all	other_degenerative	2000-2010	radiation	Solar radiation	0.61834	9.3532e-07	True	1.4746	0.51671	False	one_opposite
+all	other_degenerative	2000-2010	rainfall	Rainfall	1.4963	0.03446	True	1.2578	0.51671	False	one_same
+all	other_degenerative	2000-2010	income_per_capita	Income per capita	1.0765	0.52617	False	0.8456	0.51671	False	none
+all	other_degenerative	2000-2010	poverty	Poverty	0.70193	0.14267	False	1.6902	0.51671	False	none
+all	other_degenerative	2000-2010	garbage_collection	Garbage collection	1.1563	0.43974	False	0.58005	0.49881	False	none
+all	other_degenerative	2000-2010	inadequate_water_sewage	Inadequate water and sewage	0.90283	0.52617	False	1.8828	0.49881	False	none
+all	other_degenerative	2000-2010	illiteracy	Illiteracy, 15+	0.7158	0.13111	False	1.4749	0.51671	False	none
+all	other_degenerative	2000-2010	primary_education	Primary education, 25+	1.1329	0.32821	False	0.83877	0.51671	False	none
+all	other_degenerative	2000-2010	higher_education	Higher education, 25+	1.0787	0.59217	False	0.95168	0.8064	False	none
+all	other_degenerative	2000-2010	aged_65_plus	Population aged 65+	0.89617	0.59217	False	1.0554	0.80807	False	none
+all	other_degenerative	2000-2010	population_density	Population density	1.1161	0.19323	False	0.74128	0.40163	False	none
+all	other_degenerative	2000-2010	formal_work	Formal work	1.3915	0.03446	True	0.89605	0.74913	False	one_opposite
+all	other_degenerative	2000-2010	urban_population	Urban population	1.2621	0.03446	True	0.66621	0.51671	False	one_opposite
+all	other_degenerative	2000-2010	race_brown	Brown (parda)	0.88295	0.47364	False	0.66171	0.40163	False	none
+all	other_degenerative	2000-2010	race_white	White	1.0832	0.63234	False	1.3835	0.51671	False	none
+all	other_degenerative	2000-2010	race_black	Black (preta)	1.0186	0.90703	False	0.88811	0.80025	False	none
+all	other_degenerative	2000-2010	race_indigenous	Indigenous	1.1912	0.36076	False	0.86055	0.51671	False	none
+all	other_degenerative	2000-2010	race_asian	Asian (amarela)	0.96142	0.62759	False	0.80082	0.40163	False	none
+all	other_degenerative	2000-2010	hospital_beds	Hospital beds	0.88449	0.29395	False	1.3563	0.40163	False	none
+all	other_degenerative	2000-2010	vaccination_coverage	Infant vaccination	0.9211	0.29395	False	0.98662	0.93236	False	none
+all	other_degenerative	2000-2010	obesity_adults	Adult obesity	1.0903	0.05282	False	0.99202	0.93236	False	none
+all	other_degenerative	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.89397	0.13111	False	1.6516	0.41589	False	none
+all	other_degenerative	2000-2010	mammography_ratio	Mammograms (SUS)	1.0051	0.94295	False	1.0533	0.61566	False	none
+all	other_degenerative	2000-2010	doctors	Doctors	1.213	0.16701	False	1.1104	0.51671	False	none
+all	other_degenerative	2000-2010	distance_icu_km	Distance to ICU beds	0.89342	0.051352	False	1.1106	0.51671	False	none
+all	other_degenerative	2000-2010	distance_ct_km	Distance to a CT scanner	0.8891	0.051352	False	1.1218	0.51671	False	none
+all	other_degenerative	2000-2010	distance_oncology_km	Distance to an oncology centre	0.93042	0.3405	False	1.1053	0.51671	False	none
+all	other_degenerative	2000-2010	agriculture	Agriculture	0.80318	0.00065967	True	1.128	0.49881	False	one_opposite
+all	other_degenerative	2000-2010	pasture	Pasture	0.92835	0.52212	False	1.7793	0.49605	False	none
+all	other_degenerative	2000-2010	natural_forest	Natural forest and savanna	1.1777	0.054617	False	1.1508	0.74913	False	none
+all	other_degenerative	2000-2010	urban_area	Urban area	1.0911	0.18435	False	0.80501	0.40163	False	none
+all	other_degenerative	2000-2010	mining_area	Mining area	0.98476	0.64559	False	0.87185	0.49881	False	none
+all	other_degenerative	2000-2010	pm25	PM2.5	1.4632	0.052098	False	0.46138	0.40163	False	none
+all	other_degenerative	2000-2010	no2	NO2	1.0644	0.52212	False	0.75063	0.40163	False	none
+all	other_degenerative	2000-2010	fire_hotspots	Fire hotspots	1.0464	0.62759	False	1.3518	0.51671	False	none
+all	other_degenerative	2000-2010	pesticide_poisoning	Pesticide poisoning	0.85353	0.19955	False	1.0255	0.92288	False	none
+all	epilepsy	2000-2010	altitude_mean	Mean altitude	0.9455	0.11233	False	0.94045	0.42971	False	none
+all	epilepsy	2000-2010	temperature	Mean temperature	1.0685	0.24307	False	1.0046	0.9824	False	none
+all	epilepsy	2000-2010	humidity	Relative humidity	1.0385	0.45833	False	1.1207	0.22314	False	none
+all	epilepsy	2000-2010	radiation	Solar radiation	0.94535	0.26004	False	0.87303	0.18475	False	none
+all	epilepsy	2000-2010	rainfall	Rainfall	1.107	0.057892	False	1.0839	0.41861	False	none
+all	epilepsy	2000-2010	income_per_capita	Income per capita	1.1032	5.9149e-07	True	1.0335	0.19016	False	one_same
+all	epilepsy	2000-2010	poverty	Poverty	0.82364	0.00032871	True	0.98588	0.93316	False	one_same
+all	epilepsy	2000-2010	garbage_collection	Garbage collection	1.0762	0.068205	False	0.94939	0.65336	False	none
+all	epilepsy	2000-2010	inadequate_water_sewage	Inadequate water and sewage	0.90417	0.051935	False	1.0238	0.81269	False	none
+all	epilepsy	2000-2010	illiteracy	Illiteracy, 15+	0.81854	0.00015966	True	0.94711	0.74438	False	one_same
+all	epilepsy	2000-2010	primary_education	Primary education, 25+	1.1332	2.5061e-10	True	1.038	0.34999	False	one_same
+all	epilepsy	2000-2010	higher_education	Higher education, 25+	1.1058	1.3666e-08	True	1.0132	0.76017	False	one_same
+all	epilepsy	2000-2010	aged_65_plus	Population aged 65+	0.87208	3.6242e-05	True	0.94383	0.18475	False	one_same
+all	epilepsy	2000-2010	population_density	Population density	1.1252	1.1225e-07	True	1.0628	0.034394	False	one_same
+all	epilepsy	2000-2010	formal_work	Formal work	1.2199	2.161e-09	True	1.0271	0.76017	False	one_same
+all	epilepsy	2000-2010	urban_population	Urban population	1.1707	1.6959e-07	True	1.0373	0.52994	False	one_same
+all	epilepsy	2000-2010	race_brown	Brown (parda)	1.0308	0.66302	False	1.1219	0.12225	False	none
+all	epilepsy	2000-2010	race_white	White	0.92988	0.21326	False	0.86699	0.034394	True	one_same
+all	epilepsy	2000-2010	race_black	Black (preta)	1.128	0.00060506	True	1.087	0.044988	False	one_same
+all	epilepsy	2000-2010	race_indigenous	Indigenous	1.0047	0.84022	False	1.0178	0.74438	False	none
+all	epilepsy	2000-2010	race_asian	Asian (amarela)	1.0913	6.9342e-05	False	1.0095	0.88528	False	none
+all	epilepsy	2000-2010	hospital_beds	Hospital beds	0.98532	0.51707	False	1.0222	0.52994	False	none
+all	epilepsy	2000-2010	vaccination_coverage	Infant vaccination	0.92031	0.0020162	False	0.97745	0.74438	False	none
+all	epilepsy	2000-2010	obesity_adults	Adult obesity	1.0681	0.070683	False	1.0156	0.76017	False	none
+all	epilepsy	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.90089	0.0054618	True	0.94833	0.1425	False	one_same
+all	epilepsy	2000-2010	mammography_ratio	Mammograms (SUS)	1.047	0.18775	False	0.97665	0.64527	False	none
+all	epilepsy	2000-2010	doctors	Doctors	1.134	6.221e-13	True	1.0261	0.44822	False	one_same
+all	epilepsy	2000-2010	distance_icu_km	Distance to ICU beds	0.92836	1.5235e-06	False	0.99963	0.9824	False	none
+all	epilepsy	2000-2010	distance_ct_km	Distance to a CT scanner	0.92563	3.1919e-07	False	0.99942	0.9824	False	none
+all	epilepsy	2000-2010	distance_oncology_km	Distance to an oncology centre	0.93645	7.2459e-07	False	0.97408	0.30789	False	none
+all	epilepsy	2000-2010	agriculture	Agriculture	0.94804	0.15387	False	0.94622	0.19413	False	none
+all	epilepsy	2000-2010	pasture	Pasture	0.88807	9.7927e-05	True	0.915	0.034394	False	one_same
+all	epilepsy	2000-2010	natural_forest	Natural forest and savanna	0.94625	0.11233	False	0.98277	0.88528	False	none
+all	epilepsy	2000-2010	urban_area	Urban area	1.0952	8.6828e-09	False	1.0482	0.034394	False	none
+all	epilepsy	2000-2010	mining_area	Mining area	1.0381	0.00015614	False	1.0121	0.41861	False	none
+all	epilepsy	2000-2010	pm25	PM2.5	1.1105	0.00078129	True	1.0676	0.34999	False	one_same
+all	epilepsy	2000-2010	no2	NO2	1.1266	5.6588e-06	True	1.0654	0.044988	False	one_same
+all	epilepsy	2000-2010	fire_hotspots	Fire hotspots	0.98615	0.69854	False	0.96478	0.52722	False	none
+all	epilepsy	2000-2010	pesticide_poisoning	Pesticide poisoning	1.0171	0.58862	False	0.95301	0.18475	False	none
+all	stroke	2000-2010	altitude_mean	Mean altitude	1.0128	0.58419	False	0.958	0.6581	False	none
+all	stroke	2000-2010	temperature	Mean temperature	0.97654	0.59244	False	1.0544	0.78396	False	none
+all	stroke	2000-2010	humidity	Relative humidity	1.0004	0.98382	False	1.0162	0.98324	False	none
+all	stroke	2000-2010	radiation	Solar radiation	0.96506	0.44399	False	0.99406	0.98324	False	none
+all	stroke	2000-2010	rainfall	Rainfall	0.9736	0.40713	False	1.0307	0.98324	False	none
+all	stroke	2000-2010	income_per_capita	Income per capita	1.0004	0.98382	False	1.0071	0.98324	False	none
+all	stroke	2000-2010	poverty	Poverty	1.1229	8.8289e-06	True	1.001	0.98324	False	one_same
+all	stroke	2000-2010	garbage_collection	Garbage collection	0.91044	6.9467e-23	False	0.96902	0.85477	False	none
+all	stroke	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.0978	1.522e-09	False	1.0089	0.98324	False	none
+all	stroke	2000-2010	illiteracy	Illiteracy, 15+	1.0896	0.0007246	False	0.98912	0.98324	False	none
+all	stroke	2000-2010	primary_education	Primary education, 25+	0.98144	0.41494	False	1.0106	0.98324	False	none
+all	stroke	2000-2010	higher_education	Higher education, 25+	0.97733	0.33789	False	1.0007	0.98324	False	none
+all	stroke	2000-2010	aged_65_plus	Population aged 65+	0.99078	0.44399	False	1.0116	0.98324	False	none
+all	stroke	2000-2010	population_density	Population density	1.0017	0.97091	False	1.0132	0.98324	False	none
+all	stroke	2000-2010	formal_work	Formal work	0.93804	0.00245	False	1.0186	0.98324	False	none
+all	stroke	2000-2010	urban_population	Urban population	0.95773	0.023375	False	1.0136	0.98324	False	none
+all	stroke	2000-2010	race_brown	Brown (parda)	1.0966	0.00011012	False	1.01	0.98324	False	none
+all	stroke	2000-2010	race_white	White	0.90849	0.00011012	True	0.98442	0.98324	False	one_same
+all	stroke	2000-2010	race_black	Black (preta)	1.0262	0.5029	False	1.0026	0.98324	False	none
+all	stroke	2000-2010	race_indigenous	Indigenous	1.0168	0.37888	False	1.0094	0.98324	False	none
+all	stroke	2000-2010	race_asian	Asian (amarela)	1.0324	0.0030591	False	0.97626	0.034495	False	none
+all	stroke	2000-2010	hospital_beds	Hospital beds	0.96002	0.00055059	False	0.98004	0.6581	False	none
+all	stroke	2000-2010	vaccination_coverage	Infant vaccination	0.99667	0.90535	False	1.0024	0.98324	False	none
+all	stroke	2000-2010	obesity_adults	Adult obesity	0.97349	0.10042	False	0.99937	0.98324	False	none
+all	stroke	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.97911	0.10042	False	0.98587	0.98324	False	none
+all	stroke	2000-2010	mammography_ratio	Mammograms (SUS)	0.95747	0.00011012	False	0.99248	0.98324	False	none
+all	stroke	2000-2010	doctors	Doctors	0.99234	0.78815	False	0.99977	0.98324	False	none
+all	stroke	2000-2010	distance_icu_km	Distance to ICU beds	1.0144	0.44399	False	1.002	0.98324	False	none
+all	stroke	2000-2010	distance_ct_km	Distance to a CT scanner	1.0159	0.37888	False	1.0052	0.98324	False	none
+all	stroke	2000-2010	distance_oncology_km	Distance to an oncology centre	1.0032	0.88571	False	0.99821	0.98324	False	none
+all	stroke	2000-2010	agriculture	Agriculture	0.96277	0.00011012	False	1.001	0.98324	False	none
+all	stroke	2000-2010	pasture	Pasture	0.98702	0.66423	False	0.97176	0.78396	False	none
+all	stroke	2000-2010	natural_forest	Natural forest and savanna	1.0395	0.00064533	False	0.97391	0.85477	False	none
+all	stroke	2000-2010	urban_area	Urban area	1.0024	0.90535	False	1.0126	0.98324	False	none
+all	stroke	2000-2010	mining_area	Mining area	0.99017	0.37888	False	0.99327	0.98324	False	none
+all	stroke	2000-2010	pm25	PM2.5	1.0337	0.44399	False	1.012	0.98324	False	none
+all	stroke	2000-2010	no2	NO2	1.007	0.83325	False	1.0116	0.98324	False	none
+all	stroke	2000-2010	fire_hotspots	Fire hotspots	1.007	0.80615	False	0.99073	0.98324	False	none
+all	stroke	2000-2010	pesticide_poisoning	Pesticide poisoning	0.98659	0.44399	False	0.96481	0.6581	False	none
+restricted_10	dementia	2000-2010	altitude_mean	Mean altitude	1.0512	0.27497	False	1.2688	0.18347	False	none
+restricted_10	dementia	2000-2010	temperature	Mean temperature	0.93574	0.37113	False	0.64491	0.33979	False	none
+restricted_10	dementia	2000-2010	humidity	Relative humidity	1.0055	0.90372	False	0.90085	0.78067	False	none
+restricted_10	dementia	2000-2010	radiation	Solar radiation	0.99288	0.89932	False	1.1861	0.73308	False	none
+restricted_10	dementia	2000-2010	rainfall	Rainfall	1.0999	0.16042	False	1.097	0.66806	False	none
+restricted_10	dementia	2000-2010	income_per_capita	Income per capita	0.95004	0.059499	False	0.79088	0.066723	False	none
+restricted_10	dementia	2000-2010	poverty	Poverty	1.5008	0.0024188	True	3.7297	0.017752	True	replicated
+restricted_10	dementia	2000-2010	garbage_collection	Garbage collection	0.66728	0.008456	True	0.44267	0.23407	False	one_same
+restricted_10	dementia	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.7375	0.001138	True	5.0226	0.066723	False	one_same
+restricted_10	dementia	2000-2010	illiteracy	Illiteracy, 15+	1.4539	0.0032607	True	2.2131	0.066723	False	one_same
+restricted_10	dementia	2000-2010	primary_education	Primary education, 25+	0.92312	0.023561	False	0.74975	0.066723	False	none
+restricted_10	dementia	2000-2010	higher_education	Higher education, 25+	0.90647	0.0070909	True	0.78322	0.18658	False	one_same
+restricted_10	dementia	2000-2010	aged_65_plus	Population aged 65+	0.94158	0.13449	False	1.1475	0.52817	False	none
+restricted_10	dementia	2000-2010	population_density	Population density	0.95949	0.27497	False	0.74993	0.0045887	True	one_same
+restricted_10	dementia	2000-2010	formal_work	Formal work	0.83851	0.023561	True	0.53383	0.017752	True	replicated
+restricted_10	dementia	2000-2010	urban_population	Urban population	0.8795	0.023561	True	0.6033	0.066723	False	one_same
+restricted_10	dementia	2000-2010	race_brown	Brown (parda)	1.1281	0.00023499	True	0.86044	0.77497	False	one_opposite
+restricted_10	dementia	2000-2010	race_white	White	0.89531	0.00017216	True	0.95882	0.93668	False	one_same
+restricted_10	dementia	2000-2010	race_black	Black (preta)	1.0092	0.7663	False	1.028	0.93668	False	none
+restricted_10	dementia	2000-2010	race_indigenous	Indigenous	1.022	0.59756	False	1.0169	0.93668	False	none
+restricted_10	dementia	2000-2010	race_asian	Asian (amarela)	0.96838	0.30623	False	0.888	0.48283	False	none
+restricted_10	dementia	2000-2010	hospital_beds	Hospital beds	0.92193	0.001138	False	1.1569	0.10191	False	none
+restricted_10	dementia	2000-2010	vaccination_coverage	Infant vaccination	1.0621	0.032722	False	1.0364	0.88324	False	none
+restricted_10	dementia	2000-2010	obesity_adults	Adult obesity	0.92036	0.13449	False	0.94755	0.48283	False	none
+restricted_10	dementia	2000-2010	pap_smear_ratio	Pap smears (SUS)	1.0828	0.14544	False	1.3331	0.066723	False	none
+restricted_10	dementia	2000-2010	mammography_ratio	Mammograms (SUS)	0.97999	0.7663	False	0.96974	0.82117	False	none
+restricted_10	dementia	2000-2010	doctors	Doctors	0.94336	0.0046724	False	0.89015	0.35968	False	none
+restricted_10	dementia	2000-2010	distance_icu_km	Distance to ICU beds	1.0661	0.008456	False	1.2465	0.00039834	True	one_same
+restricted_10	dementia	2000-2010	distance_ct_km	Distance to a CT scanner	1.0659	0.0093056	False	1.2666	0.00076922	True	one_same
+restricted_10	dementia	2000-2010	distance_oncology_km	Distance to an oncology centre	1.0472	0.075157	False	1.1831	0.035072	True	one_same
+restricted_10	dementia	2000-2010	agriculture	Agriculture	0.99774	0.90372	False	1.1498	0.066723	False	none
+restricted_10	dementia	2000-2010	pasture	Pasture	1.0649	0.43337	False	1.4915	0.14859	False	none
+restricted_10	dementia	2000-2010	natural_forest	Natural forest and savanna	1.0438	0.25943	False	0.90464	0.73308	False	none
+restricted_10	dementia	2000-2010	urban_area	Urban area	0.97071	0.27497	False	0.81307	0.0045887	True	one_same
+restricted_10	dementia	2000-2010	mining_area	Mining area	1.012	0.052519	False	0.92632	0.32704	False	none
+restricted_10	dementia	2000-2010	pm25	PM2.5	0.90293	0.45833	False	0.46292	0.066723	False	none
+restricted_10	dementia	2000-2010	no2	NO2	0.96416	0.30623	False	0.79918	0.041893	True	one_same
+restricted_10	dementia	2000-2010	fire_hotspots	Fire hotspots	1.0169	0.49682	False	1.1715	0.48283	False	none
+restricted_10	dementia	2000-2010	pesticide_poisoning	Pesticide poisoning	0.94922	0.0011017	False	0.85836	0.52676	False	none
+restricted_10	alzheimer	2000-2010	altitude_mean	Mean altitude	1.0223	0.31524	False	1.1832	0.36016	False	none
+restricted_10	alzheimer	2000-2010	temperature	Mean temperature	0.9702	0.45656	False	0.80947	0.58365	False	none
+restricted_10	alzheimer	2000-2010	humidity	Relative humidity	0.97411	0.23835	False	0.72904	0.10936	False	none
+restricted_10	alzheimer	2000-2010	radiation	Solar radiation	1.0416	0.21567	False	1.2617	0.36016	False	none
+restricted_10	alzheimer	2000-2010	rainfall	Rainfall	1.0294	0.49376	False	0.95294	0.8979	False	none
+restricted_10	alzheimer	2000-2010	income_per_capita	Income per capita	0.91932	4.0106e-15	False	0.81191	0.044837	True	one_same
+restricted_10	alzheimer	2000-2010	poverty	Poverty	1.7308	8.0494e-11	True	3.3061	0.027318	True	replicated
+restricted_10	alzheimer	2000-2010	garbage_collection	Garbage collection	0.6274	3.0427e-06	True	0.25646	0.084619	False	one_same
+restricted_10	alzheimer	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.9962	2.3497e-07	True	4.4314	0.036864	True	replicated
+restricted_10	alzheimer	2000-2010	illiteracy	Illiteracy, 15+	1.6246	5.8372e-12	True	2.6625	0.035214	True	replicated
+restricted_10	alzheimer	2000-2010	primary_education	Primary education, 25+	0.88715	1.1845e-12	True	0.79552	0.070108	False	one_same
+restricted_10	alzheimer	2000-2010	higher_education	Higher education, 25+	0.8666	1.2035e-18	True	0.78698	0.084619	False	one_same
+restricted_10	alzheimer	2000-2010	aged_65_plus	Population aged 65+	0.93515	0.00011149	False	1.3105	0.027318	True	one_opposite
+restricted_10	alzheimer	2000-2010	population_density	Population density	0.93495	0.00019546	False	0.81634	0.06912	False	none
+restricted_10	alzheimer	2000-2010	formal_work	Formal work	0.78091	2.3313e-08	True	0.58752	0.011111	True	replicated
+restricted_10	alzheimer	2000-2010	urban_population	Urban population	0.83176	2.3497e-07	True	0.69707	0.11803	False	one_same
+restricted_10	alzheimer	2000-2010	race_brown	Brown (parda)	1.162	4.2605e-06	True	1.0321	0.98569	False	one_same
+restricted_10	alzheimer	2000-2010	race_white	White	0.88719	1.6111e-05	True	0.94363	0.98545	False	one_same
+restricted_10	alzheimer	2000-2010	race_black	Black (preta)	0.98703	0.63234	False	0.99511	0.99996	False	none
+restricted_10	alzheimer	2000-2010	race_indigenous	Indigenous	1.0027	0.91558	False	0.82569	0.20913	False	none
+restricted_10	alzheimer	2000-2010	race_asian	Asian (amarela)	0.93989	0.00493	False	0.90287	0.1339	False	none
+restricted_10	alzheimer	2000-2010	hospital_beds	Hospital beds	0.89024	1.2509e-14	True	1	0.99996	False	one_opposite
+restricted_10	alzheimer	2000-2010	vaccination_coverage	Infant vaccination	1.1059	3.9353e-18	True	0.95531	0.8979	False	one_opposite
+restricted_10	alzheimer	2000-2010	obesity_adults	Adult obesity	0.91439	0.0024847	False	0.85363	0.16736	False	none
+restricted_10	alzheimer	2000-2010	pap_smear_ratio	Pap smears (SUS)	1.11	0.00090089	True	1.2696	0.20913	False	one_same
+restricted_10	alzheimer	2000-2010	mammography_ratio	Mammograms (SUS)	0.9402	0.14653	False	0.84286	0.15716	False	none
+restricted_10	alzheimer	2000-2010	doctors	Doctors	0.89799	1.1035e-09	True	0.9511	0.8927	False	one_same
+restricted_10	alzheimer	2000-2010	distance_icu_km	Distance to ICU beds	1.0891	1.9552e-06	False	1.2681	1.7653e-05	True	one_same
+restricted_10	alzheimer	2000-2010	distance_ct_km	Distance to a CT scanner	1.0925	1.3059e-06	False	1.2832	0.00068315	True	one_same
+restricted_10	alzheimer	2000-2010	distance_oncology_km	Distance to an oncology centre	1.0679	6.9805e-08	False	1.1728	0.066329	False	none
+restricted_10	alzheimer	2000-2010	agriculture	Agriculture	1.04	0.14366	False	0.84957	0.036784	True	one_opposite
+restricted_10	alzheimer	2000-2010	pasture	Pasture	1.0718	0.18752	False	1.5729	0.027318	True	one_same
+restricted_10	alzheimer	2000-2010	natural_forest	Natural forest and savanna	1.0112	0.77232	False	1.1658	0.49848	False	none
+restricted_10	alzheimer	2000-2010	urban_area	Urban area	0.95377	0.00027318	False	0.87184	0.084619	False	none
+restricted_10	alzheimer	2000-2010	mining_area	Mining area	1.0143	0.26711	False	0.95841	0.58747	False	none
+restricted_10	alzheimer	2000-2010	pm25	PM2.5	0.87533	0.11674	False	0.64548	0.18896	False	none
+restricted_10	alzheimer	2000-2010	no2	NO2	0.94056	0.00049766	False	0.86689	0.17998	False	none
+restricted_10	alzheimer	2000-2010	fire_hotspots	Fire hotspots	1.0353	0.02677	False	1.2653	0.20913	False	none
+restricted_10	alzheimer	2000-2010	pesticide_poisoning	Pesticide poisoning	0.97866	0.38992	False	0.8421	0.071656	False	none
+restricted_10	parkinson	2000-2010	altitude_mean	Mean altitude	1.0248	0.99118	False	1.1893	0.30603	False	none
+restricted_10	parkinson	2000-2010	temperature	Mean temperature	0.98812	0.99118	False	0.72022	0.33945	False	none
+restricted_10	parkinson	2000-2010	humidity	Relative humidity	0.9743	0.99118	False	0.92198	0.7989	False	none
+restricted_10	parkinson	2000-2010	radiation	Solar radiation	1.0237	0.99118	False	0.87412	0.70293	False	none
+restricted_10	parkinson	2000-2010	rainfall	Rainfall	1.0173	0.99118	False	0.86483	0.57021	False	none
+restricted_10	parkinson	2000-2010	income_per_capita	Income per capita	0.99109	0.99118	False	0.97671	0.82133	False	none
+restricted_10	parkinson	2000-2010	poverty	Poverty	0.96284	0.99118	False	1.5851	0.02432	True	one_opposite
+restricted_10	parkinson	2000-2010	garbage_collection	Garbage collection	0.80752	0.36806	False	0.72887	0.18328	False	none
+restricted_10	parkinson	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.1129	0.99118	False	1.6363	0.0081743	True	one_same
+restricted_10	parkinson	2000-2010	illiteracy	Illiteracy, 15+	1.0075	0.99118	False	1.3591	0.16959	False	none
+restricted_10	parkinson	2000-2010	primary_education	Primary education, 25+	0.99575	0.99118	False	0.9362	0.57273	False	none
+restricted_10	parkinson	2000-2010	higher_education	Higher education, 25+	0.98109	0.99118	False	0.94526	0.70293	False	none
+restricted_10	parkinson	2000-2010	aged_65_plus	Population aged 65+	0.95163	0.99118	False	1.157	0.33945	False	none
+restricted_10	parkinson	2000-2010	population_density	Population density	0.99725	0.99118	False	0.95065	0.59703	False	none
+restricted_10	parkinson	2000-2010	formal_work	Formal work	1.0291	0.99118	False	0.76453	0.11007	False	none
+restricted_10	parkinson	2000-2010	urban_population	Urban population	1.0313	0.99118	False	0.81399	0.13062	False	none
+restricted_10	parkinson	2000-2010	race_brown	Brown (parda)	1.004	0.99118	False	1.0258	0.96547	False	none
+restricted_10	parkinson	2000-2010	race_white	White	1.0183	0.99118	False	0.89205	0.82133	False	none
+restricted_10	parkinson	2000-2010	race_black	Black (preta)	0.97429	0.99118	False	1.0903	0.59703	False	none
+restricted_10	parkinson	2000-2010	race_indigenous	Indigenous	0.96793	0.99118	False	1.0969	0.57021	False	none
+restricted_10	parkinson	2000-2010	race_asian	Asian (amarela)	0.9876	0.99118	False	1.0401	0.5879	False	none
+restricted_10	parkinson	2000-2010	hospital_beds	Hospital beds	0.9783	0.99118	False	1.003	0.96632	False	none
+restricted_10	parkinson	2000-2010	vaccination_coverage	Infant vaccination	0.97719	0.99118	False	0.92787	0.57273	False	none
+restricted_10	parkinson	2000-2010	obesity_adults	Adult obesity	1.0013	0.99118	False	0.90176	0.16959	False	none
+restricted_10	parkinson	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.98062	0.99118	False	0.94639	0.7507	False	none
+restricted_10	parkinson	2000-2010	mammography_ratio	Mammograms (SUS)	1.0218	0.99118	False	0.78812	0.067824	False	none
+restricted_10	parkinson	2000-2010	doctors	Doctors	1.0208	0.99118	False	0.97762	0.85881	False	none
+restricted_10	parkinson	2000-2010	distance_icu_km	Distance to ICU beds	0.98629	0.99118	False	1.1249	0.14741	False	none
+restricted_10	parkinson	2000-2010	distance_ct_km	Distance to a CT scanner	1.003	0.99118	False	1.1937	0.0081743	True	one_same
+restricted_10	parkinson	2000-2010	distance_oncology_km	Distance to an oncology centre	1.0059	0.99118	False	1.0819	0.18328	False	none
+restricted_10	parkinson	2000-2010	agriculture	Agriculture	0.99771	0.99118	False	0.84731	0.13062	False	none
+restricted_10	parkinson	2000-2010	pasture	Pasture	1.0114	0.99118	False	1.1465	0.57273	False	none
+restricted_10	parkinson	2000-2010	natural_forest	Natural forest and savanna	1.061	0.99118	False	1.1648	0.33945	False	none
+restricted_10	parkinson	2000-2010	urban_area	Urban area	0.99997	0.9986	False	0.9661	0.62558	False	none
+restricted_10	parkinson	2000-2010	mining_area	Mining area	1.0325	0.056324	False	0.98919	0.93168	False	none
+restricted_10	parkinson	2000-2010	pm25	PM2.5	0.90327	0.60575	False	0.88431	0.59703	False	none
+restricted_10	parkinson	2000-2010	no2	NO2	0.98796	0.99118	False	0.98006	0.82133	False	none
+restricted_10	parkinson	2000-2010	fire_hotspots	Fire hotspots	1.0467	0.14462	False	1.2626	0.0081743	True	one_same
+restricted_10	parkinson	2000-2010	pesticide_poisoning	Pesticide poisoning	1.0097	0.99118	False	0.92276	0.30603	False	none
+restricted_10	dementia_any_mention	2000-2010	altitude_mean	Mean altitude	1.1144	0.96585	False	1.2815	0.28406	False	none
+restricted_10	dementia_any_mention	2000-2010	temperature	Mean temperature	0.88431	0.96585	False	0.66653	0.32603	False	none
+restricted_10	dementia_any_mention	2000-2010	humidity	Relative humidity	1.0594	0.96585	False	1.0077	0.98958	False	none
+restricted_10	dementia_any_mention	2000-2010	radiation	Solar radiation	0.92727	0.96585	False	1.027	0.98958	False	none
+restricted_10	dementia_any_mention	2000-2010	rainfall	Rainfall	1.3228	0.21788	False	0.99802	0.98958	False	none
+restricted_10	dementia_any_mention	2000-2010	income_per_capita	Income per capita	1.0143	0.96585	False	0.86578	0.28406	False	none
+restricted_10	dementia_any_mention	2000-2010	poverty	Poverty	0.97031	0.96585	False	2.4139	0.18515	False	none
+restricted_10	dementia_any_mention	2000-2010	garbage_collection	Garbage collection	0.80618	0.96585	False	0.69896	0.28406	False	none
+restricted_10	dementia_any_mention	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.2821	0.96585	False	2.4961	0.28406	False	none
+restricted_10	dementia_any_mention	2000-2010	illiteracy	Illiteracy, 15+	1.0558	0.96585	False	1.4415	0.32603	False	none
+restricted_10	dementia_any_mention	2000-2010	primary_education	Primary education, 25+	1.0087	0.96585	False	0.85081	0.32603	False	none
+restricted_10	dementia_any_mention	2000-2010	higher_education	Higher education, 25+	1.0053	0.96585	False	0.87786	0.32603	False	none
+restricted_10	dementia_any_mention	2000-2010	aged_65_plus	Population aged 65+	0.96553	0.96585	False	0.93564	0.3288	False	none
+restricted_10	dementia_any_mention	2000-2010	population_density	Population density	1.0102	0.96585	False	0.85074	0.28406	False	none
+restricted_10	dementia_any_mention	2000-2010	formal_work	Formal work	1.031	0.96585	False	0.73647	0.28406	False	none
+restricted_10	dementia_any_mention	2000-2010	urban_population	Urban population	1.0167	0.96585	False	0.74665	0.40774	False	none
+restricted_10	dementia_any_mention	2000-2010	race_brown	Brown (parda)	0.99005	0.96585	False	1.0233	0.98958	False	none
+restricted_10	dementia_any_mention	2000-2010	race_white	White	0.97294	0.96585	False	0.85878	0.71194	False	none
+restricted_10	dementia_any_mention	2000-2010	race_black	Black (preta)	1.0345	0.96585	False	0.95633	0.98958	False	none
+restricted_10	dementia_any_mention	2000-2010	race_indigenous	Indigenous	1.0155	0.96585	False	1.1337	0.5979	False	none
+restricted_10	dementia_any_mention	2000-2010	race_asian	Asian (amarela)	1.0645	0.47235	False	0.89245	0.32603	False	none
+restricted_10	dementia_any_mention	2000-2010	hospital_beds	Hospital beds	1.0192	0.96585	False	1.0959	0.5979	False	none
+restricted_10	dementia_any_mention	2000-2010	vaccination_coverage	Infant vaccination	1.0036	0.96585	False	1.0424	0.88832	False	none
+restricted_10	dementia_any_mention	2000-2010	obesity_adults	Adult obesity	0.95153	0.96585	False	0.93109	0.28406	False	none
+restricted_10	dementia_any_mention	2000-2010	pap_smear_ratio	Pap smears (SUS)	1.0295	0.96585	False	1.1416	0.45181	False	none
+restricted_10	dementia_any_mention	2000-2010	mammography_ratio	Mammograms (SUS)	1.1134	0.96585	False	0.97504	0.98958	False	none
+restricted_10	dementia_any_mention	2000-2010	doctors	Doctors	1.0729	0.042192	False	0.93754	0.48432	False	none
+restricted_10	dementia_any_mention	2000-2010	distance_icu_km	Distance to ICU beds	1.0029	0.96585	False	1.1126	0.28406	False	none
+restricted_10	dementia_any_mention	2000-2010	distance_ct_km	Distance to a CT scanner	0.99552	0.96585	False	1.1172	0.32603	False	none
+restricted_10	dementia_any_mention	2000-2010	distance_oncology_km	Distance to an oncology centre	0.98893	0.96585	False	1.0905	0.28406	False	none
+restricted_10	dementia_any_mention	2000-2010	agriculture	Agriculture	0.91597	0.21788	False	1.0234	0.88832	False	none
+restricted_10	dementia_any_mention	2000-2010	pasture	Pasture	1.0573	0.96585	False	1.3485	0.34268	False	none
+restricted_10	dementia_any_mention	2000-2010	natural_forest	Natural forest and savanna	1.0906	0.96585	False	0.99396	0.98958	False	none
+restricted_10	dementia_any_mention	2000-2010	urban_area	Urban area	1.0038	0.96585	False	0.88598	0.28632	False	none
+restricted_10	dementia_any_mention	2000-2010	mining_area	Mining area	1.0012	0.96585	False	0.98025	0.61851	False	none
+restricted_10	dementia_any_mention	2000-2010	pm25	PM2.5	0.97007	0.96585	False	0.64372	0.32603	False	none
+restricted_10	dementia_any_mention	2000-2010	no2	NO2	1.0065	0.96585	False	0.89668	0.32603	False	none
+restricted_10	dementia_any_mention	2000-2010	fire_hotspots	Fire hotspots	0.98655	0.96585	False	1.128	0.71194	False	none
+restricted_10	dementia_any_mention	2000-2010	pesticide_poisoning	Pesticide poisoning	0.89396	0.010443	True	1.067	0.78247	False	one_opposite
+restricted_10	motor_neuron	2000-2010	altitude_mean	Mean altitude	0.98269	0.62478	False	1.0341	0.66512	False	none
+restricted_10	motor_neuron	2000-2010	temperature	Mean temperature	1.0395	0.62478	False	1.2008	0.10227	False	none
+restricted_10	motor_neuron	2000-2010	humidity	Relative humidity	0.93436	0.39627	False	0.81774	0.27381	False	none
+restricted_10	motor_neuron	2000-2010	radiation	Solar radiation	1.1437	0.0083162	True	1.1564	0.22796	False	one_same
+restricted_10	motor_neuron	2000-2010	rainfall	Rainfall	0.95611	0.42382	False	1.4229	0.029178	True	one_opposite
+restricted_10	motor_neuron	2000-2010	income_per_capita	Income per capita	0.9406	3.2072e-07	False	1.1351	0.18285	False	none
+restricted_10	motor_neuron	2000-2010	poverty	Poverty	1.3617	0.0063156	True	0.73477	0.059739	False	one_opposite
+restricted_10	motor_neuron	2000-2010	garbage_collection	Garbage collection	0.78555	0.22882	False	1.4778	0.10663	False	none
+restricted_10	motor_neuron	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.7195	5.1275e-05	True	0.75963	0.10278	False	one_opposite
+restricted_10	motor_neuron	2000-2010	illiteracy	Illiteracy, 15+	1.4155	1.0784e-06	True	0.72627	0.044739	True	opposite
+restricted_10	motor_neuron	2000-2010	primary_education	Primary education, 25+	0.90959	5.6734e-07	False	1.1757	0.070263	False	none
+restricted_10	motor_neuron	2000-2010	higher_education	Higher education, 25+	0.91398	4.8015e-07	False	1.1731	0.10227	False	none
+restricted_10	motor_neuron	2000-2010	aged_65_plus	Population aged 65+	0.98962	0.62478	False	0.98093	0.91041	False	none
+restricted_10	motor_neuron	2000-2010	population_density	Population density	0.93202	2.5659e-07	False	1.1768	0.10035	False	none
+restricted_10	motor_neuron	2000-2010	formal_work	Formal work	0.84769	0.0031472	True	1.3545	0.03057	True	opposite
+restricted_10	motor_neuron	2000-2010	urban_population	Urban population	0.89501	0.011954	True	1.2092	0.03319	True	opposite
+restricted_10	motor_neuron	2000-2010	race_brown	Brown (parda)	1.0202	0.81855	False	1.2917	0.70579	False	none
+restricted_10	motor_neuron	2000-2010	race_white	White	0.98367	0.8354	False	0.81098	0.71832	False	none
+restricted_10	motor_neuron	2000-2010	race_black	Black (preta)	0.96708	0.39627	False	0.91903	0.28765	False	none
+restricted_10	motor_neuron	2000-2010	race_indigenous	Indigenous	1.0927	0.3216	False	1.1469	0.52211	False	none
+restricted_10	motor_neuron	2000-2010	race_asian	Asian (amarela)	0.93384	2.9149e-13	False	1.1883	0.15121	False	none
+restricted_10	motor_neuron	2000-2010	hospital_beds	Hospital beds	0.91636	0.013544	False	1.1123	0.52211	False	none
+restricted_10	motor_neuron	2000-2010	vaccination_coverage	Infant vaccination	1.1687	1.3146e-05	True	0.68658	0.025777	True	opposite
+restricted_10	motor_neuron	2000-2010	obesity_adults	Adult obesity	0.96925	0.54006	False	1.0566	0.52211	False	none
+restricted_10	motor_neuron	2000-2010	pap_smear_ratio	Pap smears (SUS)	1.109	0.0089039	True	0.80767	0.30013	False	one_opposite
+restricted_10	motor_neuron	2000-2010	mammography_ratio	Mammograms (SUS)	0.98394	0.73207	False	1.1544	0.2566	False	none
+restricted_10	motor_neuron	2000-2010	doctors	Doctors	0.92235	5.1269e-05	False	1.2818	0.093247	False	none
+restricted_10	motor_neuron	2000-2010	distance_icu_km	Distance to ICU beds	1.0988	3.9216e-05	False	0.84971	0.0041457	True	one_opposite
+restricted_10	motor_neuron	2000-2010	distance_ct_km	Distance to a CT scanner	1.0905	0.00015914	False	0.86959	0.029178	True	one_opposite
+restricted_10	motor_neuron	2000-2010	distance_oncology_km	Distance to an oncology centre	1.0485	1.8133e-07	False	0.9169	0.15121	False	none
+restricted_10	motor_neuron	2000-2010	agriculture	Agriculture	1.0825	0.032694	False	0.90834	0.15121	False	none
+restricted_10	motor_neuron	2000-2010	pasture	Pasture	1.1216	2.7454e-10	True	0.81686	0.46916	False	one_opposite
+restricted_10	motor_neuron	2000-2010	natural_forest	Natural forest and savanna	0.9354	0.39627	False	0.86269	0.3456	False	none
+restricted_10	motor_neuron	2000-2010	urban_area	Urban area	0.95452	5.8782e-07	False	1.1343	0.079892	False	none
+restricted_10	motor_neuron	2000-2010	mining_area	Mining area	1.0026	0.70283	False	1.1969	0.21783	False	none
+restricted_10	motor_neuron	2000-2010	pm25	PM2.5	0.81077	2.6894e-18	True	0.94024	0.75087	False	one_same
+restricted_10	motor_neuron	2000-2010	no2	NO2	0.93401	4.8015e-07	False	1.186	0.10663	False	none
+restricted_10	motor_neuron	2000-2010	fire_hotspots	Fire hotspots	1.0968	0.00049878	False	0.92148	0.3456	False	none
+restricted_10	motor_neuron	2000-2010	pesticide_poisoning	Pesticide poisoning	0.9883	0.70283	False	0.94661	0.6729	False	none
+restricted_10	multiple_sclerosis	2000-2010	altitude_mean	Mean altitude	1.0388	0.74172	False	1.1882	0.42624	False	none
+restricted_10	multiple_sclerosis	2000-2010	temperature	Mean temperature	0.87179	0.71756	False	0.64099	0.34753	False	none
+restricted_10	multiple_sclerosis	2000-2010	humidity	Relative humidity	1.0718	0.74172	False	1.0441	0.94292	False	none
+restricted_10	multiple_sclerosis	2000-2010	radiation	Solar radiation	0.85199	0.54707	False	0.67925	0.50643	False	none
+restricted_10	multiple_sclerosis	2000-2010	rainfall	Rainfall	1.0289	0.95433	False	0.89607	0.77169	False	none
+restricted_10	multiple_sclerosis	2000-2010	income_per_capita	Income per capita	0.99844	0.96186	False	1.0252	0.73212	False	none
+restricted_10	multiple_sclerosis	2000-2010	poverty	Poverty	1.167	0.74172	False	1.3339	0.25867	False	none
+restricted_10	multiple_sclerosis	2000-2010	garbage_collection	Garbage collection	0.93026	0.90161	False	0.66066	0.31202	False	none
+restricted_10	multiple_sclerosis	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.1717	0.74172	False	1.3358	0.076914	False	none
+restricted_10	multiple_sclerosis	2000-2010	illiteracy	Illiteracy, 15+	1.2283	0.60679	False	1.2331	0.35822	False	none
+restricted_10	multiple_sclerosis	2000-2010	primary_education	Primary education, 25+	0.97612	0.74172	False	0.98822	0.9078	False	none
+restricted_10	multiple_sclerosis	2000-2010	higher_education	Higher education, 25+	0.99492	0.95433	False	0.93915	0.34753	False	none
+restricted_10	multiple_sclerosis	2000-2010	aged_65_plus	Population aged 65+	1.0976	0.63265	False	0.85482	0.027042	True	one_opposite
+restricted_10	multiple_sclerosis	2000-2010	population_density	Population density	0.97595	0.74172	False	1.1442	0.27946	False	none
+restricted_10	multiple_sclerosis	2000-2010	formal_work	Formal work	0.92686	0.74172	False	0.9316	0.77477	False	none
+restricted_10	multiple_sclerosis	2000-2010	urban_population	Urban population	0.93873	0.74172	False	0.99371	0.95972	False	none
+restricted_10	multiple_sclerosis	2000-2010	race_brown	Brown (parda)	1.0242	0.92352	False	2.2566	0.00079589	True	one_same
+restricted_10	multiple_sclerosis	2000-2010	race_white	White	0.96688	0.92352	False	0.43048	3.4681e-05	True	one_same
+restricted_10	multiple_sclerosis	2000-2010	race_black	Black (preta)	1.0457	0.90161	False	1.2905	0.00029444	True	one_same
+restricted_10	multiple_sclerosis	2000-2010	race_indigenous	Indigenous	0.94213	0.74172	False	1.1594	0.51769	False	none
+restricted_10	multiple_sclerosis	2000-2010	race_asian	Asian (amarela)	1.0822	0.16988	False	1.1391	0.18556	False	none
+restricted_10	multiple_sclerosis	2000-2010	hospital_beds	Hospital beds	1.0899	0.73345	False	0.83385	0.1242	False	none
+restricted_10	multiple_sclerosis	2000-2010	vaccination_coverage	Infant vaccination	0.98355	0.95433	False	1.0328	0.77477	False	none
+restricted_10	multiple_sclerosis	2000-2010	obesity_adults	Adult obesity	0.93863	0.54707	False	0.96342	0.9078	False	none
+restricted_10	multiple_sclerosis	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.99688	0.96186	False	0.8735	0.48864	False	none
+restricted_10	multiple_sclerosis	2000-2010	mammography_ratio	Mammograms (SUS)	0.88444	0.16988	False	0.91583	0.42624	False	none
+restricted_10	multiple_sclerosis	2000-2010	doctors	Doctors	0.96178	0.72697	False	1.0124	0.9078	False	none
+restricted_10	multiple_sclerosis	2000-2010	distance_icu_km	Distance to ICU beds	0.99515	0.95433	False	0.98217	0.86464	False	none
+restricted_10	multiple_sclerosis	2000-2010	distance_ct_km	Distance to a CT scanner	1.0086	0.95433	False	1.033	0.77477	False	none
+restricted_10	multiple_sclerosis	2000-2010	distance_oncology_km	Distance to an oncology centre	1.0237	0.74172	False	1.0151	0.77477	False	none
+restricted_10	multiple_sclerosis	2000-2010	agriculture	Agriculture	0.97055	0.74172	False	0.73285	0.035765	True	one_same
+restricted_10	multiple_sclerosis	2000-2010	pasture	Pasture	0.95085	0.74172	False	0.80488	0.34753	False	none
+restricted_10	multiple_sclerosis	2000-2010	natural_forest	Natural forest and savanna	1.1196	0.74172	False	1.2126	0.35822	False	none
+restricted_10	multiple_sclerosis	2000-2010	urban_area	Urban area	0.98526	0.74172	False	1.09	0.3468	False	none
+restricted_10	multiple_sclerosis	2000-2010	mining_area	Mining area	0.98501	0.74172	False	1.0573	0.48864	False	none
+restricted_10	multiple_sclerosis	2000-2010	pm25	PM2.5	1.2054	0.54707	False	1.4321	0.51769	False	none
+restricted_10	multiple_sclerosis	2000-2010	no2	NO2	0.96969	0.74172	False	1.1649	0.25867	False	none
+restricted_10	multiple_sclerosis	2000-2010	fire_hotspots	Fire hotspots	0.92219	0.54707	False	0.98867	0.95972	False	none
+restricted_10	multiple_sclerosis	2000-2010	pesticide_poisoning	Pesticide poisoning	0.99102	0.95433	False	0.95934	0.77477	False	none
+restricted_10	huntington	2000-2010	altitude_mean	Mean altitude	0.99049	0.94063	False	1.0428	0.97025	False	none
+restricted_10	huntington	2000-2010	temperature	Mean temperature	1.0219	0.94063	False	0.69321	0.92235	False	none
+restricted_10	huntington	2000-2010	humidity	Relative humidity	0.82973	0.36977	False	1.5252	0.83042	False	none
+restricted_10	huntington	2000-2010	radiation	Solar radiation	1.1551	0.6031	False	0.58878	0.83042	False	none
+restricted_10	huntington	2000-2010	rainfall	Rainfall	0.87253	0.61927	False	1.3505	0.83042	False	none
+restricted_10	huntington	2000-2010	income_per_capita	Income per capita	0.88298	0.11594	False	0.99933	0.99198	False	none
+restricted_10	huntington	2000-2010	poverty	Poverty	3.1144	0.010822	True	1.169	0.97025	False	one_same
+restricted_10	huntington	2000-2010	garbage_collection	Garbage collection	0.25206	0.30138	False	1.4175	0.83042	False	none
+restricted_10	huntington	2000-2010	inadequate_water_sewage	Inadequate water and sewage	8.2666	0.037026	True	0.97546	0.97025	False	one_opposite
+restricted_10	huntington	2000-2010	illiteracy	Illiteracy, 15+	2.2688	0.053207	False	0.93726	0.97025	False	none
+restricted_10	huntington	2000-2010	primary_education	Primary education, 25+	0.8231	0.037026	True	0.98976	0.97025	False	one_same
+restricted_10	huntington	2000-2010	higher_education	Higher education, 25+	0.82195	0.053207	False	1.0318	0.97025	False	none
+restricted_10	huntington	2000-2010	aged_65_plus	Population aged 65+	1.1036	0.48501	False	0.88608	0.97025	False	none
+restricted_10	huntington	2000-2010	population_density	Population density	0.91903	0.58759	False	0.99302	0.97025	False	none
+restricted_10	huntington	2000-2010	formal_work	Formal work	0.56578	0.02446	True	0.91321	0.97025	False	one_same
+restricted_10	huntington	2000-2010	urban_population	Urban population	0.66544	0.020098	True	0.85054	0.83042	False	one_same
+restricted_10	huntington	2000-2010	race_brown	Brown (parda)	1.3168	0.31802	False	0.31439	0.83042	False	none
+restricted_10	huntington	2000-2010	race_white	White	0.78062	0.32437	False	2.9588	0.83042	False	none
+restricted_10	huntington	2000-2010	race_black	Black (preta)	0.81973	0.15181	False	0.87572	0.97025	False	none
+restricted_10	huntington	2000-2010	race_indigenous	Indigenous	1.4598	0.070607	False	1.4317	0.83042	False	none
+restricted_10	huntington	2000-2010	race_asian	Asian (amarela)	0.982	0.82777	False	0.83797	0.83042	False	none
+restricted_10	huntington	2000-2010	hospital_beds	Hospital beds	0.84433	0.35214	False	1.234	0.83042	False	none
+restricted_10	huntington	2000-2010	vaccination_coverage	Infant vaccination	0.92335	0.59494	False	1.0257	0.97025	False	none
+restricted_10	huntington	2000-2010	obesity_adults	Adult obesity	0.94253	0.82777	False	1.197	0.92235	False	none
+restricted_10	huntington	2000-2010	pap_smear_ratio	Pap smears (SUS)	1.0359	0.82777	False	1.0273	0.97025	False	none
+restricted_10	huntington	2000-2010	mammography_ratio	Mammograms (SUS)	1.0903	0.77986	False	0.92459	0.97025	False	none
+restricted_10	huntington	2000-2010	doctors	Doctors	0.76523	0.0010385	True	1.0886	0.92235	False	one_opposite
+restricted_10	huntington	2000-2010	distance_icu_km	Distance to ICU beds	1.1887	0.070607	False	1.0207	0.97025	False	none
+restricted_10	huntington	2000-2010	distance_ct_km	Distance to a CT scanner	1.2686	0.053207	False	1.0074	0.97025	False	none
+restricted_10	huntington	2000-2010	distance_oncology_km	Distance to an oncology centre	1.0728	0.31802	False	0.89913	0.83042	False	none
+restricted_10	huntington	2000-2010	agriculture	Agriculture	1.0168	0.83154	False	0.92185	0.92235	False	none
+restricted_10	huntington	2000-2010	pasture	Pasture	1.0088	0.95137	False	1.068	0.97025	False	none
+restricted_10	huntington	2000-2010	natural_forest	Natural forest and savanna	1.0534	0.82777	False	1.2996	0.83042	False	none
+restricted_10	huntington	2000-2010	urban_area	Urban area	0.93724	0.53535	False	0.97073	0.97025	False	none
+restricted_10	huntington	2000-2010	mining_area	Mining area	1.022	0.61927	False	0.86366	0.83042	False	none
+restricted_10	huntington	2000-2010	pm25	PM2.5	0.91645	0.82777	False	0.88963	0.97025	False	none
+restricted_10	huntington	2000-2010	no2	NO2	0.92732	0.6265	False	0.96073	0.97025	False	none
+restricted_10	huntington	2000-2010	fire_hotspots	Fire hotspots	1.0456	0.83154	False	1.0594	0.97025	False	none
+restricted_10	huntington	2000-2010	pesticide_poisoning	Pesticide poisoning	0.76834	0.35658	False	1.325	0.83042	False	none
+restricted_10	vascular_dementia	2000-2010	altitude_mean	Mean altitude	1.2884	0.053518	False	1.1282	0.78427	False	none
+restricted_10	vascular_dementia	2000-2010	temperature	Mean temperature	0.79642	0.74506	False	0.6354	0.65584	False	none
+restricted_10	vascular_dementia	2000-2010	humidity	Relative humidity	0.7475	0.74506	False	1.3196	0.48724	False	none
+restricted_10	vascular_dementia	2000-2010	radiation	Solar radiation	1.0517	0.9237	False	0.60157	0.15686	False	none
+restricted_10	vascular_dementia	2000-2010	rainfall	Rainfall	0.88614	0.75548	False	0.81047	0.74192	False	none
+restricted_10	vascular_dementia	2000-2010	income_per_capita	Income per capita	0.97399	0.90614	False	0.92409	0.78427	False	none
+restricted_10	vascular_dementia	2000-2010	poverty	Poverty	2.2974	0.74506	False	2.3837	0.65584	False	none
+restricted_10	vascular_dementia	2000-2010	garbage_collection	Garbage collection	0.75153	0.75548	False	0.82278	0.78427	False	none
+restricted_10	vascular_dementia	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.5627	0.83813	False	1.9794	0.15686	False	none
+restricted_10	vascular_dementia	2000-2010	illiteracy	Illiteracy, 15+	1.8112	0.74506	False	1.3718	0.78427	False	none
+restricted_10	vascular_dementia	2000-2010	primary_education	Primary education, 25+	0.91742	0.75548	False	0.92082	0.78427	False	none
+restricted_10	vascular_dementia	2000-2010	higher_education	Higher education, 25+	0.92157	0.76587	False	1.0057	0.9867	False	none
+restricted_10	vascular_dementia	2000-2010	aged_65_plus	Population aged 65+	0.88795	0.74506	False	1.0036	0.9867	False	none
+restricted_10	vascular_dementia	2000-2010	population_density	Population density	1.0434	0.89442	False	0.85703	0.78427	False	none
+restricted_10	vascular_dementia	2000-2010	formal_work	Formal work	0.63929	0.51853	False	0.84857	0.66379	False	none
+restricted_10	vascular_dementia	2000-2010	urban_population	Urban population	0.74112	0.74506	False	0.82192	0.78427	False	none
+restricted_10	vascular_dementia	2000-2010	race_brown	Brown (parda)	1.8682	0.053518	False	1.2789	0.65584	False	none
+restricted_10	vascular_dementia	2000-2010	race_white	White	0.50804	0.053518	False	0.37783	0.15686	False	none
+restricted_10	vascular_dementia	2000-2010	race_black	Black (preta)	1.2092	0.75548	False	2.2597	0.54388	False	none
+restricted_10	vascular_dementia	2000-2010	race_indigenous	Indigenous	0.91555	0.90614	False	1.5376	0.3421	False	none
+restricted_10	vascular_dementia	2000-2010	race_asian	Asian (amarela)	1.2858	0.053518	False	1.1826	0.65584	False	none
+restricted_10	vascular_dementia	2000-2010	hospital_beds	Hospital beds	1.0864	0.76881	False	1.2369	0.65584	False	none
+restricted_10	vascular_dementia	2000-2010	vaccination_coverage	Infant vaccination	0.74922	0.053518	False	0.85774	0.78427	False	none
+restricted_10	vascular_dementia	2000-2010	obesity_adults	Adult obesity	0.82709	0.74506	False	0.93272	0.90041	False	none
+restricted_10	vascular_dementia	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.88814	0.75548	False	1.0615	0.94008	False	none
+restricted_10	vascular_dementia	2000-2010	mammography_ratio	Mammograms (SUS)	0.83835	0.74506	False	0.70987	0.65584	False	none
+restricted_10	vascular_dementia	2000-2010	doctors	Doctors	0.86433	0.74506	False	1.167	0.65584	False	none
+restricted_10	vascular_dementia	2000-2010	distance_icu_km	Distance to ICU beds	1.0808	0.74506	False	1.0732	0.70271	False	none
+restricted_10	vascular_dementia	2000-2010	distance_ct_km	Distance to a CT scanner	1.1355	0.74506	False	1.0268	0.90041	False	none
+restricted_10	vascular_dementia	2000-2010	distance_oncology_km	Distance to an oncology centre	1.0507	0.75548	False	1.0804	0.65584	False	none
+restricted_10	vascular_dementia	2000-2010	agriculture	Agriculture	0.92109	0.76587	False	0.9984	0.9867	False	none
+restricted_10	vascular_dementia	2000-2010	pasture	Pasture	1.0371	0.9237	False	1.8321	0.65584	False	none
+restricted_10	vascular_dementia	2000-2010	natural_forest	Natural forest and savanna	0.87634	0.74506	False	0.79109	0.65584	False	none
+restricted_10	vascular_dementia	2000-2010	urban_area	Urban area	1.0201	0.90614	False	0.89307	0.78427	False	none
+restricted_10	vascular_dementia	2000-2010	mining_area	Mining area	1.0199	0.74506	False	1.0375	0.90041	False	none
+restricted_10	vascular_dementia	2000-2010	pm25	PM2.5	0.99517	0.98669	False	0.5366	0.78427	False	none
+restricted_10	vascular_dementia	2000-2010	no2	NO2	1.0861	0.75548	False	0.97941	0.9867	False	none
+restricted_10	vascular_dementia	2000-2010	fire_hotspots	Fire hotspots	0.98352	0.97767	False	1.0144	0.9867	False	none
+restricted_10	vascular_dementia	2000-2010	pesticide_poisoning	Pesticide poisoning	0.96163	0.89442	False	0.7065	0.15686	False	none
+restricted_10	unspecified_dementia	2000-2010	altitude_mean	Mean altitude	1.4696	0.0047999	True	1.7694	0.06063	False	one_same
+restricted_10	unspecified_dementia	2000-2010	temperature	Mean temperature	0.62622	0.56439	False	0.44832	0.096527	False	none
+restricted_10	unspecified_dementia	2000-2010	humidity	Relative humidity	1.0081	0.9808	False	1.2206	0.54202	False	none
+restricted_10	unspecified_dementia	2000-2010	radiation	Solar radiation	0.79636	0.88663	False	0.8721	0.66024	False	none
+restricted_10	unspecified_dementia	2000-2010	rainfall	Rainfall	1.4493	0.59138	False	1.4963	0.54202	False	none
+restricted_10	unspecified_dementia	2000-2010	income_per_capita	Income per capita	1.0918	0.7689	False	0.87241	0.54202	False	none
+restricted_10	unspecified_dementia	2000-2010	poverty	Poverty	1.2681	0.7689	False	1.837	0.54202	False	none
+restricted_10	unspecified_dementia	2000-2010	garbage_collection	Garbage collection	0.61694	0.56741	False	0.99718	0.99182	False	none
+restricted_10	unspecified_dementia	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.62	0.7689	False	1.3646	0.66024	False	none
+restricted_10	unspecified_dementia	2000-2010	illiteracy	Illiteracy, 15+	1.1506	0.89402	False	1.1988	0.7229	False	none
+restricted_10	unspecified_dementia	2000-2010	primary_education	Primary education, 25+	1.0318	0.89402	False	0.86349	0.66024	False	none
+restricted_10	unspecified_dementia	2000-2010	higher_education	Higher education, 25+	1.0559	0.88663	False	0.88546	0.54202	False	none
+restricted_10	unspecified_dementia	2000-2010	aged_65_plus	Population aged 65+	0.89215	0.35311	False	0.81248	0.14148	False	none
+restricted_10	unspecified_dementia	2000-2010	population_density	Population density	1.1286	0.7689	False	0.88102	0.70243	False	none
+restricted_10	unspecified_dementia	2000-2010	formal_work	Formal work	0.67466	0.56741	False	0.86285	0.66024	False	none
+restricted_10	unspecified_dementia	2000-2010	urban_population	Urban population	0.83368	0.7689	False	0.85676	0.7229	False	none
+restricted_10	unspecified_dementia	2000-2010	race_brown	Brown (parda)	1.4484	0.71948	False	0.81646	0.7229	False	none
+restricted_10	unspecified_dementia	2000-2010	race_white	White	0.65083	0.71948	False	0.85816	0.66024	False	none
+restricted_10	unspecified_dementia	2000-2010	race_black	Black (preta)	1.1591	0.88466	False	1.2472	0.7229	False	none
+restricted_10	unspecified_dementia	2000-2010	race_indigenous	Indigenous	1.1587	0.89402	False	1.1186	0.7229	False	none
+restricted_10	unspecified_dementia	2000-2010	race_asian	Asian (amarela)	1.4625	1.4097e-05	True	1.1625	0.096527	False	one_same
+restricted_10	unspecified_dementia	2000-2010	hospital_beds	Hospital beds	1.0671	0.11319	False	1.095	0.54202	False	none
+restricted_10	unspecified_dementia	2000-2010	vaccination_coverage	Infant vaccination	0.90622	0.89402	False	1.3363	0.56258	False	none
+restricted_10	unspecified_dementia	2000-2010	obesity_adults	Adult obesity	0.70542	0.57257	False	0.79058	0.56258	False	none
+restricted_10	unspecified_dementia	2000-2010	pap_smear_ratio	Pap smears (SUS)	1.0685	0.88663	False	0.94006	0.79292	False	none
+restricted_10	unspecified_dementia	2000-2010	mammography_ratio	Mammograms (SUS)	1.0068	0.9808	False	0.97677	0.87904	False	none
+restricted_10	unspecified_dementia	2000-2010	doctors	Doctors	1.0432	0.89402	False	0.90929	0.56258	False	none
+restricted_10	unspecified_dementia	2000-2010	distance_icu_km	Distance to ICU beds	1.0114	0.93694	False	1.0494	0.7229	False	none
+restricted_10	unspecified_dementia	2000-2010	distance_ct_km	Distance to a CT scanner	1.0136	0.93694	False	1.0632	0.7229	False	none
+restricted_10	unspecified_dementia	2000-2010	distance_oncology_km	Distance to an oncology centre	0.99498	0.9808	False	1.0916	0.66024	False	none
+restricted_10	unspecified_dementia	2000-2010	agriculture	Agriculture	0.70708	0.12103	False	0.91016	0.096527	False	none
+restricted_10	unspecified_dementia	2000-2010	pasture	Pasture	0.84537	0.7689	False	1.3597	0.66024	False	none
+restricted_10	unspecified_dementia	2000-2010	natural_forest	Natural forest and savanna	1.0607	0.89402	False	1.0224	0.9585	False	none
+restricted_10	unspecified_dementia	2000-2010	urban_area	Urban area	1.0746	0.78401	False	0.89643	0.66024	False	none
+restricted_10	unspecified_dementia	2000-2010	mining_area	Mining area	1.024	0.88466	False	0.91392	0.54202	False	none
+restricted_10	unspecified_dementia	2000-2010	pm25	PM2.5	1.1601	0.89402	False	0.5342	0.66024	False	none
+restricted_10	unspecified_dementia	2000-2010	no2	NO2	1.1648	0.70885	False	0.96901	0.87904	False	none
+restricted_10	unspecified_dementia	2000-2010	fire_hotspots	Fire hotspots	0.66353	0.15928	False	1.0541	0.87904	False	none
+restricted_10	unspecified_dementia	2000-2010	pesticide_poisoning	Pesticide poisoning	0.81547	0.11319	False	1.0926	0.78534	False	none
+restricted_10	other_degenerative	2000-2010	altitude_mean	Mean altitude	1.0842	0.73376	False	1.54	0.48175	False	none
+restricted_10	other_degenerative	2000-2010	temperature	Mean temperature	0.78491	0.63647	False	0.56411	0.63379	False	none
+restricted_10	other_degenerative	2000-2010	humidity	Relative humidity	1.5577	0.11425	False	0.66882	0.49716	False	none
+restricted_10	other_degenerative	2000-2010	radiation	Solar radiation	0.60638	0.0046148	True	1.8273	0.45569	False	one_opposite
+restricted_10	other_degenerative	2000-2010	rainfall	Rainfall	1.5061	0.022317	True	1.2356	0.49716	False	one_same
+restricted_10	other_degenerative	2000-2010	income_per_capita	Income per capita	1.0674	0.63647	False	0.77289	0.48175	False	none
+restricted_10	other_degenerative	2000-2010	poverty	Poverty	0.54536	0.18827	False	3.3486	0.45569	False	none
+restricted_10	other_degenerative	2000-2010	garbage_collection	Garbage collection	1.1556	0.73376	False	0.35587	0.48175	False	none
+restricted_10	other_degenerative	2000-2010	inadequate_water_sewage	Inadequate water and sewage	0.77031	0.63647	False	3.5442	0.48175	False	none
+restricted_10	other_degenerative	2000-2010	illiteracy	Illiteracy, 15+	0.51809	0.17868	False	2.0471	0.48175	False	none
+restricted_10	other_degenerative	2000-2010	primary_education	Primary education, 25+	1.142	0.42597	False	0.75821	0.48175	False	none
+restricted_10	other_degenerative	2000-2010	higher_education	Higher education, 25+	1.0799	0.64321	False	0.84345	0.63379	False	none
+restricted_10	other_degenerative	2000-2010	aged_65_plus	Population aged 65+	0.89694	0.63647	False	0.93771	0.87999	False	none
+restricted_10	other_degenerative	2000-2010	population_density	Population density	1.0952	0.47287	False	0.67674	0.36881	False	none
+restricted_10	other_degenerative	2000-2010	formal_work	Formal work	1.617	0.032617	True	0.6955	0.49716	False	one_opposite
+restricted_10	other_degenerative	2000-2010	urban_population	Urban population	1.3569	0.11425	False	0.53693	0.45569	False	none
+restricted_10	other_degenerative	2000-2010	race_brown	Brown (parda)	0.84442	0.64321	False	0.70759	0.49716	False	none
+restricted_10	other_degenerative	2000-2010	race_white	White	1.1162	0.73376	False	1.1983	0.87999	False	none
+restricted_10	other_degenerative	2000-2010	race_black	Black (preta)	1.0319	0.8288	False	0.9098	0.87999	False	none
+restricted_10	other_degenerative	2000-2010	race_indigenous	Indigenous	1.1808	0.63647	False	0.89754	0.71154	False	none
+restricted_10	other_degenerative	2000-2010	race_asian	Asian (amarela)	0.97601	0.73376	False	0.73914	0.36881	False	none
+restricted_10	other_degenerative	2000-2010	hospital_beds	Hospital beds	0.89724	0.49139	False	1.3231	0.40226	False	none
+restricted_10	other_degenerative	2000-2010	vaccination_coverage	Infant vaccination	0.90373	0.25613	False	0.95984	0.87999	False	none
+restricted_10	other_degenerative	2000-2010	obesity_adults	Adult obesity	1.0546	0.63647	False	0.97376	0.87999	False	none
+restricted_10	other_degenerative	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.88282	0.37447	False	1.9332	0.36881	False	none
+restricted_10	other_degenerative	2000-2010	mammography_ratio	Mammograms (SUS)	1.1413	0.17868	False	1.2925	0.40226	False	none
+restricted_10	other_degenerative	2000-2010	doctors	Doctors	1.2167	0.20464	False	1.0243	0.87999	False	none
+restricted_10	other_degenerative	2000-2010	distance_icu_km	Distance to ICU beds	0.8772	0.17868	False	1.1437	0.49716	False	none
+restricted_10	other_degenerative	2000-2010	distance_ct_km	Distance to a CT scanner	0.85707	0.11425	False	1.1631	0.50432	False	none
+restricted_10	other_degenerative	2000-2010	distance_oncology_km	Distance to an oncology centre	0.91729	0.47287	False	1.1512	0.45263	False	none
+restricted_10	other_degenerative	2000-2010	agriculture	Agriculture	0.80175	0.00083483	True	1.2034	0.40226	False	one_opposite
+restricted_10	other_degenerative	2000-2010	pasture	Pasture	1.04	0.8288	False	1.9796	0.40226	False	none
+restricted_10	other_degenerative	2000-2010	natural_forest	Natural forest and savanna	1.2041	0.032617	True	1.1001	0.87999	False	one_same
+restricted_10	other_degenerative	2000-2010	urban_area	Urban area	1.0785	0.46722	False	0.76329	0.36881	False	none
+restricted_10	other_degenerative	2000-2010	mining_area	Mining area	0.96838	0.63647	False	0.83365	0.40226	False	none
+restricted_10	other_degenerative	2000-2010	pm25	PM2.5	1.35	0.27594	False	0.2829	0.36881	False	none
+restricted_10	other_degenerative	2000-2010	no2	NO2	1.0329	0.73376	False	0.70548	0.36881	False	none
+restricted_10	other_degenerative	2000-2010	fire_hotspots	Fire hotspots	1.1273	0.17868	False	1.5752	0.45263	False	none
+restricted_10	other_degenerative	2000-2010	pesticide_poisoning	Pesticide poisoning	0.75881	0.17868	False	1.0325	0.87999	False	none
+restricted_10	epilepsy	2000-2010	altitude_mean	Mean altitude	0.94318	0.30144	False	0.92222	0.34241	False	none
+restricted_10	epilepsy	2000-2010	temperature	Mean temperature	1.1139	0.23127	False	1.0455	0.77551	False	none
+restricted_10	epilepsy	2000-2010	humidity	Relative humidity	0.98643	0.89073	False	1.145	0.34241	False	none
+restricted_10	epilepsy	2000-2010	radiation	Solar radiation	0.95029	0.52542	False	0.86544	0.34241	False	none
+restricted_10	epilepsy	2000-2010	rainfall	Rainfall	1.0839	0.48268	False	1.1071	0.34241	False	none
+restricted_10	epilepsy	2000-2010	income_per_capita	Income per capita	1.1024	1.3876e-06	True	1.0408	0.19135	False	one_same
+restricted_10	epilepsy	2000-2010	poverty	Poverty	0.73246	3.882e-05	True	0.92151	0.57723	False	one_same
+restricted_10	epilepsy	2000-2010	garbage_collection	Garbage collection	1.161	0.12456	False	0.9761	0.87994	False	none
+restricted_10	epilepsy	2000-2010	inadequate_water_sewage	Inadequate water and sewage	0.79139	0.022639	True	0.98248	0.87994	False	one_same
+restricted_10	epilepsy	2000-2010	illiteracy	Illiteracy, 15+	0.70805	1.5908e-05	True	0.88282	0.40946	False	one_same
+restricted_10	epilepsy	2000-2010	primary_education	Primary education, 25+	1.1479	1.4321e-11	True	1.0545	0.3291	False	one_same
+restricted_10	epilepsy	2000-2010	higher_education	Higher education, 25+	1.1047	2.7171e-07	True	1.0313	0.39378	False	one_same
+restricted_10	epilepsy	2000-2010	aged_65_plus	Population aged 65+	0.8971	0.0062261	True	0.94798	0.34241	False	one_same
+restricted_10	epilepsy	2000-2010	population_density	Population density	1.1427	6.8628e-07	True	1.0672	0.14645	False	one_same
+restricted_10	epilepsy	2000-2010	formal_work	Formal work	1.2929	2.7986e-11	True	1.0589	0.54364	False	one_same
+restricted_10	epilepsy	2000-2010	urban_population	Urban population	1.2438	5.4131e-08	True	1.064	0.37412	False	one_same
+restricted_10	epilepsy	2000-2010	race_brown	Brown (parda)	1.1206	0.39122	False	1.0553	0.53404	False	none
+restricted_10	epilepsy	2000-2010	race_white	White	0.83427	0.045228	True	0.91539	0.35249	False	one_same
+restricted_10	epilepsy	2000-2010	race_black	Black (preta)	1.2092	9.1418e-08	True	1.0807	0.24139	False	one_same
+restricted_10	epilepsy	2000-2010	race_indigenous	Indigenous	1.0442	0.39122	False	1.0372	0.37937	False	none
+restricted_10	epilepsy	2000-2010	race_asian	Asian (amarela)	1.1013	0.016797	True	1.0071	0.88696	False	one_same
+restricted_10	epilepsy	2000-2010	hospital_beds	Hospital beds	0.96707	0.19553	False	1.041	0.34241	False	none
+restricted_10	epilepsy	2000-2010	vaccination_coverage	Infant vaccination	0.88352	0.022591	True	0.9622	0.44591	False	one_same
+restricted_10	epilepsy	2000-2010	obesity_adults	Adult obesity	1.1011	0.026046	True	1.0466	0.44223	False	one_same
+restricted_10	epilepsy	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.87706	0.0049796	True	0.93868	0.3291	False	one_same
+restricted_10	epilepsy	2000-2010	mammography_ratio	Mammograms (SUS)	1.0247	0.65841	False	0.99508	0.88696	False	none
+restricted_10	epilepsy	2000-2010	doctors	Doctors	1.1444	7.247e-15	True	1.0319	0.34241	False	one_same
+restricted_10	epilepsy	2000-2010	distance_icu_km	Distance to ICU beds	0.92653	0.00012887	False	0.98805	0.69181	False	none
+restricted_10	epilepsy	2000-2010	distance_ct_km	Distance to a CT scanner	0.92344	9.8169e-05	False	0.98572	0.61805	False	none
+restricted_10	epilepsy	2000-2010	distance_oncology_km	Distance to an oncology centre	0.93468	2.4074e-08	False	0.96633	0.33165	False	none
+restricted_10	epilepsy	2000-2010	agriculture	Agriculture	0.92741	0.13486	False	0.95566	0.35249	False	none
+restricted_10	epilepsy	2000-2010	pasture	Pasture	0.85908	0.0049796	True	0.9226	0.24139	False	one_same
+restricted_10	epilepsy	2000-2010	natural_forest	Natural forest and savanna	0.95482	0.48058	False	0.92726	0.44223	False	none
+restricted_10	epilepsy	2000-2010	urban_area	Urban area	1.1062	6.3394e-08	True	1.0509	0.14645	False	one_same
+restricted_10	epilepsy	2000-2010	mining_area	Mining area	1.0548	5.3711e-16	False	1.0103	0.35249	False	none
+restricted_10	epilepsy	2000-2010	pm25	PM2.5	1.1888	0.00018411	True	1.0905	0.3291	False	one_same
+restricted_10	epilepsy	2000-2010	no2	NO2	1.147	1.2222e-05	True	1.0754	0.14645	False	one_same
+restricted_10	epilepsy	2000-2010	fire_hotspots	Fire hotspots	0.98224	0.75606	False	0.95088	0.34241	False	none
+restricted_10	epilepsy	2000-2010	pesticide_poisoning	Pesticide poisoning	0.99328	0.87847	False	0.95763	0.34241	False	none
+restricted_10	stroke	2000-2010	altitude_mean	Mean altitude	1.0058	0.74562	False	0.95621	0.59335	False	none
+restricted_10	stroke	2000-2010	temperature	Mean temperature	0.97784	0.58203	False	1.0484	0.78492	False	none
+restricted_10	stroke	2000-2010	humidity	Relative humidity	1.0211	0.58116	False	1.029	0.78492	False	none
+restricted_10	stroke	2000-2010	radiation	Solar radiation	0.95938	0.49913	False	0.97733	0.92107	False	none
+restricted_10	stroke	2000-2010	rainfall	Rainfall	0.98587	0.66328	False	1.0469	0.77551	False	none
+restricted_10	stroke	2000-2010	income_per_capita	Income per capita	1.0104	0.58116	False	1.0133	0.59335	False	none
+restricted_10	stroke	2000-2010	poverty	Poverty	1.0332	0.56347	False	0.96621	0.59335	False	none
+restricted_10	stroke	2000-2010	garbage_collection	Garbage collection	0.9392	0.0042597	False	0.99907	0.99388	False	none
+restricted_10	stroke	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.0595	0.25355	False	0.97853	0.78492	False	none
+restricted_10	stroke	2000-2010	illiteracy	Illiteracy, 15+	1.0117	0.77554	False	0.96738	0.59335	False	none
+restricted_10	stroke	2000-2010	primary_education	Primary education, 25+	1.0081	0.66328	False	1.0181	0.67809	False	none
+restricted_10	stroke	2000-2010	higher_education	Higher education, 25+	1.0035	0.79779	False	1.009	0.78492	False	none
+restricted_10	stroke	2000-2010	aged_65_plus	Population aged 65+	0.99479	0.66328	False	1.0172	0.84474	False	none
+restricted_10	stroke	2000-2010	population_density	Population density	1.0106	0.58116	False	1.0162	0.78492	False	none
+restricted_10	stroke	2000-2010	formal_work	Formal work	0.98838	0.6322	False	1.0326	0.67809	False	none
+restricted_10	stroke	2000-2010	urban_population	Urban population	0.99685	0.79779	False	1.025	0.71961	False	none
+restricted_10	stroke	2000-2010	race_brown	Brown (parda)	1.0366	0.22367	False	0.97965	0.9408	False	none
+restricted_10	stroke	2000-2010	race_white	White	0.94744	0.042196	False	1.0091	0.95992	False	none
+restricted_10	stroke	2000-2010	race_black	Black (preta)	1.0433	0.0042597	False	1.0045	0.95992	False	none
+restricted_10	stroke	2000-2010	race_indigenous	Indigenous	1.0132	0.66328	False	1.008	0.88583	False	none
+restricted_10	stroke	2000-2010	race_asian	Asian (amarela)	1.0432	0.0042597	False	0.97898	0.3759	False	none
+restricted_10	stroke	2000-2010	hospital_beds	Hospital beds	0.97765	0.27648	False	0.97758	0.3759	False	none
+restricted_10	stroke	2000-2010	vaccination_coverage	Infant vaccination	0.98523	0.64887	False	1.0067	0.9408	False	none
+restricted_10	stroke	2000-2010	obesity_adults	Adult obesity	0.97454	0.074255	False	1.0203	0.67809	False	none
+restricted_10	stroke	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.97688	0.12451	False	0.98159	0.71961	False	none
+restricted_10	stroke	2000-2010	mammography_ratio	Mammograms (SUS)	0.98256	0.32577	False	1.0151	0.92107	False	none
+restricted_10	stroke	2000-2010	doctors	Doctors	1.0061	0.66328	False	1.0023	0.95992	False	none
+restricted_10	stroke	2000-2010	distance_icu_km	Distance to ICU beds	0.99474	0.73844	False	0.99898	0.97134	False	none
+restricted_10	stroke	2000-2010	distance_ct_km	Distance to a CT scanner	0.99584	0.74562	False	0.9984	0.95992	False	none
+restricted_10	stroke	2000-2010	distance_oncology_km	Distance to an oncology centre	0.99253	0.64645	False	0.99563	0.92107	False	none
+restricted_10	stroke	2000-2010	agriculture	Agriculture	0.97057	0.0044177	False	0.98833	0.92107	False	none
+restricted_10	stroke	2000-2010	pasture	Pasture	0.99128	0.74562	False	0.97609	0.78492	False	none
+restricted_10	stroke	2000-2010	natural_forest	Natural forest and savanna	1.0359	0.073583	False	0.95834	0.3759	False	none
+restricted_10	stroke	2000-2010	urban_area	Urban area	1.007	0.58116	False	1.0151	0.73692	False	none
+restricted_10	stroke	2000-2010	mining_area	Mining area	0.99667	0.58116	False	0.99427	0.88583	False	none
+restricted_10	stroke	2000-2010	pm25	PM2.5	1.0383	0.45557	False	0.99972	0.99542	False	none
+restricted_10	stroke	2000-2010	no2	NO2	1.0112	0.58116	False	1.0128	0.88583	False	none
+restricted_10	stroke	2000-2010	fire_hotspots	Fire hotspots	0.98371	0.58116	False	0.99593	0.95992	False	none
+restricted_10	stroke	2000-2010	pesticide_poisoning	Pesticide poisoning	0.99662	0.79779	False	0.96166	0.59335	False	none
+restricted_5	dementia	2000-2010	altitude_mean	Mean altitude	0.98576	0.83131	False	0.98543	0.94421	False	none
+restricted_5	dementia	2000-2010	temperature	Mean temperature	0.97335	0.78728	False	0.7967	0.81822	False	none
+restricted_5	dementia	2000-2010	humidity	Relative humidity	1.0687	0.063765	False	1.1317	0.84701	False	none
+restricted_5	dementia	2000-2010	radiation	Solar radiation	0.94206	0.055376	False	0.9015	0.89175	False	none
+restricted_5	dementia	2000-2010	rainfall	Rainfall	1.0594	0.67714	False	1.4141	0.54953	False	none
+restricted_5	dementia	2000-2010	income_per_capita	Income per capita	0.97909	0.030409	False	0.89328	0.47893	False	none
+restricted_5	dementia	2000-2010	poverty	Poverty	1.3773	0.0055843	True	2.6136	0.15496	False	one_same
+restricted_5	dementia	2000-2010	garbage_collection	Garbage collection	0.73276	0.08142	False	0.65512	0.54953	False	none
+restricted_5	dementia	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.5072	0.02763	True	4.2806	0.3093	False	one_same
+restricted_5	dementia	2000-2010	illiteracy	Illiteracy, 15+	1.2924	0.012433	True	1.4516	0.47893	False	one_same
+restricted_5	dementia	2000-2010	primary_education	Primary education, 25+	0.96357	0.045417	False	0.87342	0.47893	False	none
+restricted_5	dementia	2000-2010	higher_education	Higher education, 25+	0.94665	0.0055843	False	0.91716	0.68927	False	none
+restricted_5	dementia	2000-2010	aged_65_plus	Population aged 65+	0.95966	0.012433	False	1.566	1.568e-07	True	one_opposite
+restricted_5	dementia	2000-2010	population_density	Population density	1.0025	0.90832	False	0.80562	0.012461	True	one_opposite
+restricted_5	dementia	2000-2010	formal_work	Formal work	0.90817	0.057381	False	0.58017	0.043837	True	one_same
+restricted_5	dementia	2000-2010	urban_population	Urban population	0.93854	0.2286	False	0.72101	0.29885	False	none
+restricted_5	dementia	2000-2010	race_brown	Brown (parda)	1.2026	0.012433	True	0.46835	0.29885	False	one_opposite
+restricted_5	dementia	2000-2010	race_white	White	0.82496	0.027516	True	1.6447	0.6351	False	one_opposite
+restricted_5	dementia	2000-2010	race_black	Black (preta)	1.0691	0.20116	False	0.92307	0.88456	False	none
+restricted_5	dementia	2000-2010	race_indigenous	Indigenous	1.1043	0.042387	True	1.127	0.74049	False	one_same
+restricted_5	dementia	2000-2010	race_asian	Asian (amarela)	0.98078	0.75939	False	0.84499	0.56825	False	none
+restricted_5	dementia	2000-2010	hospital_beds	Hospital beds	0.95885	0.057381	False	1.1	0.56135	False	none
+restricted_5	dementia	2000-2010	vaccination_coverage	Infant vaccination	1.0105	0.78728	False	0.95188	0.84701	False	none
+restricted_5	dementia	2000-2010	obesity_adults	Adult obesity	0.95715	0.26251	False	0.99398	0.94421	False	none
+restricted_5	dementia	2000-2010	pap_smear_ratio	Pap smears (SUS)	1.0004	0.99095	False	0.96705	0.93464	False	none
+restricted_5	dementia	2000-2010	mammography_ratio	Mammograms (SUS)	0.91164	0.10997	False	0.66105	0.3093	False	none
+restricted_5	dementia	2000-2010	doctors	Doctors	0.95383	0.012433	False	0.87894	0.6351	False	none
+restricted_5	dementia	2000-2010	distance_icu_km	Distance to ICU beds	1.0357	0.08142	False	1.188	0.0062052	True	one_same
+restricted_5	dementia	2000-2010	distance_ct_km	Distance to a CT scanner	1.0477	0.012433	False	1.2019	0.037068	True	one_same
+restricted_5	dementia	2000-2010	distance_oncology_km	Distance to an oncology centre	1.0154	0.32827	False	1.1002	0.54953	False	none
+restricted_5	dementia	2000-2010	agriculture	Agriculture	0.98179	0.67714	False	1.1756	0.20703	False	none
+restricted_5	dementia	2000-2010	pasture	Pasture	1.0111	0.90832	False	1.1005	0.75158	False	none
+restricted_5	dementia	2000-2010	natural_forest	Natural forest and savanna	0.9713	0.29501	False	0.90483	0.83828	False	none
+restricted_5	dementia	2000-2010	urban_area	Urban area	1.0017	0.90832	False	0.85066	0.012461	True	one_opposite
+restricted_5	dementia	2000-2010	mining_area	Mining area	1.0246	0.00041941	False	0.92368	0.47893	False	none
+restricted_5	dementia	2000-2010	pm25	PM2.5	0.99526	0.94455	False	0.68082	0.46388	False	none
+restricted_5	dementia	2000-2010	no2	NO2	1.0052	0.78728	False	0.8802	0.14693	False	none
+restricted_5	dementia	2000-2010	fire_hotspots	Fire hotspots	0.99485	0.83131	False	1.1124	0.66874	False	none
+restricted_5	dementia	2000-2010	pesticide_poisoning	Pesticide poisoning	0.95649	0.047053	False	0.82984	0.54953	False	none
+restricted_5	alzheimer	2000-2010	altitude_mean	Mean altitude	0.96935	0.23449	False	1.0711	0.57679	False	none
+restricted_5	alzheimer	2000-2010	temperature	Mean temperature	1.0063	0.87809	False	0.87217	0.73017	False	none
+restricted_5	alzheimer	2000-2010	humidity	Relative humidity	1.0049	0.87809	False	0.73326	0.30244	False	none
+restricted_5	alzheimer	2000-2010	radiation	Solar radiation	1.0056	0.87809	False	1.3381	0.43717	False	none
+restricted_5	alzheimer	2000-2010	rainfall	Rainfall	1.1007	0.23775	False	1.0892	0.77115	False	none
+restricted_5	alzheimer	2000-2010	income_per_capita	Income per capita	0.92655	8.7495e-17	False	0.84171	0.025441	True	one_same
+restricted_5	alzheimer	2000-2010	poverty	Poverty	1.7534	1.1981e-09	True	2.4895	0.29131	False	one_same
+restricted_5	alzheimer	2000-2010	garbage_collection	Garbage collection	0.63026	0.00015299	True	0.4177	0.41356	False	one_same
+restricted_5	alzheimer	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.8963	0.0042918	True	2.8207	0.30244	False	one_same
+restricted_5	alzheimer	2000-2010	illiteracy	Illiteracy, 15+	1.6497	3.8098e-14	True	2.0775	0.23596	False	one_same
+restricted_5	alzheimer	2000-2010	primary_education	Primary education, 25+	0.89738	1.1862e-12	True	0.8922	0.29131	False	one_same
+restricted_5	alzheimer	2000-2010	higher_education	Higher education, 25+	0.88073	2.1164e-14	True	0.90094	0.41356	False	one_same
+restricted_5	alzheimer	2000-2010	aged_65_plus	Population aged 65+	0.94825	0.060968	False	1.4951	0.094279	False	none
+restricted_5	alzheimer	2000-2010	population_density	Population density	0.95082	0.0069651	False	0.8034	0.00014541	True	one_same
+restricted_5	alzheimer	2000-2010	formal_work	Formal work	0.80487	1.1369e-16	True	0.65235	0.22929	False	one_same
+restricted_5	alzheimer	2000-2010	urban_population	Urban population	0.86077	0.0053946	True	0.80568	0.36082	False	one_same
+restricted_5	alzheimer	2000-2010	race_brown	Brown (parda)	1.236	1.2865e-06	True	0.50336	0.57679	False	one_opposite
+restricted_5	alzheimer	2000-2010	race_white	White	0.83244	0.00023671	True	2.004	0.57679	False	one_opposite
+restricted_5	alzheimer	2000-2010	race_black	Black (preta)	1.0372	0.39216	False	0.7982	0.57679	False	none
+restricted_5	alzheimer	2000-2010	race_indigenous	Indigenous	1.0603	0.061496	False	0.77461	0.43366	False	none
+restricted_5	alzheimer	2000-2010	race_asian	Asian (amarela)	0.94364	0.092321	False	0.79861	0.019375	True	one_same
+restricted_5	alzheimer	2000-2010	hospital_beds	Hospital beds	0.92229	0.0030662	False	0.92201	0.57679	False	none
+restricted_5	alzheimer	2000-2010	vaccination_coverage	Infant vaccination	1.1035	3.6913e-05	True	0.81178	0.45	False	one_opposite
+restricted_5	alzheimer	2000-2010	obesity_adults	Adult obesity	0.93633	0.016105	False	0.79243	0.23596	False	none
+restricted_5	alzheimer	2000-2010	pap_smear_ratio	Pap smears (SUS)	1.0645	0.1494	False	1.0252	0.94511	False	none
+restricted_5	alzheimer	2000-2010	mammography_ratio	Mammograms (SUS)	0.905	9.6734e-05	True	0.81925	0.45	False	one_same
+restricted_5	alzheimer	2000-2010	doctors	Doctors	0.90855	2.2874e-09	True	0.98359	0.94511	False	one_same
+restricted_5	alzheimer	2000-2010	distance_icu_km	Distance to ICU beds	1.0768	9.0147e-05	False	1.1848	0.13099	False	none
+restricted_5	alzheimer	2000-2010	distance_ct_km	Distance to a CT scanner	1.0911	3.4946e-11	False	1.1782	0.23596	False	none
+restricted_5	alzheimer	2000-2010	distance_oncology_km	Distance to an oncology centre	1.0545	9.7495e-05	False	1.1126	0.35628	False	none
+restricted_5	alzheimer	2000-2010	agriculture	Agriculture	1.031	0.37107	False	0.8747	0.22929	False	none
+restricted_5	alzheimer	2000-2010	pasture	Pasture	1.0144	0.87809	False	1.5469	0.02374	True	one_same
+restricted_5	alzheimer	2000-2010	natural_forest	Natural forest and savanna	0.96859	0.69054	False	1.1265	0.6931	False	none
+restricted_5	alzheimer	2000-2010	urban_area	Urban area	0.96473	0.0012285	False	0.86416	0.006025	True	one_same
+restricted_5	alzheimer	2000-2010	mining_area	Mining area	1.0461	2.0794e-26	False	0.93604	0.41692	False	none
+restricted_5	alzheimer	2000-2010	pm25	PM2.5	0.92397	0.30277	False	0.58264	0.094279	False	none
+restricted_5	alzheimer	2000-2010	no2	NO2	0.96234	0.0045232	False	0.87808	0.22929	False	none
+restricted_5	alzheimer	2000-2010	fire_hotspots	Fire hotspots	1.0048	0.87809	False	1.2089	0.29131	False	none
+restricted_5	alzheimer	2000-2010	pesticide_poisoning	Pesticide poisoning	1.0063	0.87809	False	0.83196	0.22929	False	none
+restricted_5	parkinson	2000-2010	altitude_mean	Mean altitude	0.98471	0.97413	False	1.0619	0.81557	False	none
+restricted_5	parkinson	2000-2010	temperature	Mean temperature	1.0133	0.97413	False	0.74009	0.54646	False	none
+restricted_5	parkinson	2000-2010	humidity	Relative humidity	1.0187	0.97413	False	1.0256	0.9335	False	none
+restricted_5	parkinson	2000-2010	radiation	Solar radiation	1.0037	0.97413	False	0.83579	0.71794	False	none
+restricted_5	parkinson	2000-2010	rainfall	Rainfall	0.89727	0.90849	False	0.80426	0.60301	False	none
+restricted_5	parkinson	2000-2010	income_per_capita	Income per capita	1.0117	0.97413	False	1.0011	0.98728	False	none
+restricted_5	parkinson	2000-2010	poverty	Poverty	0.8739	0.90849	False	1.5741	0.12294	False	none
+restricted_5	parkinson	2000-2010	garbage_collection	Garbage collection	0.91148	0.97413	False	0.75958	0.31573	False	none
+restricted_5	parkinson	2000-2010	inadequate_water_sewage	Inadequate water and sewage	0.97899	0.97413	False	1.3046	0.18045	False	none
+restricted_5	parkinson	2000-2010	illiteracy	Illiteracy, 15+	0.88898	0.97413	False	1.2816	0.48845	False	none
+restricted_5	parkinson	2000-2010	primary_education	Primary education, 25+	1.0321	0.97413	False	0.96793	0.81557	False	none
+restricted_5	parkinson	2000-2010	higher_education	Higher education, 25+	1.0166	0.97413	False	1.008	0.96973	False	none
+restricted_5	parkinson	2000-2010	aged_65_plus	Population aged 65+	0.97537	0.97413	False	1.3303	0.12294	False	none
+restricted_5	parkinson	2000-2010	population_density	Population density	1.0024	0.97413	False	0.93006	0.19462	False	none
+restricted_5	parkinson	2000-2010	formal_work	Formal work	1.0493	0.97413	False	0.77689	0.19462	False	none
+restricted_5	parkinson	2000-2010	urban_population	Urban population	1.0472	0.90849	False	0.82283	0.009203	True	one_opposite
+restricted_5	parkinson	2000-2010	race_brown	Brown (parda)	0.87459	0.90849	False	0.57724	0.49705	False	none
+restricted_5	parkinson	2000-2010	race_white	White	1.1155	0.90849	False	1.5141	0.70794	False	none
+restricted_5	parkinson	2000-2010	race_black	Black (preta)	1.0043	0.97413	False	1.0425	0.9335	False	none
+restricted_5	parkinson	2000-2010	race_indigenous	Indigenous	1.0279	0.97413	False	1.0722	0.71794	False	none
+restricted_5	parkinson	2000-2010	race_asian	Asian (amarela)	0.9942	0.97413	False	1.0073	0.9335	False	none
+restricted_5	parkinson	2000-2010	hospital_beds	Hospital beds	1.0197	0.97413	False	1.0389	0.81557	False	none
+restricted_5	parkinson	2000-2010	vaccination_coverage	Infant vaccination	0.93397	0.90849	False	0.86074	0.31573	False	none
+restricted_5	parkinson	2000-2010	obesity_adults	Adult obesity	1.0288	0.90849	False	0.98379	0.89595	False	none
+restricted_5	parkinson	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.95312	0.90849	False	0.94319	0.8078	False	none
+restricted_5	parkinson	2000-2010	mammography_ratio	Mammograms (SUS)	0.97622	0.97413	False	0.79012	0.31573	False	none
+restricted_5	parkinson	2000-2010	doctors	Doctors	1.0426	0.90849	False	0.96004	0.81557	False	none
+restricted_5	parkinson	2000-2010	distance_icu_km	Distance to ICU beds	0.98333	0.97413	False	1.0879	0.31573	False	none
+restricted_5	parkinson	2000-2010	distance_ct_km	Distance to a CT scanner	0.99709	0.97413	False	1.1699	0.083209	False	none
+restricted_5	parkinson	2000-2010	distance_oncology_km	Distance to an oncology centre	0.99151	0.97413	False	1.0401	0.8078	False	none
+restricted_5	parkinson	2000-2010	agriculture	Agriculture	0.99056	0.97413	False	0.88184	0.44426	False	none
+restricted_5	parkinson	2000-2010	pasture	Pasture	1.0365	0.97413	False	1.0316	0.8078	False	none
+restricted_5	parkinson	2000-2010	natural_forest	Natural forest and savanna	0.98837	0.97413	False	1.1436	0.31573	False	none
+restricted_5	parkinson	2000-2010	urban_area	Urban area	1.0065	0.97413	False	0.95479	0.31573	False	none
+restricted_5	parkinson	2000-2010	mining_area	Mining area	1.0324	0.43201	False	0.90913	2.6332e-06	False	none
+restricted_5	parkinson	2000-2010	pm25	PM2.5	0.8962	0.90849	False	0.88911	0.31573	False	none
+restricted_5	parkinson	2000-2010	no2	NO2	0.99223	0.97413	False	0.97282	0.8078	False	none
+restricted_5	parkinson	2000-2010	fire_hotspots	Fire hotspots	1.0244	0.97413	False	1.2174	0.02025	True	one_same
+restricted_5	parkinson	2000-2010	pesticide_poisoning	Pesticide poisoning	1.0352	0.90849	False	0.93124	0.60301	False	none
+restricted_5	dementia_any_mention	2000-2010	altitude_mean	Mean altitude	1.0008	0.99419	False	1.0232	0.98942	False	none
+restricted_5	dementia_any_mention	2000-2010	temperature	Mean temperature	1.01	0.95499	False	0.76484	0.92935	False	none
+restricted_5	dementia_any_mention	2000-2010	humidity	Relative humidity	1.1024	0.3878	False	1.265	0.92935	False	none
+restricted_5	dementia_any_mention	2000-2010	radiation	Solar radiation	0.91667	0.33805	False	0.78824	0.92935	False	none
+restricted_5	dementia_any_mention	2000-2010	rainfall	Rainfall	0.96091	0.79752	False	0.88388	0.98942	False	none
+restricted_5	dementia_any_mention	2000-2010	income_per_capita	Income per capita	1.0766	2.9405e-08	False	0.91532	0.92935	False	none
+restricted_5	dementia_any_mention	2000-2010	poverty	Poverty	0.737	0.39706	False	1.9675	0.92935	False	none
+restricted_5	dementia_any_mention	2000-2010	garbage_collection	Garbage collection	1.2655	0.51208	False	0.72821	0.92935	False	none
+restricted_5	dementia_any_mention	2000-2010	inadequate_water_sewage	Inadequate water and sewage	0.69035	0.39706	False	2.6974	0.92935	False	none
+restricted_5	dementia_any_mention	2000-2010	illiteracy	Illiteracy, 15+	0.74425	0.34806	False	1.0619	0.98942	False	none
+restricted_5	dementia_any_mention	2000-2010	primary_education	Primary education, 25+	1.1139	0.0092301	True	0.92828	0.92935	False	one_opposite
+restricted_5	dementia_any_mention	2000-2010	higher_education	Higher education, 25+	1.0942	1.239e-11	False	0.91394	0.92935	False	none
+restricted_5	dementia_any_mention	2000-2010	aged_65_plus	Population aged 65+	0.99203	0.95499	False	1.001	0.98942	False	none
+restricted_5	dementia_any_mention	2000-2010	population_density	Population density	1.0971	0.0092301	False	0.94952	0.92935	False	none
+restricted_5	dementia_any_mention	2000-2010	formal_work	Formal work	1.1973	0.44962	False	0.79623	0.92935	False	none
+restricted_5	dementia_any_mention	2000-2010	urban_population	Urban population	1.171	0.21697	False	0.9542	0.98942	False	none
+restricted_5	dementia_any_mention	2000-2010	race_brown	Brown (parda)	1.1906	0.39319	False	0.95517	0.98942	False	none
+restricted_5	dementia_any_mention	2000-2010	race_white	White	0.77772	0.31721	False	0.93401	0.98942	False	none
+restricted_5	dementia_any_mention	2000-2010	race_black	Black (preta)	1.104	0.44064	False	0.92488	0.98942	False	none
+restricted_5	dementia_any_mention	2000-2010	race_indigenous	Indigenous	1.1092	0.34806	False	1.2021	0.92935	False	none
+restricted_5	dementia_any_mention	2000-2010	race_asian	Asian (amarela)	1.1169	0.00015048	True	0.86091	0.92935	False	one_opposite
+restricted_5	dementia_any_mention	2000-2010	hospital_beds	Hospital beds	1.0426	0.43619	False	0.89803	0.92935	False	none
+restricted_5	dementia_any_mention	2000-2010	vaccination_coverage	Infant vaccination	0.87728	0.00015048	True	0.88775	0.92935	False	one_same
+restricted_5	dementia_any_mention	2000-2010	obesity_adults	Adult obesity	1.0775	0.33805	False	0.98603	0.98942	False	none
+restricted_5	dementia_any_mention	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.87386	0.40338	False	0.8407	0.92935	False	none
+restricted_5	dementia_any_mention	2000-2010	mammography_ratio	Mammograms (SUS)	0.94656	0.83499	False	0.7837	0.92935	False	none
+restricted_5	dementia_any_mention	2000-2010	doctors	Doctors	1.0566	0.44845	False	0.89049	0.92935	False	none
+restricted_5	dementia_any_mention	2000-2010	distance_icu_km	Distance to ICU beds	0.93121	0.21697	False	1.0565	0.92935	False	none
+restricted_5	dementia_any_mention	2000-2010	distance_ct_km	Distance to a CT scanner	0.93753	0.40338	False	1.0437	0.98942	False	none
+restricted_5	dementia_any_mention	2000-2010	distance_oncology_km	Distance to an oncology centre	0.91842	3.463e-05	False	1.018	0.98942	False	none
+restricted_5	dementia_any_mention	2000-2010	agriculture	Agriculture	0.92459	0.21697	False	1.0133	0.98942	False	none
+restricted_5	dementia_any_mention	2000-2010	pasture	Pasture	1.0633	0.44845	False	1.1031	0.97858	False	none
+restricted_5	dementia_any_mention	2000-2010	natural_forest	Natural forest and savanna	0.90135	0.51208	False	1.0126	0.98942	False	none
+restricted_5	dementia_any_mention	2000-2010	urban_area	Urban area	1.0627	0.015539	False	0.96079	0.92935	False	none
+restricted_5	dementia_any_mention	2000-2010	mining_area	Mining area	0.96707	0.025399	False	0.99842	0.98942	False	none
+restricted_5	dementia_any_mention	2000-2010	pm25	PM2.5	1.1787	0.30892	False	0.9701	0.98942	False	none
+restricted_5	dementia_any_mention	2000-2010	no2	NO2	1.0762	3.463e-05	False	0.98944	0.98942	False	none
+restricted_5	dementia_any_mention	2000-2010	fire_hotspots	Fire hotspots	0.97958	0.83499	False	1.0056	0.98942	False	none
+restricted_5	dementia_any_mention	2000-2010	pesticide_poisoning	Pesticide poisoning	0.87291	0.015539	True	1.112	0.92935	False	one_opposite
+restricted_5	motor_neuron	2000-2010	altitude_mean	Mean altitude	0.90834	0.22062	False	0.96895	0.67283	False	none
+restricted_5	motor_neuron	2000-2010	temperature	Mean temperature	1.1594	0.082756	False	1.1742	0.17313	False	none
+restricted_5	motor_neuron	2000-2010	humidity	Relative humidity	0.87591	0.0077198	True	0.95393	0.75369	False	one_same
+restricted_5	motor_neuron	2000-2010	radiation	Solar radiation	1.1614	3.5705e-07	True	1.0985	0.49146	False	one_same
+restricted_5	motor_neuron	2000-2010	rainfall	Rainfall	0.98445	0.82125	False	1.438	0.072182	False	none
+restricted_5	motor_neuron	2000-2010	income_per_capita	Income per capita	0.93942	0.0046847	False	1.0678	0.56475	False	none
+restricted_5	motor_neuron	2000-2010	poverty	Poverty	1.4753	0.028898	True	0.76088	0.32435	False	one_opposite
+restricted_5	motor_neuron	2000-2010	garbage_collection	Garbage collection	0.58991	0.064181	False	1.5589	0.32435	False	none
+restricted_5	motor_neuron	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.861	0.0087954	True	0.75478	0.29499	False	one_opposite
+restricted_5	motor_neuron	2000-2010	illiteracy	Illiteracy, 15+	1.6422	0.0005146	True	0.78265	0.29472	False	one_opposite
+restricted_5	motor_neuron	2000-2010	primary_education	Primary education, 25+	0.90218	0.0005146	True	1.1076	0.29472	False	one_opposite
+restricted_5	motor_neuron	2000-2010	higher_education	Higher education, 25+	0.90824	0.0034318	True	1.1222	0.36041	False	one_opposite
+restricted_5	motor_neuron	2000-2010	aged_65_plus	Population aged 65+	1.0229	0.37669	False	1.0522	0.85792	False	none
+restricted_5	motor_neuron	2000-2010	population_density	Population density	0.91996	1.2412e-05	False	1.1178	0.10591	False	none
+restricted_5	motor_neuron	2000-2010	formal_work	Formal work	0.84581	0.027084	True	1.3347	0.17313	False	one_opposite
+restricted_5	motor_neuron	2000-2010	urban_population	Urban population	0.85767	0.0035615	True	1.163	0.072182	False	one_opposite
+restricted_5	motor_neuron	2000-2010	race_brown	Brown (parda)	1.0085	0.95305	False	0.63348	0.43198	False	none
+restricted_5	motor_neuron	2000-2010	race_white	White	0.95864	0.80327	False	1.5922	0.32435	False	none
+restricted_5	motor_neuron	2000-2010	race_black	Black (preta)	1.026	0.60608	False	0.87148	0.21662	False	none
+restricted_5	motor_neuron	2000-2010	race_indigenous	Indigenous	1.1916	0.028898	True	0.95139	0.72968	False	one_opposite
+restricted_5	motor_neuron	2000-2010	race_asian	Asian (amarela)	0.94587	4.97e-06	False	1.1431	0.00030251	True	one_opposite
+restricted_5	motor_neuron	2000-2010	hospital_beds	Hospital beds	0.90072	0.028898	True	1.1809	0.50674	False	one_opposite
+restricted_5	motor_neuron	2000-2010	vaccination_coverage	Infant vaccination	1.0737	0.38326	False	0.73676	0.32435	False	none
+restricted_5	motor_neuron	2000-2010	obesity_adults	Adult obesity	0.96449	0.4569	False	0.98942	0.9375	False	none
+restricted_5	motor_neuron	2000-2010	pap_smear_ratio	Pap smears (SUS)	1.0412	0.39634	False	0.99807	0.98323	False	none
+restricted_5	motor_neuron	2000-2010	mammography_ratio	Mammograms (SUS)	0.94193	0.39634	False	1.384	0.00030251	True	one_opposite
+restricted_5	motor_neuron	2000-2010	doctors	Doctors	0.92259	0.018011	False	1.2309	0.32435	False	none
+restricted_5	motor_neuron	2000-2010	distance_icu_km	Distance to ICU beds	1.0908	0.011898	False	0.86878	0.29472	False	none
+restricted_5	motor_neuron	2000-2010	distance_ct_km	Distance to a CT scanner	1.0937	0.0073651	False	0.83207	0.17722	False	none
+restricted_5	motor_neuron	2000-2010	distance_oncology_km	Distance to an oncology centre	1.0506	0.0087954	False	0.92008	0.32435	False	none
+restricted_5	motor_neuron	2000-2010	agriculture	Agriculture	1.0567	0.17441	False	0.9622	0.29958	False	none
+restricted_5	motor_neuron	2000-2010	pasture	Pasture	1.1664	0.0034318	True	1.0421	0.68961	False	one_same
+restricted_5	motor_neuron	2000-2010	natural_forest	Natural forest and savanna	0.90995	0.33603	False	0.8089	0.32435	False	none
+restricted_5	motor_neuron	2000-2010	urban_area	Urban area	0.94428	3.7833e-05	False	1.0973	0.17004	False	none
+restricted_5	motor_neuron	2000-2010	mining_area	Mining area	1.0134	0.31635	False	1.0439	0.072182	False	none
+restricted_5	motor_neuron	2000-2010	pm25	PM2.5	0.79116	3.2577e-07	True	0.80652	0.4321	False	one_same
+restricted_5	motor_neuron	2000-2010	no2	NO2	0.93488	8.4183e-05	False	1.1139	0.23458	False	none
+restricted_5	motor_neuron	2000-2010	fire_hotspots	Fire hotspots	1.0806	0.085839	False	0.83725	0.00051077	True	one_opposite
+restricted_5	motor_neuron	2000-2010	pesticide_poisoning	Pesticide poisoning	0.96485	0.59265	False	0.89973	0.56611	False	none
+restricted_5	multiple_sclerosis	2000-2010	altitude_mean	Mean altitude	0.97421	0.95196	False	1.0942	0.78904	False	none
+restricted_5	multiple_sclerosis	2000-2010	temperature	Mean temperature	0.98235	0.96098	False	0.56485	0.31215	False	none
+restricted_5	multiple_sclerosis	2000-2010	humidity	Relative humidity	1.0921	0.82869	False	1.4403	0.41415	False	none
+restricted_5	multiple_sclerosis	2000-2010	radiation	Solar radiation	0.90344	0.80521	False	0.56252	0.31215	False	none
+restricted_5	multiple_sclerosis	2000-2010	rainfall	Rainfall	1.3723	0.60997	False	0.6624	0.14451	False	none
+restricted_5	multiple_sclerosis	2000-2010	income_per_capita	Income per capita	1.0081	0.96098	False	0.97402	0.58667	False	none
+restricted_5	multiple_sclerosis	2000-2010	poverty	Poverty	0.91823	0.80521	False	1.552	0.04545	True	one_opposite
+restricted_5	multiple_sclerosis	2000-2010	garbage_collection	Garbage collection	0.9726	0.96098	False	0.63683	0.31215	False	none
+restricted_5	multiple_sclerosis	2000-2010	inadequate_water_sewage	Inadequate water and sewage	0.71697	0.60997	False	1.3256	0.26789	False	none
+restricted_5	multiple_sclerosis	2000-2010	illiteracy	Illiteracy, 15+	1.0872	0.80521	False	1.4412	0.0022373	True	one_same
+restricted_5	multiple_sclerosis	2000-2010	primary_education	Primary education, 25+	1.0063	0.96098	False	0.89655	0.069455	False	none
+restricted_5	multiple_sclerosis	2000-2010	higher_education	Higher education, 25+	1.058	0.65577	False	0.8564	0.0067791	True	one_opposite
+restricted_5	multiple_sclerosis	2000-2010	aged_65_plus	Population aged 65+	1.1486	0.53773	False	0.90081	0.42262	False	none
+restricted_5	multiple_sclerosis	2000-2010	population_density	Population density	0.95591	0.44675	False	1.1127	0.42925	False	none
+restricted_5	multiple_sclerosis	2000-2010	formal_work	Formal work	1.0177	0.96098	False	0.77207	0.14451	False	none
+restricted_5	multiple_sclerosis	2000-2010	urban_population	Urban population	0.9995	0.9948	False	0.92461	0.50518	False	none
+restricted_5	multiple_sclerosis	2000-2010	race_brown	Brown (parda)	1.0333	0.91345	False	1.8678	0.32592	False	none
+restricted_5	multiple_sclerosis	2000-2010	race_white	White	0.93661	0.68576	False	0.49979	0.14657	False	none
+restricted_5	multiple_sclerosis	2000-2010	race_black	Black (preta)	1.0518	0.80521	False	1.3417	0.042537	True	one_same
+restricted_5	multiple_sclerosis	2000-2010	race_indigenous	Indigenous	0.97388	0.82869	False	0.9891	0.96023	False	none
+restricted_5	multiple_sclerosis	2000-2010	race_asian	Asian (amarela)	1.0489	0.60997	False	1.0354	0.78271	False	none
+restricted_5	multiple_sclerosis	2000-2010	hospital_beds	Hospital beds	1.2803	0.0040292	True	0.75072	0.022753	True	opposite
+restricted_5	multiple_sclerosis	2000-2010	vaccination_coverage	Infant vaccination	1.0006	0.9948	False	1.0706	0.62806	False	none
+restricted_5	multiple_sclerosis	2000-2010	obesity_adults	Adult obesity	0.8694	0.28781	False	1.076	0.81665	False	none
+restricted_5	multiple_sclerosis	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.89583	0.65577	False	1.0124	0.94221	False	none
+restricted_5	multiple_sclerosis	2000-2010	mammography_ratio	Mammograms (SUS)	0.89732	0.65577	False	1.0251	0.88581	False	none
+restricted_5	multiple_sclerosis	2000-2010	doctors	Doctors	0.97152	0.68576	False	0.88717	0.0072184	True	one_same
+restricted_5	multiple_sclerosis	2000-2010	distance_icu_km	Distance to ICU beds	0.97665	0.80521	False	1.0637	0.44174	False	none
+restricted_5	multiple_sclerosis	2000-2010	distance_ct_km	Distance to a CT scanner	1.0098	0.96098	False	1.1584	0.26119	False	none
+restricted_5	multiple_sclerosis	2000-2010	distance_oncology_km	Distance to an oncology centre	0.99664	0.96098	False	1.0818	0.26789	False	none
+restricted_5	multiple_sclerosis	2000-2010	agriculture	Agriculture	1.0194	0.96098	False	0.74819	0.069455	False	none
+restricted_5	multiple_sclerosis	2000-2010	pasture	Pasture	0.89265	0.24125	False	0.84327	0.62806	False	none
+restricted_5	multiple_sclerosis	2000-2010	natural_forest	Natural forest and savanna	1.1617	0.80521	False	1.3102	0.069455	False	none
+restricted_5	multiple_sclerosis	2000-2010	urban_area	Urban area	0.96609	0.24125	False	1.0581	0.52343	False	none
+restricted_5	multiple_sclerosis	2000-2010	mining_area	Mining area	0.94239	0.034178	False	0.98945	0.84157	False	none
+restricted_5	multiple_sclerosis	2000-2010	pm25	PM2.5	1.2324	0.60997	False	1.5713	0.53395	False	none
+restricted_5	multiple_sclerosis	2000-2010	no2	NO2	0.95201	0.24125	False	1.1456	0.42246	False	none
+restricted_5	multiple_sclerosis	2000-2010	fire_hotspots	Fire hotspots	0.8773	0.47395	False	0.9282	0.82793	False	none
+restricted_5	multiple_sclerosis	2000-2010	pesticide_poisoning	Pesticide poisoning	0.91577	0.80521	False	0.9251	0.42262	False	none
+restricted_5	huntington	2000-2010	altitude_mean	Mean altitude	0.90685	0.95403	False	1.0179	0.95185	False	none
+restricted_5	huntington	2000-2010	temperature	Mean temperature	1.0057	0.99875	False	0.9391	0.95185	False	none
+restricted_5	huntington	2000-2010	humidity	Relative humidity	1.1759	0.58149	False	0.98465	0.95185	False	none
+restricted_5	huntington	2000-2010	radiation	Solar radiation	0.93463	0.95403	False	1.0313	0.95185	False	none
+restricted_5	huntington	2000-2010	rainfall	Rainfall	1.3808	0.52036	False	0.81236	0.95185	False	none
+restricted_5	huntington	2000-2010	income_per_capita	Income per capita	0.88448	0.28304	False	1.0234	0.95185	False	none
+restricted_5	huntington	2000-2010	poverty	Poverty	2.4071	0.065879	False	0.9693	0.95185	False	none
+restricted_5	huntington	2000-2010	garbage_collection	Garbage collection	0.1477	0.37038	False	1.2043	0.95185	False	none
+restricted_5	huntington	2000-2010	inadequate_water_sewage	Inadequate water and sewage	6.2866	0.15273	False	0.90727	0.95185	False	none
+restricted_5	huntington	2000-2010	illiteracy	Illiteracy, 15+	2.6907	0.10483	False	0.85822	0.95185	False	none
+restricted_5	huntington	2000-2010	primary_education	Primary education, 25+	0.79121	0.065879	False	1.0485	0.95185	False	none
+restricted_5	huntington	2000-2010	higher_education	Higher education, 25+	0.81572	0.12871	False	1.0663	0.95185	False	none
+restricted_5	huntington	2000-2010	aged_65_plus	Population aged 65+	1.0364	0.9528	False	0.84478	0.95185	False	none
+restricted_5	huntington	2000-2010	population_density	Population density	0.87739	0.53263	False	1.0226	0.95185	False	none
+restricted_5	huntington	2000-2010	formal_work	Formal work	0.52934	0.065879	False	1.1239	0.95185	False	none
+restricted_5	huntington	2000-2010	urban_population	Urban population	0.60727	0.019957	True	1.0097	0.95185	False	one_opposite
+restricted_5	huntington	2000-2010	race_brown	Brown (parda)	0.91782	0.99875	False	0.73032	0.95185	False	none
+restricted_5	huntington	2000-2010	race_white	White	0.97573	0.99875	False	1.2391	0.95185	False	none
+restricted_5	huntington	2000-2010	race_black	Black (preta)	0.90492	0.90909	False	1.0175	0.95185	False	none
+restricted_5	huntington	2000-2010	race_indigenous	Indigenous	1.3824	0.23313	False	1.8325	0.0040273	True	one_same
+restricted_5	huntington	2000-2010	race_asian	Asian (amarela)	0.86671	1.047e-05	True	0.95794	0.95185	False	one_same
+restricted_5	huntington	2000-2010	hospital_beds	Hospital beds	0.66325	0.019957	True	1.3128	0.089178	False	one_opposite
+restricted_5	huntington	2000-2010	vaccination_coverage	Infant vaccination	1.0004	0.99875	False	0.79274	0.95185	False	none
+restricted_5	huntington	2000-2010	obesity_adults	Adult obesity	1.018	0.99875	False	1.5747	0.25534	False	none
+restricted_5	huntington	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.98837	0.99875	False	0.84778	0.95185	False	none
+restricted_5	huntington	2000-2010	mammography_ratio	Mammograms (SUS)	1.0155	0.99875	False	0.89102	0.95185	False	none
+restricted_5	huntington	2000-2010	doctors	Doctors	0.77499	0.019957	True	1.0865	0.95185	False	one_opposite
+restricted_5	huntington	2000-2010	distance_icu_km	Distance to ICU beds	1.2337	0.065879	False	0.96429	0.95185	False	none
+restricted_5	huntington	2000-2010	distance_ct_km	Distance to a CT scanner	1.3355	0.022245	True	0.97204	0.95185	False	one_opposite
+restricted_5	huntington	2000-2010	distance_oncology_km	Distance to an oncology centre	1.0833	0.032622	False	0.97689	0.95185	False	none
+restricted_5	huntington	2000-2010	agriculture	Agriculture	1.0025	0.99875	False	1.0356	0.95185	False	none
+restricted_5	huntington	2000-2010	pasture	Pasture	1.1452	0.99025	False	0.92948	0.95185	False	none
+restricted_5	huntington	2000-2010	natural_forest	Natural forest and savanna	1.2302	0.019957	True	1.0829	0.95185	False	one_same
+restricted_5	huntington	2000-2010	urban_area	Urban area	0.90996	0.52036	False	1.0055	0.95185	False	none
+restricted_5	huntington	2000-2010	mining_area	Mining area	1.0752	0.51468	False	0.96725	0.95185	False	none
+restricted_5	huntington	2000-2010	pm25	PM2.5	1.0388	0.99875	False	0.93094	0.95185	False	none
+restricted_5	huntington	2000-2010	no2	NO2	0.84252	0.43193	False	1.0301	0.95185	False	none
+restricted_5	huntington	2000-2010	fire_hotspots	Fire hotspots	1.1393	0.66657	False	1.4058	0.012089	True	one_same
+restricted_5	huntington	2000-2010	pesticide_poisoning	Pesticide poisoning	0.75718	0.28304	False	1.2327	0.95185	False	none
+restricted_5	vascular_dementia	2000-2010	altitude_mean	Mean altitude	0.79891	0.60158	False	0.36506	0.049391	True	one_same
+restricted_5	vascular_dementia	2000-2010	temperature	Mean temperature	0.90248	0.9252	False	4.4544	0.36197	False	none
+restricted_5	vascular_dementia	2000-2010	humidity	Relative humidity	1.4464	0.60158	False	1.1477	0.88428	False	none
+restricted_5	vascular_dementia	2000-2010	radiation	Solar radiation	0.58362	0.5167	False	0.73749	0.75603	False	none
+restricted_5	vascular_dementia	2000-2010	rainfall	Rainfall	1.5885	0.20484	False	0.57325	0.54185	False	none
+restricted_5	vascular_dementia	2000-2010	income_per_capita	Income per capita	1.2105	0.21072	False	1.0235	0.92059	False	none
+restricted_5	vascular_dementia	2000-2010	poverty	Poverty	1.0855	0.94212	False	2.8924	0.35328	False	none
+restricted_5	vascular_dementia	2000-2010	garbage_collection	Garbage collection	2.0053	0.73863	False	0.64012	0.54185	False	none
+restricted_5	vascular_dementia	2000-2010	inadequate_water_sewage	Inadequate water and sewage	1.2901	0.93716	False	3.8594	0.41162	False	none
+restricted_5	vascular_dementia	2000-2010	illiteracy	Illiteracy, 15+	0.52006	0.73863	False	1.0129	0.9708	False	none
+restricted_5	vascular_dementia	2000-2010	primary_education	Primary education, 25+	1.2566	0.38301	False	1.2063	0.14446	False	none
+restricted_5	vascular_dementia	2000-2010	higher_education	Higher education, 25+	1.2391	0.28933	False	1.1451	0.41162	False	none
+restricted_5	vascular_dementia	2000-2010	aged_65_plus	Population aged 65+	1.1107	0.39344	False	1.008	0.9708	False	none
+restricted_5	vascular_dementia	2000-2010	population_density	Population density	1.4968	0.044655	True	1.0953	0.7358	False	one_same
+restricted_5	vascular_dementia	2000-2010	formal_work	Formal work	0.92824	0.93716	False	0.71658	0.246	False	none
+restricted_5	vascular_dementia	2000-2010	urban_population	Urban population	1.497	0.47363	False	1.1194	0.7358	False	none
+restricted_5	vascular_dementia	2000-2010	race_brown	Brown (parda)	3.7116	0.031566	True	3.6502	0.52474	False	one_same
+restricted_5	vascular_dementia	2000-2010	race_white	White	0.2297	0.010783	True	0.19456	0.36197	False	one_same
+restricted_5	vascular_dementia	2000-2010	race_black	Black (preta)	1.7607	0.028515	True	2.0325	0.2135	False	one_same
+restricted_5	vascular_dementia	2000-2010	race_indigenous	Indigenous	1.1821	0.76471	False	1.4718	0.41162	False	none
+restricted_5	vascular_dementia	2000-2010	race_asian	Asian (amarela)	1.6908	1.0854e-05	True	1.4424	0.2135	False	one_same
+restricted_5	vascular_dementia	2000-2010	hospital_beds	Hospital beds	1.4437	0.33167	False	0.87672	0.76222	False	none
+restricted_5	vascular_dementia	2000-2010	vaccination_coverage	Infant vaccination	0.31294	1.0854e-05	True	0.52715	0.12948	False	one_same
+restricted_5	vascular_dementia	2000-2010	obesity_adults	Adult obesity	0.67165	0.39344	False	0.78359	0.16238	False	none
+restricted_5	vascular_dementia	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.62924	0.044655	True	0.70731	0.1861	False	one_same
+restricted_5	vascular_dementia	2000-2010	mammography_ratio	Mammograms (SUS)	0.40574	3.1017e-05	True	0.54324	0.51405	False	one_same
+restricted_5	vascular_dementia	2000-2010	doctors	Doctors	0.85555	0.47363	False	0.98198	0.9708	False	none
+restricted_5	vascular_dementia	2000-2010	distance_icu_km	Distance to ICU beds	0.76071	0.21072	False	1.0992	0.53252	False	none
+restricted_5	vascular_dementia	2000-2010	distance_ct_km	Distance to a CT scanner	0.87557	0.58782	False	1.0574	0.76222	False	none
+restricted_5	vascular_dementia	2000-2010	distance_oncology_km	Distance to an oncology centre	0.95381	0.73863	False	0.96529	0.76222	False	none
+restricted_5	vascular_dementia	2000-2010	agriculture	Agriculture	0.83962	0.60158	False	0.99344	0.9708	False	none
+restricted_5	vascular_dementia	2000-2010	pasture	Pasture	0.49148	0.010783	True	1.8339	0.51405	False	one_opposite
+restricted_5	vascular_dementia	2000-2010	natural_forest	Natural forest and savanna	0.91277	0.46834	False	0.35537	0.016136	True	one_same
+restricted_5	vascular_dementia	2000-2010	urban_area	Urban area	1.2775	0.20484	False	1.112	0.52474	False	none
+restricted_5	vascular_dementia	2000-2010	mining_area	Mining area	1.0248	0.46834	False	1.1052	0.61644	False	none
+restricted_5	vascular_dementia	2000-2010	pm25	PM2.5	1.9974	0.00014721	True	0.6158	0.7358	False	one_opposite
+restricted_5	vascular_dementia	2000-2010	no2	NO2	1.4608	0.044655	True	1.4076	0.0046759	True	replicated
+restricted_5	vascular_dementia	2000-2010	fire_hotspots	Fire hotspots	0.56935	0.029072	True	0.59357	0.1132	False	one_same
+restricted_5	vascular_dementia	2000-2010	pesticide_poisoning	Pesticide poisoning	0.69585	0.001976	True	1.1592	0.81299	False	one_opposite
+restricted_5	unspecified_dementia	2000-2010	altitude_mean	Mean altitude	0.9281	0.84075	False	0.96617	0.92587	False	none
+restricted_5	unspecified_dementia	2000-2010	temperature	Mean temperature	0.72263	0.67968	False	0.93592	0.92338	False	none
+restricted_5	unspecified_dementia	2000-2010	humidity	Relative humidity	1.6967	0.094204	False	1.1562	0.61304	False	none
+restricted_5	unspecified_dementia	2000-2010	radiation	Solar radiation	0.46951	0.039927	True	0.80701	0.19642	False	one_same
+restricted_5	unspecified_dementia	2000-2010	rainfall	Rainfall	0.8811	0.57481	False	1.2273	0.36667	False	none
+restricted_5	unspecified_dementia	2000-2010	income_per_capita	Income per capita	1.1317	0.018082	True	0.97746	0.53766	False	one_opposite
+restricted_5	unspecified_dementia	2000-2010	poverty	Poverty	3.6091	0.012207	True	0.94921	0.92338	False	one_opposite
+restricted_5	unspecified_dementia	2000-2010	garbage_collection	Garbage collection	0.73923	0.59461	False	1.3107	0.53766	False	none
+restricted_5	unspecified_dementia	2000-2010	inadequate_water_sewage	Inadequate water and sewage	0.91188	0.84075	False	0.85287	0.88544	False	none
+restricted_5	unspecified_dementia	2000-2010	illiteracy	Illiteracy, 15+	1.4727	0.36459	False	0.65616	0.16137	False	none
+restricted_5	unspecified_dementia	2000-2010	primary_education	Primary education, 25+	1.0711	0.67968	False	1.101	0.16137	False	none
+restricted_5	unspecified_dementia	2000-2010	higher_education	Higher education, 25+	1.0494	0.70185	False	0.99826	0.97232	False	none
+restricted_5	unspecified_dementia	2000-2010	aged_65_plus	Population aged 65+	0.9767	0.84075	False	0.82937	0.01228	True	one_same
+restricted_5	unspecified_dementia	2000-2010	population_density	Population density	1.4147	0.0021611	True	1.1218	0.028463	True	replicated
+restricted_5	unspecified_dementia	2000-2010	formal_work	Formal work	0.37155	0.062244	False	1.2745	0.43248	False	none
+restricted_5	unspecified_dementia	2000-2010	urban_population	Urban population	0.76888	0.36045	False	1.3933	0.16137	False	none
+restricted_5	unspecified_dementia	2000-2010	race_brown	Brown (parda)	2.9376	3.8865e-05	True	1.5137	0.16137	False	one_same
+restricted_5	unspecified_dementia	2000-2010	race_white	White	0.28742	0.00039571	True	0.57533	0.16137	False	one_same
+restricted_5	unspecified_dementia	2000-2010	race_black	Black (preta)	1.8613	0.040825	True	1.2841	0.53766	False	one_same
+restricted_5	unspecified_dementia	2000-2010	race_indigenous	Indigenous	1.0918	0.84075	False	1.0069	0.97232	False	none
+restricted_5	unspecified_dementia	2000-2010	race_asian	Asian (amarela)	1.5287	1.5876e-05	True	1.1745	0.038766	True	replicated
+restricted_5	unspecified_dementia	2000-2010	hospital_beds	Hospital beds	1.1074	0.6497	False	0.88575	0.30193	False	none
+restricted_5	unspecified_dementia	2000-2010	vaccination_coverage	Infant vaccination	0.63461	0.00047172	True	0.95243	0.92338	False	one_same
+restricted_5	unspecified_dementia	2000-2010	obesity_adults	Adult obesity	0.6402	0.12413	False	1.07	0.87363	False	none
+restricted_5	unspecified_dementia	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.94609	0.5918	False	0.62723	0.21123	False	none
+restricted_5	unspecified_dementia	2000-2010	mammography_ratio	Mammograms (SUS)	0.55316	0.0012006	True	0.92293	0.92338	False	one_same
+restricted_5	unspecified_dementia	2000-2010	doctors	Doctors	0.7986	0.03621	True	0.8634	0.30193	False	one_same
+restricted_5	unspecified_dementia	2000-2010	distance_icu_km	Distance to ICU beds	0.96435	0.6497	False	0.92706	0.53766	False	none
+restricted_5	unspecified_dementia	2000-2010	distance_ct_km	Distance to a CT scanner	1.1088	0.36045	False	0.9291	0.61304	False	none
+restricted_5	unspecified_dementia	2000-2010	distance_oncology_km	Distance to an oncology centre	0.96013	0.70185	False	0.91233	0.2956	False	none
+restricted_5	unspecified_dementia	2000-2010	agriculture	Agriculture	0.61634	0.0056738	True	0.95243	0.40078	False	one_same
+restricted_5	unspecified_dementia	2000-2010	pasture	Pasture	0.76132	0.24887	False	0.8988	0.80406	False	none
+restricted_5	unspecified_dementia	2000-2010	natural_forest	Natural forest and savanna	0.96753	0.84075	False	1.1558	0.33753	False	none
+restricted_5	unspecified_dementia	2000-2010	urban_area	Urban area	1.229	0.0165	True	1.0808	0.049929	False	one_same
+restricted_5	unspecified_dementia	2000-2010	mining_area	Mining area	0.97698	0.5918	False	0.88758	0.17225	False	none
+restricted_5	unspecified_dementia	2000-2010	pm25	PM2.5	2.3277	4.0773e-07	True	1.1762	0.30193	False	one_same
+restricted_5	unspecified_dementia	2000-2010	no2	NO2	1.4687	1.1936e-05	True	1.1312	0.028463	True	replicated
+restricted_5	unspecified_dementia	2000-2010	fire_hotspots	Fire hotspots	0.56	3.1236e-32	True	0.85278	0.16137	False	one_same
+restricted_5	unspecified_dementia	2000-2010	pesticide_poisoning	Pesticide poisoning	0.7495	0.0063366	True	1.1917	0.30193	False	one_opposite
+restricted_5	other_degenerative	2000-2010	altitude_mean	Mean altitude	1.136	0.67765	False	1.1784	0.7952	False	none
+restricted_5	other_degenerative	2000-2010	temperature	Mean temperature	0.70145	0.46229	False	0.79976	0.88444	False	none
+restricted_5	other_degenerative	2000-2010	humidity	Relative humidity	1.8837	0.018871	True	0.81737	0.87521	False	one_opposite
+restricted_5	other_degenerative	2000-2010	radiation	Solar radiation	0.5863	0.059498	False	1.2408	0.88444	False	none
+restricted_5	other_degenerative	2000-2010	rainfall	Rainfall	0.95185	0.57166	False	1.5823	0.61749	False	none
+restricted_5	other_degenerative	2000-2010	income_per_capita	Income per capita	1.1428	0.37433	False	1.0767	0.7952	False	none
+restricted_5	other_degenerative	2000-2010	poverty	Poverty	0.28222	0.00065495	True	1.2303	0.87521	False	one_opposite
+restricted_5	other_degenerative	2000-2010	garbage_collection	Garbage collection	1.5796	0.279	False	0.67686	0.7952	False	none
+restricted_5	other_degenerative	2000-2010	inadequate_water_sewage	Inadequate water and sewage	0.52794	0.32069	False	1.6302	0.85067	False	none
+restricted_5	other_degenerative	2000-2010	illiteracy	Illiteracy, 15+	0.28677	0.0023104	True	0.69631	0.61749	False	one_same
+restricted_5	other_degenerative	2000-2010	primary_education	Primary education, 25+	1.2594	0.26992	False	1.1072	0.7952	False	none
+restricted_5	other_degenerative	2000-2010	higher_education	Higher education, 25+	1.185	0.45665	False	1.2168	0.61749	False	none
+restricted_5	other_degenerative	2000-2010	aged_65_plus	Population aged 65+	0.80207	0.42929	False	1.4357	0.70164	False	none
+restricted_5	other_degenerative	2000-2010	population_density	Population density	1.1731	0.27507	False	0.88271	0.72971	False	none
+restricted_5	other_degenerative	2000-2010	formal_work	Formal work	2.3482	0.0023104	True	1.1584	0.7952	False	one_same
+restricted_5	other_degenerative	2000-2010	urban_population	Urban population	1.5634	0.074927	False	1.0129	0.96188	False	none
+restricted_5	other_degenerative	2000-2010	race_brown	Brown (parda)	0.52019	0.17389	False	0.27965	0.61749	False	none
+restricted_5	other_degenerative	2000-2010	race_white	White	1.6841	0.26992	False	3.445	0.61749	False	none
+restricted_5	other_degenerative	2000-2010	race_black	Black (preta)	1.0395	0.86976	False	0.6712	0.71239	False	none
+restricted_5	other_degenerative	2000-2010	race_indigenous	Indigenous	1.4814	0.54572	False	0.81781	0.7952	False	none
+restricted_5	other_degenerative	2000-2010	race_asian	Asian (amarela)	0.88012	0.45665	False	0.72375	0.70164	False	none
+restricted_5	other_degenerative	2000-2010	hospital_beds	Hospital beds	0.85833	0.42929	False	1.0544	0.87521	False	none
+restricted_5	other_degenerative	2000-2010	vaccination_coverage	Infant vaccination	0.83465	0.279	False	0.74312	0.61749	False	none
+restricted_5	other_degenerative	2000-2010	obesity_adults	Adult obesity	1.098	0.27507	False	1.0923	0.81256	False	none
+restricted_5	other_degenerative	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.77512	0.0042805	True	1.0332	0.96188	False	one_opposite
+restricted_5	other_degenerative	2000-2010	mammography_ratio	Mammograms (SUS)	1.2337	0.26992	False	0.78762	0.71239	False	none
+restricted_5	other_degenerative	2000-2010	doctors	Doctors	1.311	0.15621	False	1.0916	0.7952	False	none
+restricted_5	other_degenerative	2000-2010	distance_icu_km	Distance to ICU beds	0.80926	0.15621	False	0.94145	0.7952	False	none
+restricted_5	other_degenerative	2000-2010	distance_ct_km	Distance to a CT scanner	0.77416	0.020045	True	0.93013	0.7952	False	one_same
+restricted_5	other_degenerative	2000-2010	distance_oncology_km	Distance to an oncology centre	0.85967	0.26972	False	0.88357	0.61749	False	none
+restricted_5	other_degenerative	2000-2010	agriculture	Agriculture	0.76214	0.0023104	True	1.2595	0.61749	False	one_opposite
+restricted_5	other_degenerative	2000-2010	pasture	Pasture	1.3314	0.45665	False	1.0134	0.96188	False	none
+restricted_5	other_degenerative	2000-2010	natural_forest	Natural forest and savanna	0.89856	0.77892	False	0.98146	0.96188	False	none
+restricted_5	other_degenerative	2000-2010	urban_area	Urban area	1.1531	0.15621	False	0.9335	0.7952	False	none
+restricted_5	other_degenerative	2000-2010	mining_area	Mining area	0.90913	0.0029265	False	0.85132	0.61749	False	none
+restricted_5	other_degenerative	2000-2010	pm25	PM2.5	1.2539	0.17389	False	0.76484	0.7952	False	none
+restricted_5	other_degenerative	2000-2010	no2	NO2	1.0693	0.61355	False	0.92232	0.7952	False	none
+restricted_5	other_degenerative	2000-2010	fire_hotspots	Fire hotspots	1.3508	0.074927	False	1.2656	0.71239	False	none
+restricted_5	other_degenerative	2000-2010	pesticide_poisoning	Pesticide poisoning	0.72517	0.074927	False	1.0151	0.96188	False	none
+restricted_5	epilepsy	2000-2010	altitude_mean	Mean altitude	0.88238	0.12413	False	0.95505	0.79083	False	none
+restricted_5	epilepsy	2000-2010	temperature	Mean temperature	1.1738	0.10541	False	0.98425	0.96501	False	none
+restricted_5	epilepsy	2000-2010	humidity	Relative humidity	1.0716	0.53961	False	1.1382	0.5107	False	none
+restricted_5	epilepsy	2000-2010	radiation	Solar radiation	0.95281	0.53961	False	0.87692	0.58502	False	none
+restricted_5	epilepsy	2000-2010	rainfall	Rainfall	0.9403	0.68653	False	0.99711	0.96501	False	none
+restricted_5	epilepsy	2000-2010	income_per_capita	Income per capita	1.08	0.023849	False	1.0316	0.27334	False	none
+restricted_5	epilepsy	2000-2010	poverty	Poverty	0.7313	0.0070773	True	1.0927	0.28891	False	one_opposite
+restricted_5	epilepsy	2000-2010	garbage_collection	Garbage collection	1.3485	0.011224	True	0.89551	0.241	False	one_opposite
+restricted_5	epilepsy	2000-2010	inadequate_water_sewage	Inadequate water and sewage	0.70874	0.024711	True	1.1367	0.026365	True	opposite
+restricted_5	epilepsy	2000-2010	illiteracy	Illiteracy, 15+	0.72806	0.011224	True	0.99699	0.96501	False	one_same
+restricted_5	epilepsy	2000-2010	primary_education	Primary education, 25+	1.146	9.5015e-07	True	1.0294	0.58502	False	one_same
+restricted_5	epilepsy	2000-2010	higher_education	Higher education, 25+	1.1032	0.0016446	True	1.0103	0.89385	False	one_same
+restricted_5	epilepsy	2000-2010	aged_65_plus	Population aged 65+	0.95268	0.29151	False	0.98276	0.81051	False	none
+restricted_5	epilepsy	2000-2010	population_density	Population density	1.1304	0.0046155	True	1.0464	0.23064	False	one_same
+restricted_5	epilepsy	2000-2010	formal_work	Formal work	1.2214	0.018202	True	0.98211	0.89385	False	one_opposite
+restricted_5	epilepsy	2000-2010	urban_population	Urban population	1.2234	0.0044983	True	1.0104	0.93193	False	one_same
+restricted_5	epilepsy	2000-2010	race_brown	Brown (parda)	0.92417	0.53961	False	1.0252	0.93193	False	none
+restricted_5	epilepsy	2000-2010	race_white	White	0.95754	0.68414	False	0.93965	0.79083	False	none
+restricted_5	epilepsy	2000-2010	race_black	Black (preta)	1.2301	0.01797	True	1.0987	0.27334	False	one_same
+restricted_5	epilepsy	2000-2010	race_indigenous	Indigenous	1.0269	0.52218	False	1.0589	0.5107	False	none
+restricted_5	epilepsy	2000-2010	race_asian	Asian (amarela)	1.052	0.53961	False	0.99402	0.96501	False	none
+restricted_5	epilepsy	2000-2010	hospital_beds	Hospital beds	1.0127	0.68653	False	1.0296	0.79083	False	none
+restricted_5	epilepsy	2000-2010	vaccination_coverage	Infant vaccination	0.84897	0.024711	True	0.96725	0.79083	False	one_same
+restricted_5	epilepsy	2000-2010	obesity_adults	Adult obesity	1.0758	0.18946	False	0.97619	0.58502	False	none
+restricted_5	epilepsy	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.96395	0.51277	False	0.98172	0.81051	False	none
+restricted_5	epilepsy	2000-2010	mammography_ratio	Mammograms (SUS)	1.0552	0.53961	False	0.95958	0.5107	False	none
+restricted_5	epilepsy	2000-2010	doctors	Doctors	1.125	1.9726e-06	True	1.0277	0.58502	False	one_same
+restricted_5	epilepsy	2000-2010	distance_icu_km	Distance to ICU beds	0.93155	0.004574	False	1.0148	0.79083	False	none
+restricted_5	epilepsy	2000-2010	distance_ct_km	Distance to a CT scanner	0.92343	0.016064	False	1.0228	0.64418	False	none
+restricted_5	epilepsy	2000-2010	distance_oncology_km	Distance to an oncology centre	0.94989	0.051979	False	0.99043	0.81051	False	none
+restricted_5	epilepsy	2000-2010	agriculture	Agriculture	0.96783	0.57726	False	0.96609	0.79083	False	none
+restricted_5	epilepsy	2000-2010	pasture	Pasture	0.92895	0.25915	False	0.92855	0.25658	False	none
+restricted_5	epilepsy	2000-2010	natural_forest	Natural forest and savanna	0.90704	0.26226	False	0.96819	0.61899	False	none
+restricted_5	epilepsy	2000-2010	urban_area	Urban area	1.098	0.0017912	False	1.0369	0.23064	False	none
+restricted_5	epilepsy	2000-2010	mining_area	Mining area	1.0201	0.13122	False	0.99955	0.96501	False	none
+restricted_5	epilepsy	2000-2010	pm25	PM2.5	1.1383	0.076988	False	0.99393	0.96501	False	none
+restricted_5	epilepsy	2000-2010	no2	NO2	1.1152	0.023867	True	1.0507	0.23064	False	one_same
+restricted_5	epilepsy	2000-2010	fire_hotspots	Fire hotspots	0.899	0.11371	False	0.99865	0.96501	False	none
+restricted_5	epilepsy	2000-2010	pesticide_poisoning	Pesticide poisoning	1.026	0.53961	False	0.9105	0.026468	False	none
+restricted_5	stroke	2000-2010	altitude_mean	Mean altitude	1.0231	0.51716	False	0.96903	0.76417	False	none
+restricted_5	stroke	2000-2010	temperature	Mean temperature	0.96914	0.52879	False	0.98661	0.96969	False	none
+restricted_5	stroke	2000-2010	humidity	Relative humidity	0.9967	0.90156	False	1.0506	0.88149	False	none
+restricted_5	stroke	2000-2010	radiation	Solar radiation	0.9905	0.80149	False	0.95551	0.92773	False	none
+restricted_5	stroke	2000-2010	rainfall	Rainfall	0.97545	0.51716	False	0.99204	0.96969	False	none
+restricted_5	stroke	2000-2010	income_per_capita	Income per capita	1.0223	0.040209	False	1.0077	0.92773	False	none
+restricted_5	stroke	2000-2010	poverty	Poverty	0.9664	0.52879	False	0.96834	0.81413	False	none
+restricted_5	stroke	2000-2010	garbage_collection	Garbage collection	1.0372	0.51716	False	0.9995	0.98749	False	none
+restricted_5	stroke	2000-2010	inadequate_water_sewage	Inadequate water and sewage	0.95454	0.51716	False	0.98018	0.92773	False	none
+restricted_5	stroke	2000-2010	illiteracy	Illiteracy, 15+	0.95294	0.51716	False	0.97331	0.81413	False	none
+restricted_5	stroke	2000-2010	primary_education	Primary education, 25+	1.0263	0.16917	False	1.0038	0.96969	False	none
+restricted_5	stroke	2000-2010	higher_education	Higher education, 25+	1.0261	0.079198	False	1.001	0.97297	False	none
+restricted_5	stroke	2000-2010	aged_65_plus	Population aged 65+	1.0135	0.51716	False	1.0396	0.76417	False	none
+restricted_5	stroke	2000-2010	population_density	Population density	1.0193	0.13816	False	0.99674	0.96969	False	none
+restricted_5	stroke	2000-2010	formal_work	Formal work	1.0025	0.90156	False	1.0185	0.92773	False	none
+restricted_5	stroke	2000-2010	urban_population	Urban population	1.0128	0.61598	False	1.0079	0.96969	False	none
+restricted_5	stroke	2000-2010	race_brown	Brown (parda)	0.98657	0.52879	False	0.90464	0.76417	False	none
+restricted_5	stroke	2000-2010	race_white	White	0.99293	0.80149	False	1.0987	0.76417	False	none
+restricted_5	stroke	2000-2010	race_black	Black (preta)	1.0384	0.0029858	False	0.99745	0.96969	False	none
+restricted_5	stroke	2000-2010	race_indigenous	Indigenous	0.99084	0.72613	False	1.0026	0.96969	False	none
+restricted_5	stroke	2000-2010	race_asian	Asian (amarela)	1.0421	1.1099e-05	False	0.96798	0.13289	False	none
+restricted_5	stroke	2000-2010	hospital_beds	Hospital beds	1.0106	0.59217	False	0.98358	0.76909	False	none
+restricted_5	stroke	2000-2010	vaccination_coverage	Infant vaccination	0.95474	0.0029858	False	1.033	0.76417	False	none
+restricted_5	stroke	2000-2010	obesity_adults	Adult obesity	0.98953	0.61409	False	1.0094	0.92773	False	none
+restricted_5	stroke	2000-2010	pap_smear_ratio	Pap smears (SUS)	0.98735	0.68607	False	0.98394	0.92773	False	none
+restricted_5	stroke	2000-2010	mammography_ratio	Mammograms (SUS)	1.0107	0.51716	False	0.98922	0.92773	False	none
+restricted_5	stroke	2000-2010	doctors	Doctors	1.0152	0.30825	False	0.99635	0.96969	False	none
+restricted_5	stroke	2000-2010	distance_icu_km	Distance to ICU beds	0.98362	0.41515	False	1.0113	0.92773	False	none
+restricted_5	stroke	2000-2010	distance_ct_km	Distance to a CT scanner	0.98638	0.51716	False	1.0111	0.92773	False	none
+restricted_5	stroke	2000-2010	distance_oncology_km	Distance to an oncology centre	0.97966	0.038763	False	1.0072	0.92773	False	none
+restricted_5	stroke	2000-2010	agriculture	Agriculture	0.98514	0.30825	False	0.98902	0.96969	False	none
+restricted_5	stroke	2000-2010	pasture	Pasture	0.9936	0.85842	False	1.0196	0.92773	False	none
+restricted_5	stroke	2000-2010	natural_forest	Natural forest and savanna	1.0157	0.52879	False	0.94038	0.28138	False	none
+restricted_5	stroke	2000-2010	urban_area	Urban area	1.0115	0.26601	False	1.0023	0.96969	False	none
+restricted_5	stroke	2000-2010	mining_area	Mining area	0.99492	0.17946	False	0.98137	0.76417	False	none
+restricted_5	stroke	2000-2010	pm25	PM2.5	1.0196	0.61598	False	0.9354	0.76417	False	none
+restricted_5	stroke	2000-2010	no2	NO2	1.0165	0.13816	False	0.98588	0.92773	False	none
+restricted_5	stroke	2000-2010	fire_hotspots	Fire hotspots	0.97482	0.043175	False	1.0371	0.76417	False	none
+restricted_5	stroke	2000-2010	pesticide_poisoning	Pesticide poisoning	1.0033	0.85842	False	0.94199	0.45861	False	none

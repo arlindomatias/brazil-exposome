@@ -872,6 +872,11 @@ outcomes:
     # instead of one per census year. exposome_years = the labels of exposome_means used by the ExWAS.
     exposome_means: {"2000-2010": [2000, 2010]}
     exposome_years: ["2000-2010"]
+    # Registration-quality restriction (user request 2026-12-06): the change ExWAS refitted only in municipalities with
+    # < X% of all deaths from ill-defined causes (R00-R99) in the initial change period of each source (death
+    # registry for both sources). My choices: 10% (41% of the municipalities for 2000-2010: South 79%, Northeast 11%)
+    # and 5% as a stricter sensitivity.
+    restrict_ill_defined: [10, 5]
     min_coverage: 0.9      # variables with values for at least this share of municipalities in the year
     skew_log: 2
     alpha: 0.05            # Benjamini-Hochberg within outcome x exposome year

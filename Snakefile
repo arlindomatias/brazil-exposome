@@ -88,7 +88,8 @@ def outcome_targets(source):
         f"plots/{g}/asr_joinpoint.png", f"plots/{g}/joinpoint_aapc.png",
         f"plots/{g}/apc_effects.png", f"plots/{g}/apc_effects_sex.png", f"plots/{g}/smr_by_fifth.png",
         f"plots/{g}/smr_fifth_ratio_regions.png", f"plots/{g}/asr_sex_ratio.png",
-        f"plots/{g}/exwas_sex_comparison.png"]
+        f"plots/{g}/exwas_sex_comparison.png"] + [
+        f"plots/{g}/exwas_outcomes_change_restricted_{x}.png" for x in config["outcomes"]["exwas"]["restrict_ill_defined"]]
     return [opath(f, source) for f in files]
 
 
@@ -122,6 +123,7 @@ rule all:
         "results/neurodegenerative_diseases/outcome_definitions.tsv",
         "results/sih_admissions_summary.tsv",
         "results/neurodegenerative_diseases/admissions_hospital_outcomes.tsv",
+        "results/neurodegenerative_diseases/exwas_source_concordance.tsv",
         "results/sinasc_births_summary.tsv",
         f"plots/{config['births']['group']}/birth_outcome_map.png",
         f"plots/{config['births']['group']}/births_exwas_change.png",
@@ -1908,6 +1910,51 @@ for SRC, SIN in OUT_SOURCES.items():
             "scripts/outcomes/plot_outcomes_change.py"
 
     rule:
+        name: oname("exwas_outcomes_change_restricted", SRC)
+        # Change ExWAS only in municipalities with < {pct}% ill-defined deaths in the initial period (registration quality).
+        wildcard_constraints:
+            pct=r"\d+",
+        input:
+            observed_expected=P("data/neurodegenerative_diseases/outcome_observed_expected.tsv"),
+            registry=P("data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz"),
+            quality="data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz",
+            exposome="results/exposome_census_mean.tsv",
+            coordinates="data/municipality_coordinates.tsv",
+            variables="scripts/exposome/map_variables.py",
+        output:
+            P("results/neurodegenerative_diseases/exwas_outcomes_change_restricted_{pct}.tsv"),
+        params:
+            source=SRC,
+            restrict="{pct}",
+        log:
+            P("logs/neurodegenerative_diseases/exwas_outcomes_change_restricted_{pct}.log"),
+        conda:
+            "envs/timeseries.yaml"
+        script:
+            "scripts/outcomes/exwas_outcomes_change.py"
+
+    rule:
+        name: oname("plot_outcomes_change_restricted", SRC)
+        # Heatmap of the registration-restricted change ExWAS.
+        wildcard_constraints:
+            pct=r"\d+",
+        input:
+            table=P("results/neurodegenerative_diseases/exwas_outcomes_change_restricted_{pct}.tsv"),
+            variables="scripts/exposome/map_variables.py",
+            style="scripts/mortality/plot_style.py",
+        output:
+            change=P("plots/neurodegenerative_diseases/exwas_outcomes_change_restricted_{pct}.png"),
+        params:
+            source=SRC,
+            restrict="{pct}",
+        log:
+            P("logs/neurodegenerative_diseases/plot_outcomes_change_restricted_{pct}.log"),
+        conda:
+            "envs/report.yaml"
+        script:
+            "scripts/outcomes/plot_outcomes_change.py"
+
+    rule:
         name: oname("plot_outcomes", SRC)
         # Quintile maps (empirical Bayes) of the standardised ratio of the outcomes by period.
         input:
@@ -2119,6 +2166,35 @@ for SRC, SIN in OUT_SOURCES.items():
             "envs/report.yaml"
         script:
             "scripts/outcomes/plot_apc.py"
+
+
+CONC_VERSIONS = ["all"] + [f"restricted_{x}" for x in config["outcomes"]["exwas"]["restrict_ill_defined"]]
+
+
+def conc_table(source, version):
+    base = "results/neurodegenerative_diseases/exwas_outcomes_change" + ("" if version == "all" else f"_{version}")
+    return opath(base + ".tsv", source)
+
+
+rule exwas_source_concordance:
+    """Concordance of the change ExWAS between deaths and SUS admissions (all municipalities and restricted)."""
+    input:
+        deaths=[conc_table("deaths", v) for v in CONC_VERSIONS],
+        admissions=[conc_table("admissions", v) for v in CONC_VERSIONS],
+        style="scripts/mortality/plot_style.py",
+    output:
+        summary="results/neurodegenerative_diseases/exwas_source_concordance.tsv",
+        pairs="results/neurodegenerative_diseases/exwas_source_concordance_pairs.tsv",
+        figures=[f"plots/neurodegenerative_diseases/exwas_source_concordance{'' if v == 'all' else '_' + v}.png"
+                 for v in CONC_VERSIONS],
+    params:
+        versions=CONC_VERSIONS,
+    log:
+        "logs/neurodegenerative_diseases/exwas_source_concordance.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/outcomes/source_concordance.py"
 
 
 # ---------------------------------------------------------------------------------------------------------------
