@@ -754,8 +754,9 @@ outcomes:
   # Map periods (user request 2026-12-05: "1995-2005, 2005-2015, 2015-2024"): POPSVS municipal population starts in 2000
   # (earlier decision: rates only from 2000) and the 1996 deaths miss the 533 municipalities installed in 1997, so the
   # first period is 2000-2004; periods do not overlap. Each period has its own national rates (SMR 1 = that period's
-  # national level).
-  map_periods: [[2000, 2004], [2005, 2014], [2015, 2019]]
+  # national level). User decision 2026-12-06: the result maps use the same two periods as the change ExWAS
+  # (`change.periods`); before: 2000-2004, 2005-2014, 2015-2019.
+  map_periods: [[2000, 2010], [2015, 2019]]
   # Category of each outcome (user request 2026-12-06), one of `categories`; written with labels and codes to
   # results/<group>/outcome_definitions.tsv (rule outcome_definitions).
   categories:
@@ -860,7 +861,7 @@ outcomes:
   gradient:
     groups: 5
     variables: [income_per_capita, illiteracy]
-    pairs: {"2000-2004": 2000, "2005-2014": 2000, "2015-2019": 2010}
+    pairs: {"2000-2010": 2000, "2015-2019": 2010}
   ill_defined_prefix: R   # R00-R99: % of all deaths of the municipality in the period = registration quality (adjuster)
   exwas:
     # Settings shared by the change and trend ExWAS (scripts/outcomes/exwas_outcomes_change.py): exposure z-score
@@ -890,9 +891,9 @@ admissions:
   # Registration / access adjuster in place of the % ill-defined deaths: all-cause SUS admissions observed / expected
   # of the municipality (national sex x age rates of all admissions), my choice.
   adjuster: all_cause
-  # Map periods (my choice, 2026-12-06): stop before COVID-19 as the death maps (user decision for the deaths); SIH
-  # reduced files start in 2008. The 2020-2024 period of the first admission maps was dropped.
-  map_periods: [[2008, 2014], [2015, 2019]]
+  # Map periods = the change ExWAS periods (user decision 2026-12-06; before 2008-2014, 2015-2019). SIH reduced files
+  # start in 2008; the final period stops before COVID-19.
+  map_periods: [[2008, 2010], [2015, 2019]]
   # Change ExWAS: 2008-2010 -> 2015-2019 (user decision 2026-12-06: the first choice 2008-2014 was too close to the
   # final period; trend model removed as for the deaths). `annual`: years of the annual tables.
   change:
@@ -911,7 +912,7 @@ admissions:
         without_covid_years: {exclude_years: [2020, 2021, 2022], max_joinpoints: 2}
   # SAR by fifth: each map period paired with the census year at or before its start (as the deaths).
   gradient:
-    pairs: {"2008-2014": 2000, "2015-2019": 2010}
+    pairs: {"2008-2010": 2000, "2015-2019": 2010}
   # APC (my choice): three whole 5-year periods 2010-2014, 2015-2019, 2020-2024 (2008-2009 left out), ages 60-89.
   apc:
     first_year: 2010
@@ -925,8 +926,9 @@ births:
   # O/E 1 = the national level; EB Poisson-gamma as the SMR. Births with unknown mother's age are one more age
   # group.
   group: births
-  # Periods (my choice): windows around the census years 2000, 2010 and 2022 of the exposome.
-  periods: [[2000, 2004], [2008, 2012], [2020, 2024]]
+  # Map periods = the change ExWAS periods (user decision 2026-12-06; before 2000-2004, 2008-2012, 2020-2024, windows
+  # around the census years).
+  periods: [[2012, 2016], [2020, 2024]]
   indicators:
     low_weight: {label: "Low birth weight (< 2,500 g)", numerator: low_weight, denominator: weight_known}
     very_low_weight: {label: "Very low birth weight (< 1,500 g)", numerator: very_low_weight,

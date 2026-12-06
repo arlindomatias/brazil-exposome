@@ -128,7 +128,7 @@ agriculture, mining, poisoning) get their own zero class. There is also an altit
 
 | Outcome | Source | Status |
 |---|---|---|
-| Neurodegenerative mortality: dementia (F00–F03, G30, G31), Alzheimer (G30) and Parkinson (G20) as underlying cause; non-Alzheimer dementia (F01–F03, G31.0/.1/.8) on any line of the certificate, deaths with G30/F00 left out; motor neuron disease (G12), multiple sclerosis (G35, comparator), Huntington disease (G10), vascular (F01), unspecified (F03) and other degenerative (G31) dementia; non-degenerative comparators epilepsy (G40–G41) and stroke (I60–I64) | DATASUS SIM (underlying and multiple causes) | **Current.** Age-standardised rates and joinpoint trends; age–period–cohort models; SMR maps for 2000–2004, 2005–2014 and 2015–2019; SMR by income and illiteracy fifths; change ExWAS; sex-stratified versions (below) |
+| Neurodegenerative mortality: dementia (F00–F03, G30, G31), Alzheimer (G30) and Parkinson (G20) as underlying cause; non-Alzheimer dementia (F01–F03, G31.0/.1/.8) on any line of the certificate, deaths with G30/F00 left out; motor neuron disease (G12), multiple sclerosis (G35, comparator), Huntington disease (G10), vascular (F01), unspecified (F03) and other degenerative (G31) dementia; non-degenerative comparators epilepsy (G40–G41) and stroke (I60–I64) | DATASUS SIM (underlying and multiple causes) | **Current.** Age-standardised rates and joinpoint trends; age–period–cohort models; SMR maps for 2000–2010 and 2015–2019; SMR by income and illiteracy fifths; change ExWAS; sex-stratified versions (below) |
 | SUS hospital admissions of the same outcomes as the deaths (main diagnosis; all but the any-mention dementia) | DATASUS SIH/SUS 2008–2024 | **Current.** O/E maps, yearly ASR, change ExWAS ([below](#sus-hospital-admissions-sih)) |
 | Live-birth outcomes: low and very low birth weight, preterm birth, Apgar 5 < 7, any congenital anomaly and six anomaly groups | DATASUS SINASC 2000–2024 | **Current.** O/E maps standardised for the mother's age, yearly trends, change ExWAS ([below](#live-birth-outcomes-sinasc)) |
 | Cancer mortality (ICD-10 C00–C97, 11 sites); SUS cancer cases (Painel-Oncologia) | DATASUS SIM 1996–2024; Painel-Oncologia 2013–2026 | Done and archived (proof of concept) |
@@ -163,7 +163,8 @@ associated with mortality above the level expected for the municipality's age an
 - **Observed and expected deaths** (`scripts/outcomes/observed_expected.py`). Deaths by municipality of residence
   with known sex and 5-year age group. Expected deaths = national sex × age rates of the same period × the
   municipality's POPSVS person-years, so SMR 1 = the national level of that period. Periods:
-  - maps: 2000–2004, 2005–2014, 2015–2019 (the last stops before the COVID-19 surge);
+  - maps: 2000–2010 and 2015–2019, the same two periods as the change ExWAS (user decision 2026-12-06; the last
+    stops before the COVID-19 surge);
   - change: 2000–2010 and 2015–2019 (user decision 2026-12-06: the final period stops before COVID-19 as the maps;
     2000–2005 as initial period was tried and dropped).
 
@@ -174,7 +175,7 @@ associated with mortality above the level expected for the municipality's age an
 - **SMR maps** (`plots/neurodegenerative_diseases/outcome_smr_map.png`, rows = periods, columns = outcomes):
   Poisson–gamma empirical Bayes SMRs (national prior) in quintiles computed per outcome × period
   (`results/neurodegenerative_diseases/outcome_smr_quintiles.tsv`). The South and Southeast have SMRs above 1 and the
-  North and Northeast far below (dementia, 2000–2004: North 0.19, South 1.46). The gap narrows over time as
+  North and Northeast far below (dementia, 2000–2010: North 0.26, South 1.38; 2015–2019: North 0.48, South 1.42). The gap narrows over time as
   registration catches up.
 - **Change ExWAS** (`scripts/outcomes/exwas_outcomes_change.py` →
   `results/neurodegenerative_diseases/exwas_outcomes_change.tsv`, `plots/neurodegenerative_diseases/exwas_outcomes_change.png`).
@@ -221,11 +222,11 @@ associated with mortality above the level expected for the municipality's age an
 - **SMR by socioeconomic fifth** (`scripts/outcomes/smr_by_fifth.py` → `results/neurodegenerative_diseases/smr_by_fifth.tsv`,
   `smr_fifth_summary.tsv`, `plots/neurodegenerative_diseases/smr_by_fifth.png`, `smr_fifth_ratio_regions.png`).
   Municipalities are cut into population-weighted fifths of income per capita and illiteracy of the census year at
-  or before the start of each map period (2000 for 2000–2004 and 2005–2014, 2010 for 2015–2019), over Brazil and
+  or before the start of each map period (2000 for 2000–2010, 2010 for 2015–2019), over Brazil and
   within each region. SMR of a fifth = observed / expected deaths, with the % of ill-defined deaths of the fifth, the
   ratio of the highest to the lowest fifth, and a quasi-Poisson trend per fifth with and without the % ill-defined.
-  The dementia SMR of the richest fifth was 25 times that of the poorest in 2000–2004 (2.09 vs 0.08) and 3.7 times
-  in 2015–2019 (1.46 vs 0.40), while ill-defined causes in the poorest fifth fell from 37% to 9% of deaths. The
+  The dementia SMR of the richest fifth was 11 times that of the poorest in 2000–2010 (1.84 vs 0.17) and 3.7 times
+  in 2015–2019 (1.46 vs 0.40), while ill-defined causes in the poorest fifth fell from 24% to 9% of deaths. The
   gradient persists within the South and Southeast (ratio ~2), for Parkinson (3.3) and after the ill-defined
   adjustment: access to diagnosis and certification, and competing mortality, not a protective effect of poverty.
 - **Sex-stratified analyses** (`scripts/outcomes/sex_comparison.py` → `results/neurodegenerative_diseases/exwas_sex_heterogeneity.tsv`,
@@ -260,7 +261,7 @@ what has to differ; the outcome list, categories, EB smoothing, ExWAS, joinpoint
 | Death analysis | Admission version |
 |---|---|
 | Underlying cause / any certificate line | Main diagnosis / main or secondary diagnosis (`DIAG_SECUN`, plus `DIAGSEC1–9` from 2015: a break in the any-mention series) |
-| SMR maps 2000–04, 2005–14, 2015–19 | SAR (standardised admission ratio) maps 2008–14, 2015–19 (`admissions_smr_map{,_more,_comparators}.png`) |
+| SMR maps 2000–10, 2015–19 | SAR (standardised admission ratio) maps 2008–10, 2015–19 (`admissions_smr_map{,_more,_comparators}.png`) |
 | % ill-defined deaths as registration adjuster | All-cause SUS admission O/E of the municipality (access to and dependence on SUS hospitals) |
 | ASR + joinpoint 2000–2024 (≤ 4 joinpoints) | 2008–2024 (≤ 3 joinpoints; COVID scenarios ≤ 2) |
 | APC 2000–2024, ages 60–89 | 2010–2024 (three 5-year periods), ages 60–89 |
@@ -269,12 +270,12 @@ what has to differ; the outcome list, categories, EB smoothing, ExWAS, joinpoint
 Admission-only extra: `results/neurodegenerative_diseases/admissions_hospital_outcomes.tsv` (in-hospital mortality,
 length of stay, ICU use and amount paid by outcome × period / year × area; crude).
 
-Results: the South has the highest SAR for every outcome (dementia 1.69 → 1.59) and the North / Northeast the lowest,
-and the socioeconomic gradient is steep (dementia SAR richest / poorest income fifth 6.9 in 2008–14): access and SUS
+Results: the South has the highest SAR for every outcome (dementia 1.52 → 1.59) and the North / Northeast the lowest,
+and the socioeconomic gradient is steep (dementia SAR richest / poorest income fifth 9.7 in 2008–10, 3.6 in 2015–19): access and SUS
 dependence on top of disease and diagnosis. Age-standardised admission rates are flat for dementia (AAPC −0.2%) and
 Parkinson (+0.1%), rise for Alzheimer (+4.9%), motor neuron disease (+5.0%) and multiple sclerosis (+9.5%: infusion
-therapy, in-hospital mortality 1.7% → 0.8%), and fall for vascular dementia (−3.9%). In-hospital mortality of
-dementia admissions 5.0% → 8.5% (2008–14 → 2015–19). The change ExWAS (2008–2010 → 2015–2019, user decision
+therapy, in-hospital mortality 2.1% → 0.8%), and fall for vascular dementia (−3.9%). In-hospital mortality of
+dementia admissions 4.5% → 8.5% (2008–10 → 2015–19). The change ExWAS (2008–2010 → 2015–2019, user decision
 2026-12-06) with the 2000–2010 mean exposome repeats the death pattern, stronger: dementia / Alzheimer poverty RR 2.5 / 2.6,
 illiteracy 1.9 / 2.3, inadequate sanitation 2.9 / 3.3; formal work and PM2.5 below 1. Parkinson admissions also rise
 faster in poorer municipalities (poverty 1.4). Multiple-sclerosis admissions rise with the % brown (RR 1.9) and fall
@@ -289,12 +290,11 @@ Live births 2000–2024 by municipality of the mother's residence × mother's 5-
 - **O/E maps and yearly trends** (`scripts/births/birth_outcomes.py`, `plot_birth_outcomes.py` →
   `results/births/birth_{outcome_summary,indicators_by_year,national_proportions,outcome_quintiles}.tsv`,
   `plots/births/birth_outcome_map{,_more}.png`, `birth_indicators_trend.png`): indirect standardisation for the
-  mother's age (unknown age as its own group), periods 2000–2004, 2008–2012 and 2020–2024, empirical-Bayes O/E.
-  Low birth weight rose from 8.1% to 9.1% of births. Preterm birth jumps from ~7% to ~12% in 2011, when the new
+  mother's age (unknown age as its own group), periods 2012–2016 and 2020–2024 (the change ExWAS periods, user decision 2026-12-06), empirical-Bayes O/E.
+  Low birth weight rose from 8.4% to 9.1% of births between the two periods. Preterm birth jumps from ~7% to ~12% in 2011, when the new
   birth certificate recorded gestational age in weeks (a series break). Microcephaly peaks in 2015–2016 (Zika,
-  Northeast O/E 1.9 in 2012–2016), and registration of any anomaly rose from 5.3 to 9.6 per 1,000. Low birth weight and
-  anomalies are higher in the South and Southeast (better registration, more survival of small births); low Apgar
-  was highest in the Northeast early on.
+  Northeast O/E 1.9 in 2012–2016), and registration of any anomaly rose from 8.1 to 9.6 per 1,000. Regional differences are small
+  after 2012 (low birth weight O/E Northeast 0.93–0.94); low Apgar is highest in the Northeast (1.18 → 1.11).
 - **Change ExWAS** (rule `exwas_other_change` → `results/births/births_exwas_change.tsv`,
   `plots/births/births_exwas_change.png`): only years after the 2011 certificate change (2012–2016 → 2020–2024), adjusted for the % of births with an unknown value of the indicator's field. Preterm
   birth, any anomaly, clefts and limb defects: nothing marked. Low birth weight has many q < 0.05 but every RR within
