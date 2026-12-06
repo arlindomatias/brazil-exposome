@@ -9,7 +9,7 @@ DOBR<year>.dbc read with scripts/development/dbc_reader.py (only the columns nee
 as scripts/mortality/sim_deaths_by_municipality.py (first 6 digits of CODMUNRES with config `sim.recode_prefix`; sex
 1/2 else 0; IDADE units 0-3 -> 0 years, 4 -> years, 5 -> 100+; groups of config `population.age_groups`).
 
-Output (temporary) data/sim_multiple_cause/<year>.tsv.gz: year, mun, sex, age_group, outcome, deaths, underlying
+Output (temporary) data/neurodegenerative_diseases/sim_multiple_cause/<year>.tsv.gz: year, mun, sex, age_group, outcome, deaths, underlying
 (deaths of the cell whose underlying cause itself matches `any`).
 """
 import re

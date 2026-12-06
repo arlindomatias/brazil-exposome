@@ -1,3 +1,0 @@
-period	series	first_year	last_year	n_months	strength_trend	strength_seasonal	seasonal_range_pct	peak_month	peak_pct	trough_month	trough_pct	remainder_sd_pct	largest_remainder_month	largest_remainder_pct	n_downweighted	trend_first	trend_last	working_day_months	working_day_corr	working_day_elasticity	working_days_min_month	working_days_min	working_days_max_month	working_days_max
-2019-2023	malignant_cases_per_day	2019	2023	60	0.2631	0.0416	16.5194	8	7.9632	4	-8.5563	8.6554	2020-05	-32.4181	17	1068.2000	1192.5983	43	0.4395	0.4896	2	18.6000	8	22.2000
-2013-2017	malignant_cases_per_day	2013	2017	60	0.1953	0.1844	12.5215	3	5.9396	12	-6.5818	5.0510	2014-03	-17.0048	11	468.3569	519.0338	49	0.5549	0.4449	2	18.6000	7	22.2000

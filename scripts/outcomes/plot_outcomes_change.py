@@ -1,7 +1,7 @@
 """Heatmaps of the change and trend ExWAS (Snakemake script; table from scripts/outcomes/exwas_outcomes_change.py).
 
-plots/exwas_outcomes_change.png (approach 1, change between the two periods of config `outcomes.change.periods`) and
-plots/exwas_outcomes_trend.png (approach 2, annual trend): rows = the mapped exposures grouped by map set, columns =
+plots/neurodegenerative_diseases/exwas_outcomes_change.png (approach 1, change between the two periods of config `outcomes.change.periods`) and
+plots/neurodegenerative_diseases/exwas_outcomes_trend.png (approach 2, annual trend): rows = the mapped exposures grouped by map set, columns =
 outcome x exposome year (x initial-level adjustment, config `outcomes.change.baseline`); colour = log RR per SD (diverging, symmetric around
 1, one scale per figure), text = RR; * = q < alpha and RR beyond the mark threshold (bold); grey = not available.
 """

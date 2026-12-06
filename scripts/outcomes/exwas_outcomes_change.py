@@ -12,7 +12,7 @@ convergence (registration catching up where the SMR started low) but carries reg
    log(E2 / E1), so exp(beta) = ratio of SMR_final / SMR_initial per SD of the exposure (E of each period from that
    period's national rates: change relative to Brazil). Adjusted for the change in % ill-defined causes of all deaths
    (z) and state fixed effects; cluster-robust SE by state.
-2. trend: annual deaths 2000-2024 (data/outcome_observed_expected_annual.tsv.gz, E from each year's national rates).
+2. trend: annual deaths 2000-2024 (data/neurodegenerative_diseases/outcome_observed_expected_annual.tsv.gz, E from each year's national rates).
    Conditional Poisson with municipality fixed effects (multinomial likelihood of each municipality's deaths over the
    years, municipalities with >= 1 death), log mu_it = log E_it + a_i + sum_s state_s x t + g t x_i + c ill_it, with
    t = (year - mean year) / `trend_unit`. exp(g) = ratio of the SMR change over `trend_unit` years per SD of the
@@ -21,7 +21,7 @@ convergence (registration catching up where the SMR started low) but carries reg
 Benjamini-Hochberg within approach x baseline x outcome x exposome year; marked = q < `outcomes.exwas.alpha` and RR >=
 `mark_min_rr` or <= 1 / `mark_min_rr`.
 
-Output results/exwas_outcomes_change.tsv: approach, baseline, outcome, exposome_year, exposure, label, group,
+Output results/neurodegenerative_diseases/exwas_outcomes_change.tsv: approach, baseline, outcome, exposome_year, exposure, label, group,
 transform, n (municipalities), cases (deaths), rr, rr_lo, rr_hi, p, q_bh, marked, baseline_rr (per SD of the initial
 level, version yes), converged.
 """

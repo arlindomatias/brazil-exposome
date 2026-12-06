@@ -1,8 +1,0 @@
-Python 3.12.16 (/home/arlindo/github/time-series/datasus_cancer_mortality/.snakemake/conda/998462248a3cb2d618a5724d57d7f26b_/bin/python)
-Platform: Linux-7.0.0-44-generic-x86_64-desconhecido-with-glibc2.43
-SQLite 3.54.1
-
-pandas 2.3.3
-numpy 2.3.5
-matplotlib 3.10.9
-markdown 3.9

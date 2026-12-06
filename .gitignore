@@ -12,6 +12,8 @@
 # ---- Large aggregated analysis copies in data/ (regenerated from $DATA by their rules; kept on the SSD) ----
 /data/*.tsv.gz
 /data/sim_deaths/
+/data/*/*.tsv.gz
+/data/*/sim_multiple_cause/
 
 # ---- R session files --------------------------------------
 .RData

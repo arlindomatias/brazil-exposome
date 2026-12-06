@@ -1,6 +1,6 @@
 # Brazil exposome atlas: outcome-agnostic municipal exposome layers (root workflow, started 2026-12-05).
 # Dataset-specific values only; the scripts in scripts/ stay dataset-agnostic. The cancer proof of concept is a
-# separate project in cancer/ with its own config.
+# separate project (archived 2026-12-05: its ready-to-use tables are in data/cancer/, the rest is in the git history).
 
 # Reference years of the atlas (user decision 2026-12-05): the census years. Layers without a value for a census
 # year are summarised in a window around it (set per layer).

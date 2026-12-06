@@ -1,5 +1,6 @@
 # Brazil exposome atlas: outcome-agnostic municipal exposome layers, one table per layer keyed on the 6-digit IBGE
-# municipality code (root workflow, started 2026-12-05). Scripts live in scripts/<role>/ (shared with cancer/).
+# municipality code (root workflow, started 2026-12-05). Scripts live in scripts/<role>/. Outcome inputs and outputs
+# live in a sub-folder per outcome group (data/, results/, plots/, logs/<group>/), the exposome at the folder roots.
 
 import os
 import urllib.parse
@@ -73,10 +74,10 @@ rule all:
         "results/maps_mfa_eigenvalues.tsv",
         "plots/maps_mfa_groups.png",
         "plots/maps_mfa_scores_2d.png",
-        "plots/outcome_smr_map.png",
-        "results/exwas_outcomes_change.tsv",
-        "plots/exwas_outcomes_change.png",
-        "plots/exwas_outcomes_trend.png",
+        "plots/neurodegenerative_diseases/outcome_smr_map.png",
+        "results/neurodegenerative_diseases/exwas_outcomes_change.tsv",
+        "plots/neurodegenerative_diseases/exwas_outcomes_change.png",
+        "plots/neurodegenerative_diseases/exwas_outcomes_trend.png",
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -1317,9 +1318,9 @@ rule sim_multiple_cause_year:
         dbc=str(DATA / SIM["dataset"] / SIM["file"].replace("{year}", "{year}")),
         reader="scripts/development/dbc_reader.py",
     output:
-        temp("data/sim_multiple_cause/{year}.tsv.gz"),
+        temp("data/neurodegenerative_diseases/sim_multiple_cause/{year}.tsv.gz"),
     log:
-        "logs/sim_multiple_cause/{year}.log",
+        "logs/neurodegenerative_diseases/sim_multiple_cause/{year}.log",
     conda:
         "envs/dbc.yaml"
     script:
@@ -1329,11 +1330,11 @@ rule sim_multiple_cause_year:
 rule sim_multiple_cause:
     """All years of the multiple-cause outcome counts in one table."""
     input:
-        expand("data/sim_multiple_cause/{year}.tsv.gz", year=OUT_YEARS),
+        expand("data/neurodegenerative_diseases/sim_multiple_cause/{year}.tsv.gz", year=OUT_YEARS),
     output:
-        "data/deaths_multiple_cause.tsv.gz",
+        "data/neurodegenerative_diseases/deaths_multiple_cause.tsv.gz",
     log:
-        "logs/sim_multiple_cause.log",
+        "logs/neurodegenerative_diseases/sim_multiple_cause.log",
     conda:
         "envs/timeseries.yaml"
     script:
@@ -1345,18 +1346,18 @@ rule outcome_observed_expected:
     mention) in each period of `outcomes.map_periods` and `outcomes.change`, and per year."""
     input:
         deaths="data/deaths_municipality_sex_age_cause.tsv.gz",
-        multiple="data/deaths_multiple_cause.tsv.gz",
+        multiple="data/neurodegenerative_diseases/deaths_multiple_cause.tsv.gz",
         population="data/population_municipality_sex_age.tsv.gz",
         coordinates="data/municipality_coordinates.tsv",
         regions="data/uf_regions.tsv",
     output:
-        observed_expected="data/outcome_observed_expected.tsv",
-        annual="data/outcome_observed_expected_annual.tsv.gz",
-        registry="data/outcome_ill_defined_annual.tsv.gz",
-        summary="results/outcome_summary.tsv",
-        rates="results/outcome_national_rates.tsv",
+        observed_expected="data/neurodegenerative_diseases/outcome_observed_expected.tsv",
+        annual="data/neurodegenerative_diseases/outcome_observed_expected_annual.tsv.gz",
+        registry="data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz",
+        summary="results/neurodegenerative_diseases/outcome_summary.tsv",
+        rates="results/neurodegenerative_diseases/outcome_national_rates.tsv",
     log:
-        "logs/outcome_observed_expected.log",
+        "logs/neurodegenerative_diseases/outcome_observed_expected.log",
     conda:
         "envs/timeseries.yaml"
     script:
@@ -1366,8 +1367,8 @@ rule outcome_observed_expected:
 rule plot_outcomes:
     """SMR quintile maps (empirical Bayes) of the outcomes by period."""
     input:
-        observed_expected="data/outcome_observed_expected.tsv",
-        summary="results/outcome_summary.tsv",
+        observed_expected="data/neurodegenerative_diseases/outcome_observed_expected.tsv",
+        summary="results/neurodegenerative_diseases/outcome_summary.tsv",
         regions="data/uf_regions.tsv",
         municipalities="cache/ibge_municipalities.geojson",
         states="cache/ibge_states.geojson",
@@ -1376,10 +1377,10 @@ rule plot_outcomes:
         classes="scripts/exposome/grid_classes.py",
         style="scripts/mortality/plot_style.py",
     output:
-        smr_map="plots/outcome_smr_map.png",
-        quintiles="results/outcome_smr_quintiles.tsv",
+        smr_map="plots/neurodegenerative_diseases/outcome_smr_map.png",
+        quintiles="results/neurodegenerative_diseases/outcome_smr_quintiles.tsv",
     log:
-        "logs/plot_outcomes.log",
+        "logs/neurodegenerative_diseases/plot_outcomes.log",
     conda:
         "envs/report.yaml"
     script:
@@ -1389,16 +1390,16 @@ rule plot_outcomes:
 rule exwas_outcomes_change:
     """Exposome vs change of the outcomes: two periods (binomial) and annual trend (conditional Poisson)."""
     input:
-        observed_expected="data/outcome_observed_expected.tsv",
-        annual="data/outcome_observed_expected_annual.tsv.gz",
-        registry="data/outcome_ill_defined_annual.tsv.gz",
+        observed_expected="data/neurodegenerative_diseases/outcome_observed_expected.tsv",
+        annual="data/neurodegenerative_diseases/outcome_observed_expected_annual.tsv.gz",
+        registry="data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz",
         exposome="results/exposome_long.tsv",
         coordinates="data/municipality_coordinates.tsv",
         variables="scripts/exposome/map_variables.py",
     output:
-        "results/exwas_outcomes_change.tsv",
+        "results/neurodegenerative_diseases/exwas_outcomes_change.tsv",
     log:
-        "logs/exwas_outcomes_change.log",
+        "logs/neurodegenerative_diseases/exwas_outcomes_change.log",
     conda:
         "envs/timeseries.yaml"
     script:
@@ -1408,14 +1409,14 @@ rule exwas_outcomes_change:
 rule plot_outcomes_change:
     """Heatmaps of the change (two periods) and trend (annual) ExWAS."""
     input:
-        table="results/exwas_outcomes_change.tsv",
+        table="results/neurodegenerative_diseases/exwas_outcomes_change.tsv",
         variables="scripts/exposome/map_variables.py",
         style="scripts/mortality/plot_style.py",
     output:
-        change="plots/exwas_outcomes_change.png",
-        trend="plots/exwas_outcomes_trend.png",
+        change="plots/neurodegenerative_diseases/exwas_outcomes_change.png",
+        trend="plots/neurodegenerative_diseases/exwas_outcomes_trend.png",
     log:
-        "logs/plot_outcomes_change.log",
+        "logs/neurodegenerative_diseases/plot_outcomes_change.log",
     conda:
         "envs/report.yaml"
     script:

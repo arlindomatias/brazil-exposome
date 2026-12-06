@@ -5,7 +5,7 @@ config `outcomes.map_periods` and `outcomes.change.periods`, and for every year 
 Sources (key `source` of each outcome):
 - underlying (default): deaths by underlying cause from data/deaths_municipality_sex_age_cause.tsv.gz (SIM, 3-character
   ICD-10 `codes`, municipality of residence);
-- any_mention: deaths with the outcome anywhere on the certificate, data/deaths_multiple_cause.tsv.gz
+- any_mention: deaths with the outcome anywhere on the certificate, data/neurodegenerative_diseases/deaths_multiple_cause.tsv.gz
   (scripts/mortality/sim_multiple_cause_by_municipality.py).
 Deaths with unknown sex or age group and codes outside the municipality mesh are counted in the summary and left out of
 the observed counts and the national rates. Expected deaths (indirect standardisation): national rate per sex x 5-year
@@ -13,11 +13,11 @@ age group over the period (deaths / person-years of the mesh municipalities) x t
 (data/population_municipality_sex_age.tsv.gz, POPSVS, every year of the period). Each period has its own national rates,
 so SMR 1 = the national level of that period. Empirical Bayes: Poisson-gamma, global prior, Marshall's moments.
 
-Outputs: data/outcome_observed_expected.tsv (period, outcome, mun, observed, expected, smr, smr_eb, eb_weight),
-data/outcome_observed_expected_annual.tsv.gz (year, outcome, mun, observed, expected; national rates of each year),
-data/outcome_ill_defined_annual.tsv.gz (year, mun, deaths_all, deaths_ill_defined),
-results/outcome_summary.tsv (per period x outcome: counts, exclusions, municipalities
-without deaths, expected and SMR percentiles, SMR by region), results/outcome_national_rates.tsv (period, outcome, sex,
+Outputs: data/neurodegenerative_diseases/outcome_observed_expected.tsv (period, outcome, mun, observed, expected, smr, smr_eb, eb_weight),
+data/neurodegenerative_diseases/outcome_observed_expected_annual.tsv.gz (year, outcome, mun, observed, expected; national rates of each year),
+data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz (year, mun, deaths_all, deaths_ill_defined),
+results/neurodegenerative_diseases/outcome_summary.tsv (per period x outcome: counts, exclusions, municipalities
+without deaths, expected and SMR percentiles, SMR by region), results/neurodegenerative_diseases/outcome_national_rates.tsv (period, outcome, sex,
 age_group, deaths, person_years, rate per 100,000).
 """
 import sys

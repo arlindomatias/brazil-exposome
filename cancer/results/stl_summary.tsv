@@ -1,3 +1,0 @@
-series	n_months	strength_trend	strength_seasonal	seasonal_range_pct	remainder_sd_pct	largest_remainder_month	largest_remainder_pct	n_downweighted
-deaths_per_day	348	0.9975	0.4827	6.0089	1.4004	2020-06	-7.8958	34
-all_deaths_per_day	348	0.9284	0.4113	19.7582	5.9517	2021-03	63.1969	39

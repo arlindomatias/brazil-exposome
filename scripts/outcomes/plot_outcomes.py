@@ -1,11 +1,11 @@
 """SMR maps of the outcomes (Snakemake script; tables from scripts/outcomes/observed_expected.py).
 
-- plots/outcome_smr_map.png: municipal SMR (observed / expected from national sex x age rates of the period) of each
+- plots/neurodegenerative_diseases/outcome_smr_map.png: municipal SMR (observed / expected from national sex x age rates of the period) of each
   outcome (columns) in each period of config `outcomes.map_periods` (rows), empirical-Bayes smoothed towards the
   national level (Poisson-gamma, global prior), drawn as quintile classes computed separately for each outcome x period
   (ColorBrewer Blues; cut points under each map; scripts/exposome/grid_classes.py); each panel gives the deaths and the
   SMR of each region (raw: observed / expected summed over the region). The classes are also written to
-  results/outcome_smr_quintiles.tsv (period, outcome, mun, smr_eb, quintile).
+  results/neurodegenerative_diseases/outcome_smr_quintiles.tsv (period, outcome, mun, smr_eb, quintile).
 """
 import os
 import sys

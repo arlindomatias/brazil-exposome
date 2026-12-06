@@ -1,5 +1,5 @@
 """All years of the SIM multiple-cause outcome counts in one table (Snakemake script): concatenation of
-data/sim_multiple_cause/<year>.tsv.gz -> data/deaths_multiple_cause.tsv.gz (year, mun, sex, age_group, outcome,
+data/neurodegenerative_diseases/sim_multiple_cause/<year>.tsv.gz -> data/neurodegenerative_diseases/deaths_multiple_cause.tsv.gz (year, mun, sex, age_group, outcome,
 deaths, underlying), with a per-year summary in the log."""
 import sys
 

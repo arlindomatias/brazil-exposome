@@ -11,7 +11,14 @@ to develop and test the atlas: harmonising the sources to one municipal key, bui
 running the statistical toolkit (exposome-wide association, spatial models, mixtures, non-linearity, replication,
 variance explained). Most cancer analyses are done (a few remain, see the roadmap); other outcomes are planned.
 
-The repository has two Snakemake workflows (since 2026-12-05): the **exposome** at the root, rebuilt from scratch as an outcome-agnostic set of municipal layers (in progress), and the **cancer** proof of concept in [`cancer/`](cancer/), now an archive (its Snakefile was removed on 2026-12-05 so it no longer runs; it is in the git history) that keeps the tables, configuration and exposome copy it was developed with. Both use the scripts in [`scripts/`](scripts/). Unless stated otherwise, the data, methods and paths below describe the cancer project (paths relative to `cancer/`).
+The repository has one Snakemake workflow at the root: the **exposome** (outcome-agnostic municipal layers, at the
+root of `data/`, `results/` and `plots/`) and the **outcomes**, each group in its own sub-folder
+(`data/neurodegenerative_diseases/`, `results/neurodegenerative_diseases/`, `plots/neurodegenerative_diseases/`). The
+**cancer** proof of concept was archived on 2026-12-05: its ready-to-use tables are kept in [`data/cancer/`](data/cancer/)
+(see Layout); its configuration, results, figures and environments are in the git history (last full version in
+commit 5b7073a, Snakefile in 1b7d09e). The sections "How the input database was obtained", "Deaths of all causes",
+"Population", "SUS cancer cases", "Municipal income", "Air pollution and land use", "Proof of concept" and "Methods"
+describe that cancer project and its paths (relative to the former `cancer/` folder).
 
 ## The atlas
 
@@ -24,7 +31,7 @@ The repository has two Snakemake workflows (since 2026-12-05): the **exposome** 
 3. **Exposome–outcome associations**: the same analysis toolkit applied to every outcome, so results are comparable
    across diseases.
 4. **Open access**: every table versioned in this repository (`data/`, `results/`), a data model
-   ([`docs/database.dbml`](cancer/docs/database.dbml)), and a published report.
+   (cancer project: `docs/database.dbml`, in the git history at 5b7073a), and a published report.
 
 ### Unit and key
 
@@ -63,9 +70,10 @@ one column per variable, with a `_variables.tsv` dictionary per layer) and assem
 
 SISAGUA drinking-water pesticide results were evaluated and **not used** (most "detections" are laboratory
 reporting artefacts; see `results/pesticide_sources_comparison.tsv`); SISAGUA nitrate is undecided. The cancer proof
-of concept keeps its own frozen matrix ([`cancer/results/exposome_matrix.tsv`](cancer/results/exposome_matrix.tsv),
+of concept used its own frozen matrix (`cancer/results/exposome_matrix.tsv`, in the git history at 5b7073a,
 reference year 2000) and its outcome-specific certificate indicators (% of cancer deaths in hospital, % with
-unspecified site), which are adjustment variables, not exposome layers.
+unspecified site; kept in [`data/cancer/municipality_certificate_indicators.tsv`](data/cancer/municipality_certificate_indicators.tsv)),
+which are adjustment variables, not exposome layers.
 
 
 Analysis copies of the outcome denominators and numerators are built in `data/` (git-ignored, rebuilt from `$DATA`):
@@ -153,7 +161,7 @@ in 2024 alone) and split into one file per year, so downloading and converting t
 hand, on 2026-12-03, with two standalone Python scripts that are not Snakemake rules and are kept, as they were
 run, in [`scripts/sim/`](scripts/sim): `sim_to_sqlite.py` (the database) and `sim_all_causes.py` (deaths of all
 causes, below). They ran in the conda environment `datasus`
-([`envs/datasus.yaml`](cancer/envs/datasus.yaml): Python 3.12,
+(`cancer/envs/datasus.yaml`, in the git history at 5b7073a: Python 3.12,
 pandas 2.3, NumPy 2.3 and, from PyPI, `pyreaddbc` 1.2.0):
 
 1. **Download.** The 29 national files `DOBR1996.dbc` … `DOBR2024.dbc` (consolidated years) were downloaded
@@ -274,7 +282,8 @@ the two sources are not compared; the analysis ranks municipalities within each 
 
 The cancer analyses below develop the atlas methods on one outcome: descriptive epidemiology (trends, seasonality,
 age, place) and then the exposome toolkit (SMR maps, ExWAS, spatial models, mixtures, non-linearity, replication,
-variance explained, shared exposures between sites).
+variance explained, shared exposures between sites). **Archived 2026-12-05:** the outputs listed below are in
+the git history (commit 5b7073a); only the tables listed under Layout (`data/cancer/`) remain in the working tree.
 
 | Rule | Output | Content |
 |---|---|---|
@@ -308,7 +317,7 @@ variance explained, shared exposures between sites).
 | `variance_explained`, `plot_variance_explained` | `results/variance_explained.tsv`, `plots/variance_explained{,_single}.png` | Share of the between-municipality variation of the relative risk (negative binomial over-dispersion) explained by state, certificate indicators, each exposure, each domain and the whole exposome, in-sample, 10-fold and leave-one-state-out cross-validation |
 | `exwas_site_similarity`, `plot_exwas_site_similarity` | `results/exwas_site_{similarity,clusters}.tsv`, `results/exwas_shared_exposures.tsv`, `plots/exwas_site_similarity.png` | Shared exposome architecture: correlation of the 27-exposure ExWAS profiles between cancer sites (bootstrap intervals), clustering, exposures shared by several sites |
 | `exwas_nonlinear`, `plot_exwas_nonlinear` | `results/exwas_nonlinear{,_curves}.tsv`, `plots/exwas_nonlinear_{heatmap,curves}.png` | Non-linear exposure–response: natural cubic spline vs linear term in the adjusted negative binomial ExWAS (ΔAIC, likelihood-ratio test), curves of the RR against the median municipality |
-| `database_schema` | `plots/database_schema.png` | Diagram of the data model ([`docs/database.dbml`](cancer/docs/database.dbml)); fails if the documented columns differ from the files |
+| `database_schema` | `plots/database_schema.png` | Diagram of the data model (`docs/database.dbml`); fails if the documented columns differ from the files |
 | `painel_aggregate` | `data/painel_cases*.tsv`, `results/painel_{qc,first_treatment,time_to_treatment}.tsv` | Painel-Oncologia `.dbc` files (env `dbc`) → SUS cancer cases per year, region, sex, age group and site; per month and category; first treatment, stage and time to treatment |
 | `painel_analysis`, `plot_painel` | `results/painel_{asr,time_to_treatment_summary,stage}.tsv`, `plots/painel_*.png` | Age-standardised SUS case rates vs death rates (mortality-to-case ratio) by site and region, 2019–2023; share treated within 60 days by year, region and site; stage at first chemotherapy/radiotherapy |
 | `painel_stl` | `results/painel_stl_{monthly,summary}.tsv`, `plots/painel_stl_decomposition_*.png` | STL decomposition of SUS malignant cases per day (monthly cases ÷ days in the month), 2019–2023 and 2013–2017 (before the May 2018 recording change), seasonal pattern held constant across years; working days per month (weekends, national holidays, Carnival) to measure the calendar part of the seasonality |
@@ -403,22 +412,29 @@ CRAN and `INLA` 26.08.07 from the INLA repository.
 ## Reports
 
 Not published for now: the results are being explored and `reports/report.html` will be rebuilt once its content
-is chosen (GitHub Pages: `https://arlindomatias.github.io/brazil-exposome/cancer/reports/report.html`).
+is chosen.
 
 ## Layout
 
-Renamed from `time-series` on 2026-12-05 and refocused the same day as a municipal exposome atlas. Also on
-2026-12-05 the cancer workflow moved to its own folder and the root was freed for the exposome:
+Renamed from `time-series` on 2026-12-05 and refocused the same day as a municipal exposome atlas.
 
-- `cancer/`: cancer mortality project, archived (Snakefile removed 2026-12-05; recover it from git to rerun): `config.yaml`, `data/` (inputs and intermediate tables),
-  `results/` (final tables only), `plots/` (figures; not versioned for now, regenerate them with Snakemake),
-  `envs/` (pinned conda environments), `reports/` (self-contained HTML report), `docs/` (data model:
-  [`cancer/docs/database.dbml`](cancer/docs/database.dbml)), and `cache/` and `logs/` (not versioned).
-- `scripts/`: all scripts, grouped by role, shared by both workflows (`scripts/html_report.py` builds the reports).
-- Root: the exposome workflow (`Snakefile`, `config.yaml`, `data/`, `results/`, `plots/`, `envs/`, `reports/`; being set up).
-  Raw sources stay in `$DATA` (a mechanical HD here) and are read only by the build rules; analyses read the tables
-  in `data/` and `results/` (repository disk). The two large analysis copies, population by municipality × sex × age
-  and SIM deaths by municipality × sex × age × cause, are git-ignored and rebuilt by `snakemake` from `$DATA`.
+- `Snakefile`, `config.yaml`, `envs/` (pinned conda environments), `reports/`, `scripts/` (all scripts, grouped by
+  role; `scripts/html_report.py` builds the reports).
+- `data/`, `results/`, `plots/`: the **exposome** at the folder roots (layers, long table, dictionary, maps, MFA,
+  correlations) plus shared inputs (municipal mesh tables, population and SIM deaths by municipality × sex × age ×
+  cause, `standard_population_segi.tsv`, `life_expectancy_municipality.tsv` from the Atlas DH 2000/2010).
+- `<folder>/neurodegenerative_diseases/`: the neurodegenerative outcomes (observed / expected deaths, SMR maps,
+  change and trend ExWAS); one sub-folder per future outcome group as well. Logs follow the same layout.
+- `data/cancer/`: ready-to-use tables of the archived cancer proof of concept: `municipality_certificate_indicators.tsv`
+  (% of cancer deaths in hospital and with unspecified site, 2015–2024), `painel_cases.tsv` and `painel_cases_month.tsv`
+  (Painel-Oncologia SUS cases by year, region, sex, age and site; monthly by category), `icd10_cancer_sites.tsv`
+  (ICD-10 C00–C97 names), `municipality_site_observed_expected.tsv` (observed / expected deaths per site and
+  municipality, 2015–2024), `change_observed_expected.tsv` (same for 2005–2014 and 2015–2024),
+  `deaths_year_sex_age_site.tsv` (cancer deaths by year × sex × 5-year age × site, 1996–2024). Everything else of the
+  cancer project is in the git history (commit 5b7073a).
+- Raw sources stay in `$DATA` (a mechanical HD here) and are read only by the build rules; analyses read the tables in
+  `data/` and `results/` (repository disk). Large analysis copies (`data/**/*.tsv.gz`) are git-ignored and rebuilt by
+  `snakemake` from `$DATA`.
 
 ## Running
 
@@ -428,8 +444,8 @@ snakemake -n --use-conda             # dry-run of the exposome workflow (root)
 snakemake --use-conda --cores 2
 ```
 
-The cancer project in `cancer/` is archived and has no Snakefile; to rerun it, restore `cancer/Snakefile` from the
-git history (last version in commit 1b7d09e) and run Snakemake from `cancer/`.
+The cancer project is archived; to rerun it, restore the `cancer/` folder from commit 5b7073a and `cancer/Snakefile`
+from commit 1b7d09e, and run Snakemake from `cancer/`.
 
 `$DATA` must point to the folder that holds `datasus_sim/` (with `sim_cancer.db` and
 `deaths_all_causes_by_month_uf.tsv`), `datasus_pop/POPSVS/`, `datasus_painel_oncologia/Dados/` and the
