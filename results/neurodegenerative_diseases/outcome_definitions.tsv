@@ -1,0 +1,13 @@
+outcome	label	category	category_description	deaths_source	codes	admissions
+dementia	Alzheimer disease and other dementias	mixed	Mixes degenerative and non-degenerative causes (vascular dementia inside; cause unknown)	underlying cause	F00, F01, F02, F03, G30, G31	yes
+alzheimer	Alzheimer disease	neurodegenerative	Primary neurodegenerative disease (progressive loss of neurons)	underlying cause	G30	yes
+parkinson	Parkinson disease	neurodegenerative	Primary neurodegenerative disease (progressive loss of neurons)	underlying cause	G20	yes
+dementia_any_mention	Non-Alzheimer dementia, any mention	mixed	Mixes degenerative and non-degenerative causes (vascular dementia inside; cause unknown)	any mention	F01, F02, F03, G310, G311, G318; excluding deaths with G30, F00	no
+motor_neuron	Motor neuron disease and spinal muscular atrophy	neurodegenerative	Primary neurodegenerative disease (progressive loss of neurons)	underlying cause	G12	yes
+multiple_sclerosis	Multiple sclerosis	non_degenerative	Not neurodegenerative: vascular (F01, stroke), inflammatory demyelinating (multiple sclerosis) or a syndrome of many causes (epilepsy); comparators	underlying cause	G35	yes
+huntington	Huntington disease	neurodegenerative	Primary neurodegenerative disease (progressive loss of neurons)	underlying cause	G10	yes
+vascular_dementia	Vascular dementia	non_degenerative	Not neurodegenerative: vascular (F01, stroke), inflammatory demyelinating (multiple sclerosis) or a syndrome of many causes (epilepsy); comparators	underlying cause	F01	yes
+unspecified_dementia	Unspecified dementia	mixed	Mixes degenerative and non-degenerative causes (vascular dementia inside; cause unknown)	underlying cause	F03	yes
+other_degenerative	Other degenerative diseases of the nervous system	neurodegenerative	Primary neurodegenerative disease (progressive loss of neurons)	underlying cause	G31	yes
+epilepsy	Epilepsy and status epilepticus	non_degenerative	Not neurodegenerative: vascular (F01, stroke), inflammatory demyelinating (multiple sclerosis) or a syndrome of many causes (epilepsy); comparators	underlying cause	G40, G41	yes
+stroke	Stroke	non_degenerative	Not neurodegenerative: vascular (F01, stroke), inflammatory demyelinating (multiple sclerosis) or a syndrome of many causes (epilepsy); comparators	underlying cause	I60, I61, I62, I63, I64	yes

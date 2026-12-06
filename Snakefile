@@ -77,6 +77,7 @@ rule all:
         "plots/maps_mfa_groups.png",
         "plots/maps_mfa_scores_2d.png",
         expand("plots/neurodegenerative_diseases/{stem}.png", stem=config["outcomes"]["smr_maps"]),
+        "results/neurodegenerative_diseases/outcome_definitions.tsv",
         "results/sih_admissions_summary.tsv",
         "results/sinasc_births_summary.tsv",
         expand(f"plots/{config['admissions']['group']}/{{stem}}.png",
@@ -1802,6 +1803,18 @@ rule plot_outcomes:
         "envs/report.yaml"
     script:
         "scripts/outcomes/plot_outcomes.py"
+
+
+rule outcome_definitions:
+    """Outcome definitions with their category (neurodegenerative / mixed / non-degenerative)."""
+    output:
+        "results/neurodegenerative_diseases/outcome_definitions.tsv",
+    log:
+        "logs/neurodegenerative_diseases/outcome_definitions.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/outcomes/outcome_definitions.py"
 
 
 rule exwas_outcomes_change:

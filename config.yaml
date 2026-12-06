@@ -756,14 +756,20 @@ outcomes:
   # first period is 2000-2004; periods do not overlap. Each period has its own national rates (SMR 1 = that period's
   # national level).
   map_periods: [[2000, 2004], [2005, 2014], [2015, 2019]]
+  # Category of each outcome (user request 2026-12-06), one of `categories`; written with labels and codes to
+  # results/<group>/outcome_definitions.tsv (rule outcome_definitions).
+  categories:
+    neurodegenerative: "Primary neurodegenerative disease (progressive loss of neurons)"
+    mixed: "Mixes degenerative and non-degenerative causes (vascular dementia inside; cause unknown)"
+    non_degenerative: "Not neurodegenerative: vascular (F01, stroke), inflammatory demyelinating (multiple sclerosis) or a syndrome of many causes (epilepsy); comparators"
   # source: underlying (default; `codes` = 3-character underlying causes) or any_mention (SIM multiple causes, `any` /
   # `exclude_any` = code prefixes searched in the underlying cause and every line of part I and II of the certificate).
   definitions:
     # GBD-like "Alzheimer disease and other dementias"; G31 at 3 characters also holds G31.2 (alcohol-related
     # degeneration) and G31.0 frontotemporal / G31.8 Lewy body; F00 and F02 are asterisk codes (never underlying).
-    dementia: {label: "Alzheimer disease and other dementias", codes: [F00, F01, F02, F03, G30, G31]}
-    alzheimer: {label: "Alzheimer disease", codes: [G30]}
-    parkinson: {label: "Parkinson disease", codes: [G20]}
+    dementia: {label: "Alzheimer disease and other dementias", codes: [F00, F01, F02, F03, G30, G31], category: mixed}
+    alzheimer: {label: "Alzheimer disease", codes: [G30], category: neurodegenerative}
+    parkinson: {label: "Parkinson disease", codes: [G20], category: neurodegenerative}
     # user request 2026-12-05: dementia counted on any line of the certificate, except the confirmed Alzheimer cases
     # (deaths with G30 or F00 anywhere are left out: they are Alzheimer). F02 = dementia in other diseases (e.g. F02.3
     # Parkinson); G31.0 frontotemporal, G31.1 senile degeneration, G31.8 Lewy body (G31.2 alcohol-related and G31.9
@@ -773,21 +779,22 @@ outcomes:
       source: any_mention
       any: [F01, F02, F03, G310, G311, G318]
       exclude_any: [G30, F00]
+      category: mixed
     # More neurological outcomes (user request 2026-12-06, underlying cause, 3-character codes as the death table).
     # Deaths 2000-2024: G12 28,059; F03 56,427; G31 40,229; G35 7,788; F01 6,804; G10 2,184. G12 at 3 characters also
     # holds the spinal muscular atrophies (mostly infants); in adults it is mostly motor neuron disease (G12.2, ALS).
     # Multiple sclerosis is demyelinating, not neurodegenerative in the strict sense: kept as a neurological comparator.
     # F01, F03 and G31 are components of `dementia`.
-    motor_neuron: {label: "Motor neuron disease and spinal muscular atrophy", codes: [G12]}
-    multiple_sclerosis: {label: "Multiple sclerosis", codes: [G35]}
-    huntington: {label: "Huntington disease", codes: [G10]}
-    vascular_dementia: {label: "Vascular dementia", codes: [F01]}
-    unspecified_dementia: {label: "Unspecified dementia", codes: [F03]}
-    other_degenerative: {label: "Other degenerative diseases of the nervous system", codes: [G31]}
+    motor_neuron: {label: "Motor neuron disease and spinal muscular atrophy", codes: [G12], category: neurodegenerative}
+    multiple_sclerosis: {label: "Multiple sclerosis", codes: [G35], category: non_degenerative}
+    huntington: {label: "Huntington disease", codes: [G10], category: neurodegenerative}
+    vascular_dementia: {label: "Vascular dementia", codes: [F01], category: non_degenerative}
+    unspecified_dementia: {label: "Unspecified dementia", codes: [F03], category: mixed}
+    other_degenerative: {label: "Other degenerative diseases of the nervous system", codes: [G31], category: neurodegenerative}
     # Non-degenerative neurological comparators shared with the SUS admissions (user request 2026-12-06: same outcomes
     # for deaths and admissions). Epilepsy is a syndrome of many causes; stroke is cerebrovascular (ICD-10 chapter IX).
-    epilepsy: {label: "Epilepsy and status epilepticus", codes: [G40, G41]}
-    stroke: {label: "Stroke", codes: [I60, I61, I62, I63, I64]}
+    epilepsy: {label: "Epilepsy and status epilepticus", codes: [G40, G41], category: non_degenerative}
+    stroke: {label: "Stroke", codes: [I60, I61, I62, I63, I64], category: non_degenerative}
   # SMR map figures (plots/<group>/<stem>.png): stem -> outcomes (columns). Split 2026-12-06 when the outcome list grew;
   # the SUS admission maps use the same split (admissions_map*, without dementia_any_mention).
   smr_maps:

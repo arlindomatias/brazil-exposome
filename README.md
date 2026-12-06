@@ -151,6 +151,12 @@ agriculture, mining, poisoning) get their own zero class. There is also an altit
 
 ## Neurodegenerative diseases
 
+Each outcome has a category (config `outcomes.categories`; table
+`results/neurodegenerative_diseases/outcome_definitions.tsv`): **neurodegenerative** (Alzheimer G30, Parkinson G20,
+Huntington G10, motor neuron disease G12, other degenerative G31), **mixed** (all dementias, unspecified dementia F03,
+non-Alzheimer dementia by any mention: degenerative and vascular causes together) and **non-degenerative**
+comparators (vascular dementia F01, multiple sclerosis G35, epilepsy G40–G41, stroke I60–I64).
+
 Age is the main risk factor. The question is whether the exposome of **earlier census years** (2000, 2010) is
 associated with mortality above the level expected for the municipality's age and sex structure.
 
