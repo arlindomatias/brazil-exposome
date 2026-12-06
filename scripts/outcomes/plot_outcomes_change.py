@@ -32,6 +32,14 @@ DIV = LinearSegmentedColormap.from_list("div", ps.HEATMAP)
 res = pd.read_csv(sm.input.table, sep="\t")
 mapped, group_of, short = map_variables(sm.config)
 names = list(labels)
+# columns grouped by outcome category (config `outcomes.categories`, user request 2026-12-06) when every outcome has one
+cat_of = {k: v.get("category") for k, v in ocfg["definitions"].items()}
+CATS = list(ocfg.get("categories", {}))
+CAT_TITLE = {"neurodegenerative": "Neurodegenerative", "mixed": "Mixed causes",
+             "non_degenerative": "Non-degenerative comparators"}
+grouped = bool(CATS) and all(cat_of.get(n) in CATS for n in names)
+if grouped:
+    names = sorted(names, key=lambda n: CATS.index(cat_of[n]))
 years = [int(y) for y in ecfg["exposome_years"]]
 (p1a, p1b), (p2a, p2b) = settings.get("periods", ccfg["periods"])
 y0, y1 = settings.get("annual", ccfg["annual"])
@@ -70,7 +78,7 @@ def heatmap(approach, path):
     norm = TwoSlopeNorm(vcenter=0, vmin=-lim, vmax=lim)
     n, m = len(order), len(cols)
     cell, cw = 0.3, 0.55 if nb > 1 else 0.7
-    left, top, bottom = 3.4, 2.9, 0.4
+    left, top, bottom = 3.4, 2.75 if grouped else 2.3, 0.4
     fig = plt.figure(figsize=(left + m * cw + 0.3, top + n * cell + bottom))
     W, H = fig.get_size_inches()
     ax = fig.add_axes([left / W, bottom / H, m * cw / W, n * cell / H])
@@ -85,7 +93,8 @@ def heatmap(approach, path):
                         fontweight="bold" if M.iat[i, j] else "normal")
     per = len(years) * nb
     for j in range(per, m, per):
-        ax.axvline(j - 0.5, color="white", lw=3)
+        new_cat = grouped and cat_of[names[j // per]] != cat_of[names[j // per - 1]]
+        ax.axvline(j - 0.5, color="white", lw=9 if new_cat else 3)
     for j in range(nb, m, nb):
         if j % per:
             ax.axvline(j - 0.5, color="white", lw=1.2)
@@ -103,8 +112,15 @@ def heatmap(approach, path):
         ax.text(k + (nb - 1) / 2, -1.25 if nb > 1 else -0.7, str(cols[k][1]), ha="center", va="bottom",
                 fontsize=7.5, color=ps.TEXT2)
     for b, o in enumerate(names):
-        ax.text(b * per + (per - 1) / 2, -2.2, textwrap.fill(labels[o], 22), ha="center", va="bottom",
+        ax.text(b * per + (per - 1) / 2, -2.2, textwrap.fill(labels[o], 18 if nb == 1 and len(years) == 2 else 22), ha="center", va="bottom",
                 fontsize=8, fontweight="bold", color=ps.TEXT, linespacing=1.2)
+    if grouped:
+        for c in dict.fromkeys(cat_of[o] for o in names):
+            idx = [b for b, o in enumerate(names) if cat_of[o] == c]
+            a0, a1 = idx[0] * per - 0.35, (idx[-1] + 1) * per - 0.65
+            ax.plot([a0, a1], [-3.95, -3.95], color=ps.TEXT2, lw=0.9, clip_on=False)
+            ax.text((a0 + a1) / 2, -4.1, CAT_TITLE.get(c, c), ha="center", va="bottom", fontsize=9.5,
+                    fontweight="bold", color=ps.TEXT)
     trans = ax.get_yaxis_transform()
     start = 0
     for dname in dict.fromkeys(group_of[v] for v in order):
@@ -118,12 +134,15 @@ def heatmap(approach, path):
         if start > 0:
             ax.axhline(start - 0.5, color="white", lw=1.4)
         start = end + 1
+    ax.set_xlim(-0.5, m - 0.5)       # the bracket lines must not widen the data limits
+    ax.set_ylim(n - 0.5, -0.5)
     title, sub = TEXT[approach]
     fig.text(0.012, 1 - 0.15 / H, title, fontsize=12.5, fontweight="bold", color=ps.TEXT, va="top")
     fig.text(0.012, 1 - 0.45 / H, textwrap.fill(
         sub + (f" Columns: exposome census year; '–' without and '+ level' with the initial level (log empirical-Bayes "
                f"{RATIO} {p1a}-{p1b}) as adjuster." if nb > 1 else
                " Columns: exposome census year; not adjusted for the initial level.")
+        + (" Outcomes grouped by category: neurodegenerative, mixed causes (degenerative and vascular / unknown together), non-degenerative comparators." if grouped else "")
         + f" * = Benjamini-Hochberg q < {ecfg['alpha']} and RR >= {ecfg['mark_min_rr']} or <= 1/{ecfg['mark_min_rr']}. "
         + NOTE,
         int(W * 17)), fontsize=7.2, color=ps.TEXT2, va="top", linespacing=1.35)
