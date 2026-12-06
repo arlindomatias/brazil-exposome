@@ -2,7 +2,8 @@
 
 User request 2026-12-05: "avaliamos a mudança ao invés do estado final, mitigando efeitos regionais". Config
 `outcomes.change`; exposures = the mapped variables (scripts/exposome/map_variables.py) of the exposome years of
-`outcomes.exwas.exposome_years` with coverage >= `min_coverage`, log1p when |skewness| > `skew_log` and min >= 0, then
+`outcomes.exwas.exposome_years` (labels of results/exposome_census_mean.tsv: since 2026-12-06 the mean of the 2000 and
+2010 censuses, user decision) with coverage >= `min_coverage`, log1p when |skewness| > `skew_log` and min >= 0, then
 z-scored. Every model has a `baseline` version: without (no) and with
 (yes) the initial level = log of the empirical-Bayes SMR of the initial change period (z), which absorbs the expected
 convergence (registration catching up where the SMR started low) but carries regression to the mean. Config
@@ -62,7 +63,7 @@ oe = pd.read_csv(sm.input.observed_expected, sep="\t", dtype={"mun": str}).renam
 reg_all = pd.read_csv(sm.input.registry, sep="\t", dtype={"mun": str}).rename(
     columns={"deaths_all": "den", "deaths_ill_defined": "num",                     # deaths: % ill-defined
              "admissions_all_cause": "num", "expected_all_cause": "den"})          # admissions: all-cause O/E
-long = pd.read_csv(sm.input.exposome, sep="\t", dtype={"mun": str})
+long = pd.read_csv(sm.input.exposome, sep="\t", dtype={"mun": str, "year": str})   # year = label, e.g. 2000-2010
 
 
 def z(x):
@@ -117,7 +118,7 @@ for name in names:
     print(f"{name}: change {P1} -> {P2}: {int(a['observed'].sum()):,} -> {int(b['observed'].sum()):,} {UNIT}, "
           f"{int(base1.sum())} municipalities; Spearman(log SMR change, initial level) "
           f"{np.log(b['smr_eb'] / a['smr_eb']).corr(level, method='spearman'):.2f}", file=sys.stderr)
-    for year in [int(y) for y in ecfg["exposome_years"]]:
+    for year in [str(y) for y in ecfg["exposome_years"]]:
         for e, (x, tr) in exposures(year).items():
             for baseline in ccfg.get("baseline", ["no", "yes"]):
                 idx = muns[base1 & x.notna()]

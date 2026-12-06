@@ -178,16 +178,21 @@ associated with mortality above the level expected for the municipality's age an
   registration catches up.
 - **Change ExWAS** (`scripts/outcomes/exwas_outcomes_change.py` →
   `results/neurodegenerative_diseases/exwas_outcomes_change.tsv`, `plots/neurodegenerative_diseases/exwas_outcomes_change.png`).
-  One model per outcome × exposome year (2000, 2010) × mapped variable (z-score; log first when very skewed): binomial
+  One model per outcome × mapped variable of the **2000–2010 mean exposome** (z-score; log first when very skewed;
+  user decision 2026-12-06): binomial
   model of the deaths of 2015–2019 out of both periods (2000–2010 and 2015–2019), offset log(E₂/E₁), adjusted for the
   change in % ill-defined causes and state fixed effects, SE clustered by state. The annual-trend model (conditional
-  Poisson) was dropped on 2026-12-06 (user decision: the change results make more sense).
+  Poisson) was dropped on 2026-12-06 (user decision: the change results make more sense). Exposome = mean of the 2000
+  and 2010 census years per municipality (rule `exposome_census_mean` → `results/exposome_census_mean.tsv`,
+  `exposome_census_mean_variables.tsv`); variables measured in only one of the years (health supply and access, fire,
+  pesticides, IBP: 2010 only) keep that year's value. It replaces the separate 2000 and 2010 models, whose RRs it
+  matched closely (log RR correlation 0.96–0.997).
 
-  Benjamini–Hochberg within outcome × exposome year; marked when q < 0.05 and RR ≥ 1.1 or ≤ 1/1.1. There is no
-  adjustment for the initial SMR (decision 2026-12-05). For dementia and Alzheimer, poverty (RR 1.4 / 1.5 per SD,
-  2010 exposome), illiteracy (1.3 / 1.4) and inadequate sanitation (1.3 / 1.4) predict a faster rise, and garbage
+  Benjamini–Hochberg within outcome; marked when q < 0.05 and RR ≥ 1.1 or ≤ 1/1.1. There is no
+  adjustment for the initial SMR (decision 2026-12-05). For dementia and Alzheimer, poverty (RR 1.4 / 1.5 per SD),
+  illiteracy (1.3 / 1.4) and inadequate sanitation (1.35 / 1.4) predict a faster rise, and garbage
   collection, formal work and urban population a slower one: registration catching up in poorer municipalities.
-  Vascular dementia shows the same axis (poverty RR 1.65). Parkinson and multiple sclerosis have no marked effect;
+  Vascular dementia shows the same axis (poverty RR 1.6). Parkinson and multiple sclerosis have no marked effect;
   epilepsy deaths rise faster in richer, more urban municipalities (illiteracy RR 0.82).
 - **Age-standardised rates and joinpoint trends** (`scripts/outcomes/age_standardised_rates.py`, `joinpoint.py` →
   `results/neurodegenerative_diseases/asr_by_year.tsv`, `joinpoint_*.tsv`, `plots/neurodegenerative_diseases/asr_joinpoint.png`,
@@ -270,10 +275,10 @@ dependence on top of disease and diagnosis. Age-standardised admission rates are
 Parkinson (+0.1%), rise for Alzheimer (+4.9%), motor neuron disease (+5.0%) and multiple sclerosis (+9.5%: infusion
 therapy, in-hospital mortality 1.7% → 0.8%), and fall for vascular dementia (−3.9%). In-hospital mortality of
 dementia admissions 5.0% → 8.5% (2008–14 → 2015–19). The change ExWAS (2008–2010 → 2015–2019, user decision
-2026-12-06) repeats the death pattern, stronger: dementia / Alzheimer poverty RR 2.5 / 2.9, illiteracy 1.9 / 2.4,
-inadequate sanitation 2.1 / 3.2; formal work and PM2.5 below 1. Parkinson admissions also rise faster in poorer
-municipalities (poverty 1.5). Multiple-sclerosis admissions rise with the % brown (RR 1.9) and fall with the % white
-(0.52): the spread of infusion care. Stroke and any-mention dementia: nothing marked; epilepsy: one. No exposure
+2026-12-06) with the 2000–2010 mean exposome repeats the death pattern, stronger: dementia / Alzheimer poverty RR 2.5 / 2.6,
+illiteracy 1.9 / 2.3, inadequate sanitation 2.9 / 3.3; formal work and PM2.5 below 1. Parkinson admissions also rise
+faster in poorer municipalities (poverty 1.4). Multiple-sclerosis admissions rise with the % brown (RR 1.9) and fall
+with the % white (0.51): the spread of infusion care. Stroke and any-mention dementia: nothing marked; epilepsy: one. No exposure
 differs between sexes.
 
 ### Live-birth outcomes (SINASC)
@@ -293,7 +298,7 @@ Live births 2000–2024 by municipality of the mother's residence × mother's 5-
 - **Change ExWAS** (rule `exwas_other_change` → `results/births/births_exwas_change.tsv`,
   `plots/births/births_exwas_change.png`): only years after the 2011 certificate change (2012–2016 → 2020–2024), adjusted for the % of births with an unknown value of the indicator's field. Preterm
   birth, any anomaly, clefts and limb defects: nothing marked. Low birth weight has many q < 0.05 but every RR within
-  0.9–1.1. Microcephaly rises with natural forest (RR 1.25), because the window holds the 2015–2016
+  0.9–1.1. Microcephaly rises with natural forest (RR 1.25, 2000–2010 mean exposome), because the window holds the 2015–2016
   Zika peak (arbovirus geography). Heart defects fall with formal work and urban population (access to diagnosis).
 
 ## Data

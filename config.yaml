@@ -866,7 +866,11 @@ outcomes:
     # Settings shared by the change and trend ExWAS (scripts/outcomes/exwas_outcomes_change.py): exposure z-score
     # (log1p first when |skewness| > skew_log and min >= 0). The cross-sectional ExWAS of the final period alone was
     # removed 2026-12-05 (user: "remova as análises anteriores que consideraram apenas os resultados finais brutos").
-    exposome_years: [2000, 2010]
+    # Exposome of the analyses (user decision 2026-12-06): the MEAN of the 2000 and 2010 census years (rule
+    # exposome_census_mean; a variable present in only one of the years keeps that value, my choice), one column
+    # instead of one per census year. exposome_years = the labels of exposome_means used by the ExWAS.
+    exposome_means: {"2000-2010": [2000, 2010]}
+    exposome_years: ["2000-2010"]
     min_coverage: 0.9      # variables with values for at least this share of municipalities in the year
     skew_log: 2
     alpha: 0.05            # Benjamini-Hochberg within outcome x exposome year

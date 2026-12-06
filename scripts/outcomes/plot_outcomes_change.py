@@ -43,7 +43,10 @@ CAT_TITLE = {"neurodegenerative": "Neurodegenerative", "mixed": "Mixed causes",
 grouped = bool(CATS) and all(cat_of.get(n) in CATS for n in names)
 if grouped:
     names = sorted(names, key=lambda n: CATS.index(cat_of[n]))
-years = [int(y) for y in ecfg["exposome_years"]]
+years = [str(y) for y in ecfg["exposome_years"]]
+MEANS = ecfg.get("exposome_means", {})
+EXPO = "; ".join(f"exposome {y} = mean of the {' and '.join(map(str, MEANS[y]))} censuses (one year when the other has "
+                 f"no value)" for y in years if y in MEANS)
 (p1a, p1b), (p2a, p2b) = settings.get("periods", ccfg["periods"])
 NOUN, RATIO, CASES = (settings.get(k, d) for k, d in (("noun", T["noun"]), ("ratio", T["ratio"]),
                                                       ("cases", T["unit"])))
@@ -77,8 +80,15 @@ def heatmap(approach, path):
     lim = np.nanmax(np.abs(L))
     norm = TwoSlopeNorm(vcenter=0, vmin=-lim, vmax=lim)
     n, m = len(order), len(cols)
-    cell, cw = 0.3, 0.55 if nb > 1 else 0.7
-    left, top, bottom = 3.4, 2.75 if grouped else 2.3, 0.4
+    per = len(years) * nb
+    cell, cw = 0.3, (0.55 if nb > 1 else 0.7) if per > 1 else 1.05   # one column per outcome: wider cells
+    wrap = (18 if nb == 1 and len(years) == 2 else 22) if per > 1 else 14
+    nlines = max(len(textwrap.wrap(labels[o], wrap)) for o in names)
+    lab_y = -2.2 if per > 1 else -0.7                       # bottom of the outcome labels (cell units)
+    cat_y = min(-3.95, lab_y - 0.48 * nlines - 0.35)          # category bracket above the labels
+    left, bottom = 3.4, 0.4
+    top = max(2.75 if grouped else 2.3, 1.6 + (-cat_y + 0.6) * cell if grouped else 1.6 + (-lab_y + 0.48 * nlines) *
+              cell)
     fig = plt.figure(figsize=(left + m * cw + 0.3, top + n * cell + bottom))
     W, H = fig.get_size_inches()
     ax = fig.add_axes([left / W, bottom / H, m * cw / W, n * cell / H])
@@ -91,7 +101,6 @@ def heatmap(approach, path):
                 ax.text(j, i, f"{R.iat[i, j]:.2f}" + ("*" if M.iat[i, j] else ""), ha="center", va="center",
                         fontsize=6.3, color="white" if abs(L[i, j]) > 0.6 * lim else ps.TEXT,
                         fontweight="bold" if M.iat[i, j] else "normal")
-    per = len(years) * nb
     for j in range(per, m, per):
         new_cat = grouped and cat_of[names[j // per]] != cat_of[names[j // per - 1]]
         ax.axvline(j - 0.5, color="white", lw=9 if new_cat else 3)
@@ -108,18 +117,18 @@ def heatmap(approach, path):
     ax.grid(False)
     for sp in ax.spines.values():
         sp.set_visible(False)
-    for k in range(0, m, nb):
+    for k in range(0, m, nb) if len(years) > 1 else []:   # one exposome column per outcome: no year row
         ax.text(k + (nb - 1) / 2, -1.25 if nb > 1 else -0.7, str(cols[k][1]), ha="center", va="bottom",
                 fontsize=7.5, color=ps.TEXT2)
     for b, o in enumerate(names):
-        ax.text(b * per + (per - 1) / 2, -2.2, textwrap.fill(labels[o], 18 if nb == 1 and len(years) == 2 else 22), ha="center", va="bottom",
+        ax.text(b * per + (per - 1) / 2, lab_y, textwrap.fill(labels[o], wrap), ha="center", va="bottom",
                 fontsize=8, fontweight="bold", color=ps.TEXT, linespacing=1.2)
     if grouped:
         for c in dict.fromkeys(cat_of[o] for o in names):
             idx = [b for b, o in enumerate(names) if cat_of[o] == c]
             a0, a1 = idx[0] * per - 0.35, (idx[-1] + 1) * per - 0.65
-            ax.plot([a0, a1], [-3.95, -3.95], color=ps.TEXT2, lw=0.9, clip_on=False)
-            ax.text((a0 + a1) / 2, -4.1, CAT_TITLE.get(c, c), ha="center", va="bottom", fontsize=9.5,
+            ax.plot([a0, a1], [cat_y, cat_y], color=ps.TEXT2, lw=0.9, clip_on=False)
+            ax.text((a0 + a1) / 2, cat_y - 0.15, CAT_TITLE.get(c, c), ha="center", va="bottom", fontsize=9.5,
                     fontweight="bold", color=ps.TEXT)
     trans = ax.get_yaxis_transform()
     start = 0
@@ -139,9 +148,10 @@ def heatmap(approach, path):
     title, sub = TEXT[approach]
     fig.text(0.012, 1 - 0.15 / H, title, fontsize=12.5, fontweight="bold", color=ps.TEXT, va="top")
     fig.text(0.012, 1 - 0.45 / H, textwrap.fill(
-        sub + (f" Columns: exposome census year; '–' without and '+ level' with the initial level (log empirical-Bayes "
+        sub + (f" Columns: exposome {', '.join(years)}; '–' without and '+ level' with the initial level (log empirical-Bayes "
                f"{RATIO} {p1a}-{p1b}) as adjuster." if nb > 1 else
-               " Columns: exposome census year; not adjusted for the initial level.")
+               (" Columns: exposome census year;" if len(years) > 1 else f" {EXPO.capitalize()};")
+               + " not adjusted for the initial level.")
         + (" Outcomes grouped by category: neurodegenerative, mixed causes (degenerative and vascular / unknown together), non-degenerative comparators." if grouped else "")
         + f" * = Benjamini-Hochberg q < {ecfg['alpha']} and RR >= {ecfg['mark_min_rr']} or <= 1/{ecfg['mark_min_rr']}. "
         + NOTE,

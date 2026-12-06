@@ -1,805 +1,469 @@
 approach	baseline	outcome	exposome_year	exposure	label	group	transform	n	cases	rr	rr_lo	rr_hi	p	q_bh	marked	baseline_rr	converged
-change	False	dementia	2000	altitude_mean	Mean altitude	Altitude	z	5086	207633	1.0547	1.0014	1.1109	0.044235	0.095275	False		True
-change	False	dementia	2000	temperature	Mean temperature	Climate	z	5086	207633	0.94317	0.87255	1.0195	0.1406	0.23158	False		True
-change	False	dementia	2000	humidity	Relative humidity	Climate	z	5086	207633	0.97502	0.89497	1.0622	0.56278	0.63873	False		True
-change	False	dementia	2000	radiation	Solar radiation	Climate	z	5086	207633	0.98045	0.91132	1.0548	0.59668	0.63873	False		True
-change	False	dementia	2000	rainfall	Rainfall	Climate	z	5086	207633	0.94672	0.84657	1.0587	0.33725	0.47214	False		True
-change	False	dementia	2000	income_per_capita	Income per capita	Socioeconomic	z	5085	207630	0.93962	0.89003	0.99198	0.024379	0.056885	False		True
-change	False	dementia	2000	poverty	Poverty	Socioeconomic	z	5085	207630	1.344	1.1715	1.5418	2.4479e-05	0.00022847	True		True
-change	False	dementia	2000	garbage_collection	Garbage collection	Socioeconomic	z	5085	207630	0.73896	0.62385	0.87531	0.00046279	0.0018007	True		True
-change	False	dementia	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	5085	207630	1.3165	1.1544	1.5013	4.0858e-05	0.000286	True		True
-change	False	dementia	2000	illiteracy	Illiteracy, 15+	Education	z	5085	207630	1.3299	1.1805	1.4983	2.7387e-06	3.8341e-05	True		True
-change	False	dementia	2000	primary_education	Primary education, 25+	Education	z	5085	207630	0.91454	0.86382	0.96823	0.0021458	0.0060083	False		True
-change	False	dementia	2000	higher_education	Higher education, 25+	Education	log1p, z	5085	207630	0.87543	0.81613	0.93904	0.00020112	0.00093857	True		True
-change	False	dementia	2000	aged_65_plus	Population aged 65+	Demography	z	5086	207633	0.9427	0.86698	1.025	0.16725	0.26016	False		True
-change	False	dementia	2000	population_density	Population density	Demography	log1p, z	5086	207633	0.95635	0.90378	1.012	0.12175	0.21673	False		True
-change	False	dementia	2000	formal_work	Formal work	Demography	z	5085	207630	0.83484	0.7514	0.92753	0.00077859	0.0024223	True		True
-change	False	dementia	2000	urban_population	Urban population	Demography	z	5085	207630	0.87459	0.8168	0.93647	0.00012208	0.00068365	True		True
-change	False	dementia	2000	race_brown	Brown (parda)	Demography	z	5040	207289	1.1324	1.0794	1.188	3.6874e-07	1.0325e-05	True		True
-change	False	dementia	2000	race_white	White	Demography	z	5040	207289	0.88806	0.83051	0.94959	0.00051449	0.0018007	True		True
-change	False	dementia	2000	race_black	Black (preta)	Demography	log1p, z	5040	207289	1.0201	0.96278	1.0807	0.50063	0.60947	False		True
-change	False	dementia	2000	race_indigenous	Indigenous	Demography	log1p, z	5040	207289	0.98401	0.92396	1.048	0.61591	0.63873	False		True
-change	False	dementia	2000	race_asian	Asian (amarela)	Demography	log1p, z	5040	207289	0.96774	0.93119	1.0057	0.095042	0.19008	False		True
-change	False	dementia	2000	agriculture	Agriculture	Land use	log1p, z	5085	207632	0.99504	0.96995	1.0208	0.70265	0.70265	False		True
-change	False	dementia	2000	pasture	Pasture	Land use	z	5085	207632	1.047	0.92928	1.1795	0.45068	0.57359	False		True
-change	False	dementia	2000	natural_forest	Natural forest and savanna	Land use	z	5085	207632	1.0675	1.0152	1.1224	0.010762	0.027394	False		True
-change	False	dementia	2000	urban_area	Urban area	Land use	log1p, z	5085	207632	0.9703	0.93374	1.0083	0.12385	0.21673	False		True
-change	False	dementia	2000	mining_area	Mining area	Land use	log1p, z	5085	207632	1.0052	0.98602	1.0247	0.59946	0.63873	False		True
-change	False	dementia	2000	pm25	PM2.5	Air, fire and pesticides	z	5086	207633	0.93592	0.78976	1.1091	0.44459	0.57359	False		True
-change	False	dementia	2000	no2	NO2	Air, fire and pesticides	log1p, z	5086	207633	0.96831	0.91889	1.0204	0.22815	0.33622	False		True
-change	False	dementia	2010	altitude_mean	Mean altitude	Altitude	z	5086	207633	1.0547	1.0014	1.1109	0.044235	0.086258	False		True
-change	False	dementia	2010	temperature	Mean temperature	Climate	z	5086	207633	0.93428	0.86531	1.0088	0.082338	0.13962	False		True
-change	False	dementia	2010	humidity	Relative humidity	Climate	z	5086	207633	0.98444	0.91689	1.057	0.66547	0.74153	False		True
-change	False	dementia	2010	radiation	Solar radiation	Climate	z	5086	207633	1.0094	0.93689	1.0876	0.80505	0.80505	False		True
-change	False	dementia	2010	rainfall	Rainfall	Climate	z	5086	207633	1.0183	0.91703	1.1307	0.73461	0.77432	False		True
-change	False	dementia	2010	income_per_capita	Income per capita	Socioeconomic	z	5085	207630	0.93808	0.8871	0.99198	0.024942	0.051197	False		True
-change	False	dementia	2010	poverty	Poverty	Socioeconomic	z	5085	207630	1.3928	1.2268	1.5813	3.1278e-07	1.2198e-05	True		True
-change	False	dementia	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	5085	207630	0.69287	0.47996	1.0002	0.050142	0.088888	False		True
-change	False	dementia	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	5085	207630	1.3207	1.1507	1.5158	7.5844e-05	0.00036974	True		True
-change	False	dementia	2010	illiteracy	Illiteracy, 15+	Education	z	5085	207630	1.3177	1.181	1.4702	7.92e-07	1.5444e-05	True		True
-change	False	dementia	2010	primary_education	Primary education, 25+	Education	z	5085	207630	0.90058	0.84545	0.95931	0.0011578	0.0037629	True		True
-change	False	dementia	2010	higher_education	Higher education, 25+	Education	z	5085	207630	0.95031	0.91798	0.98379	0.0039085	0.010888	False		True
-change	False	dementia	2010	aged_65_plus	Population aged 65+	Demography	z	5086	207633	0.94756	0.88459	1.015	0.12475	0.18019	False		True
-change	False	dementia	2010	population_density	Population density	Demography	log1p, z	5086	207633	0.95578	0.90305	1.0116	0.11832	0.17747	False		True
-change	False	dementia	2010	formal_work	Formal work	Demography	z	5085	207630	0.82835	0.74272	0.92386	0.0007183	0.0025467	True		True
-change	False	dementia	2010	urban_population	Urban population	Demography	z	5085	207630	0.87234	0.81172	0.93749	0.00020206	0.00087559	True		True
-change	False	dementia	2010	race_brown	Brown (parda)	Demography	z	5086	207633	1.1821	1.0975	1.2733	1.0151e-05	9.8974e-05	True		True
-change	False	dementia	2010	race_white	White	Demography	z	5086	207633	0.87257	0.81159	0.93814	0.0002267	0.00088412	True		True
-change	False	dementia	2010	race_black	Black (preta)	Demography	log1p, z	5086	207633	0.99308	0.94623	1.0423	0.77829	0.79878	False		True
-change	False	dementia	2010	race_indigenous	Indigenous	Demography	log1p, z	5086	207633	1.0122	0.96564	1.061	0.61404	0.70433	False		True
-change	False	dementia	2010	race_asian	Asian (amarela)	Demography	log1p, z	5086	207633	0.97051	0.93607	1.0062	0.10433	0.16954	False		True
-change	False	dementia	2010	hospital_beds	Hospital beds	Health care	log1p, z	5086	207633	0.89657	0.85171	0.94378	3.0494e-05	0.00019821	True		True
-change	False	dementia	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	5086	207633	1.0597	1.0131	1.1084	0.011491	0.02801	False		True
-change	False	dementia	2010	obesity_adults	Adult obesity	Health care	z	4699	169748	0.9224	0.86162	0.98747	0.020195	0.043756	False		True
-change	False	dementia	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	5086	207633	1.0767	1.0006	1.1586	0.048295	0.088888	False		True
-change	False	dementia	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	5086	207633	0.96695	0.88441	1.0572	0.4603	0.57909	False		True
-change	False	dementia	2010	doctors	Doctors	Health-care access	log1p, z	5086	207633	0.92752	0.88492	0.97218	0.0017117	0.0051352	False		True
-change	False	dementia	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	5086	207633	1.0769	1.0423	1.1127	8.6792e-06	9.8974e-05	False		True
-change	False	dementia	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	5086	207633	1.0765	1.0412	1.113	1.4897e-05	0.00011619	False		True
-change	False	dementia	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	5086	207633	1.059	1.0157	1.1041	0.0070434	0.018313	False		True
-change	False	dementia	2010	agriculture	Agriculture	Land use	z	5085	207632	0.9949	0.96982	1.0206	0.69461	0.7525	False		True
-change	False	dementia	2010	pasture	Pasture	Land use	z	5085	207632	1.0662	0.93662	1.2137	0.33227	0.43195	False		True
-change	False	dementia	2010	natural_forest	Natural forest and savanna	Land use	z	5085	207632	1.0618	1.013	1.113	0.012572	0.028842	False		True
-change	False	dementia	2010	urban_area	Urban area	Land use	log1p, z	5085	207632	0.9676	0.92915	1.0076	0.11136	0.17372	False		True
-change	False	dementia	2010	mining_area	Mining area	Land use	log1p, z	5085	207632	1.0051	0.98562	1.025	0.60994	0.70433	False		True
-change	False	dementia	2010	pm25	PM2.5	Air, fire and pesticides	z	5086	207633	0.95306	0.81216	1.1184	0.55582	0.6774	False		True
-change	False	dementia	2010	no2	NO2	Air, fire and pesticides	log1p, z	5086	207633	0.96447	0.91247	1.0194	0.2008	0.27969	False		True
-change	False	dementia	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	5086	207633	1.0269	0.97386	1.0828	0.32647	0.43195	False		True
-change	False	dementia	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	5086	207633	0.95397	0.93252	0.97591	4.8592e-05	0.00027072	False		True
-change	False	alzheimer	2000	altitude_mean	Mean altitude	Altitude	z	4941	158128	1.0355	1.0035	1.0685	0.029483	0.048561	False		True
-change	False	alzheimer	2000	temperature	Mean temperature	Climate	z	4941	158128	0.97315	0.93963	1.0079	0.12816	0.16312	False		True
-change	False	alzheimer	2000	humidity	Relative humidity	Climate	z	4941	158128	0.9535	0.8904	1.0211	0.17292	0.21051	False		True
-change	False	alzheimer	2000	radiation	Solar radiation	Climate	z	4941	158128	1.0232	0.96987	1.0796	0.40048	0.43128	False		True
-change	False	alzheimer	2000	rainfall	Rainfall	Climate	z	4941	158128	0.91728	0.8354	1.0072	0.070333	0.10365	False		True
-change	False	alzheimer	2000	income_per_capita	Income per capita	Socioeconomic	z	4940	158127	0.91066	0.88801	0.93388	3.2514e-13	1.8208e-12	False		True
-change	False	alzheimer	2000	poverty	Poverty	Socioeconomic	z	4940	158127	1.4581	1.3274	1.6016	3.4581e-15	2.4207e-14	True		True
-change	False	alzheimer	2000	garbage_collection	Garbage collection	Socioeconomic	z	4940	158127	0.70321	0.62543	0.79066	3.921e-09	1.3724e-08	True		True
-change	False	alzheimer	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	4940	158127	1.3797	1.2316	1.5456	2.7483e-08	8.5501e-08	True		True
-change	False	alzheimer	2000	illiteracy	Illiteracy, 15+	Education	z	4940	158127	1.4353	1.3413	1.5359	1.3867e-25	3.2981e-24	True		True
-change	False	alzheimer	2000	primary_education	Primary education, 25+	Education	z	4940	158127	0.88545	0.86039	0.91124	9.891e-17	9.2316e-16	True		True
-change	False	alzheimer	2000	higher_education	Higher education, 25+	Education	log1p, z	4940	158127	0.84008	0.81295	0.86811	2.3558e-25	3.2981e-24	True		True
-change	False	alzheimer	2000	aged_65_plus	Population aged 65+	Demography	z	4941	158128	0.94917	0.89786	1.0034	0.065757	0.10229	False		True
-change	False	alzheimer	2000	population_density	Population density	Demography	log1p, z	4941	158128	0.93087	0.89704	0.96597	0.00014861	0.00036492	False		True
-change	False	alzheimer	2000	formal_work	Formal work	Demography	z	4940	158127	0.7979	0.74491	0.85465	1.1933e-10	4.7732e-10	True		True
-change	False	alzheimer	2000	urban_population	Urban population	Demography	z	4940	158127	0.83674	0.79663	0.87888	1.1589e-12	5.4083e-12	True		True
-change	False	alzheimer	2000	race_brown	Brown (parda)	Demography	z	4897	157842	1.1344	1.0677	1.2054	4.6035e-05	0.0001289	True		True
-change	False	alzheimer	2000	race_white	White	Demography	z	4897	157842	0.89141	0.82798	0.95971	0.0022728	0.0045456	True		True
-change	False	alzheimer	2000	race_black	Black (preta)	Demography	log1p, z	4897	157842	1.0073	0.95663	1.0606	0.78288	0.81187	False		True
-change	False	alzheimer	2000	race_indigenous	Indigenous	Demography	log1p, z	4897	157842	0.9624	0.92078	1.0059	0.0894	0.12516	False		True
-change	False	alzheimer	2000	race_asian	Asian (amarela)	Demography	log1p, z	4897	157842	0.94823	0.91614	0.98143	0.0024692	0.0046092	False		True
-change	False	alzheimer	2000	agriculture	Agriculture	Land use	log1p, z	4940	158127	1.0376	1.007	1.0691	0.015512	0.027145	False		True
-change	False	alzheimer	2000	pasture	Pasture	Land use	z	4940	158127	1.0603	0.96879	1.1605	0.20355	0.22797	False		True
-change	False	alzheimer	2000	natural_forest	Natural forest and savanna	Land use	z	4940	158127	1.0531	0.97542	1.1371	0.18559	0.21652	False		True
-change	False	alzheimer	2000	urban_area	Urban area	Land use	log1p, z	4940	158127	0.95183	0.92778	0.97651	0.0001564	0.00036492	False		True
-change	False	alzheimer	2000	mining_area	Mining area	Land use	log1p, z	4940	158127	1.0009	0.98144	1.0208	0.92555	0.92555	False		True
-change	False	alzheimer	2000	pm25	PM2.5	Air, fire and pesticides	z	4941	158128	0.90631	0.80727	1.0175	0.095729	0.12764	False		True
-change	False	alzheimer	2000	no2	NO2	Air, fire and pesticides	log1p, z	4941	158128	0.9439	0.91197	0.97695	0.0010093	0.0021739	False		True
-change	False	alzheimer	2010	altitude_mean	Mean altitude	Altitude	z	4941	158128	1.0355	1.0035	1.0685	0.029483	0.044225	False		True
-change	False	alzheimer	2010	temperature	Mean temperature	Climate	z	4941	158128	0.95686	0.9187	0.99661	0.033704	0.048683	False		True
-change	False	alzheimer	2010	humidity	Relative humidity	Climate	z	4941	158128	0.96075	0.90257	1.0227	0.20907	0.22649	False		True
-change	False	alzheimer	2010	radiation	Solar radiation	Climate	z	4941	158128	1.057	0.98389	1.1356	0.12953	0.14858	False		True
-change	False	alzheimer	2010	rainfall	Rainfall	Climate	z	4941	158128	0.96311	0.88848	1.044	0.36103	0.38055	False		True
-change	False	alzheimer	2010	income_per_capita	Income per capita	Socioeconomic	z	4940	158127	0.91002	0.88545	0.93527	1.4586e-11	9.4809e-11	False		True
-change	False	alzheimer	2010	poverty	Poverty	Socioeconomic	z	4940	158127	1.5229	1.3949	1.6628	6.2232e-21	1.2135e-19	True		True
-change	False	alzheimer	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	4940	158127	0.58336	0.42135	0.80764	0.0011659	0.0020668	True		True
-change	False	alzheimer	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	4940	158127	1.3765	1.2414	1.5264	1.3654e-09	5.3251e-09	True		True
-change	False	alzheimer	2010	illiteracy	Illiteracy, 15+	Education	z	4940	158127	1.4206	1.3298	1.5175	2.0208e-25	7.8811e-24	True		True
-change	False	alzheimer	2010	primary_education	Primary education, 25+	Education	z	4940	158127	0.86738	0.83656	0.89933	1.2723e-14	1.2405e-13	True		True
-change	False	alzheimer	2010	higher_education	Higher education, 25+	Education	z	4940	158127	0.93042	0.91414	0.94698	1.1336e-15	1.4736e-14	False		True
-change	False	alzheimer	2010	aged_65_plus	Population aged 65+	Demography	z	4941	158128	0.95053	0.90145	1.0023	0.06071	0.081644	False		True
-change	False	alzheimer	2010	population_density	Population density	Demography	log1p, z	4941	158128	0.92987	0.89581	0.96522	0.00013394	0.00029021	False		True
-change	False	alzheimer	2010	formal_work	Formal work	Demography	z	4940	158127	0.78237	0.72781	0.84102	2.8454e-11	1.5853e-10	True		True
-change	False	alzheimer	2010	urban_population	Urban population	Demography	z	4940	158127	0.82831	0.78758	0.87115	2.4464e-13	1.9082e-12	True		True
-change	False	alzheimer	2010	race_brown	Brown (parda)	Demography	z	4941	158128	1.1915	1.0958	1.2956	4.1004e-05	0.00010661	True		True
-change	False	alzheimer	2010	race_white	White	Demography	z	4941	158128	0.87249	0.80897	0.94099	0.0004043	0.00078839	True		True
-change	False	alzheimer	2010	race_black	Black (preta)	Demography	log1p, z	4941	158128	0.96698	0.93176	1.0035	0.076092	0.095728	False		True
-change	False	alzheimer	2010	race_indigenous	Indigenous	Demography	log1p, z	4941	158128	1.0023	0.96082	1.0456	0.91532	0.91532	False		True
-change	False	alzheimer	2010	race_asian	Asian (amarela)	Demography	log1p, z	4941	158128	0.94179	0.90805	0.97679	0.0012767	0.0021648	False		True
-change	False	alzheimer	2010	hospital_beds	Hospital beds	Health care	log1p, z	4941	158128	0.87685	0.83839	0.91708	9.3547e-09	2.6059e-08	True		True
-change	False	alzheimer	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	4941	158128	1.0946	1.0625	1.1278	2.7877e-09	9.0601e-09	False		True
-change	False	alzheimer	2010	obesity_adults	Adult obesity	Health care	z	4563	132950	0.9126	0.87271	0.95431	6.0441e-05	0.00014732	False		True
-change	False	alzheimer	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	4941	158128	1.1051	1.0466	1.1668	0.00031574	0.0006481	True		True
-change	False	alzheimer	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	4941	158128	0.9435	0.88643	1.0042	0.067662	0.087961	False		True
-change	False	alzheimer	2010	doctors	Doctors	Health-care access	log1p, z	4941	158128	0.88869	0.85508	0.92362	1.9833e-09	7.0318e-09	True		True
-change	False	alzheimer	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	4941	158128	1.0969	1.0654	1.1292	4.525e-10	2.2059e-09	False		True
-change	False	alzheimer	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	4941	158128	1.0976	1.0654	1.1308	9.0035e-10	3.9015e-09	False		True
-change	False	alzheimer	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	4941	158128	1.0762	1.05	1.1031	5.2978e-09	1.5893e-08	False		True
-change	False	alzheimer	2010	agriculture	Agriculture	Land use	z	4940	158127	1.0361	1.0039	1.0695	0.02784	0.04343	False		True
-change	False	alzheimer	2010	pasture	Pasture	Land use	z	4940	158127	1.0775	0.98297	1.1811	0.1111	0.13541	False		True
-change	False	alzheimer	2010	natural_forest	Natural forest and savanna	Land use	z	4940	158127	1.0497	0.97505	1.1301	0.19744	0.22	False		True
-change	False	alzheimer	2010	urban_area	Urban area	Land use	log1p, z	4940	158127	0.94812	0.92323	0.97369	8.701e-05	0.00019961	False		True
-change	False	alzheimer	2010	mining_area	Mining area	Land use	log1p, z	4940	158127	1.0058	0.98275	1.0294	0.62408	0.6405	False		True
-change	False	alzheimer	2010	pm25	PM2.5	Air, fire and pesticides	z	4941	158128	0.92011	0.82798	1.0225	0.1219	0.14407	False		True
-change	False	alzheimer	2010	no2	NO2	Air, fire and pesticides	log1p, z	4941	158128	0.93803	0.90283	0.97461	0.0010455	0.0019416	False		True
-change	False	alzheimer	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	4941	158128	1.044	1.0089	1.0803	0.013566	0.022046	False		True
-change	False	alzheimer	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	4941	158128	0.96536	0.93255	0.99933	0.045723	0.063686	False		True
-change	False	parkinson	2000	altitude_mean	Mean altitude	Altitude	z	3726	39693	0.99076	0.94368	1.0402	0.70872	0.99449	False		True
-change	False	parkinson	2000	temperature	Mean temperature	Climate	z	3726	39693	1.0334	0.93443	1.143	0.52198	0.99449	False		True
-change	False	parkinson	2000	humidity	Relative humidity	Climate	z	3726	39693	0.99406	0.92621	1.0669	0.86893	0.99449	False		True
-change	False	parkinson	2000	radiation	Solar radiation	Climate	z	3726	39693	1.0343	0.92719	1.1538	0.54523	0.99449	False		True
-change	False	parkinson	2000	rainfall	Rainfall	Climate	z	3726	39693	0.99756	0.95364	1.0435	0.91543	0.99449	False		True
-change	False	parkinson	2000	income_per_capita	Income per capita	Socioeconomic	z	3726	39693	0.99146	0.95812	1.0259	0.6229	0.99449	False		True
-change	False	parkinson	2000	poverty	Poverty	Socioeconomic	z	3726	39693	1.0012	0.91316	1.0977	0.98003	0.99449	False		True
-change	False	parkinson	2000	garbage_collection	Garbage collection	Socioeconomic	z	3726	39693	0.90845	0.84204	0.9801	0.01318	0.18453	False		True
-change	False	parkinson	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	3726	39693	1.0529	0.96427	1.1497	0.2505	0.99449	False		True
-change	False	parkinson	2000	illiteracy	Illiteracy, 15+	Education	z	3726	39693	1.0106	0.94587	1.0798	0.75468	0.99449	False		True
-change	False	parkinson	2000	primary_education	Primary education, 25+	Education	z	3726	39693	0.99467	0.96219	1.0283	0.75239	0.99449	False		True
-change	False	parkinson	2000	higher_education	Higher education, 25+	Education	log1p, z	3726	39693	0.98404	0.94884	1.0205	0.3865	0.99449	False		True
-change	False	parkinson	2000	aged_65_plus	Population aged 65+	Demography	z	3726	39693	0.9434	0.8863	1.0042	0.06738	0.47166	False		True
-change	False	parkinson	2000	population_density	Population density	Demography	log1p, z	3726	39693	0.99882	0.96194	1.0371	0.951	0.99449	False		True
-change	False	parkinson	2000	formal_work	Formal work	Demography	z	3726	39693	1.0242	0.96783	1.0838	0.40819	0.99449	False		True
-change	False	parkinson	2000	urban_population	Urban population	Demography	z	3726	39693	1.0211	0.98632	1.0572	0.2373	0.99449	False		True
-change	False	parkinson	2000	race_brown	Brown (parda)	Demography	z	3706	39622	1.0521	0.92585	1.1955	0.43619	0.99449	False		True
-change	False	parkinson	2000	race_white	White	Demography	z	3706	39622	0.95704	0.84498	1.084	0.48953	0.99449	False		True
-change	False	parkinson	2000	race_black	Black (preta)	Demography	log1p, z	3706	39622	1.0005	0.9734	1.0284	0.97114	0.99449	False		True
-change	False	parkinson	2000	race_indigenous	Indigenous	Demography	log1p, z	3706	39622	1.0102	0.9542	1.0694	0.72776	0.99449	False		True
-change	False	parkinson	2000	race_asian	Asian (amarela)	Demography	log1p, z	3706	39622	0.99093	0.96645	1.016	0.47533	0.99449	False		True
-change	False	parkinson	2000	agriculture	Agriculture	Land use	log1p, z	3726	39693	1.0217	0.96195	1.0852	0.48472	0.99449	False		True
-change	False	parkinson	2000	pasture	Pasture	Land use	z	3726	39693	1.0134	0.95564	1.0746	0.65738	0.99449	False		True
-change	False	parkinson	2000	natural_forest	Natural forest and savanna	Land use	z	3726	39693	1.0002	0.94223	1.0618	0.99449	0.99449	False		True
-change	False	parkinson	2000	urban_area	Urban area	Land use	log1p, z	3726	39693	1.0013	0.97577	1.0274	0.92354	0.99449	False		True
-change	False	parkinson	2000	mining_area	Mining area	Land use	log1p, z	3726	39693	1.0198	1.005	1.0347	0.0084788	0.18453	False		True
-change	False	parkinson	2000	pm25	PM2.5	Air, fire and pesticides	z	3726	39693	0.9217	0.85573	0.99276	0.031407	0.29313	False		True
-change	False	parkinson	2000	no2	NO2	Air, fire and pesticides	log1p, z	3726	39693	0.99296	0.9554	1.032	0.71966	0.99449	False		True
-change	False	parkinson	2010	altitude_mean	Mean altitude	Altitude	z	3726	39693	0.99076	0.94368	1.0402	0.70872	0.98241	False		True
-change	False	parkinson	2010	temperature	Mean temperature	Climate	z	3726	39693	1.0272	0.9242	1.1417	0.61838	0.98241	False		True
-change	False	parkinson	2010	humidity	Relative humidity	Climate	z	3726	39693	1.0147	0.94732	1.0869	0.677	0.98241	False		True
-change	False	parkinson	2010	radiation	Solar radiation	Climate	z	3726	39693	1.0199	0.92655	1.1227	0.68735	0.98241	False		True
-change	False	parkinson	2010	rainfall	Rainfall	Climate	z	3726	39693	1.0211	0.96998	1.075	0.4249	0.98241	False		True
-change	False	parkinson	2010	income_per_capita	Income per capita	Socioeconomic	z	3726	39693	0.99172	0.95912	1.0254	0.62608	0.98241	False		True
-change	False	parkinson	2010	poverty	Poverty	Socioeconomic	z	3726	39693	0.99536	0.91279	1.0854	0.91619	0.98241	False		True
-change	False	parkinson	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	3726	39693	0.8931	0.77862	1.0244	0.10623	0.76624	False		True
-change	False	parkinson	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	3726	39693	1.0521	0.96218	1.1504	0.26514	0.98241	False		True
-change	False	parkinson	2010	illiteracy	Illiteracy, 15+	Education	z	3726	39693	1.0016	0.94328	1.0636	0.95722	0.98241	False		True
-change	False	parkinson	2010	primary_education	Primary education, 25+	Education	z	3726	39693	1.0035	0.9668	1.0416	0.85324	0.98241	False		True
-change	False	parkinson	2010	higher_education	Higher education, 25+	Education	z	3726	39693	0.99547	0.97587	1.0155	0.65445	0.98241	False		True
-change	False	parkinson	2010	aged_65_plus	Population aged 65+	Demography	z	3726	39693	0.93648	0.88141	0.99499	0.033796	0.65902	False		True
-change	False	parkinson	2010	population_density	Population density	Demography	log1p, z	3726	39693	1.0003	0.9627	1.0393	0.98903	0.98903	False		True
-change	False	parkinson	2010	formal_work	Formal work	Demography	z	3726	39693	1.0368	0.98492	1.0914	0.16762	0.76624	False		True
-change	False	parkinson	2010	urban_population	Urban population	Demography	z	3726	39693	1.026	0.98849	1.0649	0.17682	0.76624	False		True
-change	False	parkinson	2010	race_brown	Brown (parda)	Demography	z	3726	39693	1.055	0.92294	1.2059	0.43282	0.98241	False		True
-change	False	parkinson	2010	race_white	White	Demography	z	3726	39693	0.95832	0.84059	1.0925	0.52442	0.98241	False		True
-change	False	parkinson	2010	race_black	Black (preta)	Demography	log1p, z	3726	39693	0.9978	0.95837	1.0388	0.91457	0.98241	False		True
-change	False	parkinson	2010	race_indigenous	Indigenous	Demography	log1p, z	3726	39693	0.99275	0.93813	1.0505	0.80107	0.98241	False		True
-change	False	parkinson	2010	race_asian	Asian (amarela)	Demography	log1p, z	3726	39693	1.0078	0.94688	1.0727	0.80653	0.98241	False		True
-change	False	parkinson	2010	hospital_beds	Hospital beds	Health care	log1p, z	3726	39693	0.97489	0.94181	1.0091	0.14882	0.76624	False		True
-change	False	parkinson	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	3726	39693	0.9948	0.94991	1.0418	0.82474	0.98241	False		True
-change	False	parkinson	2010	obesity_adults	Adult obesity	Health care	z	3432	33678	0.98996	0.94504	1.037	0.67027	0.98241	False		True
-change	False	parkinson	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	3726	39693	0.96645	0.92622	1.0084	0.11562	0.76624	False		True
-change	False	parkinson	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	3726	39693	1.0121	0.94573	1.0831	0.7281	0.98241	False		True
-change	False	parkinson	2010	doctors	Doctors	Health-care access	log1p, z	3726	39693	1.0109	0.97614	1.0468	0.54455	0.98241	False		True
-change	False	parkinson	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	3726	39693	0.99037	0.96822	1.013	0.40184	0.98241	False		True
-change	False	parkinson	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	3726	39693	1.0022	0.97869	1.0262	0.85755	0.98241	False		True
-change	False	parkinson	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	3726	39693	0.99787	0.97799	1.0182	0.83524	0.98241	False		True
-change	False	parkinson	2010	agriculture	Agriculture	Land use	z	3726	39693	1.0114	0.94872	1.0781	0.72928	0.98241	False		True
-change	False	parkinson	2010	pasture	Pasture	Land use	z	3726	39693	1.0093	0.95021	1.072	0.76436	0.98241	False		True
-change	False	parkinson	2010	natural_forest	Natural forest and savanna	Land use	z	3726	39693	0.9981	0.94501	1.0542	0.94571	0.98241	False		True
-change	False	parkinson	2010	urban_area	Urban area	Land use	log1p, z	3726	39693	1.0023	0.97518	1.0303	0.86749	0.98241	False		True
-change	False	parkinson	2010	mining_area	Mining area	Land use	log1p, z	3726	39693	1.0216	1.0045	1.039	0.013015	0.50759	False		True
-change	False	parkinson	2010	pm25	PM2.5	Air, fire and pesticides	z	3726	39693	0.9308	0.86364	1.0032	0.060513	0.76624	False		True
-change	False	parkinson	2010	no2	NO2	Air, fire and pesticides	log1p, z	3726	39693	0.98784	0.95009	1.0271	0.53849	0.98241	False		True
-change	False	parkinson	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	3726	39693	1.0277	0.98948	1.0674	0.15759	0.76624	False		True
-change	False	parkinson	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	3726	39693	1.006	0.97819	1.0346	0.67657	0.98241	False		True
-change	False	dementia_any_mention	2000	altitude_mean	Mean altitude	Altitude	z	3789	89468	1.1113	0.9969	1.2388	0.056913	0.31871	False		True
-change	False	dementia_any_mention	2000	temperature	Mean temperature	Climate	z	3789	89468	0.86994	0.7152	1.0582	0.16322	0.58305	False		True
-change	False	dementia_any_mention	2000	humidity	Relative humidity	Climate	z	3789	89468	1.0345	0.85523	1.2513	0.72684	0.90761	False		True
-change	False	dementia_any_mention	2000	radiation	Solar radiation	Climate	z	3789	89468	0.89245	0.75748	1.0515	0.17378	0.58305	False		True
-change	False	dementia_any_mention	2000	rainfall	Rainfall	Climate	z	3789	89468	1.0676	0.86412	1.319	0.54432	0.90761	False		True
-change	False	dementia_any_mention	2000	income_per_capita	Income per capita	Socioeconomic	z	3788	89466	1.0017	0.88393	1.135	0.97935	0.97935	False		True
-change	False	dementia_any_mention	2000	poverty	Poverty	Socioeconomic	z	3788	89466	1.1017	0.80817	1.5018	0.54006	0.90761	False		True
-change	False	dementia_any_mention	2000	garbage_collection	Garbage collection	Socioeconomic	z	3788	89466	0.77596	0.55407	1.0867	0.13993	0.58305	False		True
-change	False	dementia_any_mention	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	3788	89466	1.2206	0.89219	1.67	0.21252	0.59506	False		True
-change	False	dementia_any_mention	2000	illiteracy	Illiteracy, 15+	Education	z	3788	89466	1.1371	0.85699	1.5088	0.37325	0.90761	False		True
-change	False	dementia_any_mention	2000	primary_education	Primary education, 25+	Education	z	3788	89466	0.98143	0.86158	1.118	0.77795	0.90761	False		True
-change	False	dementia_any_mention	2000	higher_education	Higher education, 25+	Education	log1p, z	3788	89466	0.96123	0.81691	1.131	0.63378	0.90761	False		True
-change	False	dementia_any_mention	2000	aged_65_plus	Population aged 65+	Demography	z	3789	89468	0.93413	0.7685	1.1355	0.49381	0.90761	False		True
-change	False	dementia_any_mention	2000	population_density	Population density	Demography	log1p, z	3789	89468	1.0176	0.90292	1.1468	0.77516	0.90761	False		True
-change	False	dementia_any_mention	2000	formal_work	Formal work	Demography	z	3788	89466	0.92457	0.72828	1.1738	0.5195	0.90761	False		True
-change	False	dementia_any_mention	2000	urban_population	Urban population	Demography	z	3788	89466	0.96054	0.80781	1.1422	0.64864	0.90761	False		True
-change	False	dementia_any_mention	2000	race_brown	Brown (parda)	Demography	z	3766	89392	1.1139	1.0235	1.2124	0.012528	0.11692	False		True
-change	False	dementia_any_mention	2000	race_white	White	Demography	z	3766	89392	0.88616	0.78695	0.99788	0.046039	0.31871	False		True
-change	False	dementia_any_mention	2000	race_black	Black (preta)	Demography	log1p, z	3766	89392	1.046	0.89994	1.2158	0.55778	0.90761	False		True
-change	False	dementia_any_mention	2000	race_indigenous	Indigenous	Demography	log1p, z	3766	89392	0.98541	0.79939	1.2147	0.89047	0.95897	False		True
-change	False	dementia_any_mention	2000	race_asian	Asian (amarela)	Demography	log1p, z	3766	89392	1.0316	0.98497	1.0804	0.18741	0.58305	False		True
-change	False	dementia_any_mention	2000	agriculture	Agriculture	Land use	log1p, z	3789	89468	0.89834	0.83601	0.96532	0.0034793	0.09742	False		True
-change	False	dementia_any_mention	2000	pasture	Pasture	Land use	z	3789	89468	1.0039	0.80388	1.2538	0.97233	0.97935	False		True
-change	False	dementia_any_mention	2000	natural_forest	Natural forest and savanna	Land use	z	3789	89468	1.0987	1.0219	1.1812	0.01086	0.11692	False		True
-change	False	dementia_any_mention	2000	urban_area	Urban area	Land use	log1p, z	3789	89468	1.0123	0.93436	1.0966	0.76555	0.90761	False		True
-change	False	dementia_any_mention	2000	mining_area	Mining area	Land use	log1p, z	3789	89468	1.0128	0.97245	1.0548	0.54028	0.90761	False		True
-change	False	dementia_any_mention	2000	pm25	PM2.5	Air, fire and pesticides	z	3789	89468	1.0382	0.72925	1.4782	0.83504	0.93524	False		True
-change	False	dementia_any_mention	2000	no2	NO2	Air, fire and pesticides	log1p, z	3789	89468	1.0192	0.91625	1.1336	0.72666	0.90761	False		True
-change	False	dementia_any_mention	2010	altitude_mean	Mean altitude	Altitude	z	3789	89468	1.1113	0.9969	1.2388	0.056913	0.27745	False		True
-change	False	dementia_any_mention	2010	temperature	Mean temperature	Climate	z	3789	89468	0.89697	0.75869	1.0605	0.2031	0.79208	False		True
-change	False	dementia_any_mention	2010	humidity	Relative humidity	Climate	z	3789	89468	1.0293	0.88513	1.1969	0.70767	0.97835	False		True
-change	False	dementia_any_mention	2010	radiation	Solar radiation	Climate	z	3789	89468	0.91301	0.78645	1.0599	0.23196	0.82241	False		True
-change	False	dementia_any_mention	2010	rainfall	Rainfall	Climate	z	3789	89468	1.2059	1.0143	1.4337	0.033978	0.18931	False		True
-change	False	dementia_any_mention	2010	income_per_capita	Income per capita	Socioeconomic	z	3788	89466	1.0007	0.88199	1.1354	0.99119	0.99119	False		True
-change	False	dementia_any_mention	2010	poverty	Poverty	Socioeconomic	z	3788	89466	1.1515	0.87567	1.5143	0.3126	0.92934	False		True
-change	False	dementia_any_mention	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	3788	89466	0.80623	0.47894	1.3572	0.41761	0.92934	False		True
-change	False	dementia_any_mention	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	3788	89466	1.3029	0.94238	1.8012	0.10941	0.4741	False		True
-change	False	dementia_any_mention	2010	illiteracy	Illiteracy, 15+	Education	z	3788	89466	1.1213	0.85581	1.4691	0.40632	0.92934	False		True
-change	False	dementia_any_mention	2010	primary_education	Primary education, 25+	Education	z	3788	89466	0.97585	0.8466	1.1248	0.7359	0.97835	False		True
-change	False	dementia_any_mention	2010	higher_education	Higher education, 25+	Education	z	3788	89466	0.99376	0.92215	1.0709	0.86969	0.97835	False		True
-change	False	dementia_any_mention	2010	aged_65_plus	Population aged 65+	Demography	z	3789	89468	0.94941	0.80922	1.1139	0.52424	0.92934	False		True
-change	False	dementia_any_mention	2010	population_density	Population density	Demography	log1p, z	3789	89468	1.0185	0.90204	1.15	0.76732	0.97835	False		True
-change	False	dementia_any_mention	2010	formal_work	Formal work	Demography	z	3788	89466	0.9595	0.74869	1.2297	0.74399	0.97835	False		True
-change	False	dementia_any_mention	2010	urban_population	Urban population	Demography	z	3788	89466	0.98453	0.82076	1.181	0.86664	0.97835	False		True
-change	False	dementia_any_mention	2010	race_brown	Brown (parda)	Demography	z	3789	89468	1.1478	1.0681	1.2335	0.0001737	0.0067744	True		True
-change	False	dementia_any_mention	2010	race_white	White	Demography	z	3789	89468	0.87992	0.78357	0.98813	0.030629	0.18931	False		True
-change	False	dementia_any_mention	2010	race_black	Black (preta)	Demography	log1p, z	3789	89468	1.0556	0.91674	1.2154	0.45231	0.92934	False		True
-change	False	dementia_any_mention	2010	race_indigenous	Indigenous	Demography	log1p, z	3789	89468	0.96227	0.86631	1.0689	0.47312	0.92934	False		True
-change	False	dementia_any_mention	2010	race_asian	Asian (amarela)	Demography	log1p, z	3789	89468	1.0809	1.0317	1.1325	0.0010674	0.020813	False		True
-change	False	dementia_any_mention	2010	hospital_beds	Hospital beds	Health care	log1p, z	3789	89468	0.95617	0.88247	1.036	0.27344	0.88869	False		True
-change	False	dementia_any_mention	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	3789	89468	0.99238	0.87733	1.1225	0.90309	0.97835	False		True
-change	False	dementia_any_mention	2010	obesity_adults	Adult obesity	Health care	z	3500	65342	0.94458	0.79458	1.1229	0.51812	0.92934	False		True
-change	False	dementia_any_mention	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	3789	89468	1.0109	0.86785	1.1775	0.8892	0.97835	False		True
-change	False	dementia_any_mention	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	3789	89468	1.0345	0.83445	1.2825	0.75712	0.97835	False		True
-change	False	dementia_any_mention	2010	doctors	Doctors	Health-care access	log1p, z	3789	89468	1.0354	0.94849	1.1303	0.43678	0.92934	False		True
-change	False	dementia_any_mention	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	3789	89468	1.0285	0.95868	1.1035	0.43309	0.92934	False		True
-change	False	dementia_any_mention	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	3789	89468	1.0249	0.95306	1.1021	0.50734	0.92934	False		True
-change	False	dementia_any_mention	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	3789	89468	1.0116	0.92231	1.1096	0.80653	0.97835	False		True
-change	False	dementia_any_mention	2010	agriculture	Agriculture	Land use	z	3789	89468	0.91033	0.8538	0.97062	0.0040826	0.053074	False		True
-change	False	dementia_any_mention	2010	pasture	Pasture	Land use	z	3789	89468	1.0262	0.79452	1.3254	0.84308	0.97835	False		True
-change	False	dementia_any_mention	2010	natural_forest	Natural forest and savanna	Land use	z	3789	89468	1.088	1.0185	1.1621	0.012242	0.095488	False		True
-change	False	dementia_any_mention	2010	urban_area	Urban area	Land use	log1p, z	3789	89468	1.0125	0.92835	1.1042	0.77947	0.97835	False		True
-change	False	dementia_any_mention	2010	mining_area	Mining area	Land use	log1p, z	3789	89468	1.0019	0.95554	1.0506	0.93604	0.97901	False		True
-change	False	dementia_any_mention	2010	pm25	PM2.5	Air, fire and pesticides	z	3789	89468	1.0513	0.74204	1.4893	0.77853	0.97835	False		True
-change	False	dementia_any_mention	2010	no2	NO2	Air, fire and pesticides	log1p, z	3789	89468	1.0209	0.91543	1.1386	0.70993	0.97835	False		True
-change	False	dementia_any_mention	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	3789	89468	0.99517	0.84445	1.1728	0.95391	0.97901	False		True
-change	False	dementia_any_mention	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	3789	89468	0.9248	0.8705	0.98248	0.011324	0.095488	False		True
-change	False	motor_neuron	2000	altitude_mean	Mean altitude	Altitude	z	2483	14448	0.9923	0.94412	1.0429	0.7608	0.81933	False		True
-change	False	motor_neuron	2000	temperature	Mean temperature	Climate	z	2483	14448	1.0263	0.94791	1.1112	0.5219	0.63535	False		True
-change	False	motor_neuron	2000	humidity	Relative humidity	Climate	z	2483	14448	0.96599	0.90068	1.036	0.33264	0.42336	False		True
-change	False	motor_neuron	2000	radiation	Solar radiation	Climate	z	2483	14448	1.0741	1.0033	1.15	0.039952	0.069917	False		True
-change	False	motor_neuron	2000	rainfall	Rainfall	Climate	z	2483	14448	0.89446	0.82926	0.96478	0.0038705	0.0072249	True		True
-change	False	motor_neuron	2000	income_per_capita	Income per capita	Socioeconomic	z	2483	14448	0.93492	0.91281	0.95757	3.5997e-08	1.1199e-07	False		True
-change	False	motor_neuron	2000	poverty	Poverty	Socioeconomic	z	2483	14448	1.2783	1.1663	1.4011	1.5476e-07	4.3332e-07	True		True
-change	False	motor_neuron	2000	garbage_collection	Garbage collection	Socioeconomic	z	2483	14448	0.88988	0.77077	1.0274	0.11151	0.17345	False		True
-change	False	motor_neuron	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	2483	14448	1.2539	1.1462	1.3717	7.8705e-07	2.0034e-06	True		True
-change	False	motor_neuron	2000	illiteracy	Illiteracy, 15+	Education	z	2483	14448	1.2681	1.1777	1.3654	3.0967e-10	1.2387e-09	True		True
-change	False	motor_neuron	2000	primary_education	Primary education, 25+	Education	z	2483	14448	0.91236	0.88732	0.93811	1.0515e-10	4.9071e-10	False		True
-change	False	motor_neuron	2000	higher_education	Higher education, 25+	Education	log1p, z	2483	14448	0.89212	0.86254	0.92271	3.2031e-11	1.7937e-10	True		True
-change	False	motor_neuron	2000	aged_65_plus	Population aged 65+	Demography	z	2483	14448	1.0004	0.95966	1.0428	0.9864	0.9864	False		True
-change	False	motor_neuron	2000	population_density	Population density	Demography	log1p, z	2483	14448	0.92511	0.90753	0.94303	1.8111e-15	5.0712e-14	False		True
-change	False	motor_neuron	2000	formal_work	Formal work	Demography	z	2483	14448	0.86162	0.80966	0.91691	2.6873e-06	5.788e-06	True		True
-change	False	motor_neuron	2000	urban_population	Urban population	Demography	z	2483	14448	0.88107	0.83171	0.93335	1.6697e-05	3.3394e-05	True		True
-change	False	motor_neuron	2000	race_brown	Brown (parda)	Demography	z	2469	14428	1.0771	0.96975	1.1963	0.16559	0.23182	False		True
-change	False	motor_neuron	2000	race_white	White	Demography	z	2469	14428	0.92321	0.82832	1.029	0.14871	0.21915	False		True
-change	False	motor_neuron	2000	race_black	Black (preta)	Demography	log1p, z	2469	14428	1.0035	0.94182	1.0692	0.91453	0.9484	False		True
-change	False	motor_neuron	2000	race_indigenous	Indigenous	Demography	log1p, z	2469	14428	1.0228	0.90945	1.1503	0.70673	0.79154	False		True
-change	False	motor_neuron	2000	race_asian	Asian (amarela)	Demography	log1p, z	2469	14428	0.94615	0.93101	0.96153	1.7448e-11	1.2213e-10	False		True
-change	False	motor_neuron	2000	agriculture	Agriculture	Land use	log1p, z	2483	14448	1.0597	0.99139	1.1327	0.088095	0.1451	False		True
-change	False	motor_neuron	2000	pasture	Pasture	Land use	z	2483	14448	1.0855	1.0502	1.1219	1.15e-06	2.6833e-06	False		True
-change	False	motor_neuron	2000	natural_forest	Natural forest and savanna	Land use	z	2483	14448	1.0316	0.92289	1.153	0.58438	0.68178	False		True
-change	False	motor_neuron	2000	urban_area	Urban area	Land use	log1p, z	2483	14448	0.94941	0.93687	0.96211	1.9398e-14	2.7157e-13	False		True
-change	False	motor_neuron	2000	mining_area	Mining area	Land use	log1p, z	2483	14448	0.99259	0.97881	1.0066	0.29713	0.39617	False		True
-change	False	motor_neuron	2000	pm25	PM2.5	Air, fire and pesticides	z	2483	14448	0.85361	0.81211	0.89722	4.7993e-10	1.6797e-09	True		True
-change	False	motor_neuron	2000	no2	NO2	Air, fire and pesticides	log1p, z	2483	14448	0.93295	0.91539	0.95085	8.2317e-13	7.683e-12	False		True
-change	False	motor_neuron	2010	altitude_mean	Mean altitude	Altitude	z	2483	14448	0.9923	0.94412	1.0429	0.7608	0.78082	False		True
-change	False	motor_neuron	2010	temperature	Mean temperature	Climate	z	2483	14448	1.0251	0.93783	1.1205	0.58511	0.61674	False		True
-change	False	motor_neuron	2010	humidity	Relative humidity	Climate	z	2483	14448	0.97288	0.90911	1.0411	0.4266	0.47536	False		True
-change	False	motor_neuron	2010	radiation	Solar radiation	Climate	z	2483	14448	1.0713	1.0061	1.1407	0.031662	0.051019	False		True
-change	False	motor_neuron	2010	rainfall	Rainfall	Climate	z	2483	14448	0.9136	0.84821	0.98402	0.017072	0.028949	False		True
-change	False	motor_neuron	2010	income_per_capita	Income per capita	Socioeconomic	z	2483	14448	0.92997	0.90926	0.95116	2.6651e-10	1.7323e-09	False		True
-change	False	motor_neuron	2010	poverty	Poverty	Socioeconomic	z	2483	14448	1.3112	1.1998	1.4329	2.1884e-09	8.2603e-09	True		True
-change	False	motor_neuron	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	2483	14448	0.84751	0.70271	1.0221	0.083474	0.12057	False		True
-change	False	motor_neuron	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	2483	14448	1.2759	1.1677	1.3942	7.1254e-08	1.9849e-07	True		True
-change	False	motor_neuron	2010	illiteracy	Illiteracy, 15+	Education	z	2483	14448	1.2665	1.172	1.3685	2.3298e-09	8.2603e-09	True		True
-change	False	motor_neuron	2010	primary_education	Primary education, 25+	Education	z	2483	14448	0.89618	0.86347	0.93013	7.5272e-09	2.4463e-08	True		True
-change	False	motor_neuron	2010	higher_education	Higher education, 25+	Education	z	2483	14448	0.94941	0.93345	0.96565	1.9603e-09	8.2603e-09	False		True
-change	False	motor_neuron	2010	aged_65_plus	Population aged 65+	Demography	z	2483	14448	1.0028	0.96881	1.038	0.87336	0.87336	False		True
-change	False	motor_neuron	2010	population_density	Population density	Demography	log1p, z	2483	14448	0.92414	0.90588	0.94276	9.1973e-15	1.7935e-13	False		True
-change	False	motor_neuron	2010	formal_work	Formal work	Demography	z	2483	14448	0.82737	0.78501	0.87201	1.5688e-12	1.2237e-11	True		True
-change	False	motor_neuron	2010	urban_population	Urban population	Demography	z	2483	14448	0.87332	0.81735	0.93313	6.126e-05	0.00014054	True		True
-change	False	motor_neuron	2010	race_brown	Brown (parda)	Demography	z	2483	14448	1.0845	0.98491	1.1941	0.098818	0.13764	False		True
-change	False	motor_neuron	2010	race_white	White	Demography	z	2483	14448	0.92241	0.8333	1.0211	0.11921	0.15497	False		True
-change	False	motor_neuron	2010	race_black	Black (preta)	Demography	log1p, z	2483	14448	0.9701	0.91929	1.0237	0.26876	0.31763	False		True
-change	False	motor_neuron	2010	race_indigenous	Indigenous	Demography	log1p, z	2483	14448	1.0824	0.98418	1.1905	0.10278	0.13822	False		True
-change	False	motor_neuron	2010	race_asian	Asian (amarela)	Demography	log1p, z	2483	14448	0.93884	0.90865	0.97002	0.00015333	0.00033222	False		True
-change	False	motor_neuron	2010	hospital_beds	Hospital beds	Health care	log1p, z	2483	14448	0.91212	0.85046	0.97825	0.010004	0.017734	False		True
-change	False	motor_neuron	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	2483	14448	1.1178	1.0434	1.1975	0.0015296	0.0029827	True		True
-change	False	motor_neuron	2010	obesity_adults	Adult obesity	Health care	z	2301	12151	0.93667	0.88209	0.99463	0.032705	0.051019	False		True
-change	False	motor_neuron	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	2483	14448	1.0897	1.0276	1.1556	0.0041141	0.0076405	False		True
-change	False	motor_neuron	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	2483	14448	0.95872	0.90187	1.0191	0.17641	0.22194	False		True
-change	False	motor_neuron	2010	doctors	Doctors	Health-care access	log1p, z	2483	14448	0.91763	0.89084	0.94522	1.2913e-08	3.8738e-08	False		True
-change	False	motor_neuron	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	2483	14448	1.0999	1.0674	1.1334	4.978e-10	2.4268e-09	False		True
-change	False	motor_neuron	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	2483	14448	1.1038	1.0701	1.1386	4.4595e-10	2.4268e-09	True		True
-change	False	motor_neuron	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	2483	14448	1.0581	1.0445	1.0719	1.249e-17	4.8711e-16	False		True
-change	False	motor_neuron	2010	agriculture	Agriculture	Land use	z	2483	14448	1.0562	0.99474	1.1215	0.073859	0.11079	False		True
-change	False	motor_neuron	2010	pasture	Pasture	Land use	z	2483	14448	1.0999	1.0622	1.139	8.628e-08	2.2433e-07	False		True
-change	False	motor_neuron	2010	natural_forest	Natural forest and savanna	Land use	z	2483	14448	1.0334	0.92616	1.1531	0.55665	0.60304	False		True
-change	False	motor_neuron	2010	urban_area	Urban area	Land use	log1p, z	2483	14448	0.94596	0.93201	0.96012	2.3472e-13	3.0514e-12	False		True
-change	False	motor_neuron	2010	mining_area	Mining area	Land use	log1p, z	2483	14448	0.98993	0.9697	1.0106	0.33682	0.38636	False		True
-change	False	motor_neuron	2010	pm25	PM2.5	Air, fire and pesticides	z	2483	14448	0.86496	0.80734	0.92669	3.7109e-05	9.0454e-05	True		True
-change	False	motor_neuron	2010	no2	NO2	Air, fire and pesticides	log1p, z	2483	14448	0.9257	0.90644	0.94537	6.1606e-13	6.0066e-12	False		True
-change	False	motor_neuron	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	2483	14448	1.064	1.0259	1.1035	0.00084719	0.001739	False		True
-change	False	motor_neuron	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	2483	14448	0.97853	0.94586	1.0123	0.21031	0.25631	False		True
-change	False	multiple_sclerosis	2000	altitude_mean	Mean altitude	Altitude	z	1575	4824	1.044	0.98256	1.1093	0.16398	0.91827	False		True
-change	False	multiple_sclerosis	2000	temperature	Mean temperature	Climate	z	1575	4824	0.87526	0.79194	0.96735	0.0090457	0.14823	False		True
-change	False	multiple_sclerosis	2000	humidity	Relative humidity	Climate	z	1575	4824	1.0005	0.89539	1.1179	0.99347	0.99347	False		True
-change	False	multiple_sclerosis	2000	radiation	Solar radiation	Climate	z	1575	4824	0.88624	0.79621	0.98645	0.027127	0.25319	False		True
-change	False	multiple_sclerosis	2000	rainfall	Rainfall	Climate	z	1575	4824	0.99088	0.84366	1.1638	0.91115	0.99098	False		True
-change	False	multiple_sclerosis	2000	income_per_capita	Income per capita	Socioeconomic	z	1575	4824	1.0013	0.96879	1.0349	0.93748	0.99098	False		True
-change	False	multiple_sclerosis	2000	poverty	Poverty	Socioeconomic	z	1575	4824	1.0339	0.86142	1.2409	0.72043	0.99098	False		True
-change	False	multiple_sclerosis	2000	garbage_collection	Garbage collection	Socioeconomic	z	1575	4824	0.95922	0.7936	1.1594	0.66683	0.99098	False		True
-change	False	multiple_sclerosis	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	1575	4824	0.97411	0.79788	1.1893	0.79667	0.99098	False		True
-change	False	multiple_sclerosis	2000	illiteracy	Illiteracy, 15+	Education	z	1575	4824	1.0591	0.90433	1.2403	0.47628	0.92924	False		True
-change	False	multiple_sclerosis	2000	primary_education	Primary education, 25+	Education	z	1575	4824	0.98298	0.93159	1.0372	0.53099	0.92924	False		True
-change	False	multiple_sclerosis	2000	higher_education	Higher education, 25+	Education	log1p, z	1575	4824	1.0059	0.94449	1.0714	0.85387	0.99098	False		True
-change	False	multiple_sclerosis	2000	aged_65_plus	Population aged 65+	Demography	z	1575	4824	1.0638	0.96577	1.1717	0.20992	0.92924	False		True
-change	False	multiple_sclerosis	2000	population_density	Population density	Demography	log1p, z	1575	4824	0.97076	0.92453	1.0193	0.23324	0.92924	False		True
-change	False	multiple_sclerosis	2000	formal_work	Formal work	Demography	z	1575	4824	0.95511	0.87335	1.0445	0.31445	0.92924	False		True
-change	False	multiple_sclerosis	2000	urban_population	Urban population	Demography	z	1575	4824	0.9737	0.90136	1.0518	0.4986	0.92924	False		True
-change	False	multiple_sclerosis	2000	race_brown	Brown (parda)	Demography	z	1571	4819	0.90817	0.76378	1.0798	0.27552	0.92924	False		True
-change	False	multiple_sclerosis	2000	race_white	White	Demography	z	1571	4819	1.0747	0.86312	1.3382	0.51939	0.92924	False		True
-change	False	multiple_sclerosis	2000	race_black	Black (preta)	Demography	log1p, z	1571	4819	1.0167	0.8858	1.1669	0.81412	0.99098	False		True
-change	False	multiple_sclerosis	2000	race_indigenous	Indigenous	Demography	log1p, z	1571	4819	1.0209	0.8901	1.1708	0.76774	0.99098	False		True
-change	False	multiple_sclerosis	2000	race_asian	Asian (amarela)	Demography	log1p, z	1571	4819	1.0546	1.0125	1.0985	0.010588	0.14823	False		True
-change	False	multiple_sclerosis	2000	agriculture	Agriculture	Land use	log1p, z	1575	4824	1.0058	0.93817	1.0782	0.87139	0.99098	False		True
-change	False	multiple_sclerosis	2000	pasture	Pasture	Land use	z	1575	4824	1.0022	0.92893	1.0812	0.95558	0.99098	False		True
-change	False	multiple_sclerosis	2000	natural_forest	Natural forest and savanna	Land use	z	1575	4824	0.98361	0.84951	1.1389	0.82505	0.99098	False		True
-change	False	multiple_sclerosis	2000	urban_area	Urban area	Land use	log1p, z	1575	4824	0.98736	0.9614	1.014	0.34957	0.92924	False		True
-change	False	multiple_sclerosis	2000	mining_area	Mining area	Land use	log1p, z	1575	4824	0.9737	0.91501	1.0362	0.4008	0.92924	False		True
-change	False	multiple_sclerosis	2000	pm25	PM2.5	Air, fire and pesticides	z	1575	4824	1.1594	0.99784	1.347	0.053393	0.37375	False		True
-change	False	multiple_sclerosis	2000	no2	NO2	Air, fire and pesticides	log1p, z	1575	4824	0.98737	0.95259	1.0234	0.48712	0.92924	False		True
-change	False	multiple_sclerosis	2010	altitude_mean	Mean altitude	Altitude	z	1575	4824	1.044	0.98256	1.1093	0.16398	0.73818	False		True
-change	False	multiple_sclerosis	2010	temperature	Mean temperature	Climate	z	1575	4824	0.89203	0.791	1.006	0.06244	0.73818	False		True
-change	False	multiple_sclerosis	2010	humidity	Relative humidity	Climate	z	1575	4824	0.9963	0.89887	1.1043	0.94367	0.99468	False		True
-change	False	multiple_sclerosis	2010	radiation	Solar radiation	Climate	z	1575	4824	0.93599	0.86742	1.01	0.088328	0.73818	False		True
-change	False	multiple_sclerosis	2010	rainfall	Rainfall	Climate	z	1575	4824	1.0227	0.88922	1.1762	0.75313	0.95096	False		True
-change	False	multiple_sclerosis	2010	income_per_capita	Income per capita	Socioeconomic	z	1575	4824	0.9957	0.96438	1.028	0.79164	0.95096	False		True
-change	False	multiple_sclerosis	2010	poverty	Poverty	Socioeconomic	z	1575	4824	1.0856	0.92608	1.2726	0.31106	0.74166	False		True
-change	False	multiple_sclerosis	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	1575	4824	1.0004	0.82075	1.2194	0.9968	0.9968	False		True
-change	False	multiple_sclerosis	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	1575	4824	1.0537	0.83564	1.3286	0.65854	0.93658	False		True
-change	False	multiple_sclerosis	2010	illiteracy	Illiteracy, 15+	Education	z	1575	4824	1.0564	0.9132	1.222	0.46043	0.86498	False		True
-change	False	multiple_sclerosis	2010	primary_education	Primary education, 25+	Education	z	1575	4824	0.96872	0.91213	1.0288	0.30082	0.74166	False		True
-change	False	multiple_sclerosis	2010	higher_education	Higher education, 25+	Education	z	1575	4824	1.0019	0.97272	1.032	0.89877	0.99468	False		True
-change	False	multiple_sclerosis	2010	aged_65_plus	Population aged 65+	Demography	z	1575	4824	1.0703	0.9796	1.1695	0.13257	0.73818	False		True
-change	False	multiple_sclerosis	2010	population_density	Population density	Demography	log1p, z	1575	4824	0.96963	0.92349	1.0181	0.21511	0.73818	False		True
-change	False	multiple_sclerosis	2010	formal_work	Formal work	Demography	z	1575	4824	0.92455	0.82996	1.0299	0.15424	0.73818	False		True
-change	False	multiple_sclerosis	2010	urban_population	Urban population	Demography	z	1575	4824	0.97745	0.90126	1.0601	0.58176	0.89439	False		True
-change	False	multiple_sclerosis	2010	race_brown	Brown (parda)	Demography	z	1575	4824	0.88183	0.72188	1.0772	0.21809	0.73818	False		True
-change	False	multiple_sclerosis	2010	race_white	White	Demography	z	1575	4824	1.1087	0.88066	1.3957	0.37983	0.77965	False		True
-change	False	multiple_sclerosis	2010	race_black	Black (preta)	Demography	log1p, z	1575	4824	1.0004	0.87763	1.1403	0.99554	0.9968	False		True
-change	False	multiple_sclerosis	2010	race_indigenous	Indigenous	Demography	log1p, z	1575	4824	1.0742	0.94398	1.2224	0.27764	0.74166	False		True
-change	False	multiple_sclerosis	2010	race_asian	Asian (amarela)	Demography	log1p, z	1575	4824	1.0529	0.97371	1.1386	0.19624	0.73818	False		True
-change	False	multiple_sclerosis	2010	hospital_beds	Hospital beds	Health care	log1p, z	1575	4824	1.1187	0.99079	1.263	0.070214	0.73818	False		True
-change	False	multiple_sclerosis	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	1575	4824	0.9897	0.88481	1.107	0.85624	0.98216	False		True
-change	False	multiple_sclerosis	2010	obesity_adults	Adult obesity	Health care	z	1454	4183	0.98482	0.87243	1.1117	0.80466	0.95096	False		True
-change	False	multiple_sclerosis	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	1575	4824	1.0364	0.9692	1.1082	0.2961	0.74166	False		True
-change	False	multiple_sclerosis	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	1575	4824	0.97764	0.91299	1.0469	0.51701	0.89439	False		True
-change	False	multiple_sclerosis	2010	doctors	Doctors	Health-care access	log1p, z	1575	4824	0.97905	0.91448	1.0482	0.5431	0.89439	False		True
-change	False	multiple_sclerosis	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	1575	4824	1.0167	0.9585	1.0785	0.58166	0.89439	False		True
-change	False	multiple_sclerosis	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	1575	4824	1.0099	0.94036	1.0846	0.78632	0.95096	False		True
-change	False	multiple_sclerosis	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	1575	4824	1.0202	0.9668	1.0766	0.46576	0.86498	False		True
-change	False	multiple_sclerosis	2010	agriculture	Agriculture	Land use	z	1575	4824	0.99037	0.94268	1.0405	0.70076	0.94241	False		True
-change	False	multiple_sclerosis	2010	pasture	Pasture	Land use	z	1575	4824	1.0253	0.9348	1.1245	0.59626	0.89439	False		True
-change	False	multiple_sclerosis	2010	natural_forest	Natural forest and savanna	Land use	z	1575	4824	0.96882	0.83651	1.1221	0.67242	0.93658	False		True
-change	False	multiple_sclerosis	2010	urban_area	Urban area	Land use	log1p, z	1575	4824	0.98589	0.95693	1.0157	0.34997	0.75828	False		True
-change	False	multiple_sclerosis	2010	mining_area	Mining area	Land use	log1p, z	1575	4824	0.96508	0.91099	1.0224	0.22713	0.73818	False		True
-change	False	multiple_sclerosis	2010	pm25	PM2.5	Air, fire and pesticides	z	1575	4824	1.1483	1.0003	1.3182	0.04946	0.73818	False		True
-change	False	multiple_sclerosis	2010	no2	NO2	Air, fire and pesticides	log1p, z	1575	4824	0.97852	0.94543	1.0128	0.21584	0.73818	False		True
-change	False	multiple_sclerosis	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	1575	4824	1.0033	0.92583	1.0872	0.93677	0.99468	False		True
-change	False	multiple_sclerosis	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	1575	4824	1.057	0.9469	1.1799	0.32329	0.74166	False		True
-change	False	huntington	2000	altitude_mean	Mean altitude	Altitude	z	470	945	0.96747	0.81731	1.1452	0.7008	0.89972	False		True
-change	False	huntington	2000	temperature	Mean temperature	Climate	z	470	945	0.94134	0.68508	1.2934	0.70922	0.89972	False		True
-change	False	huntington	2000	humidity	Relative humidity	Climate	z	470	945	1.2513	0.95484	1.6397	0.10416	0.42793	False		True
-change	False	huntington	2000	radiation	Solar radiation	Climate	z	470	945	0.8085	0.60106	1.0875	0.15996	0.49765	False		True
-change	False	huntington	2000	rainfall	Rainfall	Climate	z	470	945	1.4335	0.98023	2.0963	0.063309	0.42793	False		True
-change	False	huntington	2000	income_per_capita	Income per capita	Socioeconomic	z	470	945	0.96269	0.84557	1.096	0.56568	0.83364	False		True
-change	False	huntington	2000	poverty	Poverty	Socioeconomic	z	470	945	1.3476	0.78994	2.2988	0.27366	0.76625	False		True
-change	False	huntington	2000	garbage_collection	Garbage collection	Socioeconomic	z	470	945	0.9372	0.50821	1.7283	0.83546	0.89972	False		True
-change	False	huntington	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	470	945	1.3886	0.661	2.9171	0.38603	0.83146	False		True
-change	False	huntington	2000	illiteracy	Illiteracy, 15+	Education	z	470	945	1.181	0.73356	1.9012	0.49358	0.83364	False		True
-change	False	huntington	2000	primary_education	Primary education, 25+	Education	z	470	945	0.93609	0.82108	1.0672	0.32338	0.82206	False		True
-change	False	huntington	2000	higher_education	Higher education, 25+	Education	log1p, z	470	945	0.91659	0.76291	1.1012	0.35231	0.82206	False		True
-change	False	huntington	2000	aged_65_plus	Population aged 65+	Demography	z	470	945	1.0365	0.89403	1.2017	0.63444	0.88822	False		True
-change	False	huntington	2000	population_density	Population density	Demography	log1p, z	470	945	1.0256	0.87881	1.197	0.74816	0.89972	False		True
-change	False	huntington	2000	formal_work	Formal work	Demography	z	470	945	0.79416	0.59287	1.0638	0.12227	0.42793	False		True
-change	False	huntington	2000	urban_population	Urban population	Demography	z	470	945	0.82583	0.65121	1.0473	0.11436	0.42793	False		True
-change	False	huntington	2000	race_brown	Brown (parda)	Demography	z	469	944	1.1222	0.76446	1.6472	0.55617	0.83364	False		True
-change	False	huntington	2000	race_white	White	Demography	z	469	944	0.93999	0.61925	1.4269	0.77135	0.89972	False		True
-change	False	huntington	2000	race_black	Black (preta)	Demography	log1p, z	469	944	0.75074	0.58763	0.95911	0.021788	0.30503	False		True
-change	False	huntington	2000	race_indigenous	Indigenous	Demography	log1p, z	469	944	1.6022	1.1867	2.1631	0.0020843	0.058361	False		True
-change	False	huntington	2000	race_asian	Asian (amarela)	Demography	log1p, z	469	944	1.0327	0.93773	1.1372	0.51358	0.83364	False		True
-change	False	huntington	2000	agriculture	Agriculture	Land use	log1p, z	470	945	0.90756	0.71038	1.1595	0.43768	0.83364	False		True
-change	False	huntington	2000	pasture	Pasture	Land use	z	470	945	0.81739	0.64536	1.0353	0.094454	0.42793	False		True
-change	False	huntington	2000	natural_forest	Natural forest and savanna	Land use	z	470	945	1.1804	0.76637	1.818	0.45173	0.83364	False		True
-change	False	huntington	2000	urban_area	Urban area	Land use	log1p, z	470	945	1.0119	0.90922	1.1263	0.82796	0.89972	False		True
-change	False	huntington	2000	mining_area	Mining area	Land use	log1p, z	470	945	1.0039	0.95273	1.0579	0.88323	0.91594	False		True
-change	False	huntington	2000	pm25	PM2.5	Air, fire and pesticides	z	470	945	1.4029	0.97219	2.0245	0.070412	0.42793	False		True
-change	False	huntington	2000	no2	NO2	Air, fire and pesticides	log1p, z	470	945	1.0076	0.84826	1.1968	0.9317	0.9317	False		True
-change	False	huntington	2010	altitude_mean	Mean altitude	Altitude	z	470	945	0.96747	0.81731	1.1452	0.7008	0.87693	False		True
-change	False	huntington	2010	temperature	Mean temperature	Climate	z	470	945	0.91295	0.63475	1.3131	0.62333	0.87693	False		True
-change	False	huntington	2010	humidity	Relative humidity	Climate	z	470	945	1.1308	0.84749	1.5089	0.40346	0.79401	False		True
-change	False	huntington	2010	radiation	Solar radiation	Climate	z	470	945	0.85911	0.61631	1.1976	0.37021	0.79401	False		True
-change	False	huntington	2010	rainfall	Rainfall	Climate	z	470	945	1.3309	0.95073	1.8632	0.095792	0.79401	False		True
-change	False	huntington	2010	income_per_capita	Income per capita	Socioeconomic	z	470	945	0.96679	0.84104	1.1113	0.63475	0.87693	False		True
-change	False	huntington	2010	poverty	Poverty	Socioeconomic	z	470	945	1.2468	0.55253	2.8135	0.59524	0.87693	False		True
-change	False	huntington	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	470	945	1.1426	0.4392	2.9726	0.78464	0.87693	False		True
-change	False	huntington	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	470	945	1.1425	0.58108	2.2464	0.69933	0.87693	False		True
-change	False	huntington	2010	illiteracy	Illiteracy, 15+	Education	z	470	945	1.2082	0.74127	1.9694	0.44793	0.79407	False		True
-change	False	huntington	2010	primary_education	Primary education, 25+	Education	z	470	945	0.91631	0.77493	1.0835	0.30668	0.79401	False		True
-change	False	huntington	2010	higher_education	Higher education, 25+	Education	z	470	945	0.95419	0.87274	1.0432	0.303	0.79401	False		True
-change	False	huntington	2010	aged_65_plus	Population aged 65+	Demography	z	470	945	1.052	0.89483	1.2367	0.53942	0.87693	False		True
-change	False	huntington	2010	population_density	Population density	Demography	log1p, z	470	945	1.0224	0.87186	1.1989	0.7854	0.87693	False		True
-change	False	huntington	2010	formal_work	Formal work	Demography	z	470	945	0.78732	0.52376	1.1835	0.25022	0.79401	False		True
-change	False	huntington	2010	urban_population	Urban population	Demography	z	470	945	0.8182	0.61662	1.0857	0.16442	0.79401	False		True
-change	False	huntington	2010	race_brown	Brown (parda)	Demography	z	470	945	1.3288	0.92981	1.8989	0.11864	0.79401	False		True
-change	False	huntington	2010	race_white	White	Demography	z	470	945	0.8168	0.54741	1.2188	0.32163	0.79401	False		True
-change	False	huntington	2010	race_black	Black (preta)	Demography	log1p, z	470	945	0.82883	0.63195	1.087	0.17484	0.79401	False		True
-change	False	huntington	2010	race_indigenous	Indigenous	Demography	log1p, z	470	945	1.4207	1.075	1.8777	0.013586	0.26492	False		True
-change	False	huntington	2010	race_asian	Asian (amarela)	Demography	log1p, z	470	945	0.97385	0.80356	1.1802	0.78699	0.87693	False		True
-change	False	huntington	2010	hospital_beds	Hospital beds	Health care	log1p, z	470	945	0.82926	0.68383	1.0056	0.057034	0.74144	False		True
-change	False	huntington	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	470	945	0.97366	0.86491	1.0961	0.65873	0.87693	False		True
-change	False	huntington	2010	obesity_adults	Adult obesity	Health care	z	447	832	1.0075	0.8263	1.2284	0.94132	0.94132	False		True
-change	False	huntington	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	470	945	0.97995	0.80945	1.1863	0.83544	0.90506	False		True
-change	False	huntington	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	470	945	0.96116	0.81844	1.1288	0.62909	0.87693	False		True
-change	False	huntington	2010	doctors	Doctors	Health-care access	log1p, z	470	945	0.82103	0.71862	0.93804	0.0037202	0.14509	False		True
-change	False	huntington	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	470	945	1.0513	0.95029	1.1631	0.33151	0.79401	False		True
-change	False	huntington	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	470	945	1.067	0.93639	1.2159	0.33015	0.79401	False		True
-change	False	huntington	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	470	945	1.0132	0.9419	1.0899	0.7246	0.87693	False		True
-change	False	huntington	2010	agriculture	Agriculture	Land use	z	470	945	0.94909	0.83416	1.0799	0.42755	0.79401	False		True
-change	False	huntington	2010	pasture	Pasture	Land use	z	470	945	0.83297	0.64203	1.0807	0.16889	0.79401	False		True
-change	False	huntington	2010	natural_forest	Natural forest and savanna	Land use	z	470	945	1.2005	0.79739	1.8074	0.38137	0.79401	False		True
-change	False	huntington	2010	urban_area	Urban area	Land use	log1p, z	470	945	1.0061	0.89778	1.1275	0.91678	0.9409	False		True
-change	False	huntington	2010	mining_area	Mining area	Land use	log1p, z	470	945	1.0124	0.94851	1.0807	0.71024	0.87693	False		True
-change	False	huntington	2010	pm25	PM2.5	Air, fire and pesticides	z	470	945	1.2437	0.76681	2.017	0.3768	0.79401	False		True
-change	False	huntington	2010	no2	NO2	Air, fire and pesticides	log1p, z	470	945	1.0099	0.84818	1.2025	0.91176	0.9409	False		True
-change	False	huntington	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	470	945	0.89923	0.71574	1.1298	0.36168	0.79401	False		True
-change	False	huntington	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	470	945	0.8859	0.65803	1.1927	0.42456	0.79401	False		True
-change	False	vascular_dementia	2000	altitude_mean	Mean altitude	Altitude	z	695	3648	1.2761	1.0508	1.5497	0.013912	0.097385	False		True
-change	False	vascular_dementia	2000	temperature	Mean temperature	Climate	z	695	3648	0.78418	0.50851	1.2093	0.2713	0.58433	False		True
-change	False	vascular_dementia	2000	humidity	Relative humidity	Climate	z	695	3648	0.81874	0.52096	1.2867	0.38591	0.77183	False		True
-change	False	vascular_dementia	2000	radiation	Solar radiation	Climate	z	695	3648	0.9803	0.67187	1.4303	0.91777	0.96189	False		True
-change	False	vascular_dementia	2000	rainfall	Rainfall	Climate	z	695	3648	0.81002	0.61218	1.0718	0.14028	0.32732	False		True
-change	False	vascular_dementia	2000	income_per_capita	Income per capita	Socioeconomic	z	694	3647	0.9935	0.81624	1.2093	0.94818	0.96189	False		True
-change	False	vascular_dementia	2000	poverty	Poverty	Socioeconomic	z	694	3647	1.4899	0.91414	2.4284	0.10964	0.27907	False		True
-change	False	vascular_dementia	2000	garbage_collection	Garbage collection	Socioeconomic	z	694	3647	0.68815	0.45954	1.0305	0.069646	0.26353	False		True
-change	False	vascular_dementia	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	694	3647	1.9066	1.2868	2.8251	0.0012966	0.036304	True		True
-change	False	vascular_dementia	2000	illiteracy	Illiteracy, 15+	Education	z	694	3647	1.3729	0.95754	1.9685	0.084706	0.26353	False		True
-change	False	vascular_dementia	2000	primary_education	Primary education, 25+	Education	z	694	3647	0.9496	0.78834	1.1439	0.58604	0.82046	False		True
-change	False	vascular_dementia	2000	higher_education	Higher education, 25+	Education	log1p, z	694	3647	0.93506	0.7639	1.1446	0.51513	0.82046	False		True
-change	False	vascular_dementia	2000	aged_65_plus	Population aged 65+	Demography	z	695	3648	0.93285	0.7456	1.1671	0.54314	0.82046	False		True
-change	False	vascular_dementia	2000	population_density	Population density	Demography	log1p, z	695	3648	1.0373	0.84387	1.275	0.7282	0.90454	False		True
-change	False	vascular_dementia	2000	formal_work	Formal work	Demography	z	694	3647	0.75745	0.58571	0.97953	0.034204	0.15962	False		True
-change	False	vascular_dementia	2000	urban_population	Urban population	Demography	z	694	3647	0.79331	0.60099	1.0472	0.10213	0.27907	False		True
-change	False	vascular_dementia	2000	race_brown	Brown (parda)	Demography	z	691	3640	1.9165	1.2333	2.9782	0.003826	0.053565	False		True
-change	False	vascular_dementia	2000	race_white	White	Demography	z	691	3640	0.49903	0.29851	0.83427	0.0080228	0.07488	False		True
-change	False	vascular_dementia	2000	race_black	Black (preta)	Demography	log1p, z	691	3640	1.2101	0.68994	2.1224	0.50591	0.82046	False		True
-change	False	vascular_dementia	2000	race_indigenous	Indigenous	Demography	log1p, z	691	3640	1.0698	0.71472	1.6013	0.74302	0.90454	False		True
-change	False	vascular_dementia	2000	race_asian	Asian (amarela)	Demography	log1p, z	691	3640	1.1794	1.0185	1.3656	0.027442	0.15368	False		True
-change	False	vascular_dementia	2000	agriculture	Agriculture	Land use	log1p, z	695	3648	0.85054	0.70876	1.0207	0.081841	0.26353	False		True
-change	False	vascular_dementia	2000	pasture	Pasture	Land use	z	695	3648	0.98154	0.6791	1.4187	0.92102	0.96189	False		True
-change	False	vascular_dementia	2000	natural_forest	Natural forest and savanna	Land use	z	695	3648	1.0441	0.86646	1.2583	0.6499	0.86653	False		True
-change	False	vascular_dementia	2000	urban_area	Urban area	Land use	log1p, z	695	3648	1.0207	0.88394	1.1785	0.78045	0.91052	False		True
-change	False	vascular_dementia	2000	mining_area	Mining area	Land use	log1p, z	695	3648	1.0267	0.9605	1.0975	0.43813	0.81784	False		True
-change	False	vascular_dementia	2000	pm25	PM2.5	Air, fire and pesticides	z	695	3648	1.0128	0.60143	1.7055	0.96189	0.96189	False		True
-change	False	vascular_dementia	2000	no2	NO2	Air, fire and pesticides	log1p, z	695	3648	1.0578	0.87085	1.2848	0.57139	0.82046	False		True
-change	False	vascular_dementia	2010	altitude_mean	Mean altitude	Altitude	z	695	3648	1.2761	1.0508	1.5497	0.013912	0.13564	False		True
-change	False	vascular_dementia	2010	temperature	Mean temperature	Climate	z	695	3648	0.80376	0.5051	1.279	0.35668	0.65515	False		True
-change	False	vascular_dementia	2010	humidity	Relative humidity	Climate	z	695	3648	0.83583	0.6134	1.1389	0.25593	0.65515	False		True
-change	False	vascular_dementia	2010	radiation	Solar radiation	Climate	z	695	3648	0.97494	0.64687	1.4694	0.9035	0.98707	False		True
-change	False	vascular_dementia	2010	rainfall	Rainfall	Climate	z	695	3648	1.009	0.81318	1.2519	0.93521	0.98707	False		True
-change	False	vascular_dementia	2010	income_per_capita	Income per capita	Socioeconomic	z	694	3647	1.0021	0.8213	1.2227	0.98357	0.9929	False		True
-change	False	vascular_dementia	2010	poverty	Poverty	Socioeconomic	z	694	3647	1.6498	0.99293	2.7412	0.053285	0.34214	False		True
-change	False	vascular_dementia	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	694	3647	0.85305	0.62852	1.1578	0.30782	0.65515	False		True
-change	False	vascular_dementia	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	694	3647	1.5029	0.87912	2.5694	0.13646	0.53219	False		True
-change	False	vascular_dementia	2010	illiteracy	Illiteracy, 15+	Education	z	694	3647	1.4041	0.94799	2.0796	0.090363	0.39157	False		True
-change	False	vascular_dementia	2010	primary_education	Primary education, 25+	Education	z	694	3647	0.90663	0.73793	1.1139	0.35078	0.65515	False		True
-change	False	vascular_dementia	2010	higher_education	Higher education, 25+	Education	z	694	3647	0.97717	0.87377	1.0928	0.6857	0.98707	False		True
-change	False	vascular_dementia	2010	aged_65_plus	Population aged 65+	Demography	z	695	3648	0.91604	0.75635	1.1094	0.36957	0.65515	False		True
-change	False	vascular_dementia	2010	population_density	Population density	Demography	log1p, z	695	3648	1.0364	0.84016	1.2785	0.73846	0.98707	False		True
-change	False	vascular_dementia	2010	formal_work	Formal work	Demography	z	694	3647	0.73742	0.5303	1.0254	0.070182	0.34214	False		True
-change	False	vascular_dementia	2010	urban_population	Urban population	Demography	z	694	3647	0.83276	0.64024	1.0832	0.17247	0.58641	False		True
-change	False	vascular_dementia	2010	race_brown	Brown (parda)	Demography	z	695	3648	2.0048	1.3274	3.0279	0.00094474	0.018423	True		True
-change	False	vascular_dementia	2010	race_white	White	Demography	z	695	3648	0.49632	0.31123	0.79149	0.00326	0.042381	True		True
-change	False	vascular_dementia	2010	race_black	Black (preta)	Demography	log1p, z	695	3648	1.2674	0.79748	2.0141	0.31611	0.65515	False		True
-change	False	vascular_dementia	2010	race_indigenous	Indigenous	Demography	log1p, z	695	3648	1.0312	0.71973	1.4774	0.86714	0.98707	False		True
-change	False	vascular_dementia	2010	race_asian	Asian (amarela)	Demography	log1p, z	695	3648	1.3399	1.1275	1.5925	0.00089411	0.018423	True		True
-change	False	vascular_dementia	2010	hospital_beds	Hospital beds	Health care	log1p, z	695	3648	0.95816	0.79092	1.1608	0.66236	0.98707	False		True
-change	False	vascular_dementia	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	695	3648	0.86993	0.70448	1.0742	0.19547	0.58641	False		True
-change	False	vascular_dementia	2010	obesity_adults	Adult obesity	Health care	z	640	2528	0.88593	0.6963	1.1272	0.32431	0.65515	False		True
-change	False	vascular_dementia	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	695	3648	0.95748	0.70929	1.2925	0.77652	0.98707	False		True
-change	False	vascular_dementia	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	695	3648	0.83749	0.64479	1.0878	0.18372	0.58641	False		True
-change	False	vascular_dementia	2010	doctors	Doctors	Health-care access	log1p, z	695	3648	0.92248	0.78019	1.0907	0.34512	0.65515	False		True
-change	False	vascular_dementia	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	695	3648	1.1109	0.99366	1.2419	0.064568	0.34214	False		True
-change	False	vascular_dementia	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	695	3648	1.1629	1.0212	1.3242	0.022774	0.17764	False		True
-change	False	vascular_dementia	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	695	3648	1.0173	0.91423	1.132	0.75287	0.98707	False		True
-change	False	vascular_dementia	2010	agriculture	Agriculture	Land use	z	695	3648	0.92786	0.78896	1.0912	0.36543	0.65515	False		True
-change	False	vascular_dementia	2010	pasture	Pasture	Land use	z	695	3648	1.0171	0.67027	1.5434	0.93645	0.98707	False		True
-change	False	vascular_dementia	2010	natural_forest	Natural forest and savanna	Land use	z	695	3648	1.0285	0.85795	1.233	0.76106	0.98707	False		True
-change	False	vascular_dementia	2010	urban_area	Urban area	Land use	log1p, z	695	3648	1.0161	0.8706	1.1858	0.8399	0.98707	False		True
-change	False	vascular_dementia	2010	mining_area	Mining area	Land use	log1p, z	695	3648	1.0038	0.93401	1.0789	0.91742	0.98707	False		True
-change	False	vascular_dementia	2010	pm25	PM2.5	Air, fire and pesticides	z	695	3648	1.0021	0.62845	1.598	0.9929	0.9929	False		True
-change	False	vascular_dementia	2010	no2	NO2	Air, fire and pesticides	log1p, z	695	3648	1.0642	0.86902	1.3032	0.54723	0.92792	False		True
-change	False	vascular_dementia	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	695	3648	0.97786	0.63911	1.4961	0.91781	0.98707	False		True
-change	False	vascular_dementia	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	695	3648	0.98451	0.86341	1.1226	0.8157	0.98707	False		True
-change	False	unspecified_dementia	2000	altitude_mean	Mean altitude	Altitude	z	2223	28321	1.4168	1.1195	1.793	0.0037409	0.052373	False		True
-change	False	unspecified_dementia	2000	temperature	Mean temperature	Climate	z	2223	28321	0.60477	0.37206	0.98303	0.042452	0.23576	False		True
-change	False	unspecified_dementia	2000	humidity	Relative humidity	Climate	z	2223	28321	1.112	0.73687	1.6781	0.61314	0.72708	False		True
-change	False	unspecified_dementia	2000	radiation	Solar radiation	Climate	z	2223	28321	0.75721	0.43775	1.3098	0.31987	0.55978	False		True
-change	False	unspecified_dementia	2000	rainfall	Rainfall	Climate	z	2223	28321	0.8949	0.75233	1.0645	0.20981	0.39165	False		True
-change	False	unspecified_dementia	2000	income_per_capita	Income per capita	Socioeconomic	z	2222	28320	1.0146	0.80052	1.2859	0.90468	0.90468	False		True
-change	False	unspecified_dementia	2000	poverty	Poverty	Socioeconomic	z	2222	28320	1.4936	0.92151	2.4207	0.10348	0.26168	False		True
-change	False	unspecified_dementia	2000	garbage_collection	Garbage collection	Socioeconomic	z	2222	28320	0.57358	0.33658	0.97745	0.040968	0.23576	False		True
-change	False	unspecified_dementia	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	2222	28320	1.6616	0.92658	2.9796	0.088366	0.26168	False		True
-change	False	unspecified_dementia	2000	illiteracy	Illiteracy, 15+	Education	z	2222	28320	1.3782	0.88909	2.1365	0.15147	0.32624	False		True
-change	False	unspecified_dementia	2000	primary_education	Primary education, 25+	Education	z	2222	28320	0.94625	0.75279	1.1894	0.63587	0.72708	False		True
-change	False	unspecified_dementia	2000	higher_education	Higher education, 25+	Education	log1p, z	2222	28320	0.92547	0.69816	1.2268	0.59014	0.72708	False		True
-change	False	unspecified_dementia	2000	aged_65_plus	Population aged 65+	Demography	z	2223	28321	0.86188	0.68946	1.0774	0.19182	0.38363	False		True
-change	False	unspecified_dementia	2000	population_density	Population density	Demography	log1p, z	2223	28321	1.0635	0.81569	1.3866	0.64918	0.72708	False		True
-change	False	unspecified_dementia	2000	formal_work	Formal work	Demography	z	2222	28320	0.69504	0.46022	1.0497	0.083715	0.26168	False		True
-change	False	unspecified_dementia	2000	urban_population	Urban population	Demography	z	2222	28320	0.74327	0.52289	1.0565	0.098232	0.26168	False		True
-change	False	unspecified_dementia	2000	race_brown	Brown (parda)	Demography	z	2215	28298	1.6424	0.99351	2.715	0.05304	0.23576	False		True
-change	False	unspecified_dementia	2000	race_white	White	Demography	z	2215	28298	0.57761	0.32679	1.021	0.058941	0.23576	False		True
-change	False	unspecified_dementia	2000	race_black	Black (preta)	Demography	log1p, z	2215	28298	1.1586	0.8191	1.6388	0.40536	0.66765	False		True
-change	False	unspecified_dementia	2000	race_indigenous	Indigenous	Demography	log1p, z	2215	28298	0.94165	0.63126	1.4047	0.76824	0.7967	False		True
-change	False	unspecified_dementia	2000	race_asian	Asian (amarela)	Demography	log1p, z	2215	28298	1.3289	1.1747	1.5033	6.1837e-06	0.00017314	True		True
-change	False	unspecified_dementia	2000	agriculture	Agriculture	Land use	log1p, z	2223	28321	0.73205	0.57189	0.93707	0.013288	0.12402	False		True
-change	False	unspecified_dementia	2000	pasture	Pasture	Land use	z	2223	28321	0.89774	0.61281	1.3151	0.57974	0.72708	False		True
-change	False	unspecified_dementia	2000	natural_forest	Natural forest and savanna	Land use	z	2223	28321	1.1241	0.97303	1.2986	0.11215	0.26168	False		True
-change	False	unspecified_dementia	2000	urban_area	Urban area	Land use	log1p, z	2223	28321	1.0404	0.87881	1.2317	0.64566	0.72708	False		True
-change	False	unspecified_dementia	2000	mining_area	Mining area	Land use	log1p, z	2223	28321	1.0234	0.9564	1.0951	0.50312	0.72708	False		True
-change	False	unspecified_dementia	2000	pm25	PM2.5	Air, fire and pesticides	z	2223	28321	1.1312	0.54167	2.3622	0.74288	0.7967	False		True
-change	False	unspecified_dementia	2000	no2	NO2	Air, fire and pesticides	log1p, z	2223	28321	1.0963	0.84763	1.418	0.48349	0.72708	False		True
-change	False	unspecified_dementia	2010	altitude_mean	Mean altitude	Altitude	z	2223	28321	1.4168	1.1195	1.793	0.0037409	0.036788	True		True
-change	False	unspecified_dementia	2010	temperature	Mean temperature	Climate	z	2223	28321	0.61786	0.35409	1.0781	0.090055	0.36585	False		True
-change	False	unspecified_dementia	2010	humidity	Relative humidity	Climate	z	2223	28321	1.0326	0.74305	1.4351	0.84827	0.89412	False		True
-change	False	unspecified_dementia	2010	radiation	Solar radiation	Climate	z	2223	28321	0.76565	0.45412	1.2909	0.31637	0.54745	False		True
-change	False	unspecified_dementia	2010	rainfall	Rainfall	Climate	z	2223	28321	1.2083	0.83035	1.7582	0.32286	0.54745	False		True
-change	False	unspecified_dementia	2010	income_per_capita	Income per capita	Socioeconomic	z	2222	28320	1.0313	0.809	1.3147	0.80352	0.89412	False		True
-change	False	unspecified_dementia	2010	poverty	Poverty	Socioeconomic	z	2222	28320	1.5726	0.90692	2.727	0.10694	0.36585	False		True
-change	False	unspecified_dementia	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	2222	28320	0.53449	0.22974	1.2435	0.14592	0.36585	False		True
-change	False	unspecified_dementia	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	2222	28320	1.7127	0.92672	3.1654	0.085954	0.36585	False		True
-change	False	unspecified_dementia	2010	illiteracy	Illiteracy, 15+	Education	z	2222	28320	1.3723	0.89179	2.1116	0.15009	0.36585	False		True
-change	False	unspecified_dementia	2010	primary_education	Primary education, 25+	Education	z	2222	28320	0.90237	0.71385	1.1407	0.39025	0.63415	False		True
-change	False	unspecified_dementia	2010	higher_education	Higher education, 25+	Education	z	2222	28320	0.99379	0.87491	1.1288	0.92363	0.94794	False		True
-change	False	unspecified_dementia	2010	aged_65_plus	Population aged 65+	Demography	z	2223	28321	0.88159	0.77647	1.0009	0.051701	0.33606	False		True
-change	False	unspecified_dementia	2010	population_density	Population density	Demography	log1p, z	2223	28321	1.0634	0.81194	1.3928	0.65511	0.87073	False		True
-change	False	unspecified_dementia	2010	formal_work	Formal work	Demography	z	2222	28320	0.69805	0.43373	1.1235	0.13874	0.36585	False		True
-change	False	unspecified_dementia	2010	urban_population	Urban population	Demography	z	2222	28320	0.83272	0.59848	1.1586	0.27737	0.54745	False		True
-change	False	unspecified_dementia	2010	race_brown	Brown (parda)	Demography	z	2223	28321	1.6248	1.0303	2.5622	0.03675	0.28665	False		True
-change	False	unspecified_dementia	2010	race_white	White	Demography	z	2223	28321	0.60405	0.35059	1.0407	0.069352	0.36585	False		True
-change	False	unspecified_dementia	2010	race_black	Black (preta)	Demography	log1p, z	2223	28321	1.2505	0.8033	1.9467	0.32215	0.54745	False		True
-change	False	unspecified_dementia	2010	race_indigenous	Indigenous	Demography	log1p, z	2223	28321	1.0723	0.83402	1.3787	0.58612	0.81638	False		True
-change	False	unspecified_dementia	2010	race_asian	Asian (amarela)	Demography	log1p, z	2223	28321	1.4934	1.1656	1.9133	0.0015152	0.029547	True		True
-change	False	unspecified_dementia	2010	hospital_beds	Hospital beds	Health care	log1p, z	2223	28321	0.94214	0.84324	1.0527	0.29226	0.54745	False		True
-change	False	unspecified_dementia	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	2223	28321	0.93666	0.59805	1.467	0.77497	0.89412	False		True
-change	False	unspecified_dementia	2010	obesity_adults	Adult obesity	Health care	z	2061	18097	0.76469	0.54948	1.0642	0.11161	0.36585	False		True
-change	False	unspecified_dementia	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	2223	28321	1.1063	0.86554	1.4141	0.41972	0.65477	False		True
-change	False	unspecified_dementia	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	2223	28321	0.95416	0.62757	1.4507	0.82627	0.89412	False		True
-change	False	unspecified_dementia	2010	doctors	Doctors	Health-care access	log1p, z	2223	28321	0.9563	0.83219	1.0989	0.52866	0.76362	False		True
-change	False	unspecified_dementia	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	2223	28321	1.0887	0.97519	1.2153	0.13036	0.36585	False		True
-change	False	unspecified_dementia	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	2223	28321	1.0958	0.96241	1.2478	0.1671	0.38335	False		True
-change	False	unspecified_dementia	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	2223	28321	1.0363	0.87267	1.2307	0.68412	0.87073	False		True
-change	False	unspecified_dementia	2010	agriculture	Agriculture	Land use	z	2223	28321	0.7495	0.61664	0.91098	0.0037731	0.036788	True		True
-change	False	unspecified_dementia	2010	pasture	Pasture	Land use	z	2223	28321	0.93291	0.60073	1.4488	0.75716	0.89412	False		True
-change	False	unspecified_dementia	2010	natural_forest	Natural forest and savanna	Land use	z	2223	28321	1.1064	0.96481	1.2688	0.14785	0.36585	False		True
-change	False	unspecified_dementia	2010	urban_area	Urban area	Land use	log1p, z	2223	28321	1.0372	0.86565	1.2427	0.69212	0.87073	False		True
-change	False	unspecified_dementia	2010	mining_area	Mining area	Land use	log1p, z	2223	28321	1.0008	0.91559	1.0938	0.98669	0.98669	False		True
-change	False	unspecified_dementia	2010	pm25	PM2.5	Air, fire and pesticides	z	2223	28321	1.0735	0.54751	2.1048	0.83645	0.89412	False		True
-change	False	unspecified_dementia	2010	no2	NO2	Air, fire and pesticides	log1p, z	2223	28321	1.1083	0.8525	1.4408	0.44257	0.66386	False		True
-change	False	unspecified_dementia	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	2223	28321	0.79449	0.54139	1.1659	0.23977	0.51951	False		True
-change	False	unspecified_dementia	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	2223	28321	0.8723	0.80758	0.94221	0.00051393	0.020043	True		True
-change	False	other_degenerative	2000	altitude_mean	Mean altitude	Altitude	z	2403	17536	1.0437	0.7428	1.4665	0.80527	0.8351	False		True
-change	False	other_degenerative	2000	temperature	Mean temperature	Climate	z	2403	17536	0.80799	0.51957	1.2565	0.34393	0.50093	False		True
-change	False	other_degenerative	2000	humidity	Relative humidity	Climate	z	2403	17536	1.4031	1.0596	1.858	0.018074	0.084344	False		True
-change	False	other_degenerative	2000	radiation	Solar radiation	Climate	z	2403	17536	0.56651	0.46745	0.68657	6.8423e-09	1.9158e-07	True		True
-change	False	other_degenerative	2000	rainfall	Rainfall	Climate	z	2403	17536	1.4717	1.0502	2.0623	0.024818	0.099271	False		True
-change	False	other_degenerative	2000	income_per_capita	Income per capita	Socioeconomic	z	2403	17536	1.0849	0.91191	1.2907	0.35781	0.50093	False		True
-change	False	other_degenerative	2000	poverty	Poverty	Socioeconomic	z	2403	17536	0.67983	0.47622	0.97049	0.033593	0.10989	False		True
-change	False	other_degenerative	2000	garbage_collection	Garbage collection	Socioeconomic	z	2403	17536	1.1714	0.91566	1.4986	0.20807	0.44815	False		True
-change	False	other_degenerative	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	2403	17536	0.87877	0.69084	1.1178	0.29245	0.45491	False		True
-change	False	other_degenerative	2000	illiteracy	Illiteracy, 15+	Education	z	2403	17536	0.71782	0.51788	0.99496	0.046551	0.13034	False		True
-change	False	other_degenerative	2000	primary_education	Primary education, 25+	Education	z	2403	17536	1.1115	0.932	1.3257	0.23939	0.45491	False		True
-change	False	other_degenerative	2000	higher_education	Higher education, 25+	Education	log1p, z	2403	17536	1.0843	0.86597	1.3578	0.48035	0.57265	False		True
-change	False	other_degenerative	2000	aged_65_plus	Population aged 65+	Demography	z	2403	17536	0.89383	0.66493	1.2015	0.45711	0.57265	False		True
-change	False	other_degenerative	2000	population_density	Population density	Demography	log1p, z	2403	17536	1.1134	0.9826	1.2615	0.092064	0.21482	False		True
-change	False	other_degenerative	2000	formal_work	Formal work	Demography	z	2403	17536	1.3641	1.1076	1.68	0.0034808	0.032488	True		True
-change	False	other_degenerative	2000	urban_population	Urban population	Demography	z	2403	17536	1.2753	1.0769	1.5104	0.0048263	0.033784	True		True
-change	False	other_degenerative	2000	race_brown	Brown (parda)	Demography	z	2389	17509	0.88497	0.70675	1.1081	0.2868	0.45491	False		True
-change	False	other_degenerative	2000	race_white	White	Demography	z	2389	17509	1.0931	0.83027	1.4391	0.5259	0.58901	False		True
-change	False	other_degenerative	2000	race_black	Black (preta)	Demography	log1p, z	2389	17509	1.0161	0.79948	1.2913	0.89636	0.89636	False		True
-change	False	other_degenerative	2000	race_indigenous	Indigenous	Demography	log1p, z	2389	17509	1.2259	0.86303	1.7413	0.25539	0.45491	False		True
-change	False	other_degenerative	2000	race_asian	Asian (amarela)	Demography	log1p, z	2389	17509	0.95928	0.85228	1.0797	0.49084	0.57265	False		True
-change	False	other_degenerative	2000	agriculture	Agriculture	Land use	log1p, z	2403	17536	0.81599	0.74432	0.89457	1.457e-05	0.00020398	True		True
-change	False	other_degenerative	2000	pasture	Pasture	Land use	z	2403	17536	0.91803	0.79001	1.0668	0.26431	0.45491	False		True
-change	False	other_degenerative	2000	natural_forest	Natural forest and savanna	Land use	z	2403	17536	1.186	1.0414	1.3507	0.010145	0.056813	False		True
-change	False	other_degenerative	2000	urban_area	Urban area	Land use	log1p, z	2403	17536	1.0868	0.99007	1.193	0.080073	0.20382	False		True
-change	False	other_degenerative	2000	mining_area	Mining area	Land use	log1p, z	2403	17536	0.99073	0.93921	1.0451	0.73252	0.78887	False		True
-change	False	other_degenerative	2000	pm25	PM2.5	Air, fire and pesticides	z	2403	17536	1.3879	1.0228	1.8835	0.03532	0.10989	False		True
-change	False	other_degenerative	2000	no2	NO2	Air, fire and pesticides	log1p, z	2403	17536	1.0626	0.92893	1.2156	0.37591	0.50122	False		True
-change	False	other_degenerative	2010	altitude_mean	Mean altitude	Altitude	z	2403	17536	1.0437	0.7428	1.4665	0.80527	0.8488	False		True
-change	False	other_degenerative	2010	temperature	Mean temperature	Climate	z	2403	17536	0.80773	0.47894	1.3623	0.4233	0.62196	False		True
-change	False	other_degenerative	2010	humidity	Relative humidity	Climate	z	2403	17536	1.3695	1.1003	1.7045	0.0048634	0.037106	True		True
-change	False	other_degenerative	2010	radiation	Solar radiation	Climate	z	2403	17536	0.6798	0.58554	0.78924	4.0253e-07	1.5699e-05	True		True
-change	False	other_degenerative	2010	rainfall	Rainfall	Climate	z	2403	17536	1.465	1.1632	1.845	0.001175	0.015275	True		True
-change	False	other_degenerative	2010	income_per_capita	Income per capita	Socioeconomic	z	2403	17536	1.0705	0.90365	1.2682	0.43058	0.62196	False		True
-change	False	other_degenerative	2010	poverty	Poverty	Socioeconomic	z	2403	17536	0.78023	0.58197	1.046	0.097088	0.21036	False		True
-change	False	other_degenerative	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	2403	17536	1.0499	0.87397	1.2612	0.60297	0.7126	False		True
-change	False	other_degenerative	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	2403	17536	0.96638	0.78103	1.1957	0.75293	0.81568	False		True
-change	False	other_degenerative	2010	illiteracy	Illiteracy, 15+	Education	z	2403	17536	0.71536	0.52254	0.97933	0.03659	0.11892	False		True
-change	False	other_degenerative	2010	primary_education	Primary education, 25+	Education	z	2403	17536	1.1597	0.96397	1.3951	0.11621	0.23854	False		True
-change	False	other_degenerative	2010	higher_education	Higher education, 25+	Education	z	2403	17536	1.0477	0.9175	1.1964	0.49122	0.63859	False		True
-change	False	other_degenerative	2010	aged_65_plus	Population aged 65+	Demography	z	2403	17536	0.89827	0.65272	1.2362	0.51019	0.64185	False		True
-change	False	other_degenerative	2010	population_density	Population density	Demography	log1p, z	2403	17536	1.1187	0.98769	1.2671	0.077546	0.18902	False		True
-change	False	other_degenerative	2010	formal_work	Formal work	Demography	z	2403	17536	1.4003	1.1029	1.778	0.0057086	0.037106	True		True
-change	False	other_degenerative	2010	urban_population	Urban population	Demography	z	2403	17536	1.2439	1.0746	1.4398	0.0034529	0.033666	True		True
-change	False	other_degenerative	2010	race_brown	Brown (parda)	Demography	z	2403	17536	0.89075	0.6982	1.1364	0.35186	0.56749	False		True
-change	False	other_degenerative	2010	race_white	White	Demography	z	2403	17536	1.0687	0.81748	1.3972	0.62694	0.71914	False		True
-change	False	other_degenerative	2010	race_black	Black (preta)	Demography	log1p, z	2403	17536	1.025	0.798	1.3164	0.84696	0.86925	False		True
-change	False	other_degenerative	2010	race_indigenous	Indigenous	Demography	log1p, z	2403	17536	1.1335	0.96282	1.3345	0.13233	0.25805	False		True
-change	False	other_degenerative	2010	race_asian	Asian (amarela)	Demography	log1p, z	2403	17536	0.9752	0.84945	1.1196	0.7215	0.80396	False		True
-change	False	other_degenerative	2010	hospital_beds	Hospital beds	Health care	log1p, z	2403	17536	0.88449	0.74889	1.0446	0.14829	0.26722	False		True
-change	False	other_degenerative	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	2403	17536	0.9211	0.82343	1.0304	0.15074	0.26722	False		True
-change	False	other_degenerative	2010	obesity_adults	Adult obesity	Health care	z	2207	16173	1.0903	1.018	1.1677	0.013544	0.05282	False		True
-change	False	other_degenerative	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	2403	17536	0.89397	0.80172	0.99684	0.043703	0.13111	False		True
-change	False	other_degenerative	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	2403	17536	1.0051	0.87498	1.1545	0.94295	0.94295	False		True
-change	False	other_degenerative	2010	doctors	Doctors	Health-care access	log1p, z	2403	17536	1.213	0.98865	1.4883	0.064233	0.17893	False		True
-change	False	other_degenerative	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	2403	17536	0.89342	0.81951	0.974	0.010534	0.045647	True		True
-change	False	other_degenerative	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	2403	17536	0.8891	0.81348	0.97175	0.0095435	0.045647	True		True
-change	False	other_degenerative	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	2403	17536	0.93042	0.83487	1.0369	0.19208	0.32569	False		True
-change	False	other_degenerative	2010	agriculture	Agriculture	Land use	z	2403	17536	0.79779	0.71273	0.893	8.5822e-05	0.0016735	True		True
-change	False	other_degenerative	2010	pasture	Pasture	Land use	z	2403	17536	0.94172	0.79594	1.1142	0.48404	0.63859	False		True
-change	False	other_degenerative	2010	natural_forest	Natural forest and savanna	Land use	z	2403	17536	1.1697	1.0216	1.3393	0.023228	0.082356	False		True
-change	False	other_degenerative	2010	urban_area	Urban area	Land use	log1p, z	2403	17536	1.095	0.99195	1.2087	0.071918	0.18699	False		True
-change	False	other_degenerative	2010	mining_area	Mining area	Land use	log1p, z	2403	17536	0.9797	0.92434	1.0384	0.4894	0.63859	False		True
-change	False	other_degenerative	2010	pm25	PM2.5	Air, fire and pesticides	z	2403	17536	1.5336	1.1221	2.0961	0.0073073	0.040712	True		True
-change	False	other_degenerative	2010	no2	NO2	Air, fire and pesticides	log1p, z	2403	17536	1.0627	0.93198	1.2118	0.36378	0.56749	False		True
-change	False	other_degenerative	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	2403	17536	1.0464	0.90277	1.2129	0.54713	0.66682	False		True
-change	False	other_degenerative	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	2403	17536	0.85353	0.70988	1.0262	0.0921	0.21036	False		True
-change	False	epilepsy	2000	altitude_mean	Mean altitude	Altitude	z	4413	33344	0.9455	0.88809	1.0066	0.079473	0.11126	False		True
-change	False	epilepsy	2000	temperature	Mean temperature	Climate	z	4413	33344	1.0623	0.96121	1.174	0.23626	0.28762	False		True
-change	False	epilepsy	2000	humidity	Relative humidity	Climate	z	4413	33344	1.0395	0.95319	1.1337	0.38092	0.41022	False		True
-change	False	epilepsy	2000	radiation	Solar radiation	Climate	z	4413	33344	0.95021	0.85984	1.0501	0.31643	0.35441	False		True
-change	False	epilepsy	2000	rainfall	Rainfall	Climate	z	4413	33344	1.0885	0.9719	1.2191	0.14238	0.18121	False		True
-change	False	epilepsy	2000	income_per_capita	Income per capita	Socioeconomic	z	4412	33342	1.1024	1.0636	1.1426	9.4366e-08	3.7747e-07	True		True
-change	False	epilepsy	2000	poverty	Poverty	Socioeconomic	z	4412	33342	0.82145	0.746	0.90452	6.287e-05	0.00013541	True		True
-change	False	epilepsy	2000	garbage_collection	Garbage collection	Socioeconomic	z	4412	33342	1.0732	0.99804	1.1539	0.056523	0.083297	False		True
-change	False	epilepsy	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	4412	33342	0.90112	0.82787	0.98086	0.016096	0.028168	True		True
-change	False	epilepsy	2000	illiteracy	Illiteracy, 15+	Education	z	4412	33342	0.81556	0.73951	0.89944	4.4639e-05	0.00010416	True		True
-change	False	epilepsy	2000	primary_education	Primary education, 25+	Education	z	4412	33342	1.1234	1.0867	1.1615	7.0523e-12	1.9747e-10	True		True
-change	False	epilepsy	2000	higher_education	Higher education, 25+	Education	log1p, z	4412	33342	1.1106	1.0694	1.1533	5.2807e-08	2.4643e-07	True		True
-change	False	epilepsy	2000	aged_65_plus	Population aged 65+	Demography	z	4413	33344	0.87045	0.81855	0.92564	9.7044e-06	2.7172e-05	True		True
-change	False	epilepsy	2000	population_density	Population density	Demography	log1p, z	4413	33344	1.1239	1.0784	1.1713	2.981e-08	1.8179e-07	True		True
-change	False	epilepsy	2000	formal_work	Formal work	Demography	z	4412	33342	1.2108	1.1416	1.2841	1.8565e-10	2.5991e-09	True		True
-change	False	epilepsy	2000	urban_population	Urban population	Demography	z	4412	33342	1.1672	1.1049	1.2329	3.2463e-08	1.8179e-07	True		True
-change	False	epilepsy	2000	race_brown	Brown (parda)	Demography	z	4392	33291	1.0294	0.91084	1.1633	0.64268	0.64268	False		True
-change	False	epilepsy	2000	race_white	White	Demography	z	4392	33291	0.9378	0.83993	1.0471	0.25342	0.29566	False		True
-change	False	epilepsy	2000	race_black	Black (preta)	Demography	log1p, z	4392	33291	1.0924	1.0079	1.1838	0.031333	0.04874	False		True
-change	False	epilepsy	2000	race_indigenous	Indigenous	Demography	log1p, z	4392	33291	1.0217	0.96801	1.0784	0.43563	0.45177	False		True
-change	False	epilepsy	2000	race_asian	Asian (amarela)	Demography	log1p, z	4392	33291	1.0741	1.0389	1.1105	2.575e-05	6.5544e-05	False		True
-change	False	epilepsy	2000	agriculture	Agriculture	Land use	log1p, z	4413	33344	0.92753	0.86813	0.991	0.025892	0.042646	False		True
-change	False	epilepsy	2000	pasture	Pasture	Land use	z	4413	33344	0.88679	0.84104	0.93502	8.7321e-06	2.7167e-05	True		True
-change	False	epilepsy	2000	natural_forest	Natural forest and savanna	Land use	z	4413	33344	0.94657	0.88909	1.0078	0.085783	0.11438	False		True
-change	False	epilepsy	2000	urban_area	Urban area	Land use	log1p, z	4413	33344	1.0924	1.0617	1.1239	1.1948e-09	1.1152e-08	False		True
-change	False	epilepsy	2000	mining_area	Mining area	Land use	log1p, z	4413	33344	1.039	1.0181	1.0602	0.00021745	0.0004349	False		True
-change	False	epilepsy	2000	pm25	PM2.5	Air, fire and pesticides	z	4413	33344	1.1105	1.0394	1.1864	0.0018986	0.003544	True		True
-change	False	epilepsy	2000	no2	NO2	Air, fire and pesticides	log1p, z	4413	33344	1.1212	1.0706	1.1742	1.1789e-06	4.1262e-06	True		True
-change	False	epilepsy	2010	altitude_mean	Mean altitude	Altitude	z	4413	33344	0.9455	0.88809	1.0066	0.079473	0.11479	False		True
-change	False	epilepsy	2010	temperature	Mean temperature	Climate	z	4413	33344	1.0737	0.97123	1.187	0.16461	0.20062	False		True
-change	False	epilepsy	2010	humidity	Relative humidity	Climate	z	4413	33344	1.0363	0.95039	1.13	0.41912	0.48075	False		True
-change	False	epilepsy	2010	radiation	Solar radiation	Climate	z	4413	33344	0.94702	0.87552	1.0244	0.17415	0.20582	False		True
-change	False	epilepsy	2010	rainfall	Rainfall	Climate	z	4413	33344	1.1115	1.0269	1.2031	0.0088789	0.015056	True		True
-change	False	epilepsy	2010	income_per_capita	Income per capita	Socioeconomic	z	4412	33342	1.1055	1.0648	1.1478	1.6329e-07	7.0761e-07	True		True
-change	False	epilepsy	2010	poverty	Poverty	Socioeconomic	z	4412	33342	0.84362	0.76099	0.93522	0.0012231	0.0022715	True		True
-change	False	epilepsy	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	4412	33342	1.0578	0.9899	1.1303	0.096927	0.13035	False		True
-change	False	epilepsy	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	4412	33342	0.9297	0.85606	1.0097	0.083422	0.11619	False		True
-change	False	epilepsy	2010	illiteracy	Illiteracy, 15+	Education	z	4412	33342	0.82495	0.74745	0.91049	0.00013187	0.00030252	True		True
-change	False	epilepsy	2010	primary_education	Primary education, 25+	Education	z	4412	33342	1.1439	1.0991	1.1906	4.5076e-11	8.7898e-10	True		True
-change	False	epilepsy	2010	higher_education	Higher education, 25+	Education	z	4412	33342	1.0715	1.0492	1.0943	1.2738e-10	1.6559e-09	False		True
-change	False	epilepsy	2010	aged_65_plus	Population aged 65+	Demography	z	4413	33344	0.87555	0.82364	0.93073	2.024e-05	5.6382e-05	True		True
-change	False	epilepsy	2010	population_density	Population density	Demography	log1p, z	4413	33344	1.1264	1.0813	1.1733	1.1009e-08	7.1556e-08	True		True
-change	False	epilepsy	2010	formal_work	Formal work	Demography	z	4412	33342	1.2226	1.1494	1.3005	1.7666e-10	1.7225e-09	True		True
-change	False	epilepsy	2010	urban_population	Urban population	Demography	z	4412	33342	1.1722	1.1066	1.2416	6.3558e-08	3.1919e-07	True		True
-change	False	epilepsy	2010	race_brown	Brown (parda)	Demography	z	4413	33344	1.0276	0.91352	1.1559	0.65031	0.66742	False		True
-change	False	epilepsy	2010	race_white	White	Demography	z	4413	33344	0.92725	0.84127	1.022	0.1282	0.16667	False		True
-change	False	epilepsy	2010	race_black	Black (preta)	Demography	log1p, z	4413	33344	1.1396	1.0758	1.2073	8.8311e-06	2.6493e-05	True		True
-change	False	epilepsy	2010	race_indigenous	Indigenous	Demography	log1p, z	4413	33344	0.98988	0.94811	1.0335	0.64376	0.66742	False		True
-change	False	epilepsy	2010	race_asian	Asian (amarela)	Demography	log1p, z	4413	33344	1.1036	1.0533	1.1563	3.4561e-05	8.9859e-05	True		True
-change	False	epilepsy	2010	hospital_beds	Hospital beds	Health care	log1p, z	4413	33344	0.98532	0.94707	1.0251	0.46403	0.51707	False		True
-change	False	epilepsy	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	4413	33344	0.92031	0.87558	0.96732	0.0010856	0.002117	False		True
-change	False	epilepsy	2010	obesity_adults	Adult obesity	Health care	z	4108	29822	1.0681	1.0008	1.1398	0.047122	0.076574	False		True
-change	False	epilepsy	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	4413	33344	0.90089	0.84072	0.96536	0.003081	0.0054618	True		True
-change	False	epilepsy	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	4413	33344	1.047	0.98438	1.1136	0.14443	0.1817	False		True
-change	False	epilepsy	2010	doctors	Doctors	Health-care access	log1p, z	4413	33344	1.134	1.0982	1.171	1.5951e-14	6.221e-13	True		True
-change	False	epilepsy	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	4413	33344	0.92836	0.90198	0.9555	4.297e-07	1.5235e-06	False		True
-change	False	epilepsy	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	4413	33344	0.92563	0.90005	0.95195	6.5476e-08	3.1919e-07	False		True
-change	False	epilepsy	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	4413	33344	0.93645	0.91362	0.95986	1.8579e-07	7.2459e-07	False		True
-change	False	epilepsy	2010	agriculture	Agriculture	Land use	z	4413	33344	0.94027	0.88217	1.0022	0.058453	0.091187	False		True
-change	False	epilepsy	2010	pasture	Pasture	Land use	z	4413	33344	0.89055	0.83817	0.94621	0.0001784	0.00038654	True		True
-change	False	epilepsy	2010	natural_forest	Natural forest and savanna	Land use	z	4413	33344	0.94615	0.88999	1.0058	0.07617	0.11426	False		True
-change	False	epilepsy	2010	urban_area	Urban area	Land use	log1p, z	4413	33344	1.0978	1.0657	1.1309	6.9834e-10	5.447e-09	False		True
-change	False	epilepsy	2010	mining_area	Mining area	Land use	log1p, z	4413	33344	1.0363	1.0188	1.054	3.9222e-05	9.5604e-05	False		True
-change	False	epilepsy	2010	pm25	PM2.5	Air, fire and pesticides	z	4413	33344	1.1048	1.0457	1.1672	0.0003767	0.00077322	True		True
-change	False	epilepsy	2010	no2	NO2	Air, fire and pesticides	log1p, z	4413	33344	1.1277	1.0721	1.1862	3.22e-06	1.0465e-05	True		True
-change	False	epilepsy	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	4413	33344	0.98615	0.92276	1.0539	0.68063	0.68063	False		True
-change	False	epilepsy	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	4413	33344	1.0171	0.96289	1.0745	0.54334	0.58862	False		True
-change	False	stroke	2000	altitude_mean	Mean altitude	Altitude	z	5565	1064690	1.0128	0.982	1.0446	0.41942	0.51059	False		True
-change	False	stroke	2000	temperature	Mean temperature	Climate	z	5565	1064690	0.97404	0.91826	1.0332	0.38198	0.49601	False		True
-change	False	stroke	2000	humidity	Relative humidity	Climate	z	5565	1064690	1.0024	0.96205	1.0444	0.90942	0.91875	False		True
-change	False	stroke	2000	radiation	Solar radiation	Climate	z	5565	1064690	0.96402	0.90203	1.0303	0.27995	0.44117	False		True
-change	False	stroke	2000	rainfall	Rainfall	Climate	z	5565	1064690	0.9684	0.93005	1.0083	0.11927	0.23854	False		True
-change	False	stroke	2000	income_per_capita	Income per capita	Socioeconomic	z	5564	1064665	1.0027	0.97239	1.0339	0.86342	0.91875	False		True
-change	False	stroke	2000	poverty	Poverty	Socioeconomic	z	5564	1064665	1.1003	1.0506	1.1523	5.0545e-05	0.00020218	True		True
-change	False	stroke	2000	garbage_collection	Garbage collection	Socioeconomic	z	5564	1064665	0.91092	0.89318	0.92902	1.4517e-20	4.0649e-19	False		True
-change	False	stroke	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	5564	1064665	1.0773	1.0461	1.1095	6.8611e-07	9.6055e-06	False		True
-change	False	stroke	2000	illiteracy	Illiteracy, 15+	Education	z	5564	1064665	1.0885	1.041	1.1381	0.00019718	0.00061346	False		True
-change	False	stroke	2000	primary_education	Primary education, 25+	Education	z	5564	1064665	0.98413	0.95554	1.0136	0.28782	0.44117	False		True
-change	False	stroke	2000	higher_education	Higher education, 25+	Education	log1p, z	5564	1064665	0.9734	0.94296	1.0048	0.096265	0.22164	False		True
-change	False	stroke	2000	aged_65_plus	Population aged 65+	Demography	z	5565	1064690	0.99128	0.97539	1.0074	0.28825	0.44117	False		True
-change	False	stroke	2000	population_density	Population density	Demography	log1p, z	5565	1064690	1.0017	0.9696	1.0348	0.91875	0.91875	False		True
-change	False	stroke	2000	formal_work	Formal work	Demography	z	5564	1064665	0.94504	0.91072	0.98066	0.002748	0.0076945	False		True
-change	False	stroke	2000	urban_population	Urban population	Demography	z	5564	1064665	0.95801	0.92921	0.98769	0.0058625	0.014923	False		True
-change	False	stroke	2000	race_brown	Brown (parda)	Demography	z	5507	1062671	1.0823	1.046	1.12	5.6863e-06	3.3676e-05	False		True
-change	False	stroke	2000	race_white	White	Demography	z	5507	1062671	0.91276	0.87738	0.94956	6.0136e-06	3.3676e-05	False		True
-change	False	stroke	2000	race_black	Black (preta)	Demography	log1p, z	5507	1062671	1.0239	0.97921	1.0707	0.29937	0.44117	False		True
-change	False	stroke	2000	race_indigenous	Indigenous	Demography	log1p, z	5507	1062671	1.0132	0.98579	1.0413	0.34906	0.48868	False		True
-change	False	stroke	2000	race_asian	Asian (amarela)	Demography	log1p, z	5507	1062671	1.0311	1.0179	1.0445	3.2761e-06	3.0577e-05	False		True
-change	False	stroke	2000	agriculture	Agriculture	Land use	log1p, z	5564	1064684	0.95418	0.93305	0.97579	4.054e-05	0.00018919	False		True
-change	False	stroke	2000	pasture	Pasture	Land use	z	5564	1064684	0.98272	0.94444	1.0225	0.38973	0.49601	False		True
-change	False	stroke	2000	natural_forest	Natural forest and savanna	Land use	z	5564	1064684	1.0411	1.0203	1.0623	9.0766e-05	0.00031768	False		True
-change	False	stroke	2000	urban_area	Urban area	Land use	log1p, z	5564	1064684	1.0027	0.98072	1.0252	0.81	0.9072	False		True
-change	False	stroke	2000	mining_area	Mining area	Land use	log1p, z	5564	1064684	0.98891	0.97575	1.0023	0.10291	0.22164	False		True
-change	False	stroke	2000	pm25	PM2.5	Air, fire and pesticides	z	5565	1064690	1.036	0.9735	1.1024	0.26551	0.44117	False		True
-change	False	stroke	2000	no2	NO2	Air, fire and pesticides	log1p, z	5565	1064690	1.0071	0.97224	1.0432	0.69484	0.81064	False		True
-change	False	stroke	2010	altitude_mean	Mean altitude	Altitude	z	5565	1064690	1.0128	0.982	1.0446	0.41942	0.62913	False		True
-change	False	stroke	2010	temperature	Mean temperature	Climate	z	5565	1064690	0.9801	0.92301	1.0407	0.51153	0.71248	False		True
-change	False	stroke	2010	humidity	Relative humidity	Climate	z	5565	1064690	0.99861	0.96757	1.0306	0.93099	0.93374	False		True
-change	False	stroke	2010	radiation	Solar radiation	Climate	z	5565	1064690	0.96909	0.91221	1.0295	0.30897	0.50145	False		True
-change	False	stroke	2010	rainfall	Rainfall	Climate	z	5565	1064690	0.98019	0.94218	1.0197	0.32144	0.50145	False		True
-change	False	stroke	2010	income_per_capita	Income per capita	Socioeconomic	z	5564	1064665	0.99862	0.96668	1.0316	0.93374	0.93374	False		True
-change	False	stroke	2010	poverty	Poverty	Socioeconomic	z	5564	1064665	1.1422	1.0929	1.1938	3.5967e-09	7.0136e-08	True		True
-change	False	stroke	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	5564	1064665	0.94773	0.91915	0.9772	0.00058922	0.0020891	False		True
-change	False	stroke	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	5564	1064665	1.1037	1.0751	1.1331	1.9493e-13	7.6022e-12	True		True
-change	False	stroke	2010	illiteracy	Illiteracy, 15+	Education	z	5564	1064665	1.0897	1.042	1.1395	0.00016778	0.00077201	False		True
-change	False	stroke	2010	primary_education	Primary education, 25+	Education	z	5564	1064665	0.97837	0.94865	1.009	0.16469	0.37781	False		True
-change	False	stroke	2010	higher_education	Higher education, 25+	Education	z	5564	1064665	0.99722	0.97783	1.017	0.78125	0.89614	False		True
-change	False	stroke	2010	aged_65_plus	Population aged 65+	Demography	z	5565	1064690	0.99041	0.97188	1.0093	0.31728	0.50145	False		True
-change	False	stroke	2010	population_density	Population density	Demography	log1p, z	5565	1064690	1.0016	0.96908	1.0352	0.92377	0.93374	False		True
-change	False	stroke	2010	formal_work	Formal work	Demography	z	5564	1064665	0.93225	0.89867	0.96709	0.00017816	0.00077201	False		True
-change	False	stroke	2010	urban_population	Urban population	Demography	z	5564	1064665	0.95793	0.9268	0.99011	0.010779	0.035032	False		True
-change	False	stroke	2010	race_brown	Brown (parda)	Demography	z	5565	1064690	1.0993	1.0512	1.1495	3.2981e-05	0.00025725	False		True
-change	False	stroke	2010	race_white	White	Demography	z	5565	1064690	0.91073	0.87151	0.95171	3.1248e-05	0.00025725	False		True
-change	False	stroke	2010	race_black	Black (preta)	Demography	log1p, z	5565	1064690	1.0218	0.96536	1.0815	0.45711	0.66026	False		True
-change	False	stroke	2010	race_indigenous	Indigenous	Demography	log1p, z	5565	1064690	1.0183	0.99775	1.0394	0.081186	0.19789	False		True
-change	False	stroke	2010	race_asian	Asian (amarela)	Demography	log1p, z	5565	1064690	1.0314	0.99884	1.0651	0.0589	0.15314	False		True
-change	False	stroke	2010	hospital_beds	Hospital beds	Health care	log1p, z	5565	1064690	0.96002	0.94034	0.98011	0.00011294	0.00062924	False		True
-change	False	stroke	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	5565	1064690	0.99667	0.96765	1.0266	0.8252	0.9195	False		True
-change	False	stroke	2010	obesity_adults	Adult obesity	Health care	z	5154	936694	0.97349	0.94922	0.99838	0.037008	0.1076	False		True
-change	False	stroke	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	5565	1064690	0.97911	0.95971	0.9989	0.038625	0.1076	False		True
-change	False	stroke	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	5565	1064690	0.95747	0.93868	0.97663	1.7234e-05	0.00022404	False		True
-change	False	stroke	2010	doctors	Doctors	Health-care access	log1p, z	5565	1064690	0.99234	0.96207	1.0236	0.62648	0.83855	False		True
-change	False	stroke	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	5565	1064690	1.0144	0.98921	1.0402	0.26525	0.49803	False		True
-change	False	stroke	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	5565	1064690	1.0159	0.99251	1.0398	0.18458	0.39993	False		True
-change	False	stroke	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	5565	1064690	1.0032	0.98189	1.0249	0.77216	0.89614	False		True
-change	False	stroke	2010	agriculture	Agriculture	Land use	z	5564	1064684	0.96203	0.94421	0.98019	4.9533e-05	0.00032196	False		True
-change	False	stroke	2010	pasture	Pasture	Land use	z	5564	1064684	0.99192	0.95597	1.0292	0.66654	0.83855	False		True
-change	False	stroke	2010	natural_forest	Natural forest and savanna	Land use	z	5564	1064684	1.0377	1.0173	1.0585	0.00026422	0.0010305	False		True
-change	False	stroke	2010	urban_area	Urban area	Land use	log1p, z	5564	1064684	1.0021	0.97902	1.0257	0.8594	0.93102	False		True
-change	False	stroke	2010	mining_area	Mining area	Land use	log1p, z	5564	1064684	0.99093	0.97658	1.0055	0.22071	0.45303	False		True
-change	False	stroke	2010	pm25	PM2.5	Air, fire and pesticides	z	5565	1064690	1.0301	0.97168	1.092	0.31951	0.50145	False		True
-change	False	stroke	2010	no2	NO2	Air, fire and pesticides	log1p, z	5565	1064690	1.0069	0.97111	1.0439	0.71068	0.86614	False		True
-change	False	stroke	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	5565	1064690	1.007	0.97588	1.0392	0.66146	0.83855	False		True
-change	False	stroke	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	5565	1064690	0.98659	0.96328	1.0105	0.26817	0.49803	False		True
+change	False	dementia	2000-2010	altitude_mean	Mean altitude	Altitude	z	5086	207633	1.0547	1.0014	1.1109	0.044235	0.08215	False		True
+change	False	dementia	2000-2010	temperature	Mean temperature	Climate	z	5086	207633	0.93832	0.86778	1.0146	0.11035	0.17932	False		True
+change	False	dementia	2000-2010	humidity	Relative humidity	Climate	z	5086	207633	0.97971	0.90627	1.0591	0.60607	0.6952	False		True
+change	False	dementia	2000-2010	radiation	Solar radiation	Climate	z	5086	207633	0.99753	0.92331	1.0777	0.95009	0.95009	False		True
+change	False	dementia	2000-2010	rainfall	Rainfall	Climate	z	5086	207633	0.9868	0.89146	1.0923	0.79779	0.84091	False		True
+change	False	dementia	2000-2010	income_per_capita	Income per capita	Socioeconomic	z	5085	207630	0.93942	0.88979	0.99182	0.02404	0.046878	False		True
+change	False	dementia	2000-2010	poverty	Poverty	Socioeconomic	z	5085	207630	1.3795	1.2041	1.5804	3.519e-06	5.4401e-05	True		True
+change	False	dementia	2000-2010	garbage_collection	Garbage collection	Socioeconomic	z	5085	207630	0.73066	0.61348	0.87021	0.00043322	0.001408	True		True
+change	False	dementia	2000-2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	5085	207630	1.3507	1.1687	1.5611	4.7002e-05	0.00023688	True		True
+change	False	dementia	2000-2010	illiteracy	Illiteracy, 15+	Education	z	5085	207630	1.3257	1.1812	1.4878	1.6745e-06	5.4401e-05	True		True
+change	False	dementia	2000-2010	primary_education	Primary education, 25+	Education	z	5085	207630	0.9079	0.85519	0.96386	0.0015432	0.0042989	True		True
+change	False	dementia	2000-2010	higher_education	Higher education, 25+	Education	log1p, z	5085	207630	0.88865	0.83458	0.94622	0.00022777	0.0008883	True		True
+change	False	dementia	2000-2010	aged_65_plus	Population aged 65+	Demography	z	5086	207633	0.945	0.8754	1.0201	0.14729	0.21276	False		True
+change	False	dementia	2000-2010	population_density	Population density	Demography	log1p, z	5086	207633	0.95609	0.90346	1.0118	0.12001	0.18001	False		True
+change	False	dementia	2000-2010	formal_work	Formal work	Demography	z	5085	207630	0.82906	0.74491	0.92272	0.00059746	0.0017924	True		True
+change	False	dementia	2000-2010	urban_population	Urban population	Demography	z	5085	207630	0.87291	0.81329	0.9369	0.0001661	0.00071977	True		True
+change	False	dementia	2000-2010	race_brown	Brown (parda)	Demography	z	5086	207633	1.1623	1.0902	1.2391	4.1847e-06	5.4401e-05	True		True
+change	False	dementia	2000-2010	race_white	White	Demography	z	5086	207633	0.87771	0.81713	0.94278	0.00035023	0.0012417	True		True
+change	False	dementia	2000-2010	race_black	Black (preta)	Demography	log1p, z	5086	207633	1.0083	0.95669	1.0627	0.75743	0.83864	False		True
+change	False	dementia	2000-2010	race_indigenous	Indigenous	Demography	log1p, z	5086	207633	0.99804	0.94381	1.0554	0.94512	0.95009	False		True
+change	False	dementia	2000-2010	race_asian	Asian (amarela)	Demography	log1p, z	5086	207633	0.9713	0.93897	1.0048	0.091884	0.1558	False		True
+change	False	dementia	2000-2010	hospital_beds	Hospital beds	Health care	log1p, z	5086	207633	0.89657	0.85171	0.94378	3.0494e-05	0.00019821	True		True
+change	False	dementia	2000-2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	5086	207633	1.0597	1.0131	1.1084	0.011491	0.025173	False		True
+change	False	dementia	2000-2010	obesity_adults	Adult obesity	Health care	z	4699	169748	0.9224	0.86162	0.98747	0.020195	0.041453	False		True
+change	False	dementia	2000-2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	5086	207633	1.0767	1.0006	1.1586	0.048295	0.085613	False		True
+change	False	dementia	2000-2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	5086	207633	0.96695	0.88441	1.0572	0.4603	0.57909	False		True
+change	False	dementia	2000-2010	doctors	Doctors	Health-care access	log1p, z	5086	207633	0.92752	0.88492	0.97218	0.0017117	0.0044505	False		True
+change	False	dementia	2000-2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	5086	207633	1.0769	1.0423	1.1127	8.6792e-06	8.4622e-05	False		True
+change	False	dementia	2000-2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	5086	207633	1.0765	1.0412	1.113	1.4897e-05	0.00011619	False		True
+change	False	dementia	2000-2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	5086	207633	1.059	1.0157	1.1041	0.0070434	0.017168	False		True
+change	False	dementia	2000-2010	agriculture	Agriculture	Land use	z	5085	207632	0.99589	0.96828	1.0243	0.77413	0.83864	False		True
+change	False	dementia	2000-2010	pasture	Pasture	Land use	z	5085	207632	1.0558	0.93219	1.1958	0.39281	0.51066	False		True
+change	False	dementia	2000-2010	natural_forest	Natural forest and savanna	Land use	z	5085	207632	1.0646	1.0141	1.1176	0.011618	0.025173	False		True
+change	False	dementia	2000-2010	urban_area	Urban area	Land use	log1p, z	5085	207632	0.9689	0.93135	1.008	0.11719	0.18001	False		True
+change	False	dementia	2000-2010	mining_area	Mining area	Land use	log1p, z	5085	207632	1.0053	0.98585	1.0251	0.59756	0.6952	False		True
+change	False	dementia	2000-2010	pm25	PM2.5	Air, fire and pesticides	z	5086	207633	0.94354	0.79888	1.1144	0.49368	0.60168	False		True
+change	False	dementia	2000-2010	no2	NO2	Air, fire and pesticides	log1p, z	5086	207633	0.96577	0.91436	1.0201	0.21207	0.29539	False		True
+change	False	dementia	2000-2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	5086	207633	1.0269	0.97386	1.0828	0.32647	0.43905	False		True
+change	False	dementia	2000-2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	5086	207633	0.95397	0.93252	0.97591	4.8592e-05	0.00023688	False		True
+change	False	alzheimer	2000-2010	altitude_mean	Mean altitude	Altitude	z	4941	158128	1.0355	1.0035	1.0685	0.029483	0.045994	False		True
+change	False	alzheimer	2000-2010	temperature	Mean temperature	Climate	z	4941	158128	0.96522	0.92956	1.0022	0.065274	0.087783	False		True
+change	False	alzheimer	2000-2010	humidity	Relative humidity	Climate	z	4941	158128	0.9566	0.89553	1.0218	0.18736	0.21334	False		True
+change	False	alzheimer	2000-2010	radiation	Solar radiation	Climate	z	4941	158128	1.0453	0.97573	1.1199	0.20728	0.22455	False		True
+change	False	alzheimer	2000-2010	rainfall	Rainfall	Climate	z	4941	158128	0.94001	0.86638	1.0199	0.13709	0.16708	False		True
+change	False	alzheimer	2000-2010	income_per_capita	Income per capita	Socioeconomic	z	4940	158127	0.91119	0.88795	0.93504	1.7147e-12	1.1146e-11	False		True
+change	False	alzheimer	2000-2010	poverty	Poverty	Socioeconomic	z	4940	158127	1.5069	1.3765	1.6496	6.5551e-19	8.5216e-18	True		True
+change	False	alzheimer	2000-2010	garbage_collection	Garbage collection	Socioeconomic	z	4940	158127	0.6887	0.60877	0.77913	3.1237e-09	1.0152e-08	True		True
+change	False	alzheimer	2000-2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	4940	158127	1.4183	1.2599	1.5965	7.2206e-09	2.0114e-08	True		True
+change	False	alzheimer	2000-2010	illiteracy	Illiteracy, 15+	Education	z	4940	158127	1.4304	1.3374	1.5299	1.7575e-25	6.8543e-24	True		True
+change	False	alzheimer	2000-2010	primary_education	Primary education, 25+	Education	z	4940	158127	0.87685	0.84937	0.90522	5.9881e-16	5.8384e-15	True		True
+change	False	alzheimer	2000-2010	higher_education	Higher education, 25+	Education	log1p, z	4940	158127	0.85674	0.83193	0.88228	6.047e-25	1.1792e-23	True		True
+change	False	alzheimer	2000-2010	aged_65_plus	Population aged 65+	Demography	z	4941	158128	0.9497	0.89962	1.0026	0.061827	0.086117	False		True
+change	False	alzheimer	2000-2010	population_density	Population density	Demography	log1p, z	4941	158128	0.93039	0.89645	0.96561	0.00014132	0.00029008	False		True
+change	False	alzheimer	2000-2010	formal_work	Formal work	Demography	z	4940	158127	0.78715	0.73457	0.8435	1.1649e-11	6.4899e-11	True		True
+change	False	alzheimer	2000-2010	urban_population	Urban population	Demography	z	4940	158127	0.83218	0.79152	0.87493	6.6052e-13	5.152e-12	True		True
+change	False	alzheimer	2000-2010	race_brown	Brown (parda)	Demography	z	4941	158128	1.1678	1.0825	1.2598	6.0792e-05	0.00013947	True		True
+change	False	alzheimer	2000-2010	race_white	White	Demography	z	4941	158128	0.87953	0.81481	0.94939	0.00099523	0.0017643	True		True
+change	False	alzheimer	2000-2010	race_black	Black (preta)	Demography	log1p, z	4941	158128	0.98865	0.94652	1.0327	0.60755	0.62354	False		True
+change	False	alzheimer	2000-2010	race_indigenous	Indigenous	Demography	log1p, z	4941	158128	0.98245	0.93993	1.0269	0.43278	0.45617	False		True
+change	False	alzheimer	2000-2010	race_asian	Asian (amarela)	Demography	log1p, z	4941	158128	0.9483	0.91961	0.97788	0.0007063	0.0013117	False		True
+change	False	alzheimer	2000-2010	hospital_beds	Hospital beds	Health care	log1p, z	4941	158128	0.87685	0.83839	0.91708	9.3547e-09	2.4322e-08	True		True
+change	False	alzheimer	2000-2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	4941	158128	1.0946	1.0625	1.1278	2.7877e-09	9.8837e-09	False		True
+change	False	alzheimer	2000-2010	obesity_adults	Adult obesity	Health care	z	4563	132950	0.9126	0.87271	0.95431	6.0441e-05	0.00013947	False		True
+change	False	alzheimer	2000-2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	4941	158128	1.1051	1.0466	1.1668	0.00031574	0.0006157	True		True
+change	False	alzheimer	2000-2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	4941	158128	0.9435	0.88643	1.0042	0.067662	0.087961	False		True
+change	False	alzheimer	2000-2010	doctors	Doctors	Health-care access	log1p, z	4941	158128	0.88869	0.85508	0.92362	1.9833e-09	7.735e-09	True		True
+change	False	alzheimer	2000-2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	4941	158128	1.0969	1.0654	1.1292	4.525e-10	2.2059e-09	False		True
+change	False	alzheimer	2000-2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	4941	158128	1.0976	1.0654	1.1308	9.0035e-10	3.9015e-09	False		True
+change	False	alzheimer	2000-2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	4941	158128	1.0762	1.05	1.1031	5.2978e-09	1.5893e-08	False		True
+change	False	alzheimer	2000-2010	agriculture	Agriculture	Land use	z	4940	158127	1.037	1.0002	1.0752	0.048501	0.070057	False		True
+change	False	alzheimer	2000-2010	pasture	Pasture	Land use	z	4940	158127	1.0683	0.97495	1.1706	0.15671	0.1852	False		True
+change	False	alzheimer	2000-2010	natural_forest	Natural forest and savanna	Land use	z	4940	158127	1.0514	0.97523	1.1335	0.19146	0.21334	False		True
+change	False	alzheimer	2000-2010	urban_area	Urban area	Land use	log1p, z	4940	158127	0.9499	0.92541	0.97504	0.00011511	0.00024941	False		True
+change	False	alzheimer	2000-2010	mining_area	Mining area	Land use	log1p, z	4940	158127	1.0036	0.98189	1.0257	0.74944	0.74944	False		True
+change	False	alzheimer	2000-2010	pm25	PM2.5	Air, fire and pesticides	z	4941	158128	0.91199	0.81524	1.0202	0.10739	0.13511	False		True
+change	False	alzheimer	2000-2010	no2	NO2	Air, fire and pesticides	log1p, z	4941	158128	0.93975	0.90547	0.97533	0.001046	0.0017736	False		True
+change	False	alzheimer	2000-2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	4941	158128	1.044	1.0089	1.0803	0.013566	0.022046	False		True
+change	False	alzheimer	2000-2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	4941	158128	0.96536	0.93255	0.99933	0.045723	0.068585	False		True
+change	False	parkinson	2000-2010	altitude_mean	Mean altitude	Altitude	z	3726	39693	0.99076	0.94368	1.0402	0.70872	0.98373	False		True
+change	False	parkinson	2000-2010	temperature	Mean temperature	Climate	z	3726	39693	1.031	0.92862	1.1446	0.56746	0.98373	False		True
+change	False	parkinson	2000-2010	humidity	Relative humidity	Climate	z	3726	39693	1.0054	0.93706	1.0786	0.8817	0.98373	False		True
+change	False	parkinson	2000-2010	radiation	Solar radiation	Climate	z	3726	39693	1.027	0.92266	1.1431	0.62614	0.98373	False		True
+change	False	parkinson	2000-2010	rainfall	Rainfall	Climate	z	3726	39693	1.0117	0.96976	1.0555	0.58954	0.98373	False		True
+change	False	parkinson	2000-2010	income_per_capita	Income per capita	Socioeconomic	z	3726	39693	0.99169	0.95915	1.0253	0.62409	0.98373	False		True
+change	False	parkinson	2000-2010	poverty	Poverty	Socioeconomic	z	3726	39693	0.99895	0.91155	1.0947	0.98208	0.98373	False		True
+change	False	parkinson	2000-2010	garbage_collection	Garbage collection	Socioeconomic	z	3726	39693	0.90389	0.83483	0.97867	0.012715	0.24795	False		True
+change	False	parkinson	2000-2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	3726	39693	1.0572	0.96412	1.1592	0.23685	0.98373	False		True
+change	False	parkinson	2000-2010	illiteracy	Illiteracy, 15+	Education	z	3726	39693	1.0067	0.94482	1.0726	0.83659	0.98373	False		True
+change	False	parkinson	2000-2010	primary_education	Primary education, 25+	Education	z	3726	39693	0.99853	0.96395	1.0343	0.93474	0.98373	False		True
+change	False	parkinson	2000-2010	higher_education	Higher education, 25+	Education	log1p, z	3726	39693	0.98622	0.95471	1.0188	0.40244	0.98373	False		True
+change	False	parkinson	2000-2010	aged_65_plus	Population aged 65+	Demography	z	3726	39693	0.93959	0.88325	0.99951	0.048219	0.47013	False		True
+change	False	parkinson	2000-2010	population_density	Population density	Demography	log1p, z	3726	39693	0.99961	0.96238	1.0383	0.98373	0.98373	False		True
+change	False	parkinson	2000-2010	formal_work	Formal work	Demography	z	3726	39693	1.0305	0.97569	1.0884	0.28119	0.98373	False		True
+change	False	parkinson	2000-2010	urban_population	Urban population	Demography	z	3726	39693	1.0235	0.98788	1.0603	0.19893	0.96979	False		True
+change	False	parkinson	2000-2010	race_brown	Brown (parda)	Demography	z	3726	39693	1.0571	0.92449	1.2088	0.41676	0.98373	False		True
+change	False	parkinson	2000-2010	race_white	White	Demography	z	3726	39693	0.95544	0.83926	1.0877	0.49079	0.98373	False		True
+change	False	parkinson	2000-2010	race_black	Black (preta)	Demography	log1p, z	3726	39693	0.99917	0.9673	1.0321	0.95983	0.98373	False		True
+change	False	parkinson	2000-2010	race_indigenous	Indigenous	Demography	log1p, z	3726	39693	0.99818	0.94449	1.0549	0.9484	0.98373	False		True
+change	False	parkinson	2000-2010	race_asian	Asian (amarela)	Demography	log1p, z	3726	39693	1.0009	0.95922	1.0444	0.96722	0.98373	False		True
+change	False	parkinson	2000-2010	hospital_beds	Hospital beds	Health care	log1p, z	3726	39693	0.97489	0.94181	1.0091	0.14882	0.87798	False		True
+change	False	parkinson	2000-2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	3726	39693	0.9948	0.94991	1.0418	0.82474	0.98373	False		True
+change	False	parkinson	2000-2010	obesity_adults	Adult obesity	Health care	z	3432	33678	0.98996	0.94504	1.037	0.67027	0.98373	False		True
+change	False	parkinson	2000-2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	3726	39693	0.96645	0.92622	1.0084	0.11562	0.87798	False		True
+change	False	parkinson	2000-2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	3726	39693	1.0121	0.94573	1.0831	0.7281	0.98373	False		True
+change	False	parkinson	2000-2010	doctors	Doctors	Health-care access	log1p, z	3726	39693	1.0109	0.97614	1.0468	0.54455	0.98373	False		True
+change	False	parkinson	2000-2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	3726	39693	0.99037	0.96822	1.013	0.40184	0.98373	False		True
+change	False	parkinson	2000-2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	3726	39693	1.0022	0.97869	1.0262	0.85755	0.98373	False		True
+change	False	parkinson	2000-2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	3726	39693	0.99787	0.97799	1.0182	0.83524	0.98373	False		True
+change	False	parkinson	2000-2010	agriculture	Agriculture	Land use	z	3726	39693	1.0114	0.94814	1.0789	0.731	0.98373	False		True
+change	False	parkinson	2000-2010	pasture	Pasture	Land use	z	3726	39693	1.0115	0.95311	1.0735	0.70627	0.98373	False		True
+change	False	parkinson	2000-2010	natural_forest	Natural forest and savanna	Land use	z	3726	39693	0.99915	0.94364	1.0579	0.97671	0.98373	False		True
+change	False	parkinson	2000-2010	urban_area	Urban area	Land use	log1p, z	3726	39693	1.0018	0.97545	1.0289	0.89373	0.98373	False		True
+change	False	parkinson	2000-2010	mining_area	Mining area	Land use	log1p, z	3726	39693	1.0209	1.0049	1.0371	0.0101	0.24795	False		True
+change	False	parkinson	2000-2010	pm25	PM2.5	Air, fire and pesticides	z	3726	39693	0.92493	0.85871	0.99625	0.039476	0.47013	False		True
+change	False	parkinson	2000-2010	no2	NO2	Air, fire and pesticides	log1p, z	3726	39693	0.98957	0.95151	1.0292	0.60032	0.98373	False		True
+change	False	parkinson	2000-2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	3726	39693	1.0277	0.98948	1.0674	0.15759	0.87798	False		True
+change	False	parkinson	2000-2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	3726	39693	1.006	0.97819	1.0346	0.67657	0.98373	False		True
+change	False	dementia_any_mention	2000-2010	altitude_mean	Mean altitude	Altitude	z	3789	89468	1.1113	0.9969	1.2388	0.056913	0.31709	False		True
+change	False	dementia_any_mention	2000-2010	temperature	Mean temperature	Climate	z	3789	89468	0.88093	0.73265	1.0592	0.17758	0.62959	False		True
+change	False	dementia_any_mention	2000-2010	humidity	Relative humidity	Climate	z	3789	89468	1.0324	0.87372	1.2199	0.708	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	radiation	Solar radiation	Climate	z	3789	89468	0.90064	0.76717	1.0573	0.20099	0.65323	False		True
+change	False	dementia_any_mention	2000-2010	rainfall	Rainfall	Climate	z	3789	89468	1.1565	0.96477	1.3863	0.11592	0.56511	False		True
+change	False	dementia_any_mention	2000-2010	income_per_capita	Income per capita	Socioeconomic	z	3788	89466	1.0011	0.88427	1.1334	0.98588	0.98588	False		True
+change	False	dementia_any_mention	2000-2010	poverty	Poverty	Socioeconomic	z	3788	89466	1.124	0.82809	1.5258	0.45323	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	garbage_collection	Garbage collection	Socioeconomic	z	3788	89466	0.77552	0.54926	1.095	0.14861	0.61005	False		True
+change	False	dementia_any_mention	2000-2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	3788	89466	1.275	0.91114	1.7842	0.15642	0.61005	False		True
+change	False	dementia_any_mention	2000-2010	illiteracy	Illiteracy, 15+	Education	z	3788	89466	1.1306	0.85627	1.4928	0.38669	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	primary_education	Primary education, 25+	Education	z	3788	89466	0.97888	0.85432	1.1216	0.75857	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	higher_education	Higher education, 25+	Education	log1p, z	3788	89466	0.96476	0.83425	1.1157	0.62859	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	aged_65_plus	Population aged 65+	Demography	z	3789	89468	0.94172	0.78868	1.1245	0.50696	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	population_density	Population density	Demography	log1p, z	3789	89468	1.0181	0.90252	1.1484	0.77076	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	formal_work	Formal work	Demography	z	3788	89466	0.93967	0.73509	1.2012	0.61942	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	urban_population	Urban population	Demography	z	3788	89466	0.97105	0.81319	1.1595	0.74548	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	race_brown	Brown (parda)	Demography	z	3789	89468	1.1343	1.0536	1.2212	0.00082209	0.032062	True		True
+change	False	dementia_any_mention	2000-2010	race_white	White	Demography	z	3789	89468	0.8807	0.78348	0.98999	0.033295	0.21641	False		True
+change	False	dementia_any_mention	2000-2010	race_black	Black (preta)	Demography	log1p, z	3789	89468	1.0523	0.90932	1.2179	0.49362	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	race_indigenous	Indigenous	Demography	log1p, z	3789	89468	0.96706	0.81832	1.1428	0.69421	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	race_asian	Asian (amarela)	Demography	log1p, z	3789	89468	1.0532	1.0133	1.0946	0.0085544	0.088691	False		True
+change	False	dementia_any_mention	2000-2010	hospital_beds	Hospital beds	Health care	log1p, z	3789	89468	0.95617	0.88247	1.036	0.27344	0.82033	False		True
+change	False	dementia_any_mention	2000-2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	3789	89468	0.99238	0.87733	1.1225	0.90309	0.9587	False		True
+change	False	dementia_any_mention	2000-2010	obesity_adults	Adult obesity	Health care	z	3500	65342	0.94458	0.79458	1.1229	0.51812	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	3789	89468	1.0109	0.86785	1.1775	0.8892	0.9587	False		True
+change	False	dementia_any_mention	2000-2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	3789	89468	1.0345	0.83445	1.2825	0.75712	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	doctors	Doctors	Health-care access	log1p, z	3789	89468	1.0354	0.94849	1.1303	0.43678	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	3789	89468	1.0285	0.95868	1.1035	0.43309	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	3789	89468	1.0249	0.95306	1.1021	0.50734	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	3789	89468	1.0116	0.92231	1.1096	0.80653	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	agriculture	Agriculture	Land use	z	3789	89468	0.91178	0.85368	0.97385	0.005982	0.088691	False		True
+change	False	dementia_any_mention	2000-2010	pasture	Pasture	Land use	z	3789	89468	1.0139	0.79912	1.2864	0.90953	0.9587	False		True
+change	False	dementia_any_mention	2000-2010	natural_forest	Natural forest and savanna	Land use	z	3789	89468	1.0932	1.0203	1.1712	0.011371	0.088691	False		True
+change	False	dementia_any_mention	2000-2010	urban_area	Urban area	Land use	log1p, z	3789	89468	1.0124	0.93125	1.1006	0.7727	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	mining_area	Mining area	Land use	log1p, z	3789	89468	1.0077	0.96285	1.0546	0.74236	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	pm25	PM2.5	Air, fire and pesticides	z	3789	89468	1.0449	0.73398	1.4876	0.8074	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	no2	NO2	Air, fire and pesticides	log1p, z	3789	89468	1.0204	0.91553	1.1374	0.71473	0.92613	False		True
+change	False	dementia_any_mention	2000-2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	3789	89468	0.99517	0.84445	1.1728	0.95391	0.97901	False		True
+change	False	dementia_any_mention	2000-2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	3789	89468	0.9248	0.8705	0.98248	0.011324	0.088691	False		True
+change	False	motor_neuron	2000-2010	altitude_mean	Mean altitude	Altitude	z	2483	14448	0.9923	0.94412	1.0429	0.7608	0.78082	False		True
+change	False	motor_neuron	2000-2010	temperature	Mean temperature	Climate	z	2483	14448	1.0261	0.94275	1.1168	0.55138	0.6144	False		True
+change	False	motor_neuron	2000-2010	humidity	Relative humidity	Climate	z	2483	14448	0.96907	0.90425	1.0385	0.37369	0.42864	False		True
+change	False	motor_neuron	2000-2010	radiation	Solar radiation	Climate	z	2483	14448	1.0763	1.0074	1.1499	0.029424	0.047815	False		True
+change	False	motor_neuron	2000-2010	rainfall	Rainfall	Climate	z	2483	14448	0.89908	0.83609	0.96681	0.0040947	0.0072932	True		True
+change	False	motor_neuron	2000-2010	income_per_capita	Income per capita	Socioeconomic	z	2483	14448	0.93281	0.91201	0.95409	1.4918e-09	4.8484e-09	False		True
+change	False	motor_neuron	2000-2010	poverty	Poverty	Socioeconomic	z	2483	14448	1.3047	1.1977	1.4213	1.1146e-09	3.9518e-09	True		True
+change	False	motor_neuron	2000-2010	garbage_collection	Garbage collection	Socioeconomic	z	2483	14448	0.87946	0.77019	1.0042	0.057731	0.086597	False		True
+change	False	motor_neuron	2000-2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	2483	14448	1.2886	1.176	1.412	5.4726e-08	1.4229e-07	True		True
+change	False	motor_neuron	2000-2010	illiteracy	Illiteracy, 15+	Education	z	2483	14448	1.2686	1.1761	1.3684	7.2873e-10	3.1578e-09	True		True
+change	False	motor_neuron	2000-2010	primary_education	Primary education, 25+	Education	z	2483	14448	0.90467	0.87606	0.93422	1e-09	3.9e-09	True		True
+change	False	motor_neuron	2000-2010	higher_education	Higher education, 25+	Education	log1p, z	2483	14448	0.90395	0.87692	0.93181	7.0311e-11	4.5702e-10	True		True
+change	False	motor_neuron	2000-2010	aged_65_plus	Population aged 65+	Demography	z	2483	14448	1.0016	0.96496	1.0396	0.93273	0.93273	False		True
+change	False	motor_neuron	2000-2010	population_density	Population density	Demography	log1p, z	2483	14448	0.92461	0.90668	0.9429	4.3692e-15	8.5199e-14	False		True
+change	False	motor_neuron	2000-2010	formal_work	Formal work	Demography	z	2483	14448	0.84329	0.79736	0.89187	2.4562e-09	7.3686e-09	True		True
+change	False	motor_neuron	2000-2010	urban_population	Urban population	Demography	z	2483	14448	0.87691	0.82463	0.93251	2.8138e-05	6.0965e-05	True		True
+change	False	motor_neuron	2000-2010	race_brown	Brown (parda)	Demography	z	2483	14448	1.0839	0.97757	1.2017	0.12623	0.17582	False		True
+change	False	motor_neuron	2000-2010	race_white	White	Demography	z	2483	14448	0.9208	0.82715	1.025	0.13154	0.17689	False		True
+change	False	motor_neuron	2000-2010	race_black	Black (preta)	Demography	log1p, z	2483	14448	0.98685	0.93428	1.0424	0.63536	0.66971	False		True
+change	False	motor_neuron	2000-2010	race_indigenous	Indigenous	Demography	log1p, z	2483	14448	1.0569	0.95141	1.1741	0.30221	0.35716	False		True
+change	False	motor_neuron	2000-2010	race_asian	Asian (amarela)	Demography	log1p, z	2483	14448	0.94424	0.92903	0.9597	4.3864e-12	3.4214e-11	False		True
+change	False	motor_neuron	2000-2010	hospital_beds	Hospital beds	Health care	log1p, z	2483	14448	0.91212	0.85046	0.97825	0.010004	0.016963	False		True
+change	False	motor_neuron	2000-2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	2483	14448	1.1178	1.0434	1.1975	0.0015296	0.0029827	True		True
+change	False	motor_neuron	2000-2010	obesity_adults	Adult obesity	Health care	z	2301	12151	0.93667	0.88209	0.99463	0.032705	0.051019	False		True
+change	False	motor_neuron	2000-2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	2483	14448	1.0897	1.0276	1.1556	0.0041141	0.0072932	False		True
+change	False	motor_neuron	2000-2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	2483	14448	0.95872	0.90187	1.0191	0.17641	0.22933	False		True
+change	False	motor_neuron	2000-2010	doctors	Doctors	Health-care access	log1p, z	2483	14448	0.91763	0.89084	0.94522	1.2913e-08	3.5971e-08	False		True
+change	False	motor_neuron	2000-2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	2483	14448	1.0999	1.0674	1.1334	4.978e-10	2.4268e-09	False		True
+change	False	motor_neuron	2000-2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	2483	14448	1.1038	1.0701	1.1386	4.4595e-10	2.4268e-09	True		True
+change	False	motor_neuron	2000-2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	2483	14448	1.0581	1.0445	1.0719	1.249e-17	4.8711e-16	False		True
+change	False	motor_neuron	2000-2010	agriculture	Agriculture	Land use	z	2483	14448	1.0587	0.99612	1.1253	0.066496	0.09605	False		True
+change	False	motor_neuron	2000-2010	pasture	Pasture	Land use	z	2483	14448	1.0924	1.0565	1.1296	2.2716e-07	5.537e-07	False		True
+change	False	motor_neuron	2000-2010	natural_forest	Natural forest and savanna	Land use	z	2483	14448	1.0325	0.92456	1.153	0.57036	0.61789	False		True
+change	False	motor_neuron	2000-2010	urban_area	Urban area	Land use	log1p, z	2483	14448	0.94759	0.93432	0.96105	7.2548e-14	9.4312e-13	False		True
+change	False	motor_neuron	2000-2010	mining_area	Mining area	Land use	log1p, z	2483	14448	0.99043	0.97255	1.0086	0.30088	0.35716	False		True
+change	False	motor_neuron	2000-2010	pm25	PM2.5	Air, fire and pesticides	z	2483	14448	0.85708	0.8073	0.90993	4.3831e-07	1.0055e-06	True		True
+change	False	motor_neuron	2000-2010	no2	NO2	Air, fire and pesticides	log1p, z	2483	14448	0.92769	0.90896	0.9468	5.3844e-13	5.2497e-12	False		True
+change	False	motor_neuron	2000-2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	2483	14448	1.064	1.0259	1.1035	0.00084719	0.001739	False		True
+change	False	motor_neuron	2000-2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	2483	14448	0.97853	0.94586	1.0123	0.21031	0.26458	False		True
+change	False	multiple_sclerosis	2000-2010	altitude_mean	Mean altitude	Altitude	z	1575	4824	1.044	0.98256	1.1093	0.16398	0.88611	False		True
+change	False	multiple_sclerosis	2000-2010	temperature	Mean temperature	Climate	z	1575	4824	0.88172	0.78974	0.98442	0.025129	0.47379	False		True
+change	False	multiple_sclerosis	2000-2010	humidity	Relative humidity	Climate	z	1575	4824	0.99819	0.89672	1.1111	0.97357	0.99621	False		True
+change	False	multiple_sclerosis	2000-2010	radiation	Solar radiation	Climate	z	1575	4824	0.91161	0.83153	0.99939	0.048506	0.47379	False		True
+change	False	multiple_sclerosis	2000-2010	rainfall	Rainfall	Climate	z	1575	4824	1.0094	0.86411	1.1791	0.90604	0.99621	False		True
+change	False	multiple_sclerosis	2000-2010	income_per_capita	Income per capita	Socioeconomic	z	1575	4824	0.99826	0.96686	1.0307	0.91494	0.99621	False		True
+change	False	multiple_sclerosis	2000-2010	poverty	Poverty	Socioeconomic	z	1575	4824	1.0561	0.88486	1.2605	0.5453	0.88611	False		True
+change	False	multiple_sclerosis	2000-2010	garbage_collection	Garbage collection	Socioeconomic	z	1575	4824	0.97168	0.78316	1.2056	0.79401	0.99621	False		True
+change	False	multiple_sclerosis	2000-2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	1575	4824	1.006	0.80642	1.2549	0.958	0.99621	False		True
+change	False	multiple_sclerosis	2000-2010	illiteracy	Illiteracy, 15+	Education	z	1575	4824	1.0583	0.90806	1.2333	0.46843	0.88611	False		True
+change	False	multiple_sclerosis	2000-2010	primary_education	Primary education, 25+	Education	z	1575	4824	0.97643	0.92252	1.0335	0.41039	0.88611	False		True
+change	False	multiple_sclerosis	2000-2010	higher_education	Higher education, 25+	Education	log1p, z	1575	4824	0.99986	0.94375	1.0593	0.99621	0.99621	False		True
+change	False	multiple_sclerosis	2000-2010	aged_65_plus	Population aged 65+	Demography	z	1575	4824	1.0676	0.97309	1.1712	0.16667	0.88611	False		True
+change	False	multiple_sclerosis	2000-2010	population_density	Population density	Demography	log1p, z	1575	4824	0.97015	0.92398	1.0186	0.22319	0.88611	False		True
+change	False	multiple_sclerosis	2000-2010	formal_work	Formal work	Demography	z	1575	4824	0.93959	0.8527	1.0353	0.20817	0.88611	False		True
+change	False	multiple_sclerosis	2000-2010	urban_population	Urban population	Demography	z	1575	4824	0.97529	0.90152	1.0551	0.53292	0.88611	False		True
+change	False	multiple_sclerosis	2000-2010	race_brown	Brown (parda)	Demography	z	1575	4824	0.89166	0.73787	1.0775	0.23516	0.88611	False		True
+change	False	multiple_sclerosis	2000-2010	race_white	White	Demography	z	1575	4824	1.0923	0.86848	1.3738	0.45044	0.88611	False		True
+change	False	multiple_sclerosis	2000-2010	race_black	Black (preta)	Demography	log1p, z	1575	4824	1.0136	0.88248	1.1642	0.84842	0.99621	False		True
+change	False	multiple_sclerosis	2000-2010	race_indigenous	Indigenous	Demography	log1p, z	1575	4824	1.0472	0.91293	1.2012	0.51006	0.88611	False		True
+change	False	multiple_sclerosis	2000-2010	race_asian	Asian (amarela)	Demography	log1p, z	1575	4824	1.0537	1.0003	1.11	0.048593	0.47379	False		True
+change	False	multiple_sclerosis	2000-2010	hospital_beds	Hospital beds	Health care	log1p, z	1575	4824	1.1187	0.99079	1.263	0.070214	0.54767	False		True
+change	False	multiple_sclerosis	2000-2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	1575	4824	0.9897	0.88481	1.107	0.85624	0.99621	False		True
+change	False	multiple_sclerosis	2000-2010	obesity_adults	Adult obesity	Health care	z	1454	4183	0.98482	0.87243	1.1117	0.80466	0.99621	False		True
+change	False	multiple_sclerosis	2000-2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	1575	4824	1.0364	0.9692	1.1082	0.2961	0.88611	False		True
+change	False	multiple_sclerosis	2000-2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	1575	4824	0.97764	0.91299	1.0469	0.51701	0.88611	False		True
+change	False	multiple_sclerosis	2000-2010	doctors	Doctors	Health-care access	log1p, z	1575	4824	0.97905	0.91448	1.0482	0.5431	0.88611	False		True
+change	False	multiple_sclerosis	2000-2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	1575	4824	1.0167	0.9585	1.0785	0.58166	0.90739	False		True
+change	False	multiple_sclerosis	2000-2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	1575	4824	1.0099	0.94036	1.0846	0.78632	0.99621	False		True
+change	False	multiple_sclerosis	2000-2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	1575	4824	1.0202	0.9668	1.0766	0.46576	0.88611	False		True
+change	False	multiple_sclerosis	2000-2010	agriculture	Agriculture	Land use	z	1575	4824	0.99314	0.95031	1.0379	0.75958	0.99621	False		True
+change	False	multiple_sclerosis	2000-2010	pasture	Pasture	Land use	z	1575	4824	1.0128	0.93193	1.1008	0.76386	0.99621	False		True
+change	False	multiple_sclerosis	2000-2010	natural_forest	Natural forest and savanna	Land use	z	1575	4824	0.97611	0.84323	1.1299	0.74598	0.99621	False		True
+change	False	multiple_sclerosis	2000-2010	urban_area	Urban area	Land use	log1p, z	1575	4824	0.9866	0.95909	1.0149	0.34975	0.88611	False		True
+change	False	multiple_sclerosis	2000-2010	mining_area	Mining area	Land use	log1p, z	1575	4824	0.968	0.91131	1.0282	0.29077	0.88611	False		True
+change	False	multiple_sclerosis	2000-2010	pm25	PM2.5	Air, fire and pesticides	z	1575	4824	1.1574	1.0011	1.3381	0.048312	0.47379	False		True
+change	False	multiple_sclerosis	2000-2010	no2	NO2	Air, fire and pesticides	log1p, z	1575	4824	0.98184	0.94855	1.0163	0.29771	0.88611	False		True
+change	False	multiple_sclerosis	2000-2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	1575	4824	1.0033	0.92583	1.0872	0.93677	0.99621	False		True
+change	False	multiple_sclerosis	2000-2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	1575	4824	1.057	0.9469	1.1799	0.32329	0.88611	False		True
+change	False	huntington	2000-2010	altitude_mean	Mean altitude	Altitude	z	470	945	0.96747	0.81731	1.1452	0.7008	0.91104	False		True
+change	False	huntington	2000-2010	temperature	Mean temperature	Climate	z	470	945	0.92733	0.65893	1.3051	0.66518	0.89456	False		True
+change	False	huntington	2000-2010	humidity	Relative humidity	Climate	z	470	945	1.1896	0.894	1.5831	0.23354	0.82009	False		True
+change	False	huntington	2000-2010	radiation	Solar radiation	Climate	z	470	945	0.83099	0.59631	1.158	0.27421	0.82009	False		True
+change	False	huntington	2000-2010	rainfall	Rainfall	Climate	z	470	945	1.4169	0.9718	2.0659	0.07009	0.5467	False		True
+change	False	huntington	2000-2010	income_per_capita	Income per capita	Socioeconomic	z	470	945	0.96511	0.84412	1.1034	0.60333	0.89456	False		True
+change	False	huntington	2000-2010	poverty	Poverty	Socioeconomic	z	470	945	1.3299	0.68576	2.5793	0.39881	0.82009	False		True
+change	False	huntington	2000-2010	garbage_collection	Garbage collection	Socioeconomic	z	470	945	0.97703	0.51817	1.8422	0.94274	0.96755	False		True
+change	False	huntington	2000-2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	470	945	1.2984	0.62523	2.6965	0.48364	0.82009	False		True
+change	False	huntington	2000-2010	illiteracy	Illiteracy, 15+	Education	z	470	945	1.1935	0.73781	1.9308	0.47093	0.82009	False		True
+change	False	huntington	2000-2010	primary_education	Primary education, 25+	Education	z	470	945	0.92683	0.79955	1.0744	0.31336	0.82009	False		True
+change	False	huntington	2000-2010	higher_education	Higher education, 25+	Education	log1p, z	470	945	0.92527	0.77753	1.1011	0.38154	0.82009	False		True
+change	False	huntington	2000-2010	aged_65_plus	Population aged 65+	Demography	z	470	945	1.0445	0.89451	1.2196	0.5822	0.89456	False		True
+change	False	huntington	2000-2010	population_density	Population density	Demography	log1p, z	470	945	1.024	0.87527	1.198	0.76724	0.92371	False		True
+change	False	huntington	2000-2010	formal_work	Formal work	Demography	z	470	945	0.78563	0.55077	1.1206	0.18303	0.80944	False		True
+change	False	huntington	2000-2010	urban_population	Urban population	Demography	z	470	945	0.8214	0.63498	1.0625	0.1341	0.74714	False		True
+change	False	huntington	2000-2010	race_brown	Brown (parda)	Demography	z	470	945	1.2327	0.86051	1.7659	0.25395	0.82009	False		True
+change	False	huntington	2000-2010	race_white	White	Demography	z	470	945	0.86738	0.58284	1.2908	0.48304	0.82009	False		True
+change	False	huntington	2000-2010	race_black	Black (preta)	Demography	log1p, z	470	945	0.78477	0.61122	1.0076	0.057355	0.5467	False		True
+change	False	huntington	2000-2010	race_indigenous	Indigenous	Demography	log1p, z	470	945	1.565	1.1322	2.1631	0.0066882	0.13042	False		True
+change	False	huntington	2000-2010	race_asian	Asian (amarela)	Demography	log1p, z	470	945	0.99982	0.88058	1.1352	0.99783	0.99783	False		True
+change	False	huntington	2000-2010	hospital_beds	Hospital beds	Health care	log1p, z	470	945	0.82926	0.68383	1.0056	0.057034	0.5467	False		True
+change	False	huntington	2000-2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	470	945	0.97366	0.86491	1.0961	0.65873	0.89456	False		True
+change	False	huntington	2000-2010	obesity_adults	Adult obesity	Health care	z	447	832	1.0075	0.8263	1.2284	0.94132	0.96755	False		True
+change	False	huntington	2000-2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	470	945	0.97995	0.80945	1.1863	0.83544	0.9583	False		True
+change	False	huntington	2000-2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	470	945	0.96116	0.81844	1.1288	0.62909	0.89456	False		True
+change	False	huntington	2000-2010	doctors	Doctors	Health-care access	log1p, z	470	945	0.82103	0.71862	0.93804	0.0037202	0.13042	False		True
+change	False	huntington	2000-2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	470	945	1.0513	0.95029	1.1631	0.33151	0.82009	False		True
+change	False	huntington	2000-2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	470	945	1.067	0.93639	1.2159	0.33015	0.82009	False		True
+change	False	huntington	2000-2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	470	945	1.0132	0.9419	1.0899	0.7246	0.91159	False		True
+change	False	huntington	2000-2010	agriculture	Agriculture	Land use	z	470	945	0.96458	0.85055	1.0939	0.57425	0.89456	False		True
+change	False	huntington	2000-2010	pasture	Pasture	Land use	z	470	945	0.82392	0.64227	1.0569	0.12746	0.74714	False		True
+change	False	huntington	2000-2010	natural_forest	Natural forest and savanna	Land use	z	470	945	1.1904	0.7822	1.8115	0.41599	0.82009	False		True
+change	False	huntington	2000-2010	urban_area	Urban area	Land use	log1p, z	470	945	1.0089	0.90326	1.1269	0.875	0.96755	False		True
+change	False	huntington	2000-2010	mining_area	Mining area	Land use	log1p, z	470	945	1.0084	0.95034	1.0701	0.7816	0.92371	False		True
+change	False	huntington	2000-2010	pm25	PM2.5	Air, fire and pesticides	z	470	945	1.3268	0.87192	2.0189	0.18679	0.80944	False		True
+change	False	huntington	2000-2010	no2	NO2	Air, fire and pesticides	log1p, z	470	945	1.009	0.84701	1.2019	0.92017	0.96755	False		True
+change	False	huntington	2000-2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	470	945	0.89923	0.71574	1.1298	0.36168	0.82009	False		True
+change	False	huntington	2000-2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	470	945	0.8859	0.65803	1.1927	0.42456	0.82009	False		True
+change	False	vascular_dementia	2000-2010	altitude_mean	Mean altitude	Altitude	z	695	3648	1.2761	1.0508	1.5497	0.013912	0.13564	False		True
+change	False	vascular_dementia	2000-2010	temperature	Mean temperature	Climate	z	695	3648	0.78986	0.50245	1.2417	0.30672	0.744	False		True
+change	False	vascular_dementia	2000-2010	humidity	Relative humidity	Climate	z	695	3648	0.82308	0.57063	1.1872	0.29752	0.744	False		True
+change	False	vascular_dementia	2000-2010	radiation	Solar radiation	Climate	z	695	3648	0.97613	0.64755	1.4714	0.90815	0.98955	False		True
+change	False	vascular_dementia	2000-2010	rainfall	Rainfall	Climate	z	695	3648	0.92386	0.7122	1.1984	0.55081	0.87069	False		True
+change	False	vascular_dementia	2000-2010	income_per_capita	Income per capita	Socioeconomic	z	694	3647	0.9983	0.8212	1.2136	0.98636	0.98955	False		True
+change	False	vascular_dementia	2000-2010	poverty	Poverty	Socioeconomic	z	694	3647	1.57	0.95132	2.591	0.077606	0.30266	False		True
+change	False	vascular_dementia	2000-2010	garbage_collection	Garbage collection	Socioeconomic	z	694	3647	0.72139	0.50583	1.0288	0.071362	0.30266	False		True
+change	False	vascular_dementia	2000-2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	694	3647	1.7807	1.07	2.9633	0.026388	0.17152	False		True
+change	False	vascular_dementia	2000-2010	illiteracy	Illiteracy, 15+	Education	z	694	3647	1.3871	0.95476	2.0153	0.085962	0.30477	False		True
+change	False	vascular_dementia	2000-2010	primary_education	Primary education, 25+	Education	z	694	3647	0.93081	0.76693	1.1297	0.46805	0.80606	False		True
+change	False	vascular_dementia	2000-2010	higher_education	Higher education, 25+	Education	log1p, z	694	3647	0.93463	0.77627	1.1253	0.47537	0.80606	False		True
+change	False	vascular_dementia	2000-2010	aged_65_plus	Population aged 65+	Demography	z	695	3648	0.92423	0.75029	1.1385	0.4589	0.80606	False		True
+change	False	vascular_dementia	2000-2010	population_density	Population density	Demography	log1p, z	695	3648	1.0368	0.84194	1.2767	0.73388	0.93566	False		True
+change	False	vascular_dementia	2000-2010	formal_work	Formal work	Demography	z	694	3647	0.74606	0.55772	0.99801	0.048445	0.26991	False		True
+change	False	vascular_dementia	2000-2010	urban_population	Urban population	Demography	z	694	3647	0.80927	0.62094	1.0547	0.1174	0.38156	False		True
+change	False	vascular_dementia	2000-2010	race_brown	Brown (parda)	Demography	z	695	3648	1.9728	1.2838	3.0316	0.0019382	0.037794	True		True
+change	False	vascular_dementia	2000-2010	race_white	White	Demography	z	695	3648	0.49412	0.30254	0.80702	0.0048525	0.063082	False		True
+change	False	vascular_dementia	2000-2010	race_black	Black (preta)	Demography	log1p, z	695	3648	1.2592	0.74828	2.1189	0.38545	0.77832	False		True
+change	False	vascular_dementia	2000-2010	race_indigenous	Indigenous	Demography	log1p, z	695	3648	1.0585	0.71512	1.5667	0.7763	0.93566	False		True
+change	False	vascular_dementia	2000-2010	race_asian	Asian (amarela)	Demography	log1p, z	695	3648	1.2451	1.09	1.4222	0.0012361	0.037794	True		True
+change	False	vascular_dementia	2000-2010	hospital_beds	Hospital beds	Health care	log1p, z	695	3648	0.95816	0.79092	1.1608	0.66236	0.93566	False		True
+change	False	vascular_dementia	2000-2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	695	3648	0.86993	0.70448	1.0742	0.19547	0.54452	False		True
+change	False	vascular_dementia	2000-2010	obesity_adults	Adult obesity	Health care	z	640	2528	0.88593	0.6963	1.1272	0.32431	0.744	False		True
+change	False	vascular_dementia	2000-2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	695	3648	0.95748	0.70929	1.2925	0.77652	0.93566	False		True
+change	False	vascular_dementia	2000-2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	695	3648	0.83749	0.64479	1.0878	0.18372	0.54452	False		True
+change	False	vascular_dementia	2000-2010	doctors	Doctors	Health-care access	log1p, z	695	3648	0.92248	0.78019	1.0907	0.34512	0.74776	False		True
+change	False	vascular_dementia	2000-2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	695	3648	1.1109	0.99366	1.2419	0.064568	0.30266	False		True
+change	False	vascular_dementia	2000-2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	695	3648	1.1629	1.0212	1.3242	0.022774	0.17152	False		True
+change	False	vascular_dementia	2000-2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	695	3648	1.0173	0.91423	1.132	0.75287	0.93566	False		True
+change	False	vascular_dementia	2000-2010	agriculture	Agriculture	Land use	z	695	3648	0.92501	0.77171	1.1088	0.39914	0.77832	False		True
+change	False	vascular_dementia	2000-2010	pasture	Pasture	Land use	z	695	3648	0.99738	0.67359	1.4768	0.98955	0.98955	False		True
+change	False	vascular_dementia	2000-2010	natural_forest	Natural forest and savanna	Land use	z	695	3648	1.0362	0.86256	1.2448	0.70399	0.93566	False		True
+change	False	vascular_dementia	2000-2010	urban_area	Urban area	Land use	log1p, z	695	3648	1.0184	0.87704	1.1825	0.81125	0.93566	False		True
+change	False	vascular_dementia	2000-2010	mining_area	Mining area	Land use	log1p, z	695	3648	1.0159	0.94567	1.0913	0.66635	0.93566	False		True
+change	False	vascular_dementia	2000-2010	pm25	PM2.5	Air, fire and pesticides	z	695	3648	1.0076	0.61479	1.6514	0.97603	0.98955	False		True
+change	False	vascular_dementia	2000-2010	no2	NO2	Air, fire and pesticides	log1p, z	695	3648	1.0616	0.86902	1.297	0.55813	0.87069	False		True
+change	False	vascular_dementia	2000-2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	695	3648	0.97786	0.63911	1.4961	0.91781	0.98955	False		True
+change	False	vascular_dementia	2000-2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	695	3648	0.98451	0.86341	1.1226	0.8157	0.93566	False		True
+change	False	unspecified_dementia	2000-2010	altitude_mean	Mean altitude	Altitude	z	2223	28321	1.4168	1.1195	1.793	0.0037409	0.048632	True		True
+change	False	unspecified_dementia	2000-2010	temperature	Mean temperature	Climate	z	2223	28321	0.60591	0.36082	1.0175	0.058167	0.30947	False		True
+change	False	unspecified_dementia	2000-2010	humidity	Relative humidity	Climate	z	2223	28321	1.0697	0.73607	1.5544	0.72402	0.85074	False		True
+change	False	unspecified_dementia	2000-2010	radiation	Solar radiation	Climate	z	2223	28321	0.752	0.43298	1.3061	0.31157	0.57864	False		True
+change	False	unspecified_dementia	2000-2010	rainfall	Rainfall	Climate	z	2223	28321	1.0776	0.80395	1.4444	0.61711	0.83377	False		True
+change	False	unspecified_dementia	2000-2010	income_per_capita	Income per capita	Socioeconomic	z	2222	28320	1.0236	0.80748	1.2976	0.84707	0.86936	False		True
+change	False	unspecified_dementia	2000-2010	poverty	Poverty	Socioeconomic	z	2222	28320	1.5413	0.92338	2.5727	0.097914	0.33895	False		True
+change	False	unspecified_dementia	2000-2010	garbage_collection	Garbage collection	Socioeconomic	z	2222	28320	0.58256	0.33491	1.0133	0.055731	0.30947	False		True
+change	False	unspecified_dementia	2000-2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	2222	28320	1.746	0.92757	3.2866	0.084164	0.33895	False		True
+change	False	unspecified_dementia	2000-2010	illiteracy	Illiteracy, 15+	Education	z	2222	28320	1.3764	0.8904	2.1275	0.15055	0.34538	False		True
+change	False	unspecified_dementia	2000-2010	primary_education	Primary education, 25+	Education	z	2222	28320	0.92705	0.73581	1.168	0.52048	0.79299	False		True
+change	False	unspecified_dementia	2000-2010	higher_education	Higher education, 25+	Education	log1p, z	2222	28320	0.93614	0.72799	1.2038	0.60706	0.83377	False		True
+change	False	unspecified_dementia	2000-2010	aged_65_plus	Population aged 65+	Demography	z	2223	28321	0.87116	0.7313	1.0378	0.12237	0.33895	False		True
+change	False	unspecified_dementia	2000-2010	population_density	Population density	Demography	log1p, z	2223	28321	1.0635	0.81385	1.3896	0.65213	0.83377	False		True
+change	False	unspecified_dementia	2000-2010	formal_work	Formal work	Demography	z	2222	28320	0.69436	0.4452	1.083	0.10772	0.33895	False		True
+change	False	unspecified_dementia	2000-2010	urban_population	Urban population	Demography	z	2222	28320	0.77936	0.55731	1.0899	0.14512	0.34538	False		True
+change	False	unspecified_dementia	2000-2010	race_brown	Brown (parda)	Demography	z	2223	28321	1.6494	1.0133	2.6849	0.04409	0.30947	False		True
+change	False	unspecified_dementia	2000-2010	race_white	White	Demography	z	2223	28321	0.58747	0.33497	1.0303	0.063482	0.30947	False		True
+change	False	unspecified_dementia	2000-2010	race_black	Black (preta)	Demography	log1p, z	2223	28321	1.2182	0.80776	1.8371	0.34644	0.61414	False		True
+change	False	unspecified_dementia	2000-2010	race_indigenous	Indigenous	Demography	log1p, z	2223	28321	0.99846	0.74029	1.3467	0.99197	0.99197	False		True
+change	False	unspecified_dementia	2000-2010	race_asian	Asian (amarela)	Demography	log1p, z	2223	28321	1.3909	1.2008	1.6112	1.084e-05	0.00042275	True		True
+change	False	unspecified_dementia	2000-2010	hospital_beds	Hospital beds	Health care	log1p, z	2223	28321	0.94214	0.84324	1.0527	0.29226	0.5699	False		True
+change	False	unspecified_dementia	2000-2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	2223	28321	0.93666	0.59805	1.467	0.77497	0.85074	False		True
+change	False	unspecified_dementia	2000-2010	obesity_adults	Adult obesity	Health care	z	2061	18097	0.76469	0.54948	1.0642	0.11161	0.33895	False		True
+change	False	unspecified_dementia	2000-2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	2223	28321	1.1063	0.86554	1.4141	0.41972	0.7117	False		True
+change	False	unspecified_dementia	2000-2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	2223	28321	0.95416	0.62757	1.4507	0.82627	0.86936	False		True
+change	False	unspecified_dementia	2000-2010	doctors	Doctors	Health-care access	log1p, z	2223	28321	0.9563	0.83219	1.0989	0.52866	0.79299	False		True
+change	False	unspecified_dementia	2000-2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	2223	28321	1.0887	0.97519	1.2153	0.13036	0.33895	False		True
+change	False	unspecified_dementia	2000-2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	2223	28321	1.0958	0.96241	1.2478	0.1671	0.36205	False		True
+change	False	unspecified_dementia	2000-2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	2223	28321	1.0363	0.87267	1.2307	0.68412	0.83377	False		True
+change	False	unspecified_dementia	2000-2010	agriculture	Agriculture	Land use	z	2223	28321	0.73939	0.5981	0.91405	0.0052608	0.051293	False		True
+change	False	unspecified_dementia	2000-2010	pasture	Pasture	Land use	z	2223	28321	0.91327	0.60595	1.3765	0.6647	0.83377	False		True
+change	False	unspecified_dementia	2000-2010	natural_forest	Natural forest and savanna	Land use	z	2223	28321	1.115	0.96906	1.2828	0.12832	0.33895	False		True
+change	False	unspecified_dementia	2000-2010	urban_area	Urban area	Land use	log1p, z	2223	28321	1.0389	0.872	1.2377	0.66945	0.83377	False		True
+change	False	unspecified_dementia	2000-2010	mining_area	Mining area	Land use	log1p, z	2223	28321	1.0124	0.93297	1.0986	0.76759	0.85074	False		True
+change	False	unspecified_dementia	2000-2010	pm25	PM2.5	Air, fire and pesticides	z	2223	28321	1.1037	0.54273	2.2444	0.7853	0.85074	False		True
+change	False	unspecified_dementia	2000-2010	no2	NO2	Air, fire and pesticides	log1p, z	2223	28321	1.1032	0.84973	1.4322	0.46091	0.74898	False		True
+change	False	unspecified_dementia	2000-2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	2223	28321	0.79449	0.54139	1.1659	0.23977	0.49217	False		True
+change	False	unspecified_dementia	2000-2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	2223	28321	0.8723	0.80758	0.94221	0.00051393	0.010022	True		True
+change	False	other_degenerative	2000-2010	altitude_mean	Mean altitude	Altitude	z	2403	17536	1.0437	0.7428	1.4665	0.80527	0.8488	False		True
+change	False	other_degenerative	2000-2010	temperature	Mean temperature	Climate	z	2403	17536	0.80602	0.49716	1.3067	0.3817	0.52617	False		True
+change	False	other_degenerative	2000-2010	humidity	Relative humidity	Climate	z	2403	17536	1.3937	1.0869	1.7871	0.0088806	0.051352	False		True
+change	False	other_degenerative	2000-2010	radiation	Solar radiation	Climate	z	2403	17536	0.61834	0.52227	0.73207	2.3983e-08	9.3532e-07	True		True
+change	False	other_degenerative	2000-2010	rainfall	Rainfall	Climate	z	2403	17536	1.4963	1.1345	1.9734	0.0043205	0.03446	True		True
+change	False	other_degenerative	2000-2010	income_per_capita	Income per capita	Socioeconomic	z	2403	17536	1.0765	0.90852	1.2754	0.39459	0.52617	False		True
+change	False	other_degenerative	2000-2010	poverty	Poverty	Socioeconomic	z	2403	17536	0.70193	0.49179	1.0019	0.051217	0.14267	False		True
+change	False	other_degenerative	2000-2010	garbage_collection	Garbage collection	Socioeconomic	z	2403	17536	1.1563	0.89304	1.497	0.27061	0.43974	False		True
+change	False	other_degenerative	2000-2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	2403	17536	0.90283	0.70986	1.1483	0.40474	0.52617	False		True
+change	False	other_degenerative	2000-2010	illiteracy	Illiteracy, 15+	Education	z	2403	17536	0.7158	0.51875	0.98771	0.041823	0.13111	False		True
+change	False	other_degenerative	2000-2010	primary_education	Primary education, 25+	Education	z	2403	17536	1.1329	0.94531	1.3576	0.17673	0.32821	False		True
+change	False	other_degenerative	2000-2010	higher_education	Higher education, 25+	Education	log1p, z	2403	17536	1.0787	0.87787	1.3256	0.47091	0.59217	False		True
+change	False	other_degenerative	2000-2010	aged_65_plus	Population aged 65+	Demography	z	2403	17536	0.89617	0.6584	1.2198	0.48589	0.59217	False		True
+change	False	other_degenerative	2000-2010	population_density	Population density	Demography	log1p, z	2403	17536	1.1161	0.98526	1.2643	0.084231	0.19323	False		True
+change	False	other_degenerative	2000-2010	formal_work	Formal work	Demography	z	2403	17536	1.3915	1.1084	1.7469	0.004418	0.03446	True		True
+change	False	other_degenerative	2000-2010	urban_population	Urban population	Demography	z	2403	17536	1.2621	1.0764	1.4798	0.0041556	0.03446	True		True
+change	False	other_degenerative	2000-2010	race_brown	Brown (parda)	Demography	z	2403	17536	0.88295	0.69652	1.1193	0.30362	0.47364	False		True
+change	False	other_degenerative	2000-2010	race_white	White	Demography	z	2403	17536	1.0832	0.82356	1.4248	0.56748	0.63234	False		True
+change	False	other_degenerative	2000-2010	race_black	Black (preta)	Demography	log1p, z	2403	17536	1.0186	0.79534	1.3046	0.88377	0.90703	False		True
+change	False	other_degenerative	2000-2010	race_indigenous	Indigenous	Demography	log1p, z	2403	17536	1.1912	0.90462	1.5685	0.21276	0.36076	False		True
+change	False	other_degenerative	2000-2010	race_asian	Asian (amarela)	Demography	log1p, z	2403	17536	0.96142	0.84989	1.0876	0.53169	0.62759	False		True
+change	False	other_degenerative	2000-2010	hospital_beds	Hospital beds	Health care	log1p, z	2403	17536	0.88449	0.74889	1.0446	0.14829	0.29395	False		True
+change	False	other_degenerative	2000-2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	2403	17536	0.9211	0.82343	1.0304	0.15074	0.29395	False		True
+change	False	other_degenerative	2000-2010	obesity_adults	Adult obesity	Health care	z	2207	16173	1.0903	1.018	1.1677	0.013544	0.05282	False		True
+change	False	other_degenerative	2000-2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	2403	17536	0.89397	0.80172	0.99684	0.043703	0.13111	False		True
+change	False	other_degenerative	2000-2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	2403	17536	1.0051	0.87498	1.1545	0.94295	0.94295	False		True
+change	False	other_degenerative	2000-2010	doctors	Doctors	Health-care access	log1p, z	2403	17536	1.213	0.98865	1.4883	0.064233	0.16701	False		True
+change	False	other_degenerative	2000-2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	2403	17536	0.89342	0.81951	0.974	0.010534	0.051352	False		True
+change	False	other_degenerative	2000-2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	2403	17536	0.8891	0.81348	0.97175	0.0095435	0.051352	False		True
+change	False	other_degenerative	2000-2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	2403	17536	0.93042	0.83487	1.0369	0.19208	0.3405	False		True
+change	False	other_degenerative	2000-2010	agriculture	Agriculture	Land use	z	2403	17536	0.80318	0.72413	0.89087	3.3829e-05	0.00065967	True		True
+change	False	other_degenerative	2000-2010	pasture	Pasture	Land use	z	2403	17536	0.92835	0.79323	1.0865	0.35427	0.52212	False		True
+change	False	other_degenerative	2000-2010	natural_forest	Natural forest and savanna	Land use	z	2403	17536	1.1777	1.0317	1.3443	0.015405	0.054617	False		True
+change	False	other_degenerative	2000-2010	urban_area	Urban area	Land use	log1p, z	2403	17536	1.0911	0.99104	1.2012	0.075632	0.18435	False		True
+change	False	other_degenerative	2000-2010	mining_area	Mining area	Land use	log1p, z	2403	17536	0.98476	0.93042	1.0423	0.59593	0.64559	False		True
+change	False	other_degenerative	2000-2010	pm25	PM2.5	Air, fire and pesticides	z	2403	17536	1.4632	1.0872	1.9693	0.012023	0.052098	False		True
+change	False	other_degenerative	2000-2010	no2	NO2	Air, fire and pesticides	log1p, z	2403	17536	1.0644	0.93087	1.2171	0.36147	0.52212	False		True
+change	False	other_degenerative	2000-2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	2403	17536	1.0464	0.90277	1.2129	0.54713	0.62759	False		True
+change	False	other_degenerative	2000-2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	2403	17536	0.85353	0.70988	1.0262	0.0921	0.19955	False		True
+change	False	epilepsy	2000-2010	altitude_mean	Mean altitude	Altitude	z	4413	33344	0.9455	0.88809	1.0066	0.079473	0.11233	False		True
+change	False	epilepsy	2000-2010	temperature	Mean temperature	Climate	z	4413	33344	1.0685	0.96564	1.1824	0.19944	0.24307	False		True
+change	False	epilepsy	2000-2010	humidity	Relative humidity	Climate	z	4413	33344	1.0385	0.95113	1.1339	0.39957	0.45833	False		True
+change	False	epilepsy	2000-2010	radiation	Solar radiation	Climate	z	4413	33344	0.94535	0.86414	1.0342	0.22004	0.26004	False		True
+change	False	epilepsy	2000-2010	rainfall	Rainfall	Climate	z	4413	33344	1.107	1.0069	1.2172	0.035626	0.057892	False		True
+change	False	epilepsy	2000-2010	income_per_capita	Income per capita	Socioeconomic	z	4412	33342	1.1032	1.0637	1.1443	1.365e-07	5.9149e-07	True		True
+change	False	epilepsy	2000-2010	poverty	Poverty	Socioeconomic	z	4412	33342	0.82364	0.74497	0.91061	0.00015171	0.00032871	True		True
+change	False	epilepsy	2000-2010	garbage_collection	Garbage collection	Socioeconomic	z	4412	33342	1.0762	1.0021	1.1557	0.043721	0.068205	False		True
+change	False	epilepsy	2000-2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	4412	33342	0.90417	0.82524	0.99064	0.030628	0.051935	False		True
+change	False	epilepsy	2000-2010	illiteracy	Illiteracy, 15+	Education	z	4412	33342	0.81854	0.74163	0.90342	6.9594e-05	0.00015966	True		True
+change	False	epilepsy	2000-2010	primary_education	Primary education, 25+	Education	z	4412	33342	1.1332	1.0929	1.175	1.2852e-11	2.5061e-10	True		True
+change	False	epilepsy	2000-2010	higher_education	Higher education, 25+	Education	log1p, z	4412	33342	1.1058	1.0702	1.1427	1.752e-09	1.3666e-08	True		True
+change	False	epilepsy	2000-2010	aged_65_plus	Population aged 65+	Demography	z	4413	33344	0.87208	0.82022	0.92721	1.2081e-05	3.6242e-05	True		True
+change	False	epilepsy	2000-2010	population_density	Population density	Demography	log1p, z	4413	33344	1.1252	1.08	1.1723	1.7269e-08	1.1225e-07	True		True
+change	False	epilepsy	2000-2010	formal_work	Formal work	Demography	z	4412	33342	1.2199	1.1477	1.2966	1.6623e-10	2.161e-09	True		True
+change	False	epilepsy	2000-2010	urban_population	Urban population	Demography	z	4412	33342	1.1707	1.1072	1.2379	3.0439e-08	1.6959e-07	True		True
+change	False	epilepsy	2000-2010	race_brown	Brown (parda)	Demography	z	4413	33344	1.0308	0.91148	1.1657	0.62902	0.66302	False		True
+change	False	epilepsy	2000-2010	race_white	White	Demography	z	4413	33344	0.92988	0.83826	1.0315	0.16951	0.21326	False		True
+change	False	epilepsy	2000-2010	race_black	Black (preta)	Demography	log1p, z	4413	33344	1.128	1.0568	1.204	0.00029477	0.00060506	True		True
+change	False	epilepsy	2000-2010	race_indigenous	Indigenous	Demography	log1p, z	4413	33344	1.0047	0.95977	1.0518	0.84022	0.84022	False		True
+change	False	epilepsy	2000-2010	race_asian	Asian (amarela)	Demography	log1p, z	4413	33344	1.0913	1.0479	1.1366	2.4892e-05	6.9342e-05	False		True
+change	False	epilepsy	2000-2010	hospital_beds	Hospital beds	Health care	log1p, z	4413	33344	0.98532	0.94707	1.0251	0.46403	0.51707	False		True
+change	False	epilepsy	2000-2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	4413	33344	0.92031	0.87558	0.96732	0.0010856	0.0020162	False		True
+change	False	epilepsy	2000-2010	obesity_adults	Adult obesity	Health care	z	4108	29822	1.0681	1.0008	1.1398	0.047122	0.070683	False		True
+change	False	epilepsy	2000-2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	4413	33344	0.90089	0.84072	0.96536	0.003081	0.0054618	True		True
+change	False	epilepsy	2000-2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	4413	33344	1.047	0.98438	1.1136	0.14443	0.18775	False		True
+change	False	epilepsy	2000-2010	doctors	Doctors	Health-care access	log1p, z	4413	33344	1.134	1.0982	1.171	1.5951e-14	6.221e-13	True		True
+change	False	epilepsy	2000-2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	4413	33344	0.92836	0.90198	0.9555	4.297e-07	1.5235e-06	False		True
+change	False	epilepsy	2000-2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	4413	33344	0.92563	0.90005	0.95195	6.5476e-08	3.1919e-07	False		True
+change	False	epilepsy	2000-2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	4413	33344	0.93645	0.91362	0.95986	1.8579e-07	7.2459e-07	False		True
+change	False	epilepsy	2000-2010	agriculture	Agriculture	Land use	z	4413	33344	0.94804	0.88727	1.013	0.11442	0.15387	False		True
+change	False	epilepsy	2000-2010	pasture	Pasture	Land use	z	4413	33344	0.88807	0.83933	0.93965	3.7664e-05	9.7927e-05	True		True
+change	False	epilepsy	2000-2010	natural_forest	Natural forest and savanna	Land use	z	4413	33344	0.94625	0.88938	1.0068	0.08065	0.11233	False		True
+change	False	epilepsy	2000-2010	urban_area	Urban area	Land use	log1p, z	4413	33344	1.0952	1.0638	1.1276	8.9054e-10	8.6828e-09	False		True
+change	False	epilepsy	2000-2010	mining_area	Mining area	Land use	log1p, z	4413	33344	1.0381	1.0193	1.0574	6.4057e-05	0.00015614	False		True
+change	False	epilepsy	2000-2010	pm25	PM2.5	Air, fire and pesticides	z	4413	33344	1.1105	1.0479	1.1769	0.00040066	0.00078129	True		True
+change	False	epilepsy	2000-2010	no2	NO2	Air, fire and pesticides	log1p, z	4413	33344	1.1266	1.0729	1.183	1.7412e-06	5.6588e-06	True		True
+change	False	epilepsy	2000-2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	4413	33344	0.98615	0.92276	1.0539	0.68063	0.69854	False		True
+change	False	epilepsy	2000-2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	4413	33344	1.0171	0.96289	1.0745	0.54334	0.58862	False		True
+change	False	stroke	2000-2010	altitude_mean	Mean altitude	Altitude	z	5565	1064690	1.0128	0.982	1.0446	0.41942	0.58419	False		True
+change	False	stroke	2000-2010	temperature	Mean temperature	Climate	z	5565	1064690	0.97654	0.91936	1.0373	0.44053	0.59244	False		True
+change	False	stroke	2000-2010	humidity	Relative humidity	Climate	z	5565	1064690	1.0004	0.96469	1.0374	0.98382	0.98382	False		True
+change	False	stroke	2000-2010	radiation	Solar radiation	Climate	z	5565	1064690	0.96506	0.90296	1.0314	0.29469	0.44399	False		True
+change	False	stroke	2000-2010	rainfall	Rainfall	Climate	z	5565	1064690	0.9736	0.93382	1.0151	0.20879	0.40713	False		True
+change	False	stroke	2000-2010	income_per_capita	Income per capita	Socioeconomic	z	5564	1064665	1.0004	0.96951	1.0324	0.97799	0.98382	False		True
+change	False	stroke	2000-2010	poverty	Poverty	Socioeconomic	z	5564	1064665	1.1229	1.0727	1.1755	6.7914e-07	8.8289e-06	True		True
+change	False	stroke	2000-2010	garbage_collection	Garbage collection	Socioeconomic	z	5564	1064665	0.91044	0.89419	0.92699	1.7812e-24	6.9467e-23	False		True
+change	False	stroke	2000-2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	5564	1064665	1.0978	1.0674	1.1291	7.8052e-11	1.522e-09	False		True
+change	False	stroke	2000-2010	illiteracy	Illiteracy, 15+	Education	z	5564	1064665	1.0896	1.0416	1.1397	0.0001858	0.0007246	False		True
+change	False	stroke	2000-2010	primary_education	Primary education, 25+	Education	z	5564	1064665	0.98144	0.95227	1.0115	0.22343	0.41494	False		True
+change	False	stroke	2000-2010	higher_education	Higher education, 25+	Education	log1p, z	5564	1064665	0.97733	0.94812	1.0074	0.13862	0.33789	False		True
+change	False	stroke	2000-2010	aged_65_plus	Population aged 65+	Demography	z	5565	1064690	0.99078	0.97371	1.0081	0.29599	0.44399	False		True
+change	False	stroke	2000-2010	population_density	Population density	Demography	log1p, z	5565	1064690	1.0017	0.96934	1.0351	0.92112	0.97091	False		True
+change	False	stroke	2000-2010	formal_work	Formal work	Demography	z	5564	1064665	0.93804	0.90402	0.97335	0.00069104	0.00245	False		True
+change	False	stroke	2000-2010	urban_population	Urban population	Demography	z	5564	1064665	0.95773	0.92773	0.98869	0.0077916	0.023375	False		True
+change	False	stroke	2000-2010	race_brown	Brown (parda)	Demography	z	5565	1064690	1.0966	1.0516	1.1436	1.6402e-05	0.00011012	False		True
+change	False	stroke	2000-2010	race_white	White	Demography	z	5565	1064690	0.90849	0.87004	0.94863	1.3595e-05	0.00011012	True		True
+change	False	stroke	2000-2010	race_black	Black (preta)	Demography	log1p, z	5565	1064690	1.0262	0.97219	1.0833	0.34816	0.5029	False		True
+change	False	stroke	2000-2010	race_indigenous	Indigenous	Demography	log1p, z	5565	1064690	1.0168	0.99261	1.0416	0.17507	0.37888	False		True
+change	False	stroke	2000-2010	race_asian	Asian (amarela)	Demography	log1p, z	5565	1064690	1.0324	1.0131	1.0522	0.00094125	0.0030591	False		True
+change	False	stroke	2000-2010	hospital_beds	Hospital beds	Health care	log1p, z	5565	1064690	0.96002	0.94034	0.98011	0.00011294	0.00055059	False		True
+change	False	stroke	2000-2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	5565	1064690	0.99667	0.96765	1.0266	0.8252	0.90535	False		True
+change	False	stroke	2000-2010	obesity_adults	Adult obesity	Health care	z	5154	936694	0.97349	0.94922	0.99838	0.037008	0.10042	False		True
+change	False	stroke	2000-2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	5565	1064690	0.97911	0.95971	0.9989	0.038625	0.10042	False		True
+change	False	stroke	2000-2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	5565	1064690	0.95747	0.93868	0.97663	1.7234e-05	0.00011012	False		True
+change	False	stroke	2000-2010	doctors	Doctors	Health-care access	log1p, z	5565	1064690	0.99234	0.96207	1.0236	0.62648	0.78815	False		True
+change	False	stroke	2000-2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	5565	1064690	1.0144	0.98921	1.0402	0.26525	0.44399	False		True
+change	False	stroke	2000-2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	5565	1064690	1.0159	0.99251	1.0398	0.18458	0.37888	False		True
+change	False	stroke	2000-2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	5565	1064690	1.0032	0.98189	1.0249	0.77216	0.88571	False		True
+change	False	stroke	2000-2010	agriculture	Agriculture	Land use	z	5564	1064684	0.96277	0.94614	0.9797	1.9764e-05	0.00011012	False		True
+change	False	stroke	2000-2010	pasture	Pasture	Land use	z	5564	1064684	0.98702	0.94932	1.0262	0.51095	0.66423	False		True
+change	False	stroke	2000-2010	natural_forest	Natural forest and savanna	Land use	z	5564	1064684	1.0395	1.0189	1.0605	0.00014892	0.00064533	False		True
+change	False	stroke	2000-2010	urban_area	Urban area	Land use	log1p, z	5564	1064684	1.0024	0.97982	1.0255	0.83571	0.90535	False		True
+change	False	stroke	2000-2010	mining_area	Mining area	Land use	log1p, z	5564	1064684	0.99017	0.97641	1.0041	0.16653	0.37888	False		True
+change	False	stroke	2000-2010	pm25	PM2.5	Air, fire and pesticides	z	5565	1064690	1.0337	0.9729	1.0983	0.28375	0.44399	False		True
+change	False	stroke	2000-2010	no2	NO2	Air, fire and pesticides	log1p, z	5565	1064690	1.007	0.97143	1.0438	0.70506	0.83325	False		True
+change	False	stroke	2000-2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	5565	1064690	1.007	0.97588	1.0392	0.66146	0.80615	False		True
+change	False	stroke	2000-2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	5565	1064690	0.98659	0.96328	1.0105	0.26817	0.44399	False		True

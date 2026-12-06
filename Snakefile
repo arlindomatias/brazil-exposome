@@ -1277,7 +1277,7 @@ rule exwas_other_change:
     input:
         observed_expected=lambda w: f"data/{EXWAS_SETS[w.kind]['group']}/{EXWAS_SETS[w.kind]['oe']}",
         registry=lambda w: f"data/{EXWAS_SETS[w.kind]['group']}/{EXWAS_SETS[w.kind]['registry']}",
-        exposome="results/exposome_long.tsv",
+        exposome="results/exposome_census_mean.tsv",
         coordinates="data/municipality_coordinates.tsv",
         variables="scripts/exposome/map_variables.py",
     output:
@@ -1339,6 +1339,21 @@ rule exposome_long:
         "envs/timeseries.yaml"
     script:
         "scripts/exposome/exposome_long.py"
+
+
+rule exposome_census_mean:
+    """Exposome averaged over census years (config outcomes.exwas.exposome_means) for the outcome ExWAS."""
+    input:
+        exposome="results/exposome_long.tsv",
+    output:
+        mean="results/exposome_census_mean.tsv",
+        variables="results/exposome_census_mean_variables.tsv",
+    log:
+        "logs/exposome_census_mean.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/exposome/census_mean.py"
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -1838,7 +1853,7 @@ for SRC, SIN in OUT_SOURCES.items():
         input:
             observed_expected=P("data/neurodegenerative_diseases/outcome_observed_expected.tsv"),
             registry=P("data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz"),
-            exposome="results/exposome_long.tsv",
+            exposome="results/exposome_census_mean.tsv",
             coordinates="data/municipality_coordinates.tsv",
             variables="scripts/exposome/map_variables.py",
         output:
@@ -1860,7 +1875,7 @@ for SRC, SIN in OUT_SOURCES.items():
         input:
             observed_expected=P("data/neurodegenerative_diseases/outcome_observed_expected_{sex}.tsv"),
             registry=P("data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz"),
-            exposome="results/exposome_long.tsv",
+            exposome="results/exposome_census_mean.tsv",
             coordinates="data/municipality_coordinates.tsv",
             variables="scripts/exposome/map_variables.py",
         output:
