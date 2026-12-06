@@ -2424,9 +2424,17 @@ REPORT_FIGURES = (
     + ["plots/altitude_municipality_map.png"]
     + expand("plots/{grid}_municipality_map.png", grid=config["maps"]["grids"])
     + expand("plots/maps_correlation_{year}.png", year=YEARS)
-    + ["plots/maps_mfa_groups.png", "plots/maps_mfa_scores_2d.png",
-       "plots/neurodegenerative_diseases/outcome_smr_map.png",
-       "plots/neurodegenerative_diseases/exwas_outcomes_change.png"]
+    + ["plots/maps_mfa_groups.png", "plots/maps_mfa_scores_2d.png"]
+    + [f"plots/neurodegenerative_diseases/{s}.png" for s in config["outcomes"]["smr_maps"]]
+    + [f"plots/neurodegenerative_diseases/admissions_{s.replace('outcome_', '')}.png" for s in config["outcomes"]["smr_maps"]]
+    + [f"plots/neurodegenerative_diseases/{f}.png" for f in (
+        "asr_joinpoint", "joinpoint_aapc", "admissions_asr_joinpoint", "apc_effects", "admissions_apc_effects",
+        "smr_by_fifth", "smr_fifth_ratio_regions", "admissions_smr_by_fifth", "exwas_sex_comparison",
+        "exwas_outcomes_change", "admissions_exwas_outcomes_change", "exwas_outcomes_change_restricted_10",
+        "exwas_source_concordance", "exwas_negative_controls", "exwas_mixtures", "exwas_outcomes_change_nonlinear",
+        "exwas_outcomes_change_variance")]
+    + ["plots/births/birth_indicators_trend.png", "plots/births/birth_outcome_map.png",
+       "plots/births/birth_outcome_map_more.png", "plots/births/births_exwas_change.png"]
 )
 
 
@@ -2460,9 +2468,18 @@ rule report:
         mfa_loadings="results/maps_mfa_loadings.tsv",
         mfa_rv="results/maps_mfa_rv.tsv",
         pesticide_sources="results/pesticide_sources_comparison.tsv",
-        outcome_summary="results/neurodegenerative_diseases/outcome_summary.tsv",
-        outcome_quintiles="results/neurodegenerative_diseases/outcome_smr_quintiles.tsv",
-        exwas_change="results/neurodegenerative_diseases/exwas_outcomes_change.tsv",
+        outcome_tables=[f"results/neurodegenerative_diseases/{f}.tsv" for f in (
+            "outcome_definitions", "outcome_summary", "admissions_summary", "joinpoint_aapc", "admissions_joinpoint_aapc",
+            "asr_by_year", "apc_summary", "apc_local_drifts", "smr_fifth_summary", "admissions_smr_fifth_summary",
+            "exwas_sex_heterogeneity", "admissions_exwas_sex_heterogeneity", "asr_sex_ratio", "exwas_outcomes_change",
+            "admissions_exwas_outcomes_change", "exwas_outcomes_change_restricted_10",
+            "exwas_outcomes_change_restricted_5", "exwas_source_concordance", "exwas_negative_controls",
+            "exwas_negative_controls_rr", "exwas_outcomes_change_mixtures", "admissions_exwas_outcomes_change_mixtures",
+            "exwas_outcomes_change_mixtures_controls", "exwas_outcomes_change_nonlinear",
+            "exwas_outcomes_change_nonlinear_curves", "exwas_outcomes_change_variance",
+            "admissions_exwas_outcomes_change_variance", "admissions_hospital_outcomes")]
+        + ["results/births/birth_outcome_summary.tsv", "results/births/births_exwas_change.tsv",
+           "results/births/birth_indicators_by_year.tsv"],
         session="reports/sessionInfo.txt",
         config="config.yaml",
         envs=sorted(str(p) for p in Path("envs").glob("*.yaml")),
@@ -2476,6 +2493,15 @@ rule report:
             "scripts/exposome/plot_maps_mfa_2d.py",
             "scripts/outcomes/plot_outcomes.py",
             "scripts/outcomes/plot_outcomes_change.py",
+            "scripts/outcomes/plot_joinpoint.py",
+            "scripts/outcomes/plot_apc.py",
+            "scripts/outcomes/plot_smr_by_fifth.py",
+            "scripts/outcomes/plot_sex_comparison.py",
+            "scripts/outcomes/source_concordance.py",
+            "scripts/outcomes/negative_controls.py",
+            "scripts/outcomes/plot_exwas_mixtures.py",
+            "scripts/outcomes/plot_exwas_change_followup.py",
+            "scripts/births/plot_birth_outcomes.py",
         ],
     output:
         "reports/report.html",

@@ -86,9 +86,6 @@ mfa_groups = tsv(inp.mfa_groups)
 mfa_load = tsv(inp.mfa_loadings)
 mfa_rv = tsv(inp.mfa_rv)
 pest = tsv(inp.pesticide_sources)
-out_summary = tsv(inp.outcome_summary)
-out_quint = tsv(inp.outcome_quintiles, dtype={"mun": str})
-exwas = tsv(inp.exwas_change)
 grids = cfg["maps"]["grids"]
 short = cfg["maps"]["correlation"]["short_labels"]
 outcomes = cfg["outcomes"]
@@ -162,9 +159,10 @@ health outcomes recorded by the Brazilian public health information systems (DAT
 1. **The exposome** ({n_layers} layers, {n_vars} variables): one table per layer, keyed on the municipality and the
    census year, assembled into one long table and a variable dictionary. A subset of the variables is mapped,
    correlated and summarised with a multiple factor analysis.
-2. **Outcomes**, one group at a time. The current group is **neurodegenerative diseases** (dementia, Alzheimer
-   disease, Parkinson disease) from the Mortality Information System (SIM): standardised mortality ratios per
-   municipality and period, and exposome-wide association studies of their change over time.
+2. **Outcomes**, one group at a time: **neurodegenerative diseases** (dementia, Alzheimer disease, Parkinson disease
+   and related outcomes) from deaths (SIM) and SUS hospital admissions (SIH), and **live births** (SINASC):
+   standardised ratios per municipality and period, trends, age–period–cohort models, socioeconomic gradients, and
+   exposome-wide association studies of their change over time with a set of robustness checks.
 
 Everything is produced by one Snakemake workflow (`Snakefile`, settings in `config.yaml`). The code that drew each
 figure is behind its "Show code" button.""")
@@ -375,107 +373,358 @@ figure("plots/maps_mfa_scores_2d.png",
        "state) and within states; colours = regions.")
 
 # ---- Neurodegenerative outcomes ------------------------------------------------------------------------------------
-r.h2("Outcome: neurodegenerative diseases")
 defs = outcomes["definitions"]
-drows = []
-for key, d in defs.items():
-    if d.get("source", "underlying") == "any_mention":
-        codes = (f"{', '.join(d['any'])} on any line of the certificate; deaths with "
-                 f"{', '.join(d['exclude_any'])} anywhere left out")
-    else:
-        codes = f"underlying cause {', '.join(d['codes'])}"
-    drows.append({"outcome": key, "label": d["label"], "definition (ICD-10)": codes})
-r.md("""Deaths come from the DATASUS Mortality Information System (SIM, 1996–2024; all causes, municipality of
-residence). Age is the main risk factor, so each municipality is compared with the deaths **expected** from the
-national sex × 5-year-age rates of the same period applied to its population: the standardised mortality ratio
-(SMR) is observed / expected, 1 = the national level of that period. Small municipalities have few expected deaths,
-so the maps show empirical Bayes SMRs (Poisson–gamma, national prior), pulled towards 1 in proportion to their
-noise.""")
-r.table(pd.DataFrame(drows), "Outcome definitions (`config.yaml`, `outcomes.definitions`).")
-
-periods = [f"{a}-{b}" for a, b in outcomes["map_periods"]]
-s = out_summary[out_summary["period"].isin(periods)].copy()
 labels = {k: v["label"] for k, v in defs.items()}
-s["outcome"] = s["outcome"].map(labels)
-deaths = s.pivot(index="outcome", columns="period", values="deaths_used").reindex(columns=periods)
-r.table(deaths.astype(int).reset_index(), "Deaths used per period (known sex and age, municipality in the mesh).")
-reg_cols = {"smr_north": "North", "smr_northeast": "Northeast", "smr_center_west": "Center-West",
-            "smr_southeast": "Southeast", "smr_south": "South"}
-reg = s[["period", "outcome", *reg_cols]].rename(columns=reg_cols)
-for c in reg_cols.values():
-    reg[c] = reg[c].map(lambda x: f"{x:.2f}")
-r.table(reg, "SMR by region (observed / expected deaths of the region's municipalities).", digits=2)
-dem = s[s["outcome"] == labels["dementia"]].set_index("period")
-lt5 = s.set_index(["outcome", "period"])["expected_lt5_pct"]
-r.md(f"""The regional gradient is strong and narrows over time: the dementia SMR of the North went
-{arrow(dem['smr_north'].reindex(periods))} and that of the Northeast {arrow(dem['smr_northeast'].reindex(periods))},
-while the Southeast went {arrow(dem['smr_southeast'].reindex(periods))}. Low SMRs in the North and Northeast mostly
-reflect diagnosis and certification (the "richer = higher SMR" pattern is the opposite of the known epidemiology of
-dementia), and the catch-up over time reflects better registration. In {periods[0]} {num(lt5[(labels['dementia'], periods[0])])}%
-of the municipalities expected fewer than 5 dementia deaths (Parkinson: {num(lt5[(labels['parkinson'], periods[-1])])}%
-even in {periods[-1]}), so their SMRs are strongly shrunk. The last period stops in {outcomes['map_periods'][-1][1]},
-before the COVID-19 surge.""")
-figure(f"plots/{NEURO}/outcome_smr_map.png",
-       "Empirical Bayes SMR in quintiles, rows = periods, columns = outcomes. Cut points are computed for each "
-       "outcome × period (printed under each map), because every period has its own national level.")
-
-r.h3("Change ExWAS")
-ch = outcomes["change"]
-p1, p2 = ch["periods"]
+labels.update({k: v["label"] for k, v in outcomes["negative_controls"].items()})
+adm = cfg["admissions"]
+ADM_P = [f"{a}-{b}" for a, b in adm["map_periods"]]
+DTH_P = [f"{a}-{b}" for a, b in outcomes["map_periods"]]
+dp1, dp2 = outcomes["change"]["periods"]
+ap1, ap2 = adm["change"]["periods"]
 alpha = outcomes["exwas"]["alpha"]
 mark = outcomes["exwas"]["mark_min_rr"]
-r.md(f"""An exposome-wide association study (ExWAS) of the **change** of each outcome, rather than its level,
-asks whether the exposome of earlier census years ({', '.join(map(str, outcomes['exwas']['exposome_years']))})
-predicts where mortality above the age-expected level grew or fell. One model per outcome × exposome year ×
-mapped variable (z-scored; log first when very skewed). **Change** between {p1[0]}–{p1[1]} and {p2[0]}–{p2[1]}: binomial model of the deaths of the second period out of
-both, offset log(E₂ / E₁), adjusted for the change in the % of ill-defined causes of all deaths (registration
-quality) and state fixed effects, standard errors clustered by state. RR = ratio of SMR₂ / SMR₁ per SD.
-
-Benjamini–Hochberg within outcome × exposome year; an effect is marked when q < {alpha} and RR ≥ {mark} or ≤
-1/{mark}. The models are not adjusted for the initial SMR (that adjustment invites regression to the mean).""")
-ex = exwas[exwas["baseline"].astype(str).isin(["False", "no", "0"])].copy()
-ex["outcome"] = ex["outcome"].map(labels)
-cnt = (ex.groupby(["approach", "outcome", "exposome_year"])
-       .agg(exposures=("exposure", "size"),
-            significant=("q_bh", lambda q: int((q < alpha).sum())),
-            marked=("marked", "sum")).reset_index())
-cnt["exposome_year"] = cnt["exposome_year"].astype(str)
-r.table(cnt, "Exposures tested, significant (q < 0.05) and marked per approach × outcome × exposome year.")
-yr = max(outcomes["exwas"]["exposome_years"])
 
 
-def ex_text(approach, outcome_key, k=3):
-    d = ex[(ex["approach"] == approach) & (ex["outcome"] == labels[outcome_key])
-           & (ex["exposome_year"] == yr) & ex["marked"]]
-    up = d.sort_values("rr", ascending=False).head(k)
-    down = d.sort_values("rr").head(k)
+def T(name):
+    return tsv(os.path.join("results", NEURO, f"{name}.tsv"))
+
+
+def nfig(stem, caption, marker=None):
+    figure(f"plots/{NEURO}/{stem}.png", caption, code=[marker or stem.replace("admissions_", "")])
+
+
+odef = T("outcome_definitions")
+r.h2("Outcome: neurodegenerative diseases")
+r.md(f"""Two DATASUS systems give the outcomes: **deaths** from the Mortality Information System (SIM, 1996–2024;
+underlying cause, or any line of the certificate) and **SUS hospital admissions** from the Hospital Information
+System (SIH, {adm['change']['annual'][0]}–2024; AIH type 1, main diagnosis, or any diagnosis), both by municipality of
+residence. Every analysis is run identically on both (same scripts, `params.source`), so that a finding seen in two
+independent registration systems can be told from an artefact of one. Admissions cover only SUS-financed care and
+mix disease, access to hospitals and dependence on SUS.
+
+Besides the neurodegenerative outcomes, the list holds mixed dementia categories and three non-degenerative
+comparators (multiple sclerosis, epilepsy, stroke), each tagged with a category.""")
+r.table(odef[["outcome", "label", "category", "codes", "admissions"]],
+        "Outcome definitions (`results/neurodegenerative_diseases/outcome_definitions.tsv`; deaths by underlying cause "
+        "unless stated; admissions by main diagnosis).")
+
+# -- SMR / SAR maps
+r.h3("Standardised ratios and maps")
+r.md(f"""Age is the main risk factor, so each municipality is compared with the events **expected** from the national
+sex × 5-year-age rates of the same period applied to its population: the standardised mortality ratio (SMR, deaths)
+or admission ratio (SAR, admissions) is observed / expected, 1 = the national level of that period. Small
+municipalities have few expected events, so the maps show empirical Bayes ratios (Poisson–gamma, national prior).
+The maps use the two periods of the change analyses: deaths {' and '.join(DTH_P)}, admissions {' and '.join(ADM_P)}
+(the last stops before the COVID-19 surge).""")
+reg_names = {"north": "North", "northeast": "Northeast", "center_west": "Center-West", "southeast": "Southeast",
+             "south": "South"}
+
+
+def region_table(df, pref, periods, unit_col):
+    d = df[df["period"].isin(periods)].copy()
+    d["outcome"] = d["outcome"].map(labels)
+    cols = {f"{pref}_{k}": v for k, v in reg_names.items()}
+    out = d[["period", "outcome", unit_col, *cols]].rename(columns={**cols, unit_col: "events"})
+    out["events"] = out["events"].astype(int)
+    return out
+
+
+s_d = T("outcome_summary")
+s_a = T("admissions_summary")
+r.table(region_table(s_d, "smr", DTH_P, "deaths_used"), "Deaths used and SMR by region per period.", digits=2,
+        collapsed=True)
+r.table(region_table(s_a, "sar", ADM_P, "admissions_used"), "Admissions used and SAR by region per period.",
+        digits=2, collapsed=True)
+dd = s_d[s_d["outcome"] == "dementia"].set_index("period")
+da = s_a[s_a["outcome"] == "dementia"].set_index("period")
+r.md(f"""Dementia deaths show a steep north–south gradient that narrows: SMR North {arrow(dd['smr_north'].reindex(DTH_P))},
+Northeast {arrow(dd['smr_northeast'].reindex(DTH_P))}, South {arrow(dd['smr_south'].reindex(DTH_P))}. Admissions
+follow the same geography (dementia SAR South {arrow(da['sar_south'].reindex(ADM_P))}, Northeast
+{arrow(da['sar_northeast'].reindex(ADM_P))}). "Richer = higher" is the opposite of the known epidemiology of
+dementia: low ratios in the North and Northeast mostly reflect diagnosis, certification and access, and the
+catch-up over time reflects better registration.""")
+for stem in cfg["outcomes"]["smr_maps"]:
+    nfig(stem, "Empirical Bayes SMR (deaths) in quintiles, rows = periods, columns = outcomes; cut points per outcome "
+               "× period; grey = no variation to rank (prior variance ~0).")
+    nfig("admissions_" + stem.replace("outcome_", ""), "The same for SUS admissions (SAR).")
+
+# -- ASR and joinpoint
+r.h3("Age-standardised rates and joinpoint trends")
+jd, ja = T("joinpoint_aapc"), T("admissions_joinpoint_aapc")
+asr = T("asr_by_year")
+
+
+def aapc_table():
+    a = jd[(jd["area"] == "Brazil") & (jd["sex"] == "all")][["series", "joinpoints", "aapc", "aapc_lo", "aapc_hi"]]
+    b = ja[(ja["area"] == "Brazil") & (ja["sex"] == "all")][["series", "joinpoints", "aapc"]]
+    m = a.merge(b, on="series", how="left", suffixes=("_deaths", "_admissions"))
+    m.insert(1, "label", m["series"].map(lambda k: labels.get(k, k.replace("_", " "))))
+    return m
+
+
+ab = aapc_table().set_index("series")
+asr_dem = asr[(asr["series"] == "dementia") & (asr["area"] == "Brazil") & (asr["sex"] == "all")].set_index("year")
+y0, y1 = int(asr_dem.index.min()), int(asr_dem.index.max())
+reg_aapc = jd[(jd["series"] == "dementia") & (jd["sex"] == "all") & (jd["area"] != "Brazil")].set_index("area")["aapc"]
+r.md(f"""Age-standardised rates (Segi world standard) per year, {y0}–{y1}, for Brazil, the regions and each sex,
+with joinpoint regression (log-linear segments, up to {outcomes['joinpoint']['max_joinpoints']} joinpoints chosen by
+BIC) and the average annual percent change (AAPC). Reference series: ill-defined causes and all causes. The dementia
+death rate went from {num(asr_dem.loc[y0, 'asr'])} to {num(asr_dem.loc[y1, 'asr'])} per 100,000 (AAPC
+{num(ab.loc['dementia', 'aapc_deaths'])}%; joinpoints {ab.loc['dementia', 'joinpoints_deaths']}), Alzheimer
+{num(ab.loc['alzheimer', 'aapc_deaths'])}%, Parkinson {num(ab.loc['parkinson', 'aapc_deaths'])}%, while ill-defined
+causes fell {num(abs(ab.loc['ill_defined', 'aapc_deaths']))}% a year. The rise is fastest where registration was poorest
+(dementia AAPC {', '.join(f'{k} {num(v)}%' for k, v in reg_aapc.items())}). Admissions grow much less (dementia AAPC
+{num(ab.loc['dementia', 'aapc_admissions'])}%, Alzheimer {num(ab.loc['alzheimer', 'aapc_admissions'])}%): death
+certificates, not hospital care, carry most of the rise.""")
+r.table(aapc_table(), "AAPC (%) of the age-standardised rates, Brazil, deaths (with 95% CI) and SUS admissions.",
+        digits=2, collapsed=True)
+nfig("asr_joinpoint", "Age-standardised death rates and joinpoint fits, Brazil and regions.")
+nfig("joinpoint_aapc", "AAPC of the death rates by area and sex.")
+nfig("admissions_asr_joinpoint", "Age-standardised SUS admission rates and joinpoint fits.")
+
+# -- APC
+r.h3("Age–period–cohort")
+apc = T("apc_summary")
+ad = apc[(apc["area"] == "Brazil") & (apc["sex"] == "all")].set_index("series")
+ld = T("apc_local_drifts")
+ldd = ld[(ld["series"] == "dementia") & (ld["area"] == "Brazil") & (ld["sex"] == "all")]
+r.md(f"""POPSVS stops at 80+, so the age–period–cohort model uses IBGE population projections by state to 90+ and SIM
+deaths re-read by state, ages {apc['ages'].iloc[0]}, 5-year periods and cohorts (estimable functions: net drift,
+local drifts, period and cohort RR). Net drift of the death rates: dementia {num(ad.loc['dementia', 'net_drift'])}%
+a year, Alzheimer {num(ad.loc['alzheimer', 'net_drift'])}%, Parkinson {num(ad.loc['parkinson', 'net_drift'])}%,
+ill-defined causes {num(ad.loc['ill_defined', 'net_drift'])}% a year. The local drift of dementia rises with age
+({num(ldd['local_drift'].iloc[0])}% at {ldd['age_group'].iloc[0]} → {num(ldd['local_drift'].iloc[-1])}% at
+{ldd['age_group'].iloc[-1]}): a period effect concentrated in the oldest, the signature of certification catching
+up rather than of younger cohorts carrying more risk.""")
+nfig("apc_effects", "Age–period–cohort effects of the death rates (age curve, period and cohort RR, local drifts).")
+nfig("admissions_apc_effects", "The same for SUS admissions.")
+
+# -- fifths
+r.h3("Socioeconomic gradient: ratio by income and illiteracy fifth")
+f5 = T("smr_fifth_summary")
+f5a = T("admissions_smr_fifth_summary")
+fb = f5[(f5["area"] == "Brazil") & (f5["variable"] == "income_per_capita")].set_index(["outcome", "period"])
+fa = f5a[(f5a["area"] == "Brazil") & (f5a["variable"] == "income_per_capita")].set_index(["outcome", "period"])
+within = f5[(f5["outcome"] == "dementia") & (f5["variable"] == "income_per_capita") & (f5["period"] == DTH_P[-1])
+            & f5["area"].isin(["South", "Southeast"])].set_index("area")["ratio_top_bottom"]
+r.md(f"""Municipalities are cut into population-weighted fifths of income per capita and of illiteracy of the census
+year at or before the start of each period, over Brazil and within each region. Dementia SMR of the richest /
+poorest fifth: {arrow([fb.loc[('dementia', p), 'ratio_top_bottom'] for p in DTH_P])} ({' → '.join(DTH_P)}), while
+ill-defined causes among the deaths of the poorest fifth went {arrow([fb.loc[('dementia', p), 'ill_defined_bottom'] for p in DTH_P])}%.
+The gradient persists within the South and Southeast ({', '.join(f'{k} {num(v)}' for k, v in within.items())}) and
+for admissions (dementia SAR {arrow([fa.loc[('dementia', p), 'ratio_top_bottom'] for p in ADM_P])}).""")
+nfig("smr_by_fifth", "SMR by fifth of income per capita and illiteracy, Brazil, per period.")
+nfig("smr_fifth_ratio_regions", "Richest / poorest fifth SMR ratio within each region.")
+nfig("admissions_smr_by_fifth", "SAR by fifth, SUS admissions.")
+
+# -- sex
+r.h3("Sex")
+het = T("exwas_sex_heterogeneity")
+heta = T("admissions_exwas_sex_heterogeneity")
+sr = T("asr_sex_ratio")
+srb = sr[(sr["area"] == "Brazil") & (sr["rate"] == "asr")]
+fm = {o: srb[srb["series"] == o].sort_values("year")["ratio_female_male"].iloc[[0, -1]].tolist()
+      for o in ["dementia", "alzheimer", "parkinson"]}
+r.md(f"""Observed / expected and the change ExWAS were refitted within each sex (national rates of that sex) and the
+log RRs compared with a z test (Benjamini–Hochberg). Exposures whose association differs between sexes:
+{int(het['heterogeneous'].sum())} for deaths ({', '.join(sorted(set(het.loc[het['heterogeneous'], 'outcome'].map(labels))))
+or 'none'}), {int(heta['heterogeneous'].sum())} for admissions. Female / male age-standardised death rate ratio,
+first → last year: dementia {arrow(fm['dementia'])}, Alzheimer {arrow(fm['alzheimer'])}, Parkinson
+{arrow(fm['parkinson'])}.""")
+nfig("exwas_sex_comparison", "Change ExWAS RR in women vs men (deaths); outlined = heterogeneous.")
+
+# -- Change ExWAS
+r.h3("Change ExWAS")
+yr = str(outcomes["exwas"]["exposome_years"][0])
+r.md(f"""An exposome-wide association study (ExWAS) of the **change** of each outcome, rather than its level, asks
+whether the exposome predicts where the ratio grew or fell. Exposome = **mean of the 2000 and 2010 censuses** per
+municipality (variables with one census year keep it); exposures = the mapped variables (z-scored; log first when
+very skewed). Change between {dp1[0]}–{dp1[1]} and {dp2[0]}–{dp2[1]} (deaths) or {ap1[0]}–{ap1[1]} and
+{ap2[0]}–{ap2[1]} (admissions): binomial model of the events of the second period out of both, offset
+log(E₂ / E₁), adjusted for the change in registration (deaths: % ill-defined causes of all deaths; admissions:
+all-cause SUS admission O/E) and state fixed effects, standard errors clustered by state. RR = ratio of the final /
+initial ratio per SD of the exposure. Benjamini–Hochberg within outcome; marked = q < {alpha} and RR ≥ {mark} or ≤
+1/{mark}.""")
+exd = T("exwas_outcomes_change")
+exa = T("admissions_exwas_outcomes_change")
+
+
+def count(ex):
+    e = ex[~ex["baseline"].astype(bool)]
+    c = e.groupby("outcome").agg(exposures=("exposure", "size"), significant=("q_bh", lambda q: int((q < alpha).sum())),
+                                 marked=("marked", "sum"))
+    return c
+
+
+cn = count(exd).join(count(exa), lsuffix="_deaths", rsuffix="_admissions").reindex(list(defs))
+cn.insert(0, "label", [labels[o] for o in cn.index])
+r.table(cn.reset_index(), "Exposures tested, significant and marked, deaths and SUS admissions.", collapsed=True)
+
+
+def ex_text(ex, o, k=4):
+    d = ex[(ex["outcome"] == o) & ex["marked"]]
+    up = d[d["rr"] > 1].sort_values("rr", ascending=False).head(k)
+    down = d[d["rr"] < 1].sort_values("rr").head(k)
     f = lambda t: ", ".join(f"{lc(l)} ({num(v)})" for l, v in zip(t["label"], t["rr"]))
-    return f"higher {f(up)}; lower {f(down)}" if len(d) else "none marked"
+    parts = ([f"higher with {f(up)}"] if len(up) else []) + ([f"lower with {f(down)}"] if len(down) else [])
+    return "; ".join(parts) if parts else "none marked"
 
 
-r.md(f"""With the {yr} exposome, the change in dementia and Alzheimer mortality follows the poverty / sanitation /
-education axis in the direction of **faster growth in poorer municipalities**: change, dementia: {ex_text('change', 'dementia')};
-Alzheimer: {ex_text('change', 'alzheimer')}.
-Parkinson disease and non-Alzheimer dementia on any line of the certificate have
-{int(cnt[cnt['outcome'].isin([labels['parkinson'], labels['dementia_any_mention']])]['marked'].sum())} marked effects
-in all. Read together with the SMR maps, this is mainly **registration catching up** where certification of
-dementia was poorest, not evidence that deprivation causes a faster rise in dementia mortality.""")
-figure(f"plots/{NEURO}/exwas_outcomes_change.png",
-       f"Change ExWAS ({p1[0]}–{p1[1]} → {p2[0]}–{p2[1]}): RR per SD of each mapped variable, columns = outcome × "
-       f"exposome year; * = marked.")
+r.md(f"""Dementia and Alzheimer grow faster in poorer municipalities. Deaths, dementia: {ex_text(exd, 'dementia')}.
+Alzheimer: {ex_text(exd, 'alzheimer')}. Admissions, dementia: {ex_text(exa, 'dementia')}. Parkinson disease has
+{int(cn.loc['parkinson', 'marked_deaths'])} marked exposures for deaths and multiple sclerosis
+{int(cn.loc['multiple_sclerosis', 'marked_deaths'])}.""")
+nfig("exwas_outcomes_change", "Change ExWAS of the deaths: RR per SD of each mapped variable; * = marked; columns "
+                              "grouped by outcome category.")
+nfig("admissions_exwas_outcomes_change", "Change ExWAS of the SUS admissions.")
+
+# -- Robustness
+r.h3("Is the socioeconomic axis only registration?")
+r.md("""The socioeconomic associations could be the catching-up of diagnosis and certification in poorer places.
+Six checks, each run on deaths and admissions.""")
+rs10 = T("exwas_outcomes_change_restricted_10")
+rs5 = T("exwas_outcomes_change_restricted_5")
+pv = {k: t[(t["outcome"] == o) & (t["exposure"] == "poverty")]["rr"].iloc[0]
+      for k, t in (("all", exd), ("10", rs10), ("5", rs5)) for o in ["dementia"]}
+pva = {k: t[(t["outcome"] == "alzheimer") & (t["exposure"] == "poverty")]["rr"].iloc[0]
+       for k, t in (("all", exd), ("10", rs10), ("5", rs5))}
+nmun = {k: int(t[t["outcome"] == "dementia"]["n"].median()) for k, t in (("10", rs10), ("5", rs5))}
+lim = outcomes["exwas"]["restrict_ill_defined"]
+r.md(f"""**1. Well-registered municipalities only.** Refit in municipalities with < {lim[0]}% ({nmun['10']:,}
+municipalities with dementia deaths) or < {lim[1]}% ({nmun['5']:,}) of all deaths from ill-defined causes in the
+initial period. Poverty RR, dementia deaths {num(pv['all'])} → {num(pv['10'])} → {num(pv['5'])}; Alzheimer
+{num(pva['all'])} → {num(pva['10'])} → {num(pva['5'])}: the axis does not weaken where registration was already
+good.""")
+nfig("exwas_outcomes_change_restricted_10", f"Change ExWAS of the deaths, municipalities with < {lim[0]}% ill-defined "
+                                            "deaths in the initial period.", "exwas_outcomes_change")
+conc = T("exwas_source_concordance")
+exlab = dict(zip(exd["exposure"], exd["label"]))
+
+
+def rep_labels(text):
+    """'poverty 1.51/2.59; ...' -> 'poverty (RR 1.51 deaths, 2.59 admissions), ...' with labels."""
+    out = []
+    for part in str(text).split("; "):
+        e, v = part.rsplit(" ", 1)
+        a, b = v.split("/")
+        out.append(f"{lc(exlab.get(e, e))} ({a} / {b})")
+    return ", ".join(out) + " (RR deaths / admissions)"
+
+cc = conc[conc["version"] == "all"].set_index("outcome")
+cc10 = conc[conc["version"] == f"restricted_{lim[0]}"].set_index("outcome")
+r.md(f"""**2. Deaths vs admissions.** Two independent systems agree for dementia and Alzheimer (correlation of the log
+RRs {num(cc.loc['dementia', 'corr_log_rr'])} / {num(cc.loc['alzheimer', 'corr_log_rr'])}; {num(cc10.loc['dementia', 'corr_log_rr'])} /
+{num(cc10.loc['alzheimer', 'corr_log_rr'])} in well-registered municipalities; exposures marked in both in the same
+direction for Alzheimer: {rep_labels(cc.loc['alzheimer', 'replicated_exposures'])}; none opposite) and not for the other outcomes (Parkinson
+{num(cc.loc['parkinson', 'corr_log_rr'])}, multiple sclerosis {num(cc.loc['multiple_sclerosis', 'corr_log_rr'])},
+stroke {num(cc.loc['stroke', 'corr_log_rr'])}).""")
+nfig("exwas_source_concordance", "Change ExWAS RR of each exposure, deaths vs SUS admissions, one panel per outcome.")
+nc = T("exwas_negative_controls")
+ncr = T("exwas_negative_controls_rr")
+pov = ncr[(ncr["exposure"] == "poverty") & (ncr["source"] == "deaths")].set_index("outcome")["rr"]
+ncd = nc[(nc["source"] == "deaths") & (nc["case"] == "dementia")]
+r.md(f"""**3. Control outcomes.** The same model for outcomes outside the neurological set at ages 60+ (all causes,
+defined causes, ischaemic heart disease, cancer, external causes) and stroke. They share the direction (correlation
+with dementia {num(ncd['corr_log_rr'].min())}–{num(ncd['corr_log_rr'].max())}) but not the strength: poverty RR,
+deaths: dementia {num(pov['dementia'])}, Alzheimer {num(pov['alzheimer'])}, all causes {num(pov['all_causes'])},
+ischaemic heart {num(pov['ischaemic_heart'])}, cancer {num(pov['cancer'])}, external causes {num(pov['injuries'])}.
+Part of the gradient is a general convergence of poorer municipalities; most of it is specific to dementia.""")
+nfig("exwas_negative_controls", "Dementia and Alzheimer change ExWAS next to the control outcomes.")
+mx = T("exwas_outcomes_change_mixtures")
+mxa = T("admissions_exwas_outcomes_change_mixtures")
+mxc = T("exwas_outcomes_change_mixtures_controls")
+ps_ = lambda t, o, s: t[(t["outcome"] == o) & (t["set"] == s)]["psi_rr"].iloc[0]
+r.md(f"""**4. Mixtures (quantile g-computation).** Each set (socioeconomic, health-care supply, environment, whole
+exposome) in quartiles in one change model, members oriented so that higher = more deprivation / less supply; psi =
+RR when the whole set rises one quartile. Socioeconomic deprivation: dementia / Alzheimer deaths
+{num(ps_(mx, 'dementia', 'socioeconomic'))} / {num(ps_(mx, 'alzheimer', 'socioeconomic'))}, admissions
+{num(ps_(mxa, 'dementia', 'socioeconomic'))} / {num(ps_(mxa, 'alzheimer', 'socioeconomic'))}; control outcomes
+{num(mxc[mxc['set'] == 'socioeconomic']['psi_rr'].min())}–{num(mxc[mxc['set'] == 'socioeconomic']['psi_rr'].max())};
+Parkinson {num(ps_(mx, 'parkinson', 'socioeconomic'))}. The whole-exposome mixture is unstable (strongly correlated
+members cancel).""")
+nfig("exwas_mixtures", "Quantile g-computation: psi per set and outcome (deaths and admissions) and the weights of "
+                       "the socioeconomic set.")
+nl = T("exwas_outcomes_change_nonlinear")
+cv = T("exwas_outcomes_change_nonlinear_curves")
+c = cv[(cv["outcome"] == "dementia") & (cv["exposure"] == "poverty")].set_index(["model", "percentile"])["rr"]
+r.md(f"""**5. Shape.** Natural cubic spline (4 df) vs linear for each exposure (quasi-likelihood F test, ΔQAIC). With
+~5,000 municipalities most exposures of the frequent outcomes test non-linear (dementia
+{int(nl[nl['outcome'] == 'dementia']['nonlinear'].sum())} of {int((nl['outcome'] == 'dementia').sum())}), so the
+shapes matter: the socioeconomic curves rise up to about the 75th percentile and flatten (dementia vs the median
+municipality, poverty P1 {num(c[('spline', 1.0)])}, P75 {num(c[('spline', 75.0)])}, P99 {num(c[('spline', 99.0)])};
+linear P99 {num(c[('linear', 99.0)])}), so the linear ExWAS overstates the poorest extreme.""")
+nfig("exwas_outcomes_change_nonlinear", "Exposure-response curves of the change (deaths), spline with 95% CI and "
+                                        "linear.", "exwas_change_nonlinear")
+va = T("exwas_outcomes_change_variance")
+vaa = T("admissions_exwas_outcomes_change_variance")
+vv = lambda t, o, s, sch="random": t[(t["outcome"] == o) & (t["set"] == s) & (t["scheme"] == sch)
+                                     & t["added_to"].isna()]["r2"].iloc[0]
+r.md(f"""**6. Variance explained.** Share of the extra-binomial variance of the change explained (beta-binomial
+R² = 1 − ρ(set) / ρ(null), 10-fold cross-validated). Dementia deaths: state + registration adjuster
+{num(vv(va, 'dementia', 'State + adjuster'))}, exposome {num(vv(va, 'dementia', 'Exposome'))}, everything
+{num(vv(va, 'dementia', 'Exposome + state + adjuster'))}; exposome in unseen states (leave one state out)
+{num(vv(va, 'dementia', 'Exposome', 'leave_one_state_out'))}. The exposome captures the same geography as state and
+registration and adds little beyond them. Admissions: everything {num(vv(vaa, 'dementia', 'Exposome + state + adjuster'))}
+for dementia.""")
+nfig("exwas_outcomes_change_variance", "Cross-validated variance of the change explained by predictor set (deaths).",
+     "exwas_change_variance")
+r.md("""**Reading.** The socioeconomic axis of dementia and Alzheimer survives good registration, replicates in an
+independent system, is 2–4 times stronger than in other causes of old-age death and holds as a block. Diagnosis and
+certification of dementia in particular (rather than ill-defined causes in general) and competing mortality remain
+possible explanations; these data cannot separate them from risk.""")
+
+# -- In-hospital
+hosp = T("admissions_hospital_outcomes")
+hb = hosp[(hosp["scale"] == "period") & (hosp["area"] == "Brazil")].set_index(["outcome", "period"])
+r.h3("SUS admissions: in-hospital outcomes")
+r.md(f"""The SIH records what happened during the stay. Dementia admissions: in-hospital mortality
+{arrow([hb.loc[('dementia', p), 'in_hospital_mortality_pct'] for p in ADM_P])}% ({' → '.join(ADM_P)}), mean stay
+{arrow([hb.loc[('dementia', p), 'mean_days'] for p in ADM_P])} days; multiple sclerosis in-hospital mortality
+{arrow([hb.loc[('multiple_sclerosis', p), 'in_hospital_mortality_pct'] for p in ADM_P])}% (infusion therapy
+admissions).""")
+hp = hosp[(hosp["scale"] == "period") & (hosp["area"] == "Brazil")][
+    ["period", "label", "admissions", "in_hospital_mortality_pct", "mean_days", "icu_pct", "mean_cost"]]
+r.table(hp, "In-hospital outcomes per period, Brazil (crude; cost in nominal BRL).", digits=3, collapsed=True)
+
+# ---- Births -------------------------------------------------------------------------------------------------------
+r.h2("Outcome: live births (SINASC)")
+bs = tsv("results/births/birth_outcome_summary.tsv")
+bx = tsv("results/births/births_exwas_change.tsv")
+by = tsv("results/births/birth_indicators_by_year.tsv")
+bcfg = cfg["births"]
+BP = [f"{a}-{b}" for a, b in bcfg["periods"]]
+bsi = bs.set_index(["indicator", "period"])
+pre = by[(by["area"] == "Brazil") & (by["indicator"] == "preterm")].set_index("year")["pct"]
+r.md(f"""Live births from the Live Birth Information System (SINASC), by municipality of the mother's residence:
+low and very low birth weight, preterm birth, Apgar < 7 at 5 minutes, any congenital anomaly and six anomaly groups.
+Each indicator is standardised for the mother's 5-year age group (O/E, empirical Bayes) in the periods {' and '.join(BP)},
+which are also the change periods (only after the 2011 certificate change: preterm birth jumps from
+{num(pre.loc[2010])}% in 2010 to {num(pre.loc[2012])}% in 2012 when gestational age started to be recorded in weeks).
+Low birth weight: {arrow([bsi.loc[('low_weight', p), 'pct'] for p in BP])}%; any anomaly
+{arrow([bsi.loc[('anomaly', p), 'per_10000'] / 10 for p in BP])} per 1,000 (registration rising); microcephaly O/E in
+the Northeast {num(bsi.loc[('microcephaly', BP[0]), 'ratio_northeast'])} in {BP[0]} (Zika, 2015–2016).""")
+figure("plots/births/birth_indicators_trend.png", "Birth indicators per year, Brazil and regions.",
+       code=["birth_indicators_trend"])
+figure("plots/births/birth_outcome_map.png", "Empirical Bayes O/E of the birth indicators in quintiles, per period.",
+       code=["birth_outcome_map"])
+figure("plots/births/birth_outcome_map_more.png", "The anomaly groups.", code=["birth_outcome_map_more"])
+bm = bx[bx["marked"]]
+r.md(f"""Change ExWAS {BP[0]} → {BP[1]} (same model; adjuster = % of births with an unknown value of the field):
+{len(bm)} marked associations over {bx['outcome'].nunique()} indicators
+({', '.join(f'{o} {n}' for o, n in bm['outcome'].value_counts().items()) or 'none'}).""")
+figure("plots/births/births_exwas_change.png", "Change ExWAS of the birth indicators.", code=["exwas_outcomes_change"])
 
 # ---- Next steps ---------------------------------------------------------------------------------------------------
 r.h2("Limitations and next steps")
 r.md("""- **Ecological design.** Every association is between places, not people; municipal averages hide who is
   exposed and who dies.
-- **Registration.** Dementia is under-recorded as a cause of death, and recording improves with access to care, which
-  follows the socioeconomic gradient. Until registration is separated from risk, socioeconomic associations with
-  dementia mortality should be read as ascertainment first.
-- **Changing definitions.** Some 2022 variables come from different census tables than 2000 and 2010 (garbage
-  collection, formal work, poverty); the dictionary notes each difference.
-- **Next analyses** (planned): age-standardised rates and joinpoint trends for Brazil and regions, an
-  age–period–cohort model, SMR by income and education fifths, sex-stratified analyses, and more outcome groups from
-  SIM, SIH, SINASC and SINAN.""")
+- **Registration and access.** Dementia is under-recorded on death certificates and SUS admissions depend on access
+  and on dependence on SUS; both follow the socioeconomic gradient. The robustness checks narrow, but do not close,
+  the gap between ascertainment and risk.
+- **Changing definitions.** Some 2022 variables come from different census tables than 2000 and 2010; the
+  dictionary notes each difference. Preterm birth and anomaly registration have series breaks.
+- **Next analyses**: drug dispensing (CEAF: anti-dementia and anti-parkinsonian drugs) as an independent indicator of
+  diagnosis, certificate lines and place of death (SIM), and further outcome groups (all causes, SINAN).""")
 
 # ---- Appendix -----------------------------------------------------------------------------------------------------
 outputs = [
@@ -489,9 +738,16 @@ outputs = [
      "plots/maps_correlation_<year>.png", "Correlations between the mapped variables"),
     ("results/maps_mfa_*.tsv, plots/maps_mfa_groups.png, plots/maps_mfa_scores_2d.png", "Multiple factor analysis"),
     ("results/pesticide_sources_comparison.tsv", "SISAGUA vs Censo Agropecuário"),
-    (f"results/{NEURO}/outcome_summary.tsv, outcome_national_rates.tsv, outcome_smr_quintiles.tsv",
-     "Neurodegenerative outcomes: deaths, national rates, SMR quintiles"),
-    (f"results/{NEURO}/exwas_outcomes_change.tsv, plots/{NEURO}/*.png", "Change ExWAS, SMR maps"),
+    (f"results/{NEURO}/outcome_*.tsv, admissions_summary.tsv, admissions_smr_quintiles.tsv",
+     "Neurodegenerative outcomes: events, national rates, SMR / SAR quintiles (deaths, admissions_* for SIH)"),
+    (f"results/{NEURO}/{{,admissions_}}asr_*, joinpoint_*, apc_*, smr_by_fifth*, smr_fifth_summary, smr_by_sex",
+     "Age-standardised rates, joinpoint, age-period-cohort, fifths, sex"),
+    (f"results/{NEURO}/{{,admissions_}}exwas_outcomes_change*.tsv, exwas_sex_heterogeneity.tsv",
+     "Change ExWAS and its restricted, sex, control, non-linear, variance and mixture versions"),
+    (f"results/{NEURO}/exwas_source_concordance*.tsv, exwas_negative_controls*.tsv", "Concordance and control outcomes"),
+    (f"results/{NEURO}/admissions_hospital_outcomes.tsv", "In-hospital outcomes of the SUS admissions"),
+    ("results/births/*.tsv, plots/births/*.png", "Live-birth outcomes and their change ExWAS"),
+    (f"plots/{NEURO}/*.png", "Outcome figures"),
 ]
 r.appendix(outputs, env_files=sorted(inp.envs), config_files=[inp.config], session_file=inp.session)
 r.write(sm.output[0])
