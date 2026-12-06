@@ -784,11 +784,16 @@ outcomes:
     vascular_dementia: {label: "Vascular dementia", codes: [F01]}
     unspecified_dementia: {label: "Unspecified dementia", codes: [F03]}
     other_degenerative: {label: "Other degenerative diseases of the nervous system", codes: [G31]}
-  # SMR map figures (plots/<group>/<stem>.png): stem -> outcomes (columns). Split 2026-12-06 when the outcome list grew.
+    # Non-degenerative neurological comparators shared with the SUS admissions (user request 2026-12-06: same outcomes
+    # for deaths and admissions). Epilepsy is a syndrome of many causes; stroke is cerebrovascular (ICD-10 chapter IX).
+    epilepsy: {label: "Epilepsy and status epilepticus", codes: [G40, G41]}
+    stroke: {label: "Stroke", codes: [I60, I61, I62, I63, I64]}
+  # SMR map figures (plots/<group>/<stem>.png): stem -> outcomes (columns). Split 2026-12-06 when the outcome list grew;
+  # the SUS admission maps use the same split (admissions_map*, without dementia_any_mention).
   smr_maps:
     outcome_smr_map: [dementia, alzheimer, parkinson, dementia_any_mention]
-    outcome_smr_map_more: [motor_neuron, multiple_sclerosis, huntington, vascular_dementia, unspecified_dementia,
-                           other_degenerative]
+    outcome_smr_map_more: [motor_neuron, huntington, vascular_dementia, unspecified_dementia, other_degenerative]
+    outcome_smr_map_comparators: [multiple_sclerosis, epilepsy, stroke]
   # Change and trend designs (user request 2026-12-05: "avaliamos a mudança ao invés do estado final, mitigando efeitos
   # regionais"). Approach 1 (change): deaths of the final period / both periods, offset log(E_final / E_initial), so
   # exp(beta) = ratio of SMR_final / SMR_initial per SD of the exposure. Approach 2 (trend): annual deaths 2000-2024,
@@ -871,14 +876,10 @@ admissions:
   # Periods (my choice): 2008-2014 (SIH reduced files start in 2008), 2015-2019 (as the last mortality map period),
   # 2020-2024 (COVID years and after).
   periods: [[2008, 2014], [2015, 2019], [2020, 2024]]
-  definitions:
-    dementia: {label: "Alzheimer disease and other dementias", codes: [F00, F01, F02, F03, G30, G31]}
-    alzheimer: {label: "Alzheimer disease", codes: [G30]}
-    parkinson: {label: "Parkinson disease", codes: [G20]}
-    motor_neuron: {label: "Motor neuron disease and spinal muscular atrophy", codes: [G12]}
-    multiple_sclerosis: {label: "Multiple sclerosis", codes: [G35]}
-    epilepsy: {label: "Epilepsy and status epilepticus", codes: [G40, G41]}
-    stroke: {label: "Stroke", codes: [I60, I61, I62, I63, I64]}
+  # Outcomes: NOT listed here. User request 2026-12-06 ("padronize os desfechos de mortes e admissão"): the Snakefile
+  # sets admissions.definitions = every `outcomes.definitions` entry with `codes` (same codes and labels as the
+  # deaths, as main diagnosis). Only dementia_any_mention stays deaths-only: it needs every certificate line, and the
+  # SIH tables keep only the main diagnosis.
   standard_population: data/standard_population_segi.tsv
   min_age_trunc: 60        # truncated ASR (60+) next to the all-age ASR
   # Change / trend ExWAS (user request 2026-12-06, same models as the deaths, scripts/outcomes/exwas_outcomes_change.py;

@@ -1339,3 +1339,271 @@ change	False	other_degenerative	2010	fire_hotspots	Fire hotspots	Air, fire and p
 trend	False	other_degenerative	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	3294	40184	1.0337	0.95124	1.1232	0.43474	0.60554	False		True
 change	False	other_degenerative	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	3078	35977	0.88185	0.77204	1.0073	0.063892	0.14658	False		True
 trend	False	other_degenerative	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	3294	40184	0.94505	0.88045	1.0144	0.11767	0.21955	False		True
+change	False	epilepsy	2000	altitude_mean	Mean altitude	Altitude	z	4870	55690	0.91321	0.8492	0.98204	0.014337	0.020072	False		True
+trend	False	epilepsy	2000	altitude_mean	Mean altitude	Altitude	z	5019	64716	0.93354	0.88281	0.98718	0.015831	0.021107	False		True
+change	False	epilepsy	2000	temperature	Mean temperature	Climate	z	4870	55690	1.1112	0.96964	1.2734	0.12937	0.15749	False		True
+trend	False	epilepsy	2000	temperature	Mean temperature	Climate	z	5019	64716	1.0737	0.98269	1.1731	0.1156	0.13486	False		True
+change	False	epilepsy	2000	humidity	Relative humidity	Climate	z	4870	55690	1.046	0.94499	1.1579	0.38528	0.41492	False		True
+trend	False	epilepsy	2000	humidity	Relative humidity	Climate	z	5019	64716	1.0437	0.97462	1.1178	0.22071	0.23769	False		True
+change	False	epilepsy	2000	radiation	Solar radiation	Climate	z	4870	55690	0.93583	0.82636	1.0598	0.29611	0.33164	False		True
+trend	False	epilepsy	2000	radiation	Solar radiation	Climate	z	5019	64716	0.9426	0.88484	1.0041	0.066933	0.081484	False		True
+change	False	epilepsy	2000	rainfall	Rainfall	Climate	z	4870	55690	1.1328	1.0028	1.2796	0.045049	0.057335	False		True
+trend	False	epilepsy	2000	rainfall	Rainfall	Climate	z	5019	64716	1.1082	1.0182	1.2062	0.01744	0.022197	True		True
+change	False	epilepsy	2000	income_per_capita	Income per capita	Socioeconomic	z	4869	55688	1.1177	1.0736	1.1636	6.1903e-08	2.1666e-07	True		True
+trend	False	epilepsy	2000	income_per_capita	Income per capita	Socioeconomic	z	5014	64703	1.0785	1.0486	1.1092	1.3794e-07	3.8623e-07	False		True
+change	False	epilepsy	2000	poverty	Poverty	Socioeconomic	z	4869	55688	0.76856	0.69693	0.84755	1.3357e-07	3.7399e-07	True		True
+trend	False	epilepsy	2000	poverty	Poverty	Socioeconomic	z	5014	64703	0.83547	0.78207	0.89251	9.5769e-08	2.9795e-07	True		True
+change	False	epilepsy	2000	garbage_collection	Garbage collection	Socioeconomic	z	4869	55688	1.0957	1.0272	1.1687	0.005534	0.0091148	False		True
+trend	False	epilepsy	2000	garbage_collection	Garbage collection	Socioeconomic	z	5014	64703	1.082	1.0406	1.125	7.394e-05	0.00014788	False		True
+change	False	epilepsy	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	4869	55688	0.87508	0.8045	0.95186	0.0018719	0.0034943	True		True
+trend	False	epilepsy	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	5014	64703	0.9002	0.85535	0.94741	5.5348e-05	0.00011921	True		True
+change	False	epilepsy	2000	illiteracy	Illiteracy, 15+	Education	z	4869	55688	0.76734	0.68909	0.85448	1.3949e-06	3.5507e-06	True		True
+trend	False	epilepsy	2000	illiteracy	Illiteracy, 15+	Education	z	5014	64703	0.83909	0.78859	0.89283	3.0388e-08	1.0636e-07	True		True
+change	False	epilepsy	2000	primary_education	Primary education, 25+	Education	z	4869	55688	1.1494	1.1097	1.1904	7.499e-15	1.0499e-13	True		True
+trend	False	epilepsy	2000	primary_education	Primary education, 25+	Education	z	5014	64703	1.094	1.0701	1.1183	1.3172e-15	1.8441e-14	False		True
+change	False	epilepsy	2000	higher_education	Higher education, 25+	Education	log1p, z	4869	55688	1.1255	1.0853	1.1672	1.9011e-10	8.8718e-10	True		True
+trend	False	epilepsy	2000	higher_education	Higher education, 25+	Education	log1p, z	5014	64703	1.0842	1.0559	1.1131	1.9479e-09	9.0904e-09	False		True
+change	False	epilepsy	2000	aged_65_plus	Population aged 65+	Demography	z	4870	55690	0.85974	0.81346	0.90865	8.6562e-08	2.693e-07	True		True
+trend	False	epilepsy	2000	aged_65_plus	Population aged 65+	Demography	z	5019	64716	0.90169	0.86736	0.93739	1.7549e-07	4.4669e-07	True		True
+change	False	epilepsy	2000	population_density	Population density	Demography	log1p, z	4870	55690	1.1507	1.1036	1.1999	4.8049e-11	2.6908e-10	True		True
+trend	False	epilepsy	2000	population_density	Population density	Demography	log1p, z	5019	64716	1.0954	1.0669	1.1247	1.2874e-11	7.2093e-11	False		True
+change	False	epilepsy	2000	formal_work	Formal work	Demography	z	4869	55688	1.2642	1.1937	1.339	1.198e-15	3.3544e-14	True		True
+trend	False	epilepsy	2000	formal_work	Formal work	Demography	z	5014	64703	1.1667	1.1242	1.2109	3.8524e-16	1.0787e-14	True		True
+change	False	epilepsy	2000	urban_population	Urban population	Demography	z	4869	55688	1.2085	1.143	1.2778	2.7711e-11	1.9397e-10	True		True
+trend	False	epilepsy	2000	urban_population	Urban population	Demography	z	5014	64703	1.1389	1.1014	1.1777	2.766e-14	2.5816e-13	True		True
+change	False	epilepsy	2000	race_brown	Brown (parda)	Demography	z	4837	55588	1.069	0.90907	1.2572	0.41955	0.43509	False		True
+trend	False	epilepsy	2000	race_brown	Brown (parda)	Demography	z	4980	64587	1.0345	0.93749	1.1415	0.4998	0.4998	False		True
+change	False	epilepsy	2000	race_white	White	Demography	z	4837	55588	0.90262	0.77645	1.0493	0.18234	0.21273	False		True
+trend	False	epilepsy	2000	race_white	White	Demography	z	4980	64587	0.93966	0.86004	1.0267	0.16831	0.18851	False		True
+change	False	epilepsy	2000	race_black	Black (preta)	Demography	log1p, z	4837	55588	1.115	1.0311	1.2058	0.0063977	0.009952	True		True
+trend	False	epilepsy	2000	race_black	Black (preta)	Demography	log1p, z	4980	64587	1.0868	1.0357	1.1405	0.00071201	0.0011076	False		True
+change	False	epilepsy	2000	race_indigenous	Indigenous	Demography	log1p, z	4837	55588	1.0239	0.96201	1.0897	0.45834	0.45834	False		True
+trend	False	epilepsy	2000	race_indigenous	Indigenous	Demography	log1p, z	4980	64587	1.0217	0.97651	1.069	0.35225	0.36529	False		True
+change	False	epilepsy	2000	race_asian	Asian (amarela)	Demography	log1p, z	4837	55588	1.0587	1.0273	1.0911	0.0002077	0.00044736	False		True
+trend	False	epilepsy	2000	race_asian	Asian (amarela)	Demography	log1p, z	4980	64587	1.0343	1.016	1.0529	0.00021181	0.00039538	False		True
+change	False	epilepsy	2000	agriculture	Agriculture	Land use	log1p, z	4870	55690	0.91224	0.85206	0.97666	0.0083347	0.012283	False		True
+trend	False	epilepsy	2000	agriculture	Agriculture	Land use	log1p, z	5019	64716	0.94055	0.90112	0.9817	0.0050292	0.0074114	False		True
+change	False	epilepsy	2000	pasture	Pasture	Land use	z	4870	55690	0.87386	0.82222	0.92875	1.4349e-05	3.3481e-05	True		True
+trend	False	epilepsy	2000	pasture	Pasture	Land use	z	5019	64716	0.91682	0.8837	0.95117	3.7033e-06	8.6409e-06	False		True
+change	False	epilepsy	2000	natural_forest	Natural forest and savanna	Land use	z	4870	55690	0.92277	0.86204	0.98778	0.020662	0.027549	False		True
+trend	False	epilepsy	2000	natural_forest	Natural forest and savanna	Land use	z	5019	64716	0.93414	0.88615	0.98473	0.011342	0.015878	False		True
+change	False	epilepsy	2000	urban_area	Urban area	Land use	log1p, z	4870	55690	1.1116	1.079	1.1452	3.2843e-12	3.0654e-11	True		True
+trend	False	epilepsy	2000	urban_area	Urban area	Land use	log1p, z	5019	64716	1.0709	1.0507	1.0915	1.8221e-12	1.2754e-11	False		True
+change	False	epilepsy	2000	mining_area	Mining area	Land use	log1p, z	4870	55690	1.0459	1.0149	1.0778	0.0034665	0.0060665	False		True
+trend	False	epilepsy	2000	mining_area	Mining area	Land use	log1p, z	5019	64716	1.0312	1.0135	1.0492	0.00050145	0.00082592	False		True
+change	False	epilepsy	2000	pm25	PM2.5	Air, fire and pesticides	z	4870	55690	1.1388	1.0586	1.2251	0.00048391	0.00096783	True		True
+trend	False	epilepsy	2000	pm25	PM2.5	Air, fire and pesticides	z	5019	64716	1.1009	1.0443	1.1607	0.00036055	0.00063096	True		True
+change	False	epilepsy	2000	no2	NO2	Air, fire and pesticides	log1p, z	4870	55690	1.1419	1.0888	1.1975	4.5868e-08	1.8347e-07	True		True
+trend	False	epilepsy	2000	no2	NO2	Air, fire and pesticides	log1p, z	5019	64716	1.0932	1.06	1.1274	1.4669e-08	5.8676e-08	False		True
+change	False	epilepsy	2010	altitude_mean	Mean altitude	Altitude	z	4870	55690	0.91321	0.8492	0.98204	0.014337	0.020709	False		True
+trend	False	epilepsy	2010	altitude_mean	Mean altitude	Altitude	z	5019	64716	0.93354	0.88281	0.98718	0.015831	0.019916	False		True
+change	False	epilepsy	2010	temperature	Mean temperature	Climate	z	4870	55690	1.1267	0.97627	1.3003	0.10278	0.1293	False		True
+trend	False	epilepsy	2010	temperature	Mean temperature	Climate	z	5019	64716	1.0871	0.98819	1.1959	0.086158	0.105	False		True
+change	False	epilepsy	2010	humidity	Relative humidity	Climate	z	4870	55690	1.0367	0.93654	1.1475	0.4872	0.51353	False		True
+trend	False	epilepsy	2010	humidity	Relative humidity	Climate	z	5019	64716	1.0348	0.97016	1.1038	0.29829	0.32315	False		True
+change	False	epilepsy	2010	radiation	Solar radiation	Climate	z	4870	55690	0.92625	0.84589	1.0142	0.098015	0.12742	False		True
+trend	False	epilepsy	2010	radiation	Solar radiation	Climate	z	5019	64716	0.93568	0.88975	0.98399	0.0096374	0.012961	False		True
+change	False	epilepsy	2010	rainfall	Rainfall	Climate	z	4870	55690	1.1436	1.0465	1.2496	0.0030246	0.0051286	True		True
+trend	False	epilepsy	2010	rainfall	Rainfall	Climate	z	5019	64716	1.1068	1.039	1.1789	0.0016539	0.0026875	True		True
+change	False	epilepsy	2010	income_per_capita	Income per capita	Socioeconomic	z	4869	55688	1.1218	1.074	1.1717	2.3249e-07	6.9747e-07	True		True
+trend	False	epilepsy	2010	income_per_capita	Income per capita	Socioeconomic	z	5014	64703	1.0805	1.049	1.1129	2.9208e-07	7.1195e-07	False		True
+change	False	epilepsy	2010	poverty	Poverty	Socioeconomic	z	4869	55688	0.79725	0.72071	0.88192	1.0817e-05	2.6367e-05	True		True
+trend	False	epilepsy	2010	poverty	Poverty	Socioeconomic	z	5014	64703	0.85067	0.79779	0.90705	7.8415e-07	1.7989e-06	True		True
+change	False	epilepsy	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	4869	55688	1.0393	0.98936	1.0918	0.1249	0.15223	False		True
+trend	False	epilepsy	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	5014	64703	1.0405	1.0124	1.0693	0.0044267	0.0061657	False		True
+change	False	epilepsy	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	4869	55688	0.88625	0.8142	0.96467	0.0052466	0.0081847	True		True
+trend	False	epilepsy	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	5014	64703	0.90146	0.84884	0.95734	0.00072344	0.0013435	True		True
+change	False	epilepsy	2010	illiteracy	Illiteracy, 15+	Education	z	4869	55688	0.77812	0.69729	0.86832	7.3586e-06	1.9132e-05	True		True
+trend	False	epilepsy	2010	illiteracy	Illiteracy, 15+	Education	z	5014	64703	0.84599	0.79455	0.90077	1.7427e-07	4.8547e-07	True		True
+change	False	epilepsy	2010	primary_education	Primary education, 25+	Education	z	4869	55688	1.1772	1.1286	1.2279	3.2401e-14	3.1591e-13	True		True
+trend	False	epilepsy	2010	primary_education	Primary education, 25+	Education	z	5014	64703	1.1106	1.0827	1.1393	7.3562e-16	6.4128e-15	True		True
+change	False	epilepsy	2010	higher_education	Higher education, 25+	Education	z	4869	55688	1.0803	1.0558	1.1054	4.4456e-11	1.9264e-10	False		True
+trend	False	epilepsy	2010	higher_education	Higher education, 25+	Education	z	5014	64703	1.0536	1.0367	1.0709	2.8563e-10	1.114e-09	False		True
+change	False	epilepsy	2010	aged_65_plus	Population aged 65+	Demography	z	4870	55690	0.86617	0.82516	0.90921	6.3966e-09	2.2679e-08	True		True
+trend	False	epilepsy	2010	aged_65_plus	Population aged 65+	Demography	z	5019	64716	0.90516	0.87365	0.9378	3.5252e-08	1.0576e-07	True		True
+change	False	epilepsy	2010	population_density	Population density	Demography	log1p, z	4870	55690	1.1538	1.1069	1.2026	1.3989e-11	6.8197e-11	True		True
+trend	False	epilepsy	2010	population_density	Population density	Demography	log1p, z	5019	64716	1.097	1.0685	1.1261	4.9721e-12	2.4239e-11	False		True
+change	False	epilepsy	2010	formal_work	Formal work	Demography	z	4869	55688	1.2841	1.2089	1.364	4.6723e-16	9.111e-15	True		True
+trend	False	epilepsy	2010	formal_work	Formal work	Demography	z	5014	64703	1.1794	1.137	1.2234	1.0005e-18	3.902e-17	True		True
+change	False	epilepsy	2010	urban_population	Urban population	Demography	z	4869	55688	1.2139	1.1477	1.2838	1.1883e-11	6.6203e-11	True		True
+trend	False	epilepsy	2010	urban_population	Urban population	Demography	z	5014	64703	1.1417	1.1055	1.1791	8.2216e-16	6.4128e-15	True		True
+change	False	epilepsy	2010	race_brown	Brown (parda)	Demography	z	4870	55690	1.0353	0.86834	1.2344	0.69899	0.69899	False		True
+trend	False	epilepsy	2010	race_brown	Brown (parda)	Demography	z	5015	64705	1.0017	0.89469	1.1215	0.97647	0.97647	False		True
+change	False	epilepsy	2010	race_white	White	Demography	z	4870	55690	0.90354	0.77563	1.0525	0.19277	0.22112	False		True
+trend	False	epilepsy	2010	race_white	White	Demography	z	5015	64705	0.94201	0.85945	1.0325	0.20172	0.23138	False		True
+change	False	epilepsy	2010	race_black	Black (preta)	Demography	log1p, z	4870	55690	1.1964	1.1193	1.2787	1.3062e-07	4.2451e-07	True		True
+trend	False	epilepsy	2010	race_black	Black (preta)	Demography	log1p, z	5015	64705	1.1394	1.0917	1.1892	2.2312e-09	7.9108e-09	True		True
+change	False	epilepsy	2010	race_indigenous	Indigenous	Demography	log1p, z	4870	55690	0.97526	0.93953	1.0124	0.18838	0.22112	False		True
+trend	False	epilepsy	2010	race_indigenous	Indigenous	Demography	log1p, z	5015	64705	0.98297	0.95823	1.0084	0.18683	0.2208	False		True
+change	False	epilepsy	2010	race_asian	Asian (amarela)	Demography	log1p, z	4870	55690	1.1048	1.0412	1.1723	0.00097897	0.001909	True		True
+trend	False	epilepsy	2010	race_asian	Asian (amarela)	Demography	log1p, z	5015	64705	1.0659	1.0262	1.1071	0.00099163	0.0017579	False		True
+change	False	epilepsy	2010	hospital_beds	Hospital beds	Health care	log1p, z	4870	55690	0.98123	0.94322	1.0208	0.34731	0.387	False		True
+trend	False	epilepsy	2010	hospital_beds	Hospital beds	Health care	log1p, z	5019	64716	0.99709	0.96775	1.0273	0.84811	0.87043	False		True
+change	False	epilepsy	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	4870	55690	0.90923	0.869	0.95133	3.7738e-05	8.4354e-05	False		True
+trend	False	epilepsy	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	5015	64705	0.9274	0.90322	0.95223	2.2526e-08	7.3209e-08	False		True
+change	False	epilepsy	2010	obesity_adults	Adult obesity	Health care	z	4531	49879	1.1058	1.0343	1.1822	0.0031753	0.0051599	True		True
+trend	False	epilepsy	2010	obesity_adults	Adult obesity	Health care	z	4667	57852	1.0868	1.0312	1.1454	0.0018892	0.0028338	False		True
+change	False	epilepsy	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	4870	55690	0.88996	0.82874	0.95569	0.0013431	0.0024943	True		True
+trend	False	epilepsy	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	5019	64716	0.92329	0.88027	0.96842	0.0010453	0.0017724	False		True
+change	False	epilepsy	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	4870	55690	1.0686	1.0089	1.1318	0.023768	0.031964	False		True
+trend	False	epilepsy	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	5019	64716	1.066	1.024	1.1097	0.0018157	0.0028326	False		True
+change	False	epilepsy	2010	doctors	Doctors	Health-care access	log1p, z	4870	55690	1.1633	1.1258	1.202	1.3943e-19	5.4378e-18	True		True
+trend	False	epilepsy	2010	doctors	Doctors	Health-care access	log1p, z	5019	64716	1.1066	1.081	1.1328	2.1432e-17	4.1792e-16	True		True
+change	False	epilepsy	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	4870	55690	0.90388	0.87979	0.92864	2.2958e-13	1.7907e-12	True		True
+trend	False	epilepsy	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	5019	64716	0.93019	0.91274	0.94799	7.1302e-14	4.6346e-13	False		True
+change	False	epilepsy	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	4870	55690	0.90567	0.88333	0.92857	7.4805e-15	9.7246e-14	True		True
+trend	False	epilepsy	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	5019	64716	0.93093	0.91504	0.94709	3.6209e-16	4.7071e-15	False		True
+change	False	epilepsy	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	4870	55690	0.92333	0.90099	0.94623	1.7437e-10	6.8005e-10	False		True
+trend	False	epilepsy	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	5019	64716	0.94519	0.9291	0.96157	1.2619e-10	5.4684e-10	False		True
+change	False	epilepsy	2010	agriculture	Agriculture	Land use	z	4870	55690	0.92951	0.88169	0.97993	0.0066846	0.010027	False		True
+trend	False	epilepsy	2010	agriculture	Agriculture	Land use	z	5019	64716	0.95234	0.92085	0.9849	0.0044108	0.0061657	False		True
+change	False	epilepsy	2010	pasture	Pasture	Land use	z	4870	55690	0.87287	0.81811	0.93129	3.8933e-05	8.4354e-05	True		True
+trend	False	epilepsy	2010	pasture	Pasture	Land use	z	5019	64716	0.91248	0.87784	0.94849	3.5063e-06	7.597e-06	False		True
+change	False	epilepsy	2010	natural_forest	Natural forest and savanna	Land use	z	4870	55690	0.92358	0.86471	0.98646	0.018004	0.025077	False		True
+trend	False	epilepsy	2010	natural_forest	Natural forest and savanna	Land use	z	5019	64716	0.93634	0.89013	0.98495	0.010851	0.014107	False		True
+change	False	epilepsy	2010	urban_area	Urban area	Land use	log1p, z	4870	55690	1.1189	1.0849	1.1538	8.6839e-13	5.6446e-12	True		True
+trend	False	epilepsy	2010	urban_area	Urban area	Land use	log1p, z	5019	64716	1.0754	1.0546	1.0967	3.3093e-13	1.8438e-12	False		True
+change	False	epilepsy	2010	mining_area	Mining area	Land use	log1p, z	4870	55690	1.0422	1.0146	1.0707	0.0025785	0.004571	False		True
+trend	False	epilepsy	2010	mining_area	Mining area	Land use	log1p, z	5019	64716	1.0298	1.0126	1.0472	0.00062906	0.0012267	False		True
+change	False	epilepsy	2010	pm25	PM2.5	Air, fire and pesticides	z	4870	55690	1.1367	1.0564	1.2231	0.00060464	0.0012411	True		True
+trend	False	epilepsy	2010	pm25	PM2.5	Air, fire and pesticides	z	5019	64716	1.1014	1.044	1.162	0.00040997	0.00084153	True		True
+change	False	epilepsy	2010	no2	NO2	Air, fire and pesticides	log1p, z	4870	55690	1.1515	1.0914	1.2149	2.5397e-07	7.0749e-07	True		True
+trend	False	epilepsy	2010	no2	NO2	Air, fire and pesticides	log1p, z	5019	64716	1.0971	1.0593	1.1362	2.1966e-07	5.7111e-07	False		True
+change	False	epilepsy	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	4870	55690	0.9713	0.90613	1.0411	0.41111	0.44537	False		True
+trend	False	epilepsy	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	5019	64716	0.97136	0.92246	1.0228	0.27009	0.30096	False		True
+change	False	epilepsy	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	4870	55690	1.0127	0.96366	1.0642	0.61825	0.63452	False		True
+trend	False	epilepsy	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	5019	64716	1.0115	0.97339	1.0511	0.55976	0.59002	False		True
+change	False	stroke	2000	altitude_mean	Mean altitude	Altitude	z	5565	1417223	1.0136	0.98205	1.0462	0.40256	0.52175	False		True
+trend	False	stroke	2000	altitude_mean	Mean altitude	Altitude	z	5570	1687421	1.0139	0.99324	1.0351	0.18841	0.37682	False		True
+change	False	stroke	2000	temperature	Mean temperature	Climate	z	5565	1417223	0.97543	0.91465	1.0402	0.44842	0.5459	False		True
+trend	False	stroke	2000	temperature	Mean temperature	Climate	z	5570	1687421	0.98677	0.94139	1.0343	0.57919	0.74592	False		True
+change	False	stroke	2000	humidity	Relative humidity	Climate	z	5565	1417223	1.0016	0.95688	1.0484	0.9451	0.9451	False		True
+trend	False	stroke	2000	humidity	Relative humidity	Climate	z	5570	1687421	0.9894	0.95217	1.0281	0.58608	0.74592	False		True
+change	False	stroke	2000	radiation	Solar radiation	Climate	z	5565	1417223	0.96224	0.88931	1.0411	0.33842	0.47379	False		True
+trend	False	stroke	2000	radiation	Solar radiation	Climate	z	5570	1687421	0.98342	0.92169	1.0493	0.61311	0.7464	False		True
+change	False	stroke	2000	rainfall	Rainfall	Climate	z	5565	1417223	0.97672	0.93343	1.022	0.30841	0.47154	False		True
+trend	False	stroke	2000	rainfall	Rainfall	Climate	z	5570	1687421	0.97292	0.93675	1.0105	0.15534	0.33459	False		True
+change	False	stroke	2000	income_per_capita	Income per capita	Socioeconomic	z	5564	1417190	1.0044	0.97792	1.0316	0.74792	0.77562	False		True
+trend	False	stroke	2000	income_per_capita	Income per capita	Socioeconomic	z	5564	1687228	1.0001	0.97934	1.0214	0.98957	0.98957	False		True
+change	False	stroke	2000	poverty	Poverty	Socioeconomic	z	5564	1417190	1.0862	1.0357	1.1392	0.00067018	0.0031275	False		True
+trend	False	stroke	2000	poverty	Poverty	Socioeconomic	z	5564	1687228	1.0684	1.0303	1.1079	0.00035589	0.0016608	False		True
+change	False	stroke	2000	garbage_collection	Garbage collection	Socioeconomic	z	5564	1417190	0.91862	0.89809	0.93963	1.8506e-13	2.5909e-12	False		True
+trend	False	stroke	2000	garbage_collection	Garbage collection	Socioeconomic	z	5564	1687228	0.9346	0.9192	0.95027	1.5239e-15	4.2668e-14	False		True
+change	False	stroke	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	5564	1417190	1.0685	1.0429	1.0948	8.8042e-08	8.2172e-07	False		True
+trend	False	stroke	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	5564	1687228	1.0551	1.0367	1.0739	2.5626e-09	2.3917e-08	False		True
+change	False	stroke	2000	illiteracy	Illiteracy, 15+	Education	z	5564	1417190	1.0746	1.0237	1.1279	0.0036498	0.014599	False		True
+trend	False	stroke	2000	illiteracy	Illiteracy, 15+	Education	z	5564	1687228	1.0614	1.0255	1.0986	0.00069754	0.0027902	False		True
+change	False	stroke	2000	primary_education	Primary education, 25+	Education	z	5564	1417190	0.9884	0.96135	1.0162	0.40995	0.52175	False		True
+trend	False	stroke	2000	primary_education	Primary education, 25+	Education	z	5564	1687228	0.98729	0.96573	1.0093	0.25653	0.40827	False		True
+change	False	stroke	2000	higher_education	Higher education, 25+	Education	log1p, z	5564	1417190	0.97811	0.95028	1.0068	0.133	0.29015	False		True
+trend	False	stroke	2000	higher_education	Higher education, 25+	Education	log1p, z	5564	1687228	0.97949	0.95598	1.0036	0.094742	0.22107	False		True
+change	False	stroke	2000	aged_65_plus	Population aged 65+	Demography	z	5565	1417223	0.9876	0.96927	1.0063	0.19204	0.35226	False		True
+trend	False	stroke	2000	aged_65_plus	Population aged 65+	Demography	z	5570	1687421	0.99778	0.97926	1.0167	0.81648	0.91446	False		True
+change	False	stroke	2000	population_density	Population density	Demography	log1p, z	5565	1417223	1.0067	0.97451	1.04	0.68619	0.73898	False		True
+trend	False	stroke	2000	population_density	Population density	Demography	log1p, z	5570	1687421	0.99971	0.97485	1.0252	0.98203	0.98957	False		True
+change	False	stroke	2000	formal_work	Formal work	Demography	z	5564	1417190	0.95363	0.91827	0.99034	0.013762	0.048168	False		True
+trend	False	stroke	2000	formal_work	Formal work	Demography	z	5564	1687228	0.95927	0.93116	0.98824	0.006161	0.019168	False		True
+change	False	stroke	2000	urban_population	Urban population	Demography	z	5564	1417190	0.9643	0.93556	0.99392	0.018535	0.057664	False		True
+trend	False	stroke	2000	urban_population	Urban population	Demography	z	5564	1687228	0.96682	0.94308	0.99116	0.0078083	0.021863	False		True
+change	False	stroke	2000	race_brown	Brown (parda)	Demography	z	5507	1414419	1.0768	1.0334	1.122	0.00041894	0.0023461	False		True
+trend	False	stroke	2000	race_brown	Brown (parda)	Demography	z	5507	1683912	1.0612	1.0358	1.0872	1.5992e-06	8.9556e-06	False		True
+change	False	stroke	2000	race_white	White	Demography	z	5507	1414419	0.9191	0.87967	0.96029	0.00016255	0.0011379	False		True
+trend	False	stroke	2000	race_white	White	Demography	z	5507	1683912	0.93745	0.91392	0.96159	6.3397e-07	4.4378e-06	False		True
+change	False	stroke	2000	race_black	Black (preta)	Demography	log1p, z	5507	1414419	1.0206	0.98044	1.0623	0.31997	0.47154	False		True
+trend	False	stroke	2000	race_black	Black (preta)	Demography	log1p, z	5507	1683912	1.0101	0.97578	1.0457	0.56836	0.74592	False		True
+change	False	stroke	2000	race_indigenous	Indigenous	Demography	log1p, z	5507	1414419	1.015	0.98844	1.0423	0.27087	0.44614	False		True
+trend	False	stroke	2000	race_indigenous	Indigenous	Demography	log1p, z	5507	1683912	1.0077	0.98576	1.0301	0.49491	0.72934	False		True
+change	False	stroke	2000	race_asian	Asian (amarela)	Demography	log1p, z	5507	1414419	1.0303	1.0247	1.0359	4.2079e-27	1.1782e-25	False		True
+trend	False	stroke	2000	race_asian	Asian (amarela)	Demography	log1p, z	5507	1683912	1.019	1.0129	1.0251	8.9831e-10	1.2576e-08	False		True
+change	False	stroke	2000	agriculture	Agriculture	Land use	log1p, z	5564	1417217	0.95972	0.92678	0.99384	0.021067	0.058988	False		True
+trend	False	stroke	2000	agriculture	Agriculture	Land use	log1p, z	5569	1687413	0.97101	0.94764	0.99495	0.017924	0.045624	False		True
+change	False	stroke	2000	pasture	Pasture	Land use	z	5564	1417217	0.97404	0.93726	1.0123	0.18046	0.35226	False		True
+trend	False	stroke	2000	pasture	Pasture	Land use	z	5569	1687413	0.98324	0.95542	1.0119	0.24861	0.40827	False		True
+change	False	stroke	2000	natural_forest	Natural forest and savanna	Land use	z	5564	1417217	1.0331	1.0032	1.0638	0.029639	0.075446	False		True
+trend	False	stroke	2000	natural_forest	Natural forest and savanna	Land use	z	5569	1687413	1.0298	1.0107	1.0493	0.002113	0.0073955	False		True
+change	False	stroke	2000	urban_area	Urban area	Land use	log1p, z	5564	1417217	1.0067	0.98499	1.029	0.54672	0.61232	False		True
+trend	False	stroke	2000	urban_area	Urban area	Land use	log1p, z	5569	1687413	1.0012	0.98435	1.0183	0.89105	0.95959	False		True
+change	False	stroke	2000	mining_area	Mining area	Land use	log1p, z	5564	1417217	0.99113	0.97767	1.0048	0.20129	0.35226	False		True
+trend	False	stroke	2000	mining_area	Mining area	Land use	log1p, z	5569	1687413	0.99294	0.98094	1.0051	0.25361	0.40827	False		True
+change	False	stroke	2000	pm25	PM2.5	Air, fire and pesticides	z	5565	1417223	1.0552	0.98345	1.1323	0.13471	0.29015	False		True
+trend	False	stroke	2000	pm25	PM2.5	Air, fire and pesticides	z	5570	1687421	1.0321	0.97664	1.0906	0.26246	0.40827	False		True
+change	False	stroke	2000	no2	NO2	Air, fire and pesticides	log1p, z	5565	1417223	1.0124	0.97878	1.0472	0.47377	0.55273	False		True
+trend	False	stroke	2000	no2	NO2	Air, fire and pesticides	log1p, z	5570	1687421	1.0053	0.98004	1.0312	0.68414	0.79816	False		True
+change	False	stroke	2010	altitude_mean	Mean altitude	Altitude	z	5565	1417223	1.0136	0.98205	1.0462	0.40256	0.60219	False		True
+trend	False	stroke	2010	altitude_mean	Mean altitude	Altitude	z	5570	1687421	1.0139	0.99324	1.0351	0.18841	0.3674	False		True
+change	False	stroke	2010	temperature	Mean temperature	Climate	z	5565	1417223	0.98051	0.91914	1.046	0.55055	0.71571	False		True
+trend	False	stroke	2010	temperature	Mean temperature	Climate	z	5570	1687421	0.98909	0.94397	1.0364	0.64515	0.81164	False		True
+change	False	stroke	2010	humidity	Relative humidity	Climate	z	5565	1417223	0.99494	0.96203	1.029	0.76778	0.85552	False		True
+trend	False	stroke	2010	humidity	Relative humidity	Climate	z	5570	1687421	0.98566	0.95815	1.014	0.31738	0.49511	False		True
+change	False	stroke	2010	radiation	Solar radiation	Climate	z	5565	1417223	0.96695	0.90401	1.0343	0.3277	0.55857	False		True
+trend	False	stroke	2010	radiation	Solar radiation	Climate	z	5570	1687421	0.98626	0.93616	1.039	0.60307	0.81102	False		True
+change	False	stroke	2010	rainfall	Rainfall	Climate	z	5565	1417223	0.98245	0.94133	1.0254	0.4169	0.60219	False		True
+trend	False	stroke	2010	rainfall	Rainfall	Climate	z	5570	1687421	0.97819	0.94245	1.0153	0.24558	0.43394	False		True
+change	False	stroke	2010	income_per_capita	Income per capita	Socioeconomic	z	5564	1417190	1.0006	0.9727	1.0293	0.96662	0.97178	False		True
+trend	False	stroke	2010	income_per_capita	Income per capita	Socioeconomic	z	5564	1687228	0.99761	0.97557	1.0201	0.83338	0.88433	False		True
+change	False	stroke	2010	poverty	Poverty	Socioeconomic	z	5564	1417190	1.1289	1.073	1.1878	2.924e-06	3.8012e-05	True		True
+trend	False	stroke	2010	poverty	Poverty	Socioeconomic	z	5564	1687228	1.0938	1.0594	1.1293	3.7768e-08	7.3648e-07	False		True
+change	False	stroke	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	5564	1417190	0.94534	0.91504	0.97665	0.00072225	0.0042681	False		True
+trend	False	stroke	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	5564	1687228	0.95463	0.93296	0.97681	7.4007e-05	0.00048104	False		True
+change	False	stroke	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	5564	1417190	1.0929	1.0612	1.1256	3.4921e-09	1.3619e-07	False		True
+trend	False	stroke	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	5564	1687228	1.0723	1.0498	1.0952	1.1154e-10	4.3502e-09	False		True
+change	False	stroke	2010	illiteracy	Illiteracy, 15+	Education	z	5564	1417190	1.0755	1.0243	1.1292	0.0034155	0.013674	False		True
+trend	False	stroke	2010	illiteracy	Illiteracy, 15+	Education	z	5564	1687228	1.0619	1.0263	1.0986	0.00054278	0.002646	False		True
+change	False	stroke	2010	primary_education	Primary education, 25+	Education	z	5564	1417190	0.98375	0.95468	1.0137	0.28434	0.55857	False		True
+trend	False	stroke	2010	primary_education	Primary education, 25+	Education	z	5564	1687228	0.98307	0.96004	1.0066	0.15779	0.32389	False		True
+change	False	stroke	2010	higher_education	Higher education, 25+	Education	z	5564	1417190	0.99913	0.98222	1.0163	0.92077	0.97178	False		True
+trend	False	stroke	2010	higher_education	Higher education, 25+	Education	z	5564	1687228	0.99716	0.98329	1.0112	0.69099	0.81662	False		True
+change	False	stroke	2010	aged_65_plus	Population aged 65+	Demography	z	5565	1417223	0.9876	0.96603	1.0097	0.26805	0.55857	False		True
+trend	False	stroke	2010	aged_65_plus	Population aged 65+	Demography	z	5570	1687421	0.99781	0.97752	1.0185	0.83424	0.88433	False		True
+change	False	stroke	2010	population_density	Population density	Demography	log1p, z	5565	1417223	1.0067	0.97408	1.0404	0.69094	0.80878	False		True
+trend	False	stroke	2010	population_density	Population density	Demography	log1p, z	5570	1687421	0.99952	0.97436	1.0253	0.97035	0.97035	False		True
+change	False	stroke	2010	formal_work	Formal work	Demography	z	5564	1417190	0.94299	0.90655	0.98089	0.0035062	0.013674	False		True
+trend	False	stroke	2010	formal_work	Formal work	Demography	z	5564	1687228	0.95214	0.92438	0.98073	0.0011581	0.0050186	False		True
+change	False	stroke	2010	urban_population	Urban population	Demography	z	5564	1417190	0.96278	0.93257	0.99397	0.01972	0.064089	False		True
+trend	False	stroke	2010	urban_population	Urban population	Demography	z	5564	1687228	0.96588	0.94089	0.99155	0.0094675	0.033566	False		True
+change	False	stroke	2010	race_brown	Brown (parda)	Demography	z	5565	1417223	1.0879	1.0358	1.1426	0.00076607	0.0042681	False		True
+trend	False	stroke	2010	race_brown	Brown (parda)	Demography	z	5565	1687276	1.0715	1.0364	1.1078	4.7939e-05	0.00037392	False		True
+change	False	stroke	2010	race_white	White	Demography	z	5565	1417223	0.91987	0.87733	0.96447	0.00054497	0.0042508	False		True
+trend	False	stroke	2010	race_white	White	Demography	z	5565	1687276	0.93783	0.91275	0.96361	3.4933e-06	4.5413e-05	False		True
+change	False	stroke	2010	race_black	Black (preta)	Demography	log1p, z	5565	1417223	1.0197	0.96889	1.0732	0.45401	0.61831	False		True
+trend	False	stroke	2010	race_black	Black (preta)	Demography	log1p, z	5565	1687276	1.0045	0.96185	1.0491	0.83898	0.88433	False		True
+change	False	stroke	2010	race_indigenous	Indigenous	Demography	log1p, z	5565	1417223	1.0191	0.99981	1.0387	0.052331	0.13606	False		True
+trend	False	stroke	2010	race_indigenous	Indigenous	Demography	log1p, z	5565	1687276	1.0119	0.99795	1.026	0.09502	0.24705	False		True
+change	False	stroke	2010	race_asian	Asian (amarela)	Demography	log1p, z	5565	1417223	1.0359	1.0122	1.0601	0.0027659	0.013484	False		True
+trend	False	stroke	2010	race_asian	Asian (amarela)	Demography	log1p, z	5565	1687276	1.0218	1.0036	1.0403	0.018645	0.060597	False		True
+change	False	stroke	2010	hospital_beds	Hospital beds	Health care	log1p, z	5565	1417223	0.96163	0.94365	0.97996	4.8556e-05	0.00047343	False		True
+trend	False	stroke	2010	hospital_beds	Hospital beds	Health care	log1p, z	5570	1687421	0.96778	0.95094	0.98491	0.00025449	0.0014179	False		True
+change	False	stroke	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	5565	1417223	0.99952	0.97353	1.0262	0.97178	0.97178	False		True
+trend	False	stroke	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	5565	1687276	1.005	0.98447	1.026	0.63418	0.81164	False		True
+change	False	stroke	2010	obesity_adults	Adult obesity	Health care	z	5154	1247858	0.98166	0.95572	1.0083	0.17553	0.42786	False		True
+trend	False	stroke	2010	obesity_adults	Adult obesity	Health care	z	5154	1484471	0.98111	0.95813	1.0046	0.11478	0.26332	False		True
+change	False	stroke	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	5565	1417223	0.97424	0.95383	0.99509	0.015714	0.055713	False		True
+trend	False	stroke	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	5570	1687421	0.98429	0.96858	1.0003	0.053918	0.16176	False		True
+change	False	stroke	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	5565	1417223	0.95936	0.94343	0.97556	1.1888e-06	2.3181e-05	False		True
+trend	False	stroke	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	5570	1687421	0.96507	0.95028	0.98009	6.3978e-06	6.2379e-05	False		True
+change	False	stroke	2010	doctors	Doctors	Health-care access	log1p, z	5565	1417223	0.99436	0.96564	1.0239	0.70509	0.80878	False		True
+trend	False	stroke	2010	doctors	Doctors	Health-care access	log1p, z	5570	1687421	0.98961	0.96527	1.0146	0.41127	0.61691	False		True
+change	False	stroke	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	5565	1417223	1.011	0.9853	1.0374	0.40404	0.60219	False		True
+trend	False	stroke	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	5570	1687421	1.0131	0.99209	1.0346	0.22322	0.41455	False		True
+change	False	stroke	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	5565	1417223	1.013	0.9888	1.0378	0.29556	0.55857	False		True
+trend	False	stroke	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	5570	1687421	1.0151	0.99479	1.0358	0.14622	0.31682	False		True
+change	False	stroke	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	5565	1417223	0.99936	0.9787	1.0205	0.95243	0.97178	False		True
+trend	False	stroke	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	5570	1687421	1.0035	0.98651	1.0208	0.68829	0.81662	False		True
+change	False	stroke	2010	agriculture	Agriculture	Land use	z	5564	1417217	0.96809	0.93829	0.99885	0.042145	0.12644	False		True
+trend	False	stroke	2010	agriculture	Agriculture	Land use	z	5569	1687413	0.97841	0.95583	1.0015	0.066839	0.18619	False		True
+change	False	stroke	2010	pasture	Pasture	Land use	z	5564	1417217	0.98248	0.94719	1.0191	0.34374	0.55857	False		True
+trend	False	stroke	2010	pasture	Pasture	Land use	z	5569	1687413	0.9901	0.96222	1.0188	0.49487	0.68929	False		True
+change	False	stroke	2010	natural_forest	Natural forest and savanna	Land use	z	5564	1417217	1.0296	1.0004	1.0596	0.046879	0.13059	False		True
+trend	False	stroke	2010	natural_forest	Natural forest and savanna	Land use	z	5569	1687413	1.0268	1.0081	1.0458	0.0048016	0.018726	False		True
+change	False	stroke	2010	urban_area	Urban area	Land use	log1p, z	5564	1417217	1.0064	0.98345	1.03	0.58603	0.73726	False		True
+trend	False	stroke	2010	urban_area	Urban area	Land use	log1p, z	5569	1687413	1.0007	0.9829	1.0189	0.93741	0.96207	False		True
+change	False	stroke	2010	mining_area	Mining area	Land use	log1p, z	5564	1417217	0.99276	0.97827	1.0075	0.33262	0.55857	False		True
+trend	False	stroke	2010	mining_area	Mining area	Land use	log1p, z	5569	1687413	0.99354	0.98118	1.0061	0.31079	0.49511	False		True
+change	False	stroke	2010	pm25	PM2.5	Air, fire and pesticides	z	5565	1417223	1.0475	0.97585	1.1244	0.19923	0.45705	False		True
+trend	False	stroke	2010	pm25	PM2.5	Air, fire and pesticides	z	5570	1687421	1.0312	0.97798	1.0873	0.25592	0.43394	False		True
+change	False	stroke	2010	no2	NO2	Air, fire and pesticides	log1p, z	5565	1417223	1.013	0.97882	1.0485	0.45977	0.61831	False		True
+trend	False	stroke	2010	no2	NO2	Air, fire and pesticides	log1p, z	5570	1687421	1.0048	0.97898	1.0314	0.71658	0.82196	False		True
+change	False	stroke	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	5565	1417223	1.0058	0.97814	1.0343	0.68393	0.80878	False		True
+trend	False	stroke	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	5570	1687421	1.0083	0.98555	1.0315	0.47821	0.68929	False		True
+change	False	stroke	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	5565	1417223	0.98808	0.96572	1.011	0.30452	0.55857	False		True
+trend	False	stroke	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	5570	1687421	0.98706	0.9713	1.0031	0.11254	0.26332	False		True

@@ -105,7 +105,9 @@ def smr_figure(names, path):
                loc="lower center", bbox_to_anchor=(0.5, 0.25 / H), ncol=K, frameon=False, fontsize=9.5,
                title="Quintile of the empirical-Bayes SMR within each outcome and period (cut points under each map)",
                title_fontsize=9.5)
-    fig.text(0.012, 1 - 0.2 / H, "Neurodegenerative mortality above or below the age-expected level, by period",
+    fig.text(0.012, 1 - 0.2 / H, ("Non-degenerative neurological comparators: mortality above or below the "
+                                  "age-expected level, by period") if "comparators" in path else
+             "Neurodegenerative mortality above or below the age-expected level, by period",
              fontsize=14, fontweight="bold", color=ps.TEXT, va="top")
     fig.text(0.012, 1 - 0.55 / H, textwrap.fill(
         "SIM deaths by municipality of residence. Expected deaths from the national rates by sex and 5-year age group (80+ "
@@ -127,6 +129,10 @@ smr_figure(figures["outcome_smr_map"], outputs["outcome_smr_map"])
 smr_figure(figures["outcome_smr_map_more"], outputs["outcome_smr_map_more"])
 # </figure>
 
-for stem in set(figures) - {"outcome_smr_map", "outcome_smr_map_more"}:
+# <figure name="outcome_smr_map_comparators">
+smr_figure(figures["outcome_smr_map_comparators"], outputs["outcome_smr_map_comparators"])
+# </figure>
+
+for stem in set(figures) - {"outcome_smr_map", "outcome_smr_map_more", "outcome_smr_map_comparators"}:
     smr_figure(figures[stem], outputs[stem])
 pd.concat(quint_rows).to_csv(sm.output.quintiles, sep="\t", index=False, float_format="%.6g")

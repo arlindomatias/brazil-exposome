@@ -789,6 +789,186 @@ other_degenerative	Other degenerative diseases of the nervous system	South	femal
 other_degenerative	Other degenerative diseases of the nervous system	South	female	2	2010,2018	67.5305	44.1559
 other_degenerative	Other degenerative diseases of the nervous system	South	female	3	2010,2019,2022	47.1605	41.6180
 other_degenerative	Other degenerative diseases of the nervous system	South	female	4	2011,2014,2019,2022	30.4717	37.1368
+epilepsy	Epilepsy and status epilepticus	Brazil	all	0		430.5287	77.5912
+epilepsy	Epilepsy and status epilepticus	Brazil	all	1	2015	38.8856	23.9192
+epilepsy	Epilepsy and status epilepticus	Brazil	all	2	2016,2022	24.9373	19.2505
+epilepsy	Epilepsy and status epilepticus	Brazil	all	3	2015,2019,2022	19.8172	19.9429
+epilepsy	Epilepsy and status epilepticus	Brazil	all	4	2002,2015,2019,2022	16.2858	21.4743
+epilepsy	Epilepsy and status epilepticus	Brazil	male	0		335.9070	71.3867
+epilepsy	Epilepsy and status epilepticus	Brazil	male	1	2015	49.4695	29.9375
+epilepsy	Epilepsy and status epilepticus	Brazil	male	2	2016,2022	27.0756	21.3072
+epilepsy	Epilepsy and status epilepticus	Brazil	male	3	2011,2018,2021	19.8822	20.0248
+epilepsy	Epilepsy and status epilepticus	Brazil	male	4	2008,2011,2018,2021	18.5381	24.7125
+epilepsy	Epilepsy and status epilepticus	Brazil	female	0		137.9729	49.1423
+epilepsy	Epilepsy and status epilepticus	Brazil	female	1	2016	26.5031	14.3352
+epilepsy	Epilepsy and status epilepticus	Brazil	female	2	2012,2015	22.3954	16.5627
+epilepsy	Epilepsy and status epilepticus	Brazil	female	3	2004,2007,2016	14.7327	12.5308
+epilepsy	Epilepsy and status epilepticus	Brazil	female	4	2004,2007,2015,2020	12.8403	15.5316
+epilepsy	Epilepsy and status epilepticus	North	all	0		52.3698	24.9241
+epilepsy	Epilepsy and status epilepticus	North	all	1	2016	43.3498	26.6362
+epilepsy	Epilepsy and status epilepticus	North	all	2	2012,2016	39.5714	30.7940
+epilepsy	Epilepsy and status epilepticus	North	all	3	2004,2007,2016	21.7612	22.2823
+epilepsy	Epilepsy and status epilepticus	North	all	4	2004,2007,2016,2019	19.1146	25.4781
+epilepsy	Epilepsy and status epilepticus	North	male	0		40.0956	18.2475
+epilepsy	Epilepsy and status epilepticus	North	male	1	2017	38.3736	23.5879
+epilepsy	Epilepsy and status epilepticus	North	male	2	2003,2007	31.0023	24.6929
+epilepsy	Epilepsy and status epilepticus	North	male	3	2003,2007,2015	21.5060	21.9874
+epilepsy	Epilepsy and status epilepticus	North	male	4	2003,2007,2017,2020	15.6068	20.4095
+epilepsy	Epilepsy and status epilepticus	North	female	0		53.1003	25.2704
+epilepsy	Epilepsy and status epilepticus	North	female	1	2016	41.8296	25.7437
+epilepsy	Epilepsy and status epilepticus	North	female	2	2004,2016	39.7501	30.9067
+epilepsy	Epilepsy and status epilepticus	North	female	3	2004,2007,2016	35.7732	34.7091
+epilepsy	Epilepsy and status epilepticus	North	female	4	2004,2007,2016,2019	35.1416	40.7015
+epilepsy	Epilepsy and status epilepticus	Northeast	all	0		123.2436	46.3199
+epilepsy	Epilepsy and status epilepticus	Northeast	all	1	2018	72.4397	39.4725
+epilepsy	Epilepsy and status epilepticus	Northeast	all	2	2006,2016	51.6849	37.4705
+epilepsy	Epilepsy and status epilepticus	Northeast	all	3	2003,2006,2016	37.2583	35.7260
+epilepsy	Epilepsy and status epilepticus	Northeast	all	4	2003,2006,2010,2018	25.0871	32.2757
+epilepsy	Epilepsy and status epilepticus	Northeast	male	0		112.2965	43.9944
+epilepsy	Epilepsy and status epilepticus	Northeast	male	1	2017	62.5620	35.8076
+epilepsy	Epilepsy and status epilepticus	Northeast	male	2	2018,2021	45.3788	34.2175
+epilepsy	Epilepsy and status epilepticus	Northeast	male	3	2006,2018,2021	31.6672	31.6612
+epilepsy	Epilepsy and status epilepticus	Northeast	male	4	2007,2010,2018,2021	23.9664	31.1332
+epilepsy	Epilepsy and status epilepticus	Northeast	female	0		43.6575	20.3752
+epilepsy	Epilepsy and status epilepticus	Northeast	female	1	2019	36.3426	22.2284
+epilepsy	Epilepsy and status epilepticus	Northeast	female	2	2006,2018	26.3573	20.6350
+epilepsy	Epilepsy and status epilepticus	Northeast	female	3	2002,2005,2018	9.7685	2.2582
+epilepsy	Epilepsy and status epilepticus	Northeast	female	4	2002,2006,2010,2019	8.6713	5.7173
+epilepsy	Epilepsy and status epilepticus	Center-West	all	0		80.6614	35.7223
+epilepsy	Epilepsy and status epilepticus	Center-West	all	1	2009	35.8776	21.9064
+epilepsy	Epilepsy and status epilepticus	Center-West	all	2	2008,2019	31.7026	25.2513
+epilepsy	Epilepsy and status epilepticus	Center-West	all	3	2002,2007,2019	29.3614	29.7711
+epilepsy	Epilepsy and status epilepticus	Center-West	all	4	2005,2008,2011,2014	25.3161	32.5028
+epilepsy	Epilepsy and status epilepticus	Center-West	male	0		44.1083	20.6321
+epilepsy	Epilepsy and status epilepticus	Center-West	male	1	2008	26.6116	14.4373
+epilepsy	Epilepsy and status epilepticus	Center-West	male	2	2004,2007	23.1781	17.4215
+epilepsy	Epilepsy and status epilepticus	Center-West	male	3	2003,2007,2019	21.9999	22.5551
+epilepsy	Epilepsy and status epilepticus	Center-West	male	4	2005,2008,2011,2014	17.9691	23.9332
+epilepsy	Epilepsy and status epilepticus	Center-West	female	0		48.8248	23.1718
+epilepsy	Epilepsy and status epilepticus	Center-West	female	1	2009	18.5105	5.3620
+epilepsy	Epilepsy and status epilepticus	Center-West	female	2	2009,2022	16.1382	8.3711
+epilepsy	Epilepsy and status epilepticus	Center-West	female	3	2002,2009,2022	15.7967	14.2742
+epilepsy	Epilepsy and status epilepticus	Center-West	female	4	2002,2008,2012,2022	15.7125	20.5783
+epilepsy	Epilepsy and status epilepticus	Southeast	all	0		241.9981	63.1891
+epilepsy	Epilepsy and status epilepticus	Southeast	all	1	2015	23.3269	11.1438
+epilepsy	Epilepsy and status epilepticus	Southeast	all	2	2016,2021	17.7431	10.7413
+epilepsy	Epilepsy and status epilepticus	Southeast	all	3	2015,2018,2021	13.6004	10.5315
+epilepsy	Epilepsy and status epilepticus	Southeast	all	4	2002,2015,2018,2021	12.4420	14.7439
+epilepsy	Epilepsy and status epilepticus	Southeast	male	0		206.1792	59.1845
+epilepsy	Epilepsy and status epilepticus	Southeast	male	1	2014	22.6506	10.4082
+epilepsy	Epilepsy and status epilepticus	Southeast	male	2	2015,2021	15.4376	7.2614
+epilepsy	Epilepsy and status epilepticus	Southeast	male	3	2014,2018,2021	10.4552	3.9566
+epilepsy	Epilepsy and status epilepticus	Southeast	male	4	2002,2014,2018,2021	9.9459	9.1459
+epilepsy	Epilepsy and status epilepticus	Southeast	female	0		72.8882	33.1890
+epilepsy	Epilepsy and status epilepticus	Southeast	female	1	2017	27.6039	15.3526
+epilepsy	Epilepsy and status epilepticus	Southeast	female	2	2009,2015	21.8662	15.9649
+epilepsy	Epilepsy and status epilepticus	Southeast	female	3	2005,2008,2015	15.2246	13.3520
+epilepsy	Epilepsy and status epilepticus	Southeast	female	4	2005,2008,2012,2015	15.0856	19.5603
+epilepsy	Epilepsy and status epilepticus	South	all	0		155.7712	52.1756
+epilepsy	Epilepsy and status epilepticus	South	all	1	2008	44.4171	27.2442
+epilepsy	Epilepsy and status epilepticus	South	all	2	2006,2016	31.3953	25.0078
+epilepsy	Epilepsy and status epilepticus	South	all	3	2003,2006,2016	27.2215	27.8793
+epilepsy	Epilepsy and status epilepticus	South	all	4	2003,2006,2019,2022	25.3030	32.4899
+epilepsy	Epilepsy and status epilepticus	South	male	0		106.0954	42.5743
+epilepsy	Epilepsy and status epilepticus	South	male	1	2008	26.4025	14.2400
+epilepsy	Epilepsy and status epilepticus	South	male	2	2007,2014	22.4911	16.6694
+epilepsy	Epilepsy and status epilepticus	South	male	3	2007,2019,2022	17.2496	16.4738
+epilepsy	Epilepsy and status epilepticus	South	male	4	2003,2006,2019,2022	13.2786	16.3707
+epilepsy	Epilepsy and status epilepticus	South	female	0		73.2950	33.3282
+epilepsy	Epilepsy and status epilepticus	South	female	1	2016	32.5828	19.4982
+epilepsy	Epilepsy and status epilepticus	South	female	2	2006,2016	28.3249	22.4349
+epilepsy	Epilepsy and status epilepticus	South	female	3	2007,2012,2015	23.4080	24.1061
+epilepsy	Epilepsy and status epilepticus	South	female	4	2003,2006,2012,2015	22.2078	29.2280
+stroke	Stroke	Brazil	all	0		1338.8902	105.9558
+stroke	Stroke	Brazil	all	1	2019	947.4405	103.7477
+stroke	Stroke	Brazil	all	2	2008,2017	557.6836	96.9362
+stroke	Stroke	Brazil	all	3	2005,2008,2015	428.2679	96.7728
+stroke	Stroke	Brazil	all	4	2005,2008,2018,2022	339.7196	97.4199
+stroke	Stroke	Brazil	male	0		757.6913	91.7228
+stroke	Stroke	Brazil	male	1	2018	497.5526	87.6461
+stroke	Stroke	Brazil	male	2	2009,2017	321.9135	83.1984
+stroke	Stroke	Brazil	male	3	2005,2008,2017	240.4813	82.3452
+stroke	Stroke	Brazil	male	4	2005,2008,2018,2022	178.3068	81.3045
+stroke	Stroke	Brazil	female	0		634.5521	87.2888
+stroke	Stroke	Brazil	female	1	2019	515.4885	88.5315
+stroke	Stroke	Brazil	female	2	2008,2018	260.3760	77.8945
+stroke	Stroke	Brazil	female	3	2004,2007,2018	203.4789	78.1682
+stroke	Stroke	Brazil	female	4	2004,2007,2019,2022	171.6210	80.3491
+stroke	Stroke	North	all	0		297.9486	68.3889
+stroke	Stroke	North	all	1	2008	39.1734	24.1036
+stroke	Stroke	North	all	2	2005,2008	28.6520	22.7220
+stroke	Stroke	North	all	3	2005,2008,2022	22.5227	23.1423
+stroke	Stroke	North	all	4	2005,2008,2011,2022	21.8622	28.8358
+stroke	Stroke	North	male	0		182.8651	56.1846
+stroke	Stroke	North	male	1	2008	24.3678	12.2352
+stroke	Stroke	North	male	2	2005,2008	18.2754	11.4803
+stroke	Stroke	North	male	3	2005,2008,2022	14.6085	12.3192
+stroke	Stroke	North	male	4	2005,2008,2015,2019	11.1436	11.9885
+stroke	Stroke	North	female	0		133.2276	48.2673
+stroke	Stroke	North	female	1	2008	33.3039	20.0455
+stroke	Stroke	North	female	2	2004,2008	28.9887	23.0140
+stroke	Stroke	North	female	3	2005,2008,2011	25.2705	26.0200
+stroke	Stroke	North	female	4	2005,2008,2011,2014	23.9861	31.1537
+stroke	Stroke	Northeast	all	0		2030.0947	116.3618
+stroke	Stroke	Northeast	all	1	2007	310.8185	75.8838
+stroke	Stroke	Northeast	all	2	2007,2019	225.0183	74.2459
+stroke	Stroke	Northeast	all	3	2007,2019,2022	205.7590	78.4468
+stroke	Stroke	Northeast	all	4	2007,2016,2019,2022	172.1576	80.4271
+stroke	Stroke	Northeast	male	0		1011.3240	98.9412
+stroke	Stroke	Northeast	male	1	2007	174.8309	61.4991
+stroke	Stroke	Northeast	male	2	2007,2019	140.3376	62.4426
+stroke	Stroke	Northeast	male	3	2007,2019,2022	127.6786	66.5170
+stroke	Stroke	Northeast	male	4	2007,2016,2019,2022	105.6486	68.2198
+stroke	Stroke	Northeast	female	0		1074.6287	100.4591
+stroke	Stroke	Northeast	female	1	2006	144.4506	56.7270
+stroke	Stroke	Northeast	female	2	2007,2019	105.9375	55.4126
+stroke	Stroke	Northeast	female	3	2003,2006,2019	95.4291	59.2387
+stroke	Stroke	Northeast	female	4	2006,2016,2019,2022	81.7685	61.8142
+stroke	Stroke	Center-West	all	0		165.6419	53.7116
+stroke	Stroke	Center-West	all	1	2014	105.2282	48.8069
+stroke	Stroke	Center-West	all	2	2015,2021	46.3962	34.7718
+stroke	Stroke	Center-West	all	3	2002,2015,2021	43.4159	39.5498
+stroke	Stroke	Center-West	all	4	2005,2011,2014,2021	34.7345	40.4102
+stroke	Stroke	Center-West	male	0		134.8770	48.5749
+stroke	Stroke	Center-West	male	1	2014	77.0719	41.0221
+stroke	Stroke	Center-West	male	2	2015,2021	39.2504	30.5904
+stroke	Stroke	Center-West	male	3	2011,2014,2021	36.7904	35.4100
+stroke	Stroke	Center-West	male	4	2005,2011,2014,2021	27.9109	34.9423
+stroke	Stroke	Center-West	female	0		53.4257	25.4232
+stroke	Stroke	Center-West	female	1	2013	42.0190	25.8567
+stroke	Stroke	Center-West	female	2	2015,2021	21.2997	15.3087
+stroke	Stroke	Center-West	female	3	2002,2015,2021	19.5129	19.5560
+stroke	Stroke	Center-West	female	4	2002,2012,2015,2021	18.7247	24.9630
+stroke	Stroke	Southeast	all	0		1222.6773	103.6858
+stroke	Stroke	Southeast	all	1	2018	472.3255	86.3453
+stroke	Stroke	Southeast	all	2	2002,2018	391.1192	88.0667
+stroke	Stroke	Southeast	all	3	2005,2008,2017	284.7715	86.5713
+stroke	Stroke	Southeast	all	4	2005,2008,2018,2022	229.6413	87.6298
+stroke	Stroke	Southeast	male	0		767.0706	92.0303
+stroke	Stroke	Southeast	male	1	2018	303.5583	75.2930
+stroke	Stroke	Southeast	male	2	2002,2018	251.9151	77.0687
+stroke	Stroke	Southeast	male	3	2005,2008,2017	193.5623	76.9191
+stroke	Stroke	Southeast	male	4	2005,2008,2018,2022	150.3960	77.0487
+stroke	Stroke	Southeast	female	0		490.4522	80.8491
+stroke	Stroke	Southeast	female	1	2018	222.6191	67.5402
+stroke	Stroke	Southeast	female	2	2002,2019	192.6592	70.3644
+stroke	Stroke	Southeast	female	3	2005,2008,2018	130.3049	67.0260
+stroke	Stroke	Southeast	female	4	2005,2008,2014,2019	103.6650	67.7460
+stroke	Stroke	South	all	0		954.5842	97.4978
+stroke	Stroke	South	all	1	2015	178.1505	61.9693
+stroke	Stroke	South	all	2	2015,2022	158.8501	65.5404
+stroke	Stroke	South	all	3	2010,2015,2022	149.2306	70.4164
+stroke	Stroke	South	all	4	2005,2009,2015,2022	125.9038	72.6048
+stroke	Stroke	South	male	0		619.3389	86.6822
+stroke	Stroke	South	male	1	2015	107.8261	49.4166
+stroke	Stroke	South	male	2	2015,2022	100.4311	54.0782
+stroke	Stroke	South	male	3	2005,2008,2015	91.3588	58.1490
+stroke	Stroke	South	male	4	2006,2009,2015,2022	80.4601	61.4109
+stroke	Stroke	South	female	0		350.4979	72.4497
+stroke	Stroke	South	female	1	2015	93.7762	45.9264
+stroke	Stroke	South	female	2	2016,2022	81.5101	48.8595
+stroke	Stroke	South	female	3	2015,2019,2022	76.1194	53.5867
+stroke	Stroke	South	female	4	2005,2008,2015,2022	66.1461	56.5135
 ill_defined	Ill-defined causes (R00-R99)	Brazil	all	0		57786.9894	200.0788
 ill_defined	Ill-defined causes (R00-R99)	Brazil	all	1	2010	15765.4400	174.0430
 ill_defined	Ill-defined causes (R00-R99)	Brazil	all	2	2004,2007	9891.4002	168.8269

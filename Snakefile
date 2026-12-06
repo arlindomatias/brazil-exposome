@@ -79,7 +79,8 @@ rule all:
         expand("plots/neurodegenerative_diseases/{stem}.png", stem=config["outcomes"]["smr_maps"]),
         "results/sih_admissions_summary.tsv",
         "results/sinasc_births_summary.tsv",
-        f"plots/{config['admissions']['group']}/admissions_map.png",
+        expand(f"plots/{config['admissions']['group']}/{{stem}}.png",
+               stem=[s.replace("outcome_smr_map", "admissions_map") for s in config["outcomes"]["smr_maps"]]),
         f"plots/{config['births']['group']}/birth_outcome_map.png",
         f"plots/{config['admissions']['group']}/admissions_exwas_trend.png",
         f"plots/{config['births']['group']}/births_exwas_trend.png",
@@ -1163,6 +1164,10 @@ rule plot_birth_outcomes:
 
 
 ADM = config["admissions"]
+# same outcomes as the deaths (user request 2026-12-06): every underlying-cause definition of `outcomes.definitions`
+ADM["definitions"] = {k: v for k, v in config["outcomes"]["definitions"].items() if "codes" in v}
+ADM_MAPS = {stem.replace("outcome_smr_map", "admissions_map"): [o for o in outs if o in ADM["definitions"]]
+            for stem, outs in config["outcomes"]["smr_maps"].items()}
 
 
 rule admissions_outcomes:
@@ -1202,13 +1207,15 @@ rule plot_admissions:
         maps="scripts/outcomes/ratio_maps.py",
         style="scripts/mortality/plot_style.py",
     output:
-        map=f"plots/{ADM['group']}/admissions_map.png",
+        maps=expand(f"plots/{ADM['group']}/{{stem}}.png", stem=ADM_MAPS),
         trend=f"plots/{ADM['group']}/admissions_asr_trend.png",
         quintiles=f"results/{ADM['group']}/admissions_quintiles.tsv",
     log:
         f"logs/{ADM['group']}/plot_admissions.log",
     conda:
         "envs/report.yaml"
+    params:
+        maps=ADM_MAPS,
     script:
         "scripts/hospital/plot_admissions.py"
 

@@ -128,8 +128,8 @@ agriculture, mining, poisoning) get their own zero class. There is also an altit
 
 | Outcome | Source | Status |
 |---|---|---|
-| Neurodegenerative mortality: dementia (F00–F03, G30, G31), Alzheimer (G30) and Parkinson (G20) as underlying cause; non-Alzheimer dementia (F01–F03, G31.0/.1/.8) on any line of the certificate, deaths with G30/F00 left out; motor neuron disease (G12), multiple sclerosis (G35, comparator), Huntington disease (G10), vascular (F01), unspecified (F03) and other degenerative (G31) dementia | DATASUS SIM (underlying and multiple causes) | **Current.** Age-standardised rates and joinpoint trends; age–period–cohort models; SMR maps for 2000–2004, 2005–2014 and 2015–2019; SMR by income and illiteracy fifths; change and annual-trend ExWAS; sex-stratified versions (below) |
-| SUS hospital admissions of the neurological outcomes, epilepsy (G40–G41) and stroke (I60–I64) | DATASUS SIH/SUS 2008–2024 | **Current.** O/E maps, yearly ASR, change and annual-trend ExWAS ([below](#sus-hospital-admissions-sih)) |
+| Neurodegenerative mortality: dementia (F00–F03, G30, G31), Alzheimer (G30) and Parkinson (G20) as underlying cause; non-Alzheimer dementia (F01–F03, G31.0/.1/.8) on any line of the certificate, deaths with G30/F00 left out; motor neuron disease (G12), multiple sclerosis (G35, comparator), Huntington disease (G10), vascular (F01), unspecified (F03) and other degenerative (G31) dementia; non-degenerative comparators epilepsy (G40–G41) and stroke (I60–I64) | DATASUS SIM (underlying and multiple causes) | **Current.** Age-standardised rates and joinpoint trends; age–period–cohort models; SMR maps for 2000–2004, 2005–2014 and 2015–2019; SMR by income and illiteracy fifths; change and annual-trend ExWAS; sex-stratified versions (below) |
+| SUS hospital admissions of the same outcomes as the deaths (main diagnosis; all but the any-mention dementia) | DATASUS SIH/SUS 2008–2024 | **Current.** O/E maps, yearly ASR, change and annual-trend ExWAS ([below](#sus-hospital-admissions-sih)) |
 | Live-birth outcomes: low and very low birth weight, preterm birth, Apgar 5 < 7, any congenital anomaly and six anomaly groups | DATASUS SINASC 2000–2024 | **Current.** O/E maps standardised for the mother's age, yearly trends, change and annual-trend ExWAS ([below](#live-birth-outcomes-sinasc)) |
 | Cancer mortality (ICD-10 C00–C97, 11 sites); SUS cancer cases (Painel-Oncologia) | DATASUS SIM 1996–2024; Painel-Oncologia 2013–2026 | Done and archived (proof of concept) |
 | Deaths of all causes and by cause group (communicable, non-communicable, external, ill-defined) | DATASUS SIM | Planned (all-cause deaths by municipality already in `data/`) |
@@ -226,18 +226,24 @@ associated with mortality above the level expected for the municipality's age an
   Alzheimer rose from 1.11 (2000) to 1.25 (2024) and of dementia from 1.00 to 1.19; Parkinson stays near 0.5. At
   60–89 the dementia rates of men and women are similar: the female excess is in the oldest ages.
 - **More neurological causes of death** (config `outcomes.definitions`; run through every analysis above; maps in
-  `plots/neurodegenerative_diseases/outcome_smr_map_more.png`): motor neuron disease (G12, including infant spinal
+  `plots/neurodegenerative_diseases/outcome_smr_map_more.png` and, for the comparators, `outcome_smr_map_comparators.png`): motor neuron disease (G12, including infant spinal
   muscular atrophy), multiple sclerosis (G35, a non-degenerative comparator), Huntington disease (G10), vascular
   (F01), unspecified (F03) and other degenerative (G31) dementia. AAPC 2000–2024: motor neuron +3.4%, multiple
   sclerosis −1.6% (the only falling series), Huntington +9.2%, vascular dementia +5.3%, unspecified +4.2%, other
   degenerative +6.0%. In the South, unspecified dementia drops after 2012 while G31 rises: a coding shift from F03 to
   G31, not a change in disease. Where the empirical-Bayes prior variance is ~0 (too few deaths), SMR maps are grey and
-  APC models are skipped below 1,000 deaths at 60–89.
+  APC models are skipped below 1,000 deaths at 60–89. Epilepsy and stroke were added on 2026-12-06 as non-degenerative
+  comparators, so deaths and admissions share one outcome list: epilepsy death ASR +3.5% a year, stroke −2.8%. Stroke
+  barely varies between regions and has no marked exposure; epilepsy deaths rise faster in richer, more urban
+  municipalities (illiteracy and poverty RR ~0.8).
 
 ### SUS hospital admissions (SIH)
 
 SUS-financed admissions (AIH type 1, competence year 2008–2024) by municipality of residence × sex × 5-year age ×
-main diagnosis (`scripts/hospital/`; personal fields are never read). Config `admissions`.
+main diagnosis (`scripts/hospital/`; personal fields are never read). Config `admissions`; the outcomes are those of
+`outcomes.definitions` (same codes and labels as the deaths), except the any-mention dementia, which needs every
+certificate line. Maps split as the death maps: `admissions_map.png`, `admissions_map_more.png`,
+`admissions_map_comparators.png`.
 
 - **O/E maps and yearly ASR** (`scripts/hospital/admissions_outcomes.py`, `plot_admissions.py` →
   `results/neurodegenerative_diseases/admissions_{summary,asr_by_year,quintiles}.tsv`,

@@ -1,7 +1,8 @@
 """Figures of the SUS admissions of the neurological outcomes (Snakemake script; tables from
 scripts/hospital/admissions_outcomes.py).
 
-- admissions_map: quintiles of the sex x age standardised empirical-Bayes O/E of admissions per municipality, rows =
+- admissions_map, admissions_map_more, admissions_map_comparators (outcome split of config `outcomes.smr_maps`,
+  passed as params.maps): quintiles of the sex x age standardised empirical-Bayes O/E of admissions per municipality, rows =
   periods of config `admissions.periods`, columns = outcomes (scripts/outcomes/ratio_maps.py); classes to
   results/<group>/admissions_quintiles.tsv;
 - admissions_asr_trend: yearly Segi age-standardised admission rate per 100,000 (log scale), Brazil and regions;
@@ -39,20 +40,38 @@ def note(per, name):
     return (f"{int(s.admissions_used):,} admissions · in-hospital mortality {s.in_hospital_mortality_pct:.1f}%")
 
 
+CAPTION = ("SIH/SUS reduced AIH files (type 1 admissions, competence year), municipality of residence, main diagnosis. "
+           "Expected admissions from the national rates by sex and 5-year age group (80+ open) of each period x the "
+           "POPSVS person-years. Only SUS-financed admissions: the ratio mixes disease frequency, access to hospitals "
+           "and dependence on SUS (lower where private health plans are common). Classes = quintiles of the O/E shrunk "
+           "towards 1 by Poisson-gamma empirical Bayes, computed separately for each map. Region values: observed / "
+           "expected summed over the region (not smoothed).")
+LEGEND = "Quintile of the empirical-Bayes O/E within each outcome and period (cut points under each map)"
+TITLES = {"admissions_map": "SUS hospital admissions above or below the age- and sex-expected level, by period",
+          "admissions_map_more": "SUS admissions of more neurodegenerative causes, by period",
+          "admissions_map_comparators": "SUS admissions of non-degenerative neurological comparators, by period"}
+paths = {os.path.splitext(os.path.basename(p))[0]: p for p in sm.output.maps}
+classes = []
+
+
+def figure(stem):
+    classes.append(rm.ratio_map_figure(plt, oe, "outcome", sm.params.maps[stem], periods, mesh, regions, titles,
+                                       subtitles, note, TITLES[stem], CAPTION, LEGEND, paths[stem]))
+
+
 # <figure name="admissions_map">
-classes = rm.ratio_map_figure(
-    plt, oe, "outcome", list(defs), periods, mesh, regions, titles, subtitles, note,
-    "SUS hospital admissions above or below the age- and sex-expected level, by period",
-    "SIH/SUS reduced AIH files (type 1 admissions, competence year), municipality of residence, main diagnosis. "
-    "Expected admissions from the national rates by sex and 5-year age group (80+ open) of each period x the POPSVS "
-    "person-years. Only SUS-financed admissions: the ratio mixes disease frequency, access to hospitals and "
-    "dependence on SUS (lower where private health plans are common). Classes = quintiles of the O/E shrunk towards "
-    "1 by Poisson-gamma empirical Bayes, computed separately for each map. Region values: observed / expected summed "
-    "over the region (not smoothed).",
-    "Quintile of the empirical-Bayes O/E within each outcome and period (cut points under each map)",
-    sm.output.map)
-classes.to_csv(sm.output.quintiles, sep="\t", index=False, float_format="%.6g")
+figure("admissions_map")
 # </figure>
+
+# <figure name="admissions_map_more">
+figure("admissions_map_more")
+# </figure>
+
+# <figure name="admissions_map_comparators">
+figure("admissions_map_comparators")
+# </figure>
+
+pd.concat(classes).to_csv(sm.output.quintiles, sep="\t", index=False, float_format="%.6g")
 
 # <figure name="admissions_asr_trend">
 rm.trend_figure(plt, asr.assign(value=asr["asr"]), "outcome", list(defs), titles, "ASR per 100,000",
