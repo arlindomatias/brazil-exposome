@@ -82,6 +82,8 @@ rule all:
         "plots/neurodegenerative_diseases/exwas_outcomes_trend.png",
         "plots/neurodegenerative_diseases/asr_joinpoint.png",
         "plots/neurodegenerative_diseases/joinpoint_aapc.png",
+        "plots/neurodegenerative_diseases/apc_effects.png",
+        "plots/neurodegenerative_diseases/apc_effects_sex.png",
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -1499,6 +1501,110 @@ rule plot_outcome_joinpoint:
         "envs/report.yaml"
     script:
         "scripts/outcomes/plot_joinpoint.py"
+
+
+PROJ = config["population_projection"]
+APC_YEARS = list(range(int(OUT["apc"]["first_year"]), int(OUT["apc"]["last_year"]) + 1))
+
+
+rule download_population_projection:
+    """IBGE population projections, revision 2024 (states, sex, single ages to 90+), kept in $DATA."""
+    output:
+        str(DATA / PROJ["dataset"] / PROJ["file"]),
+    params:
+        url=PROJ["url"],
+    log:
+        "logs/download_population_projection.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_http.py"
+
+
+rule population_projection_state:
+    """IBGE projected population by state x sex x 5-year age group (to 90+), compared with POPSVS in the log."""
+    input:
+        xlsx=str(DATA / PROJ["dataset"] / PROJ["file"]),
+        popsvs="data/population_municipality_sex_age.tsv.gz",
+    output:
+        "data/population_uf_sex_age_projection.tsv",
+    log:
+        "logs/population_projection_state.log",
+    conda:
+        "envs/excel.yaml"
+    script:
+        "scripts/population/population_projection_state.py"
+
+
+rule sim_outcomes_state_age_year:
+    """Deaths of one SIM year per outcome / reference series by state x sex x 5-year age group up to 90+."""
+    wildcard_constraints:
+        year="|".join(str(y) for y in APC_YEARS),
+    input:
+        dbc=str(DATA / SIM["dataset"] / SIM["file"].replace("{year}", "{year}")),
+        reader="scripts/development/dbc_reader.py",
+    output:
+        temp("data/neurodegenerative_diseases/sim_state_age/{year}.tsv.gz"),
+    log:
+        "logs/neurodegenerative_diseases/sim_state_age/{year}.log",
+    conda:
+        "envs/dbc.yaml"
+    script:
+        "scripts/mortality/sim_outcomes_state_age.py"
+
+
+rule sim_outcomes_state_age:
+    """All years of the outcome deaths by state x sex x age group (to 90+) in one table."""
+    input:
+        expand("data/neurodegenerative_diseases/sim_state_age/{year}.tsv.gz", year=APC_YEARS),
+    output:
+        "data/neurodegenerative_diseases/deaths_state_sex_age.tsv.gz",
+    log:
+        "logs/neurodegenerative_diseases/sim_outcomes_state_age.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/mortality/merge_outcomes_state_age.py"
+
+
+rule outcome_apc:
+    """Age-period-cohort models (net / local drifts, period and cohort RR, age curve) per series x area x sex."""
+    input:
+        deaths="data/neurodegenerative_diseases/deaths_state_sex_age.tsv.gz",
+        population="data/population_uf_sex_age_projection.tsv",
+        regions="data/uf_regions.tsv",
+    output:
+        summary="results/neurodegenerative_diseases/apc_summary.tsv",
+        local="results/neurodegenerative_diseases/apc_local_drifts.tsv",
+        cohort="results/neurodegenerative_diseases/apc_cohort_rr.tsv",
+        period="results/neurodegenerative_diseases/apc_period_rr.tsv",
+        age="results/neurodegenerative_diseases/apc_age_curve.tsv",
+    log:
+        "logs/neurodegenerative_diseases/outcome_apc.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/outcomes/apc_model.py"
+
+
+rule plot_outcome_apc:
+    """APC figures: local drifts, period RR, cohort RR and age curve; areas (both sexes) and Brazil by sex."""
+    input:
+        summary="results/neurodegenerative_diseases/apc_summary.tsv",
+        local="results/neurodegenerative_diseases/apc_local_drifts.tsv",
+        cohort="results/neurodegenerative_diseases/apc_cohort_rr.tsv",
+        period="results/neurodegenerative_diseases/apc_period_rr.tsv",
+        age="results/neurodegenerative_diseases/apc_age_curve.tsv",
+        style="scripts/mortality/plot_style.py",
+    output:
+        areas="plots/neurodegenerative_diseases/apc_effects.png",
+        sex="plots/neurodegenerative_diseases/apc_effects_sex.png",
+    log:
+        "logs/neurodegenerative_diseases/plot_outcome_apc.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/outcomes/plot_apc.py"
 
 
 # ---------------------------------------------------------------------------------------------------------------

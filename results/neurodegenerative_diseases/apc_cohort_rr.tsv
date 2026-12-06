@@ -1,0 +1,401 @@
+series	label	area	sex	cohort	rr	lo	hi	reference
+dementia	Alzheimer disease and other dementias	Brazil	all	1915	0.1736	0.1552	0.1941	False
+dementia	Alzheimer disease and other dementias	Brazil	all	1920	0.2949	0.2719	0.3199	False
+dementia	Alzheimer disease and other dementias	Brazil	all	1925	0.4562	0.4267	0.4877	False
+dementia	Alzheimer disease and other dementias	Brazil	all	1930	0.6462	0.6117	0.6826	False
+dementia	Alzheimer disease and other dementias	Brazil	all	1935	0.7978	0.7638	0.8333	False
+dementia	Alzheimer disease and other dementias	Brazil	all	1940	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	Brazil	all	1945	1.2367	1.1679	1.3096	False
+dementia	Alzheimer disease and other dementias	Brazil	all	1950	1.5289	1.4051	1.6636	False
+dementia	Alzheimer disease and other dementias	Brazil	all	1955	1.8218	1.6042	2.0690	False
+dementia	Alzheimer disease and other dementias	Brazil	all	1960	2.1153	1.7394	2.5724	False
+dementia	Alzheimer disease and other dementias	North	all	1915	0.0385	0.0293	0.0506	False
+dementia	Alzheimer disease and other dementias	North	all	1920	0.0761	0.0626	0.0926	False
+dementia	Alzheimer disease and other dementias	North	all	1925	0.2193	0.1902	0.2529	False
+dementia	Alzheimer disease and other dementias	North	all	1930	0.3547	0.3181	0.3954	False
+dementia	Alzheimer disease and other dementias	North	all	1935	0.6161	0.5720	0.6637	False
+dementia	Alzheimer disease and other dementias	North	all	1940	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	North	all	1945	1.4819	1.3517	1.6247	False
+dementia	Alzheimer disease and other dementias	North	all	1950	2.1422	1.8574	2.4706	False
+dementia	Alzheimer disease and other dementias	North	all	1955	3.6351	2.9611	4.4626	False
+dementia	Alzheimer disease and other dementias	North	all	1960	3.3973	2.4742	4.6650	False
+dementia	Alzheimer disease and other dementias	Northeast	all	1915	0.0428	0.0368	0.0498	False
+dementia	Alzheimer disease and other dementias	Northeast	all	1920	0.1001	0.0904	0.1108	False
+dementia	Alzheimer disease and other dementias	Northeast	all	1925	0.2188	0.2020	0.2370	False
+dementia	Alzheimer disease and other dementias	Northeast	all	1930	0.3967	0.3731	0.4218	False
+dementia	Alzheimer disease and other dementias	Northeast	all	1935	0.6140	0.5877	0.6414	False
+dementia	Alzheimer disease and other dementias	Northeast	all	1940	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	Northeast	all	1945	1.4839	1.4037	1.5688	False
+dementia	Alzheimer disease and other dementias	Northeast	all	1950	2.2133	2.0312	2.4118	False
+dementia	Alzheimer disease and other dementias	Northeast	all	1955	3.0546	2.6810	3.4801	False
+dementia	Alzheimer disease and other dementias	Northeast	all	1960	4.1205	3.3732	5.0335	False
+dementia	Alzheimer disease and other dementias	Center-West	all	1915	0.1024	0.0844	0.1243	False
+dementia	Alzheimer disease and other dementias	Center-West	all	1920	0.2176	0.1913	0.2476	False
+dementia	Alzheimer disease and other dementias	Center-West	all	1925	0.3785	0.3419	0.4191	False
+dementia	Alzheimer disease and other dementias	Center-West	all	1930	0.5810	0.5369	0.6289	False
+dementia	Alzheimer disease and other dementias	Center-West	all	1935	0.7544	0.7109	0.8005	False
+dementia	Alzheimer disease and other dementias	Center-West	all	1940	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	Center-West	all	1945	1.2275	1.1374	1.3247	False
+dementia	Alzheimer disease and other dementias	Center-West	all	1950	1.5018	1.3406	1.6824	False
+dementia	Alzheimer disease and other dementias	Center-West	all	1955	1.8365	1.5484	2.1782	False
+dementia	Alzheimer disease and other dementias	Center-West	all	1960	2.2197	1.7242	2.8575	False
+dementia	Alzheimer disease and other dementias	Southeast	all	1915	0.2889	0.2541	0.3285	False
+dementia	Alzheimer disease and other dementias	Southeast	all	1920	0.4304	0.3912	0.4736	False
+dementia	Alzheimer disease and other dementias	Southeast	all	1925	0.5795	0.5351	0.6276	False
+dementia	Alzheimer disease and other dementias	Southeast	all	1930	0.7452	0.6969	0.7969	False
+dementia	Alzheimer disease and other dementias	Southeast	all	1935	0.8598	0.8135	0.9087	False
+dementia	Alzheimer disease and other dementias	Southeast	all	1940	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	Southeast	all	1945	1.1648	1.0819	1.2540	False
+dementia	Alzheimer disease and other dementias	Southeast	all	1950	1.3722	1.2323	1.5279	False
+dementia	Alzheimer disease and other dementias	Southeast	all	1955	1.5747	1.3391	1.8516	False
+dementia	Alzheimer disease and other dementias	Southeast	all	1960	1.8343	1.4298	2.3533	False
+dementia	Alzheimer disease and other dementias	South	all	1915	0.1702	0.1491	0.1944	False
+dementia	Alzheimer disease and other dementias	South	all	1920	0.3008	0.2738	0.3305	False
+dementia	Alzheimer disease and other dementias	South	all	1925	0.4303	0.3980	0.4652	False
+dementia	Alzheimer disease and other dementias	South	all	1930	0.6349	0.5960	0.6764	False
+dementia	Alzheimer disease and other dementias	South	all	1935	0.7930	0.7545	0.8336	False
+dementia	Alzheimer disease and other dementias	South	all	1940	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	South	all	1945	1.2579	1.1793	1.3417	False
+dementia	Alzheimer disease and other dementias	South	all	1950	1.5275	1.3889	1.6800	False
+dementia	Alzheimer disease and other dementias	South	all	1955	1.7532	1.5190	2.0236	False
+dementia	Alzheimer disease and other dementias	South	all	1960	1.9997	1.6039	2.4931	False
+alzheimer	Alzheimer disease	Brazil	all	1915	0.1334	0.1188	0.1497	False
+alzheimer	Alzheimer disease	Brazil	all	1920	0.2491	0.2298	0.2700	False
+alzheimer	Alzheimer disease	Brazil	all	1925	0.4092	0.3835	0.4367	False
+alzheimer	Alzheimer disease	Brazil	all	1930	0.6024	0.5716	0.6349	False
+alzheimer	Alzheimer disease	Brazil	all	1935	0.7742	0.7432	0.8065	False
+alzheimer	Alzheimer disease	Brazil	all	1940	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	Brazil	all	1945	1.2602	1.1941	1.3299	False
+alzheimer	Alzheimer disease	Brazil	all	1950	1.5817	1.4578	1.7160	False
+alzheimer	Alzheimer disease	Brazil	all	1955	1.8612	1.6380	2.1147	False
+alzheimer	Alzheimer disease	Brazil	all	1960	2.1133	1.7184	2.5988	False
+alzheimer	Alzheimer disease	North	all	1915	0.0272	0.0198	0.0375	False
+alzheimer	Alzheimer disease	North	all	1920	0.0726	0.0594	0.0886	False
+alzheimer	Alzheimer disease	North	all	1925	0.2178	0.1884	0.2517	False
+alzheimer	Alzheimer disease	North	all	1930	0.3539	0.3171	0.3951	False
+alzheimer	Alzheimer disease	North	all	1935	0.6157	0.5717	0.6631	False
+alzheimer	Alzheimer disease	North	all	1940	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	North	all	1945	1.5190	1.3859	1.6649	False
+alzheimer	Alzheimer disease	North	all	1950	2.2338	1.9302	2.5850	False
+alzheimer	Alzheimer disease	North	all	1955	3.8551	3.0993	4.7953	False
+alzheimer	Alzheimer disease	North	all	1960	3.6328	2.5227	5.2313	False
+alzheimer	Alzheimer disease	Northeast	all	1915	0.0371	0.0317	0.0433	False
+alzheimer	Alzheimer disease	Northeast	all	1920	0.0894	0.0807	0.0990	False
+alzheimer	Alzheimer disease	Northeast	all	1925	0.2039	0.1882	0.2208	False
+alzheimer	Alzheimer disease	Northeast	all	1930	0.3812	0.3588	0.4050	False
+alzheimer	Alzheimer disease	Northeast	all	1935	0.6035	0.5785	0.6297	False
+alzheimer	Alzheimer disease	Northeast	all	1940	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	Northeast	all	1945	1.5149	1.4353	1.5989	False
+alzheimer	Alzheimer disease	Northeast	all	1950	2.2499	2.0659	2.4501	False
+alzheimer	Alzheimer disease	Northeast	all	1955	3.0166	2.6393	3.4479	False
+alzheimer	Alzheimer disease	Northeast	all	1960	4.1706	3.3579	5.1800	False
+alzheimer	Alzheimer disease	Center-West	all	1915	0.0863	0.0707	0.1054	False
+alzheimer	Alzheimer disease	Center-West	all	1920	0.1836	0.1608	0.2096	False
+alzheimer	Alzheimer disease	Center-West	all	1925	0.3426	0.3090	0.3798	False
+alzheimer	Alzheimer disease	Center-West	all	1930	0.5421	0.5008	0.5868	False
+alzheimer	Alzheimer disease	Center-West	all	1935	0.7246	0.6836	0.7681	False
+alzheimer	Alzheimer disease	Center-West	all	1940	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	Center-West	all	1945	1.2847	1.1922	1.3844	False
+alzheimer	Alzheimer disease	Center-West	all	1950	1.6338	1.4570	1.8319	False
+alzheimer	Alzheimer disease	Center-West	all	1955	2.1175	1.7735	2.5282	False
+alzheimer	Alzheimer disease	Center-West	all	1960	2.4044	1.8308	3.1577	False
+alzheimer	Alzheimer disease	Southeast	all	1915	0.2069	0.1801	0.2378	False
+alzheimer	Alzheimer disease	Southeast	all	1920	0.3478	0.3152	0.3838	False
+alzheimer	Alzheimer disease	Southeast	all	1925	0.5074	0.4681	0.5499	False
+alzheimer	Alzheimer disease	Southeast	all	1930	0.6847	0.6407	0.7317	False
+alzheimer	Alzheimer disease	Southeast	all	1935	0.8308	0.7876	0.8764	False
+alzheimer	Alzheimer disease	Southeast	all	1940	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	Southeast	all	1945	1.1969	1.1142	1.2858	False
+alzheimer	Alzheimer disease	Southeast	all	1950	1.4501	1.3029	1.6140	False
+alzheimer	Alzheimer disease	Southeast	all	1955	1.6589	1.4025	1.9620	False
+alzheimer	Alzheimer disease	Southeast	all	1960	1.8975	1.4470	2.4882	False
+alzheimer	Alzheimer disease	South	all	1915	0.1602	0.1405	0.1827	False
+alzheimer	Alzheimer disease	South	all	1920	0.2922	0.2667	0.3201	False
+alzheimer	Alzheimer disease	South	all	1925	0.4172	0.3870	0.4496	False
+alzheimer	Alzheimer disease	South	all	1930	0.6178	0.5816	0.6562	False
+alzheimer	Alzheimer disease	South	all	1935	0.7850	0.7488	0.8230	False
+alzheimer	Alzheimer disease	South	all	1940	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	South	all	1945	1.2296	1.1560	1.3078	False
+alzheimer	Alzheimer disease	South	all	1950	1.4685	1.3378	1.6120	False
+alzheimer	Alzheimer disease	South	all	1955	1.5858	1.3689	1.8370	False
+alzheimer	Alzheimer disease	South	all	1960	1.6980	1.3371	2.1562	False
+parkinson	Parkinson disease	Brazil	all	1915	0.3994	0.3714	0.4295	False
+parkinson	Parkinson disease	Brazil	all	1920	0.5389	0.5122	0.5669	False
+parkinson	Parkinson disease	Brazil	all	1925	0.6728	0.6458	0.7009	False
+parkinson	Parkinson disease	Brazil	all	1930	0.8100	0.7822	0.8388	False
+parkinson	Parkinson disease	Brazil	all	1935	0.9022	0.8755	0.9297	False
+parkinson	Parkinson disease	Brazil	all	1940	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	Brazil	all	1945	1.1018	1.0628	1.1422	False
+parkinson	Parkinson disease	Brazil	all	1950	1.2393	1.1811	1.3003	False
+parkinson	Parkinson disease	Brazil	all	1955	1.3335	1.2443	1.4292	False
+parkinson	Parkinson disease	Brazil	all	1960	1.5565	1.4016	1.7284	False
+parkinson	Parkinson disease	North	all	1915	0.1123	0.0558	0.2257	False
+parkinson	Parkinson disease	North	all	1920	0.3141	0.2177	0.4532	False
+parkinson	Parkinson disease	North	all	1925	0.4758	0.3574	0.6335	False
+parkinson	Parkinson disease	North	all	1930	0.6428	0.5100	0.8101	False
+parkinson	Parkinson disease	North	all	1935	0.8322	0.6919	1.0010	False
+parkinson	Parkinson disease	North	all	1940	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	North	all	1945	1.2879	1.0448	1.5876	False
+parkinson	Parkinson disease	North	all	1950	1.5961	1.2073	2.1100	False
+parkinson	Parkinson disease	North	all	1955	1.6243	1.1021	2.3940	False
+parkinson	Parkinson disease	North	all	1960	1.6527	0.9296	2.9382	False
+parkinson	Parkinson disease	Northeast	all	1915	0.1991	0.1566	0.2532	False
+parkinson	Parkinson disease	Northeast	all	1920	0.2781	0.2356	0.3283	False
+parkinson	Parkinson disease	Northeast	all	1925	0.4727	0.4170	0.5358	False
+parkinson	Parkinson disease	Northeast	all	1930	0.6410	0.5779	0.7109	False
+parkinson	Parkinson disease	Northeast	all	1935	0.7914	0.7264	0.8623	False
+parkinson	Parkinson disease	Northeast	all	1940	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	Northeast	all	1945	1.2810	1.1608	1.4137	False
+parkinson	Parkinson disease	Northeast	all	1950	1.6227	1.4212	1.8528	False
+parkinson	Parkinson disease	Northeast	all	1955	1.9304	1.5931	2.3392	False
+parkinson	Parkinson disease	Northeast	all	1960	2.7431	2.0650	3.6438	False
+parkinson	Parkinson disease	Center-West	all	1915	0.2910	0.2142	0.3955	False
+parkinson	Parkinson disease	Center-West	all	1920	0.5496	0.4559	0.6626	False
+parkinson	Parkinson disease	Center-West	all	1925	0.7066	0.6093	0.8195	False
+parkinson	Parkinson disease	Center-West	all	1930	0.8622	0.7635	0.9735	False
+parkinson	Parkinson disease	Center-West	all	1935	0.8974	0.8101	0.9941	False
+parkinson	Parkinson disease	Center-West	all	1940	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	Center-West	all	1945	1.0509	0.9322	1.1847	False
+parkinson	Parkinson disease	Center-West	all	1950	1.0007	0.8490	1.1795	False
+parkinson	Parkinson disease	Center-West	all	1955	1.0236	0.8131	1.2884	False
+parkinson	Parkinson disease	Center-West	all	1960	1.2673	0.9073	1.7701	False
+parkinson	Parkinson disease	Southeast	all	1915	0.5472	0.5003	0.5985	False
+parkinson	Parkinson disease	Southeast	all	1920	0.6824	0.6404	0.7272	False
+parkinson	Parkinson disease	Southeast	all	1925	0.7664	0.7275	0.8074	False
+parkinson	Parkinson disease	Southeast	all	1930	0.8580	0.8201	0.8976	False
+parkinson	Parkinson disease	Southeast	all	1935	0.9323	0.8962	0.9697	False
+parkinson	Parkinson disease	Southeast	all	1940	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	Southeast	all	1945	1.0133	0.9651	1.0639	False
+parkinson	Parkinson disease	Southeast	all	1950	1.1134	1.0436	1.1879	False
+parkinson	Parkinson disease	Southeast	all	1955	1.1603	1.0557	1.2753	False
+parkinson	Parkinson disease	Southeast	all	1960	1.3556	1.1729	1.5669	False
+parkinson	Parkinson disease	South	all	1915	0.4679	0.4092	0.5351	False
+parkinson	Parkinson disease	South	all	1920	0.6049	0.5501	0.6653	False
+parkinson	Parkinson disease	South	all	1925	0.6705	0.6199	0.7251	False
+parkinson	Parkinson disease	South	all	1930	0.8406	0.7865	0.8983	False
+parkinson	Parkinson disease	South	all	1935	0.9243	0.8727	0.9789	False
+parkinson	Parkinson disease	South	all	1940	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	South	all	1945	1.1342	1.0600	1.2136	False
+parkinson	Parkinson disease	South	all	1950	1.2511	1.1427	1.3696	False
+parkinson	Parkinson disease	South	all	1955	1.3617	1.1973	1.5487	False
+parkinson	Parkinson disease	South	all	1960	1.3514	1.1097	1.6459	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	1915	0.2999	0.2808	0.3203	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	1920	0.4105	0.3894	0.4328	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	1925	0.5325	0.5084	0.5578	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	1930	0.7052	0.6779	0.7336	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	1935	0.8094	0.7836	0.8360	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	1940	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	1945	1.2618	1.2102	1.3155	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	1950	1.6026	1.5122	1.6985	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	1955	2.1040	1.9375	2.2849	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	1960	2.6133	2.3179	2.9464	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	1915	0.0568	0.0360	0.0898	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	1920	0.0972	0.0673	0.1404	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	1925	0.2189	0.1636	0.2929	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	1930	0.3896	0.3117	0.4869	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	1935	0.5848	0.4992	0.6851	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	1940	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	1945	1.6291	1.3490	1.9675	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	1950	2.3911	1.8148	3.1504	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	1955	4.7519	3.3027	6.8369	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	1960	6.9439	4.2509	11.3430	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	1915	0.0850	0.0758	0.0953	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	1920	0.1611	0.1477	0.1758	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	1925	0.2857	0.2656	0.3074	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	1930	0.4437	0.4181	0.4709	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	1935	0.6262	0.5988	0.6547	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	1940	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	1945	1.4570	1.3775	1.5411	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	1950	2.3241	2.1434	2.5200	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	1955	3.5314	3.1501	3.9587	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	1960	5.3141	4.5201	6.2476	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	1915	0.0787	0.0603	0.1028	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	1920	0.1947	0.1625	0.2333	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	1925	0.2788	0.2381	0.3264	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	1930	0.4436	0.3926	0.5013	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	1935	0.6255	0.5726	0.6833	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	1940	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	1945	1.4440	1.2950	1.6101	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	1950	2.0189	1.7236	2.3648	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	1955	2.9335	2.3523	3.6584	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	1960	4.6763	3.4291	6.3771	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	1915	0.4863	0.4559	0.5187	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	1920	0.5799	0.5501	0.6113	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	1925	0.6484	0.6190	0.6793	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	1930	0.7901	0.7589	0.8226	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	1935	0.8649	0.8359	0.8950	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	1940	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	1945	1.1867	1.1350	1.2407	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	1950	1.4211	1.3366	1.5109	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	1955	1.7874	1.6382	1.9502	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	1960	2.0726	1.8245	2.3545	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	1915	0.2414	0.2033	0.2866	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	1920	0.3566	0.3116	0.4082	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	1925	0.4792	0.4254	0.5398	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	1930	0.6918	0.6260	0.7645	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	1935	0.7964	0.7354	0.8624	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	1940	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	1945	1.3273	1.1988	1.4695	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	1950	1.6505	1.4298	1.9053	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	1955	2.0985	1.7054	2.5820	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	1960	2.7383	2.0010	3.7473	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	1915	4.9099	4.7293	5.0975	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	1920	3.4662	3.3618	3.5740	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	1925	2.4606	2.3954	2.5275	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	1930	1.8461	1.8019	1.8915	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	1935	1.3283	1.2986	1.3586	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	1940	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	1945	0.7290	0.7106	0.7479	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	1950	0.5522	0.5362	0.5687	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	1955	0.4368	0.4221	0.4521	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	1960	0.3509	0.3361	0.3665	False
+ill_defined	Ill-defined causes (R00-R99)	North	all	1915	4.2899	4.1029	4.4854	False
+ill_defined	Ill-defined causes (R00-R99)	North	all	1920	3.1100	2.9990	3.2252	False
+ill_defined	Ill-defined causes (R00-R99)	North	all	1925	2.5092	2.4317	2.5892	False
+ill_defined	Ill-defined causes (R00-R99)	North	all	1930	1.9439	1.8908	1.9986	False
+ill_defined	Ill-defined causes (R00-R99)	North	all	1935	1.3676	1.3330	1.4031	False
+ill_defined	Ill-defined causes (R00-R99)	North	all	1940	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	North	all	1945	0.6879	0.6681	0.7082	False
+ill_defined	Ill-defined causes (R00-R99)	North	all	1950	0.5066	0.4897	0.5240	False
+ill_defined	Ill-defined causes (R00-R99)	North	all	1955	0.3803	0.3652	0.3960	False
+ill_defined	Ill-defined causes (R00-R99)	North	all	1960	0.2858	0.2714	0.3011	False
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	1915	7.3994	7.1954	7.6091	False
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	1920	5.0083	4.8935	5.1258	False
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	1925	3.4338	3.3629	3.5062	False
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	1930	2.3147	2.2701	2.3602	False
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	1935	1.4538	1.4270	1.4810	False
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	1940	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	1945	0.6572	0.6429	0.6717	False
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	1950	0.4611	0.4494	0.4730	False
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	1955	0.3257	0.3159	0.3358	False
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	1960	0.2481	0.2388	0.2577	False
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	1915	5.0958	4.6304	5.6080	False
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	1920	3.6510	3.3791	3.9448	False
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	1925	2.7634	2.5871	2.9517	False
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	1930	1.9377	1.8275	2.0545	False
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	1935	1.3816	1.3106	1.4564	False
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	1940	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	1945	0.7157	0.6754	0.7585	False
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	1950	0.4955	0.4633	0.5301	False
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	1955	0.3725	0.3446	0.4028	False
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	1960	0.2798	0.2542	0.3079	False
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	1915	2.6929	2.5592	2.8336	False
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	1920	2.2261	2.1395	2.3162	False
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	1925	1.7702	1.7121	1.8303	False
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	1930	1.5079	1.4644	1.5528	False
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	1935	1.2217	1.1894	1.2547	False
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	1940	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	1945	0.7911	0.7681	0.8149	False
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	1950	0.6463	0.6248	0.6684	False
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	1955	0.5573	0.5359	0.5794	False
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	1960	0.4713	0.4486	0.4951	False
+ill_defined	Ill-defined causes (R00-R99)	South	all	1915	4.2365	3.9707	4.5200	False
+ill_defined	Ill-defined causes (R00-R99)	South	all	1920	3.3252	3.1604	3.4986	False
+ill_defined	Ill-defined causes (R00-R99)	South	all	1925	2.2887	2.1904	2.3914	False
+ill_defined	Ill-defined causes (R00-R99)	South	all	1930	1.7725	1.7049	1.8428	False
+ill_defined	Ill-defined causes (R00-R99)	South	all	1935	1.2994	1.2536	1.3468	False
+ill_defined	Ill-defined causes (R00-R99)	South	all	1940	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	South	all	1945	0.7431	0.7141	0.7733	False
+ill_defined	Ill-defined causes (R00-R99)	South	all	1950	0.5761	0.5502	0.6031	False
+ill_defined	Ill-defined causes (R00-R99)	South	all	1955	0.4685	0.4437	0.4946	False
+ill_defined	Ill-defined causes (R00-R99)	South	all	1960	0.3980	0.3716	0.4264	False
+dementia	Alzheimer disease and other dementias	Brazil	male	1915	0.1668	0.1466	0.1897	False
+dementia	Alzheimer disease and other dementias	Brazil	male	1920	0.2896	0.2652	0.3163	False
+dementia	Alzheimer disease and other dementias	Brazil	male	1925	0.4610	0.4299	0.4943	False
+dementia	Alzheimer disease and other dementias	Brazil	male	1930	0.6584	0.6219	0.6971	False
+dementia	Alzheimer disease and other dementias	Brazil	male	1935	0.8014	0.7653	0.8393	False
+dementia	Alzheimer disease and other dementias	Brazil	male	1940	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	Brazil	male	1945	1.2196	1.1510	1.2922	False
+dementia	Alzheimer disease and other dementias	Brazil	male	1950	1.4807	1.3630	1.6086	False
+dementia	Alzheimer disease and other dementias	Brazil	male	1955	1.7702	1.5670	1.9996	False
+dementia	Alzheimer disease and other dementias	Brazil	male	1960	2.0382	1.6945	2.4516	False
+dementia	Alzheimer disease and other dementias	Brazil	female	1915	0.1778	0.1603	0.1972	False
+dementia	Alzheimer disease and other dementias	Brazil	female	1920	0.2968	0.2744	0.3210	False
+dementia	Alzheimer disease and other dementias	Brazil	female	1925	0.4508	0.4221	0.4815	False
+dementia	Alzheimer disease and other dementias	Brazil	female	1930	0.6370	0.6035	0.6724	False
+dementia	Alzheimer disease and other dementias	Brazil	female	1935	0.7950	0.7620	0.8294	False
+dementia	Alzheimer disease and other dementias	Brazil	female	1940	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	Brazil	female	1945	1.2501	1.1801	1.3242	False
+dementia	Alzheimer disease and other dementias	Brazil	female	1950	1.5728	1.4414	1.7162	False
+dementia	Alzheimer disease and other dementias	Brazil	female	1955	1.8670	1.6317	2.1361	False
+dementia	Alzheimer disease and other dementias	Brazil	female	1960	2.1837	1.7691	2.6953	False
+alzheimer	Alzheimer disease	Brazil	male	1915	0.1232	0.1063	0.1428	False
+alzheimer	Alzheimer disease	Brazil	male	1920	0.2421	0.2200	0.2663	False
+alzheimer	Alzheimer disease	Brazil	male	1925	0.4071	0.3778	0.4386	False
+alzheimer	Alzheimer disease	Brazil	male	1930	0.6094	0.5739	0.6470	False
+alzheimer	Alzheimer disease	Brazil	male	1935	0.7732	0.7374	0.8107	False
+alzheimer	Alzheimer disease	Brazil	male	1940	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	Brazil	male	1945	1.2406	1.1686	1.3170	False
+alzheimer	Alzheimer disease	Brazil	male	1950	1.5567	1.4254	1.7001	False
+alzheimer	Alzheimer disease	Brazil	male	1955	1.8268	1.5946	2.0927	False
+alzheimer	Alzheimer disease	Brazil	male	1960	2.0200	1.6211	2.5170	False
+alzheimer	Alzheimer disease	Brazil	female	1915	0.1395	0.1260	0.1545	False
+alzheimer	Alzheimer disease	Brazil	female	1920	0.2532	0.2350	0.2728	False
+alzheimer	Alzheimer disease	Brazil	female	1925	0.4100	0.3856	0.4360	False
+alzheimer	Alzheimer disease	Brazil	female	1930	0.5984	0.5694	0.6289	False
+alzheimer	Alzheimer disease	Brazil	female	1935	0.7752	0.7461	0.8054	False
+alzheimer	Alzheimer disease	Brazil	female	1940	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	Brazil	female	1945	1.2742	1.2098	1.3421	False
+alzheimer	Alzheimer disease	Brazil	female	1950	1.5992	1.4757	1.7331	False
+alzheimer	Alzheimer disease	Brazil	female	1955	1.8847	1.6587	2.1414	False
+alzheimer	Alzheimer disease	Brazil	female	1960	2.1914	1.7820	2.6949	False
+parkinson	Parkinson disease	Brazil	male	1915	0.3503	0.3119	0.3935	False
+parkinson	Parkinson disease	Brazil	male	1920	0.5146	0.4766	0.5557	False
+parkinson	Parkinson disease	Brazil	male	1925	0.6427	0.6048	0.6830	False
+parkinson	Parkinson disease	Brazil	male	1930	0.8114	0.7711	0.8539	False
+parkinson	Parkinson disease	Brazil	male	1935	0.9069	0.8680	0.9476	False
+parkinson	Parkinson disease	Brazil	male	1940	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	Brazil	male	1945	1.1091	1.0538	1.1673	False
+parkinson	Parkinson disease	Brazil	male	1950	1.2595	1.1773	1.3474	False
+parkinson	Parkinson disease	Brazil	male	1955	1.3612	1.2369	1.4980	False
+parkinson	Parkinson disease	Brazil	male	1960	1.5626	1.3514	1.8069	False
+parkinson	Parkinson disease	Brazil	female	1915	0.4523	0.4160	0.4918	False
+parkinson	Parkinson disease	Brazil	female	1920	0.5650	0.5311	0.6011	False
+parkinson	Parkinson disease	Brazil	female	1925	0.7126	0.6770	0.7501	False
+parkinson	Parkinson disease	Brazil	female	1930	0.8176	0.7820	0.8548	False
+parkinson	Parkinson disease	Brazil	female	1935	0.9032	0.8694	0.9383	False
+parkinson	Parkinson disease	Brazil	female	1940	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	Brazil	female	1945	1.0858	1.0353	1.1387	False
+parkinson	Parkinson disease	Brazil	female	1950	1.2067	1.1309	1.2876	False
+parkinson	Parkinson disease	Brazil	female	1955	1.2921	1.1738	1.4222	False
+parkinson	Parkinson disease	Brazil	female	1960	1.5550	1.3460	1.7965	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	1915	0.2737	0.2546	0.2942	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	1920	0.3900	0.3692	0.4120	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	1925	0.5198	0.4963	0.5445	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	1930	0.6954	0.6687	0.7232	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	1935	0.8096	0.7837	0.8363	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	1940	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	1945	1.2377	1.1895	1.2880	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	1950	1.5199	1.4403	1.6039	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	1955	1.9793	1.8367	2.1329	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	1960	2.5011	2.2478	2.7829	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	1915	0.3170	0.2950	0.3407	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	1920	0.4244	0.3996	0.4507	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	1925	0.5407	0.5122	0.5707	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	1930	0.7123	0.6801	0.7460	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	1935	0.8120	0.7822	0.8430	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	1940	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	1945	1.2817	1.2188	1.3479	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	1950	1.6941	1.5757	1.8214	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	1955	2.2519	2.0265	2.5024	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	1960	2.7154	2.3204	3.1775	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	1915	5.0012	4.7091	5.3114	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	1920	3.4329	3.2711	3.6027	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	1925	2.4440	2.3450	2.5472	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	1930	1.8252	1.7593	1.8935	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	1935	1.3090	1.2655	1.3541	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	1940	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	1945	0.7481	0.7208	0.7764	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	1950	0.5871	0.5630	0.6122	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	1955	0.4846	0.4619	0.5084	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	1960	0.4002	0.3770	0.4247	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	1915	4.7906	4.6310	4.9556	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	1920	3.4825	3.3862	3.5815	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	1925	2.4760	2.4146	2.5391	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	1930	1.8737	1.8309	1.9176	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	1935	1.3519	1.3228	1.3817	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	1940	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	1945	0.7018	0.6840	0.7201	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	1950	0.5045	0.4894	0.5202	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	1955	0.3714	0.3579	0.3854	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	1960	0.2828	0.2695	0.2966	False

@@ -1,0 +1,201 @@
+series	label	area	sex	period	period_start	rr	lo	hi	reference
+dementia	Alzheimer disease and other dementias	Brazil	all	2000-2004	2000	0.4682	0.4350	0.5039	False
+dementia	Alzheimer disease and other dementias	Brazil	all	2005-2009	2005	0.7542	0.7163	0.7940	False
+dementia	Alzheimer disease and other dementias	Brazil	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	Brazil	all	2015-2019	2015	1.1678	1.1207	1.2169	False
+dementia	Alzheimer disease and other dementias	Brazil	all	2020-2024	2020	1.4046	1.3465	1.4651	False
+dementia	Alzheimer disease and other dementias	North	all	2000-2004	2000	0.2741	0.2317	0.3242	False
+dementia	Alzheimer disease and other dementias	North	all	2005-2009	2005	0.6294	0.5686	0.6967	False
+dementia	Alzheimer disease and other dementias	North	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	North	all	2015-2019	2015	1.5545	1.4460	1.6711	False
+dementia	Alzheimer disease and other dementias	North	all	2020-2024	2020	2.1939	2.0375	2.3622	False
+dementia	Alzheimer disease and other dementias	Northeast	all	2000-2004	2000	0.2551	0.2323	0.2802	False
+dementia	Alzheimer disease and other dementias	Northeast	all	2005-2009	2005	0.6280	0.5936	0.6644	False
+dementia	Alzheimer disease and other dementias	Northeast	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	Northeast	all	2015-2019	2015	1.4248	1.3668	1.4853	False
+dementia	Alzheimer disease and other dementias	Northeast	all	2020-2024	2020	1.9750	1.8919	2.0617	False
+dementia	Alzheimer disease and other dementias	Center-West	all	2000-2004	2000	0.4107	0.3672	0.4594	False
+dementia	Alzheimer disease and other dementias	Center-West	all	2005-2009	2005	0.6609	0.6119	0.7139	False
+dementia	Alzheimer disease and other dementias	Center-West	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	Center-West	all	2015-2019	2015	1.2310	1.1632	1.3028	False
+dementia	Alzheimer disease and other dementias	Center-West	all	2020-2024	2020	1.4563	1.3736	1.5440	False
+dementia	Alzheimer disease and other dementias	Southeast	all	2000-2004	2000	0.5190	0.4761	0.5658	False
+dementia	Alzheimer disease and other dementias	Southeast	all	2005-2009	2005	0.7931	0.7458	0.8433	False
+dementia	Alzheimer disease and other dementias	Southeast	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	Southeast	all	2015-2019	2015	1.0498	0.9977	1.1046	False
+dementia	Alzheimer disease and other dementias	Southeast	all	2020-2024	2020	1.1722	1.1122	1.2355	False
+dementia	Alzheimer disease and other dementias	South	all	2000-2004	2000	0.5218	0.4794	0.5679	False
+dementia	Alzheimer disease and other dementias	South	all	2005-2009	2005	0.7829	0.7366	0.8322	False
+dementia	Alzheimer disease and other dementias	South	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	South	all	2015-2019	2015	1.2503	1.1915	1.3119	False
+dementia	Alzheimer disease and other dementias	South	all	2020-2024	2020	1.5257	1.4525	1.6025	False
+alzheimer	Alzheimer disease	Brazil	all	2000-2004	2000	0.4094	0.3805	0.4405	False
+alzheimer	Alzheimer disease	Brazil	all	2005-2009	2005	0.7315	0.6965	0.7682	False
+alzheimer	Alzheimer disease	Brazil	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	Brazil	all	2015-2019	2015	1.1742	1.1296	1.2204	False
+alzheimer	Alzheimer disease	Brazil	all	2020-2024	2020	1.3912	1.3359	1.4487	False
+alzheimer	Alzheimer disease	North	all	2000-2004	2000	0.2467	0.2074	0.2934	False
+alzheimer	Alzheimer disease	North	all	2005-2009	2005	0.6040	0.5456	0.6685	False
+alzheimer	Alzheimer disease	North	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	North	all	2015-2019	2015	1.5503	1.4423	1.6663	False
+alzheimer	Alzheimer disease	North	all	2020-2024	2020	2.2387	2.0758	2.4143	False
+alzheimer	Alzheimer disease	Northeast	all	2000-2004	2000	0.2383	0.2167	0.2619	False
+alzheimer	Alzheimer disease	Northeast	all	2005-2009	2005	0.6141	0.5811	0.6491	False
+alzheimer	Alzheimer disease	Northeast	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	Northeast	all	2015-2019	2015	1.4390	1.3821	1.4983	False
+alzheimer	Alzheimer disease	Northeast	all	2020-2024	2020	1.9721	1.8899	2.0579	False
+alzheimer	Alzheimer disease	Center-West	all	2000-2004	2000	0.3439	0.3058	0.3867	False
+alzheimer	Alzheimer disease	Center-West	all	2005-2009	2005	0.6519	0.6047	0.7028	False
+alzheimer	Alzheimer disease	Center-West	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	Center-West	all	2015-2019	2015	1.2203	1.1548	1.2895	False
+alzheimer	Alzheimer disease	Center-West	all	2020-2024	2020	1.4480	1.3667	1.5342	False
+alzheimer	Alzheimer disease	Southeast	all	2000-2004	2000	0.4516	0.4130	0.4939	False
+alzheimer	Alzheimer disease	Southeast	all	2005-2009	2005	0.7700	0.7246	0.8182	False
+alzheimer	Alzheimer disease	Southeast	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	Southeast	all	2015-2019	2015	1.0857	1.0333	1.1409	False
+alzheimer	Alzheimer disease	Southeast	all	2020-2024	2020	1.2026	1.1413	1.2672	False
+alzheimer	Alzheimer disease	South	all	2000-2004	2000	0.4663	0.4292	0.5065	False
+alzheimer	Alzheimer disease	South	all	2005-2009	2005	0.7611	0.7188	0.8058	False
+alzheimer	Alzheimer disease	South	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	South	all	2015-2019	2015	1.1550	1.1041	1.2083	False
+alzheimer	Alzheimer disease	South	all	2020-2024	2020	1.3385	1.2768	1.4032	False
+parkinson	Parkinson disease	Brazil	all	2000-2004	2000	0.7233	0.6944	0.7534	False
+parkinson	Parkinson disease	Brazil	all	2005-2009	2005	0.9171	0.8873	0.9479	False
+parkinson	Parkinson disease	Brazil	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	Brazil	all	2015-2019	2015	1.0849	1.0542	1.1166	False
+parkinson	Parkinson disease	Brazil	all	2020-2024	2020	1.3216	1.2851	1.3591	False
+parkinson	Parkinson disease	North	all	2000-2004	2000	0.5320	0.4000	0.7076	False
+parkinson	Parkinson disease	North	all	2005-2009	2005	0.8590	0.6923	1.0659	False
+parkinson	Parkinson disease	North	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	North	all	2015-2019	2015	1.2411	1.0390	1.4826	False
+parkinson	Parkinson disease	North	all	2020-2024	2020	1.6804	1.4104	2.0021	False
+parkinson	Parkinson disease	Northeast	all	2000-2004	2000	0.4690	0.4120	0.5339	False
+parkinson	Parkinson disease	Northeast	all	2005-2009	2005	0.8468	0.7698	0.9315	False
+parkinson	Parkinson disease	Northeast	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	Northeast	all	2015-2019	2015	1.1936	1.1007	1.2944	False
+parkinson	Parkinson disease	Northeast	all	2020-2024	2020	1.5754	1.4559	1.7046	False
+parkinson	Parkinson disease	Center-West	all	2000-2004	2000	0.8347	0.7237	0.9627	False
+parkinson	Parkinson disease	Center-West	all	2005-2009	2005	0.9180	0.8144	1.0349	False
+parkinson	Parkinson disease	Center-West	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	Center-West	all	2015-2019	2015	1.1984	1.0847	1.3242	False
+parkinson	Parkinson disease	Center-West	all	2020-2024	2020	1.3406	1.2142	1.4802	False
+parkinson	Parkinson disease	Southeast	all	2000-2004	2000	0.7903	0.7504	0.8323	False
+parkinson	Parkinson disease	Southeast	all	2005-2009	2005	0.9451	0.9060	0.9858	False
+parkinson	Parkinson disease	Southeast	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	Southeast	all	2015-2019	2015	1.0256	0.9878	1.0647	False
+parkinson	Parkinson disease	Southeast	all	2020-2024	2020	1.1707	1.1284	1.2147	False
+parkinson	Parkinson disease	South	all	2000-2004	2000	0.8260	0.7653	0.8916	False
+parkinson	Parkinson disease	South	all	2005-2009	2005	0.9415	0.8832	1.0036	False
+parkinson	Parkinson disease	South	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	South	all	2015-2019	2015	1.0679	1.0102	1.1289	False
+parkinson	Parkinson disease	South	all	2020-2024	2020	1.3929	1.3205	1.4692	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	2000-2004	2000	0.6367	0.6064	0.6685	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	2005-2009	2005	0.7799	0.7506	0.8103	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	2015-2019	2015	1.1568	1.1211	1.1935	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	2020-2024	2020	1.6731	1.6233	1.7245	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	2000-2004	2000	0.4014	0.2891	0.5573	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	2005-2009	2005	0.8503	0.6831	1.0583	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	2015-2019	2015	1.9809	1.6782	2.3381	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	2020-2024	2020	3.7004	3.1554	4.3395	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	2000-2004	2000	0.4146	0.3824	0.4495	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	2005-2009	2005	0.6442	0.6069	0.6838	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	2015-2019	2015	1.5107	1.4445	1.5799	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	2020-2024	2020	2.4989	2.3933	2.6092	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	2000-2004	2000	0.5051	0.4272	0.5972	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	2005-2009	2005	0.6263	0.5495	0.7139	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	2015-2019	2015	1.6323	1.4892	1.7891	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	2020-2024	2020	2.5825	2.3619	2.8238	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	2000-2004	2000	0.6402	0.6102	0.6717	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	2005-2009	2005	0.7748	0.7462	0.8045	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	2015-2019	2015	0.9652	0.9351	0.9963	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	2020-2024	2020	1.2695	1.2310	1.3092	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	2000-2004	2000	0.8873	0.7822	1.0066	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	2005-2009	2005	0.9781	0.8823	1.0844	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	2015-2019	2015	1.6037	1.4746	1.7441	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	2020-2024	2020	2.5219	2.3241	2.7365	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	2000-2004	2000	2.5707	2.5192	2.6231	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	2005-2009	2005	1.3699	1.3411	1.3993	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	2015-2019	2015	0.8172	0.7994	0.8355	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	2020-2024	2020	0.7589	0.7424	0.7757	False
+ill_defined	Ill-defined causes (R00-R99)	North	all	2000-2004	2000	2.2825	2.2298	2.3365	False
+ill_defined	Ill-defined causes (R00-R99)	North	all	2005-2009	2005	1.4040	1.3708	1.4380	False
+ill_defined	Ill-defined causes (R00-R99)	North	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	North	all	2015-2019	2015	0.7369	0.7185	0.7557	False
+ill_defined	Ill-defined causes (R00-R99)	North	all	2020-2024	2020	0.6816	0.6648	0.6989	False
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	2000-2004	2000	4.0195	3.9554	4.0846	False
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	2005-2009	2005	1.3730	1.3489	1.3976	False
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	2015-2019	2015	0.8622	0.8463	0.8783	False
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	2020-2024	2020	0.7321	0.7184	0.7460	False
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	2000-2004	2000	2.6111	2.4889	2.7393	False
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	2005-2009	2005	1.4460	1.3752	1.5205	False
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	2015-2019	2015	0.7520	0.7133	0.7927	False
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	2020-2024	2020	0.7049	0.6691	0.7427	False
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	2000-2004	2000	1.8062	1.7615	1.8520	False
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	2005-2009	2005	1.3497	1.3164	1.3838	False
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	2015-2019	2015	0.8412	0.8199	0.8630	False
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	2020-2024	2020	0.8531	0.8317	0.8750	False
+ill_defined	Ill-defined causes (R00-R99)	South	all	2000-2004	2000	1.8487	1.7894	1.9100	False
+ill_defined	Ill-defined causes (R00-R99)	South	all	2005-2009	2005	1.3957	1.3515	1.4412	False
+ill_defined	Ill-defined causes (R00-R99)	South	all	2010-2014	2010	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	South	all	2015-2019	2015	0.7381	0.7133	0.7637	False
+ill_defined	Ill-defined causes (R00-R99)	South	all	2020-2024	2020	0.6547	0.6326	0.6775	False
+dementia	Alzheimer disease and other dementias	Brazil	male	2000-2004	2000	0.4879	0.4528	0.5256	False
+dementia	Alzheimer disease and other dementias	Brazil	male	2005-2009	2005	0.7632	0.7228	0.8058	False
+dementia	Alzheimer disease and other dementias	Brazil	male	2010-2014	2010	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	Brazil	male	2015-2019	2015	1.1912	1.1403	1.2444	False
+dementia	Alzheimer disease and other dementias	Brazil	male	2020-2024	2020	1.4418	1.3796	1.5068	False
+dementia	Alzheimer disease and other dementias	Brazil	female	2000-2004	2000	0.4534	0.4211	0.4881	False
+dementia	Alzheimer disease and other dementias	Brazil	female	2005-2009	2005	0.7473	0.7106	0.7859	False
+dementia	Alzheimer disease and other dementias	Brazil	female	2010-2014	2010	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	Brazil	female	2015-2019	2015	1.1534	1.1081	1.2005	False
+dementia	Alzheimer disease and other dementias	Brazil	female	2020-2024	2020	1.3822	1.3255	1.4413	False
+alzheimer	Alzheimer disease	Brazil	male	2000-2004	2000	0.4176	0.3848	0.4533	False
+alzheimer	Alzheimer disease	Brazil	male	2005-2009	2005	0.7341	0.6938	0.7769	False
+alzheimer	Alzheimer disease	Brazil	male	2010-2014	2010	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	Brazil	male	2015-2019	2015	1.1946	1.1422	1.2495	False
+alzheimer	Alzheimer disease	Brazil	male	2020-2024	2020	1.4199	1.3555	1.4873	False
+alzheimer	Alzheimer disease	Brazil	female	2000-2004	2000	0.4036	0.3763	0.4329	False
+alzheimer	Alzheimer disease	Brazil	female	2005-2009	2005	0.7294	0.6967	0.7637	False
+alzheimer	Alzheimer disease	Brazil	female	2010-2014	2010	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	Brazil	female	2015-2019	2015	1.1625	1.1213	1.2054	False
+alzheimer	Alzheimer disease	Brazil	female	2020-2024	2020	1.3759	1.3239	1.4300	False
+parkinson	Parkinson disease	Brazil	male	2000-2004	2000	0.7164	0.6755	0.7597	False
+parkinson	Parkinson disease	Brazil	male	2005-2009	2005	0.8929	0.8506	0.9374	False
+parkinson	Parkinson disease	Brazil	male	2010-2014	2010	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	Brazil	male	2015-2019	2015	1.0953	1.0502	1.1424	False
+parkinson	Parkinson disease	Brazil	male	2020-2024	2020	1.3658	1.3111	1.4228	False
+parkinson	Parkinson disease	Brazil	female	2000-2004	2000	0.7315	0.6939	0.7711	False
+parkinson	Parkinson disease	Brazil	female	2005-2009	2005	0.9489	0.9103	0.9891	False
+parkinson	Parkinson disease	Brazil	female	2010-2014	2010	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	Brazil	female	2015-2019	2015	1.0767	1.0382	1.1166	False
+parkinson	Parkinson disease	Brazil	female	2020-2024	2020	1.2777	1.2328	1.3242	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	2000-2004	2000	0.6516	0.6215	0.6831	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	2005-2009	2005	0.7914	0.7616	0.8223	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	2010-2014	2010	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	2015-2019	2015	1.1654	1.1292	1.2027	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	2020-2024	2020	1.7289	1.6778	1.7815	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	2000-2004	2000	0.6229	0.5877	0.6602	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	2005-2009	2005	0.7692	0.7358	0.8042	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	2010-2014	2010	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	2015-2019	2015	1.1535	1.1126	1.1961	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	2020-2024	2020	1.6430	1.5853	1.7028	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	2000-2004	2000	2.4712	2.3978	2.5469	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	2005-2009	2005	1.3575	1.3147	1.4016	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	2010-2014	2010	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	2015-2019	2015	0.8244	0.7975	0.8523	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	2020-2024	2020	0.7746	0.7492	0.8009	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	2000-2004	2000	2.7227	2.6697	2.7767	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	2005-2009	2005	1.3936	1.3655	1.4223	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	2010-2014	2010	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	2015-2019	2015	0.8033	0.7865	0.8204	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	2020-2024	2020	0.7343	0.7190	0.7499	False

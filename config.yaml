@@ -35,6 +35,17 @@ population:
   years: [2000, 2024]
   age_groups: {width: 5, top: 80}
 
+# IBGE population projections, revision 2024 (Brazil and states, sex, single ages 0-90+, 2000-2070; user choice
+# 2026-12-06): POPSVS stops at 80+, and 3/4 of the dementia deaths happen at 80+, so the age-period-cohort models use
+# these state totals with closed groups up to 85-89. Downloaded to $DATA/<dataset>/; analysis copy
+# data/population_uf_sex_age_projection.tsv (5-year groups, `top` = open group).
+population_projection:
+  dataset: ibge_projecao_populacao
+  url: https://ftp.ibge.gov.br/Projecao_da_Populacao/Projecao_da_Populacao_2024/projecoes_2024_tab1_idade_simples.xlsx
+  file: projecoes_2024_tab1_idade_simples.xlsx
+  years: [2000, 2024]
+  age_groups: {width: 5, top: 90}
+
 # Population pyramids (user request 2026-12-05): Brazil and each region, one figure per census year, POPSVS estimates.
 pyramids:
   years: [2000, 2010, 2022]
@@ -782,6 +793,19 @@ outcomes:
       scenarios:
         pre_covid: {last_year: 2019, max_joinpoints: 3}
         without_covid_years: {exclude_years: [2020, 2021, 2022], max_joinpoints: 3}
+  # Age-period-cohort models (scripts/outcomes/apc_model.py; user request 2026-12-06), NCI APC Web Tool estimable
+  # functions. Deaths re-read from SIM by state with 5-year groups up to 90+ (`age_groups`), population = IBGE
+  # projections (`population_projection`). Ages 60-89 (closed groups; 90+ open, left out), periods 2000-04 ... 2020-24,
+  # cohorts by central birth year. Series x areas for both sexes, and Brazil by sex.
+  apc:
+    age_groups: {width: 5, top: 90}
+    age_min: 60
+    age_max: 89
+    first_year: 2000
+    last_year: 2024
+    series: [dementia, alzheimer, parkinson, dementia_any_mention, ill_defined]
+    areas: [Brazil, North, Northeast, Center-West, Southeast, South]
+    sexes: [male, female]
   ill_defined_prefix: R   # R00-R99: % of all deaths of the municipality in the period = registration quality (adjuster)
   exwas:
     # Settings shared by the change and trend ExWAS (scripts/outcomes/exwas_outcomes_change.py): exposure z-score
