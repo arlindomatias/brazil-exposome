@@ -27,8 +27,12 @@ from scipy import stats
 
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
-cfg = sm.config["outcomes"]["joinpoint"]
-asr = pd.read_csv(sm.input.asr, sep="\t")
+sys.path.insert(0, sm.scriptdir)
+import source as src  # noqa: E402
+
+ocfg = src.load(sm)   # deaths, or SUS admissions (config `admissions.joinpoint` over `outcomes.joinpoint`)
+cfg = ocfg["joinpoint"]
+asr = src.read(sm.input.asr, ocfg)
 rate_col = cfg["rate"]
 
 
@@ -115,8 +119,8 @@ for (series, area, sex), s in asr.groupby(["series", "area", "sex"], sort=False)
     key = dict(series=series, label=s["label"].iloc[0], area=area, sex=sex)
     if (s["deaths"] == 0).any():
         zero = ",".join(map(str, s.loc[s["deaths"] == 0, "year"]))
-        aapc_rows.append(key | dict(skipped=f"no deaths in {zero}"))
-        print(f"{series} / {area} / {sex}: skipped (no deaths in {zero})", file=sys.stderr)
+        aapc_rows.append(key | dict(skipped=f"no {ocfg['text']['unit']} in {zero}"))
+        print(f"{series} / {area} / {sex}: skipped (no {ocfg['text']['unit']} in {zero})", file=sys.stderr)
         continue
     years, rate = s["year"].to_numpy(), s[rate_col].to_numpy()
     se = (s[f"{rate_col}_hi"] - s[rate_col]).to_numpy() / 1.96
@@ -143,8 +147,6 @@ for (series, area, sex), s in asr.groupby(["series", "area", "sex"], sort=False)
     print(f"{series} / {area} / {sex}: {aapc['n_joinpoints']} joinpoints ({aapc['joinpoints'] or '-'}), "
           f"AAPC {aapc['aapc']:+.2f}% ({aapc['aapc_lo']:+.2f}; {aapc['aapc_hi']:+.2f})", file=sys.stderr)
 
-pd.DataFrame(seg_rows).to_csv(sm.output.segments, sep="\t", index=False, float_format="%.4f")
-pd.DataFrame(aapc_rows).to_csv(sm.output.aapc, sep="\t", index=False, float_format="%.4f")
-pd.DataFrame(fit_rows).to_csv(sm.output.fitted, sep="\t", index=False, float_format="%.4f")
-pd.DataFrame(sel_rows).to_csv(sm.output.selection, sep="\t", index=False, float_format="%.4f")
-pd.DataFrame(sens_rows).to_csv(sm.output.sensitivity, sep="\t", index=False, float_format="%.4f")
+for rows, path in ((seg_rows, sm.output.segments), (aapc_rows, sm.output.aapc), (fit_rows, sm.output.fitted),
+                   (sel_rows, sm.output.selection), (sens_rows, sm.output.sensitivity)):
+    src.write(pd.DataFrame(rows), path, ocfg, float_format="%.4f")

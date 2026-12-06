@@ -6,7 +6,8 @@
   4 panels per row;
   colour = exposome year; filled = marked in at least one sex; ringed in red = heterogeneous between sexes (q < alpha),
   labelled.
-Reads results/<group>/asr_sex_ratio.tsv and exwas_sex_heterogeneity.tsv.
+Reads results/<group>/asr_sex_ratio.tsv and exwas_sex_heterogeneity.tsv (admissions_* for the SUS admissions,
+params.source; same code blocks).
 """
 import sys
 import textwrap
@@ -22,12 +23,16 @@ sys.stderr = open(sm.log[0], "w")
 sys.path.insert(0, str(Path(sm.input.style).parent))
 import plot_style as ps  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
+sys.path.insert(0, sm.scriptdir)
+import source as osrc  # noqa: E402
 
 ps.apply()
-asr = pd.read_csv(sm.input.asr_ratio, sep="\t")
-ex = pd.read_csv(sm.input.exwas, sep="\t")
+ocfg = osrc.load(sm)   # deaths, or SUS admissions (params.source)
+T = ocfg["text"]
+asr = osrc.read(sm.input.asr_ratio, ocfg)
+ex = osrc.read(sm.input.exwas, ocfg)
 ex = ex[~ex["baseline"]]
-labels = {k: v["label"] for k, v in sm.config["outcomes"]["definitions"].items()}
+labels = {k: v["label"] for k, v in ocfg["definitions"].items()}
 outcomes = [o for o in labels if o in set(asr["series"])]
 ex_outcomes = [o for o in labels if o in set(ex["outcome"])]
 AREAS = {"Brazil": ps.TEXT} | ps.REGION_COLOURS
@@ -75,7 +80,8 @@ handles.append(Line2D([], [], color=ps.TEXT, linewidth=1.2, linestyle="--", labe
 H = fig.get_size_inches()[1]
 fig.legend(handles=handles, loc="upper left", ncol=len(handles), frameon=False, fontsize=9,
            bbox_to_anchor=(0.005, 1 - 0.55 / H))
-fig.suptitle("Female / male ratio of the age-standardised death rates, 2000–2024", x=0.01, y=1 - 0.05 / H, ha="left",
+fig.suptitle(f"Female / male ratio of the age-standardised {T['rate']}s ({T['system']}), "
+             f"{asr['year'].min()}–{asr['year'].max()}", x=0.01, y=1 - 0.05 / H, ha="left",
              fontsize=13, fontweight="bold", color=ps.TEXT)
 fig.text(0.01, 1 - 0.45 / H, "Segi–Doll world standard · log scale · band: 95% CI for Brazil · above 1: women higher",
          fontsize=9, color=ps.TEXT2)
@@ -88,7 +94,8 @@ plt.close(fig)
 approaches = list(dict.fromkeys(ex["approach"]))
 years = sorted(ex["exposome_year"].unique())
 YC = dict(zip(years, [ps.PALETTE[0], ps.PALETTE[1], ps.PALETTE[2]][:len(years)]))
-panels = [(out, ap) for out in ex_outcomes for ap in approaches]
+panels = [(out, ap) for out in ex_outcomes for ap in approaches
+          if ((ex["outcome"] == out) & (ex["approach"] == ap)).any()]   # no converged model in a sex: no panel
 NC = 4
 NR = -(-len(panels) // NC)
 fig, axes = plt.subplots(NR, NC, figsize=(3.7 * NC, 3.7 * NR + 1.0), squeeze=False)
@@ -136,9 +143,9 @@ handles += [Line2D([], [], marker="o", markerfacecolor="white", markeredgecolor=
 H = fig.get_size_inches()[1]
 fig.legend(handles=handles, loc="upper left", ncol=len(handles), frameon=False, fontsize=9,
            bbox_to_anchor=(0.005, 1 - 0.55 / H))
-fig.suptitle("Change and trend ExWAS fitted separately in men and women", x=0.01, y=1 - 0.05 / H, ha="left",
+fig.suptitle(f"Change and trend ExWAS of {T['noun']} fitted separately in men and women", x=0.01, y=1 - 0.05 / H, ha="left",
              fontsize=13, fontweight="bold", color=ps.TEXT)
-fig.text(0.01, 1 - 0.45 / H, "Each point = one exposure · diagonal = same RR in both sexes · expected deaths from each "
+fig.text(0.01, 1 - 0.45 / H, f"Each point = one exposure · diagonal = same RR in both sexes · expected {T['unit']} from each "
          "sex's national rates", fontsize=9, color=ps.TEXT2)
 fig.tight_layout(rect=(0, 0, 1, 1 - 0.95 / H))
 fig.savefig(sm.output.exwas, dpi=ps.DPI)

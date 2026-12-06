@@ -246,26 +246,34 @@ associated with mortality above the level expected for the municipality's age an
 ### SUS hospital admissions (SIH)
 
 SUS-financed admissions (AIH type 1, competence year 2008–2024) by municipality of residence × sex × 5-year age ×
-main diagnosis (`scripts/hospital/`; personal fields are never read). Config `admissions`; the outcomes are those of
-`outcomes.definitions` (same codes and labels as the deaths), except the any-mention dementia, which needs every
-certificate line. Maps split as the death maps: `admissions_map.png`, `admissions_map_more.png`,
-`admissions_map_comparators.png`.
+diagnosis (`scripts/hospital/`; personal fields are never read). **Every death analysis above is run on the
+admissions with the same scripts** (user request 2026-12-06): the Snakefile defines each outcome rule twice, for
+`deaths` and `admissions` (rules `admissions_<rule>`, files `admissions_<name>` in the same folders), and
+`scripts/outcomes/source.py` switches the wording and the source-specific columns. Config `admissions` only overrides
+what has to differ; the outcome list, categories, EB smoothing, ExWAS, joinpoint method and APC ages are shared.
 
-- **O/E maps and yearly ASR** (`scripts/hospital/admissions_outcomes.py`, `plot_admissions.py` →
-  `results/neurodegenerative_diseases/admissions_{summary,asr_by_year,quintiles}.tsv`,
-  `plots/neurodegenerative_diseases/admissions_map.png`, `admissions_asr_trend.png`): expected admissions from the
-  national sex × age rates of each period (2008–2014, 2015–2019, 2020–2024), empirical-Bayes O/E in quintiles, and
-  Segi ASR by year for Brazil and the regions. The South has the highest O/E for every outcome (dementia 1.6–1.9) and
-  the North and Northeast the lowest, mixing access to hospitals and dependence on SUS. Multiple-sclerosis admissions
-  tripled after 2015 with in-hospital mortality falling to 0.5%, most likely admissions for infusion therapy rather
-  than incidence. In-hospital mortality of dementia admissions rose from 5% to 12%.
-- **Change and trend ExWAS** (same models as the deaths; rule `exwas_other_change` →
-  `results/neurodegenerative_diseases/admissions_exwas_change.tsv`,
-  `plots/neurodegenerative_diseases/admissions_exwas_{change,trend}.png`): change 2008–2014 → 2015–2019 and annual
-  trend 2008–2024, adjusted for the all-cause SUS admission O/E of the municipality (access) instead of ill-defined
-  deaths. Dementia and Alzheimer admissions repeat the death pattern (poverty, illiteracy and inadequate sanitation RR
-  1.3–1.7; PM2.5, formal work and urban population below 1). Multiple-sclerosis admissions rise with the % brown
-  (RR 2.0) and fall with the % white (0.47): the spread of infusion care. Stroke and epilepsy: nothing marked.
+| Death analysis | Admission version |
+|---|---|
+| Underlying cause / any certificate line | Main diagnosis / main or secondary diagnosis (`DIAG_SECUN`, plus `DIAGSEC1–9` from 2015: a break in the any-mention series) |
+| SMR maps 2000–04, 2005–14, 2015–19 | SAR (standardised admission ratio) maps 2008–14, 2015–19 (`admissions_smr_map{,_more,_comparators}.png`) |
+| % ill-defined deaths as registration adjuster | All-cause SUS admission O/E of the municipality (access to and dependence on SUS hospitals) |
+| ASR + joinpoint 2000–2024 (≤ 4 joinpoints) | 2008–2024 (≤ 3 joinpoints; COVID scenarios ≤ 2) |
+| APC 2000–2024, ages 60–89 | 2010–2024 (three 5-year periods), ages 60–89 |
+| SMR by fifth, change / trend ExWAS, sex-stratified | Same, periods 2008–14 → 2015–19, trend 2008–2024 |
+
+Admission-only extra: `results/neurodegenerative_diseases/admissions_hospital_outcomes.tsv` (in-hospital mortality,
+length of stay, ICU use and amount paid by outcome × period / year × area; crude).
+
+Results: the South has the highest SAR for every outcome (dementia 1.69 → 1.59) and the North / Northeast the lowest,
+and the socioeconomic gradient is steep (dementia SAR richest / poorest income fifth 6.9 in 2008–14): access and SUS
+dependence on top of disease and diagnosis. Age-standardised admission rates are flat for dementia (AAPC −0.2%) and
+Parkinson (+0.1%), rise for Alzheimer (+4.9%), motor neuron disease (+5.0%) and multiple sclerosis (+9.5%: infusion
+therapy, in-hospital mortality 1.7% → 0.8%), and fall for vascular dementia (−3.9%). In-hospital mortality of
+dementia admissions 5.0% → 8.5% (2008–14 → 2015–19). The change and trend ExWAS repeat the death pattern for dementia
+and Alzheimer (poverty, illiteracy, inadequate sanitation RR 1.3–1.7; formal work, PM2.5, urban population below 1);
+multiple-sclerosis admissions rise with the % brown (RR 2.0) and fall with the % white (0.47); stroke and epilepsy have
+nothing marked. No exposure differs between sexes. Trend models leave out the municipalities of a state whose events
+all fall in a single year (the state trend is not estimable; sparse outcomes within one sex).
 
 ### Live-birth outcomes (SINASC)
 
@@ -304,7 +312,7 @@ project (cancer SQLite database, Painel-Oncologia, INMET stations) are listed in
 | **IBGE Projeções da População**, revision 2024 (`ftp.ibge.gov.br/Projecao_da_Populacao/Projecao_da_Populacao_2024/projecoes_2024_tab1_idade_simples.xlsx`) | Resident population by sex and single year of age (0–89, 90+) | 2000–2070 → 2000–2024 | Brazil, regions, states (states used) | Rule `download_population_projection`; states, men and women kept; 5-year groups up to 90+ → `data/population_uf_sex_age_projection.tsv`; the states add up to the Brazil rows; ages 60+ identical to POPSVS (ratio 1.000 in every state × year) | Used only for the age-period-cohort models of the outcomes, which need closed age groups above 80 (POPSVS stops at 80+; ~75% of dementia deaths happen at 80+) |
 | **DATASUS SIM**, same files, outcome series by state | Deaths of each outcome and reference series (ill-defined causes, all causes) by year × state of residence × sex × 5-year age group up to 90+ | 1996–2024 → 2000–2024 | State | Rules `sim_outcomes_state_age_year` + `sim_outcomes_state_age` → `data/neurodegenerative_diseases/deaths_state_sex_age.tsv.gz` (git-ignored); same definitions as the municipal outcome counts | For the age–period–cohort models (the municipal table stops at 80+). In 2019, 30% of the dementia deaths were at 90+ |
 | **DATASUS SINASC**, `DNRES/DN<UF><year>.dbc` (Ministry of Health) | Live births by year × municipality of the mother's residence × mother's 5-year age group: births, known and low (< 2,500 g) / very low (< 1,500 g) weight, known gestation and preterm (< 37 weeks), Apgar 5 < 7, congenital anomaly; births per 3-character Q code | 1996–2024 → 2000–2024 | Municipality | Rules `download_sinasc`, `sinasc_births_year`, `sinasc_births` → `data/births_municipality_mother_age.tsv.gz`, `data/birth_anomalies_municipality.tsv.gz` (git-ignored), summary `results/sinasc_births_summary.tsv`; file names mix .DBC/.dbc (matched case-insensitively); weight outside 300–7,000 g = unknown; Federal District regions → 530010 | 72,187,450 births. 2000 files have no IDANOMAL (anomaly = any Q code only); GESTACAO computed from weeks since 2011 (preterm 7% → 12%: series break); Zika microcephaly peak 2015–2016 |
-| **DATASUS SIH/SUS**, reduced AIH files `RD<UF><yy><mm>.dbc` | SUS admissions (AIH type 1, competence year) by year × municipality of residence × sex × 5-year age group × main diagnosis (3-character ICD-10): admissions, in-hospital deaths, days, ICU admissions, cost | 2008–2026 → 2008–2024 | Municipality | Rules `download_sih`, `sih_admissions_year` → `data/sih_admissions/<year>.tsv.gz` (git-ignored, kept per year), summary `results/sih_admissions_summary.tsv`; personal fields never read; long-stay continuations (type 5) left out; Federal District regions → 530010 | 197,914,729 admissions 2008–2024 (~20 GB of raw files in `$DATA/datasus_sih/`); covers only SUS-financed admissions |
+| **DATASUS SIH/SUS**, reduced AIH files `RD<UF><yy><mm>.dbc` | SUS admissions (AIH type 1, competence year) by year × municipality of residence × sex × 5-year age group × main diagnosis (3-character ICD-10): admissions, in-hospital deaths, days, ICU admissions, cost | 2008–2026 → 2008–2024 | Municipality | Rules `download_sih`, `sih_admissions_year` → `data/sih_admissions/<year>.tsv.gz` (git-ignored, kept per year), summary `results/sih_admissions_summary.tsv`; `sih_outcomes_year` re-reads the files for the outcome series (secondary diagnoses for any mention; state × age to 90+ for APC); personal fields never read; long-stay continuations (type 5) left out; Federal District regions → 530010 | 197,914,729 admissions 2008–2024 (~20 GB of raw files in `$DATA/datasus_sih/`); covers only SUS-financed admissions |
 | **Segi–Doll world standard population** | Age weights for direct standardisation | Fixed | — | 85+ merged into 80+ (POPSVS stops at 80+) | `data/standard_population_segi.tsv`; kept from the cancer project; used for the age-standardised rates of the outcomes |
 | **Atlas do Desenvolvimento Humano** (PNUD/IPEA/FJP), via **Ipeadata** API | Income per capita, Gini, poverty, illiteracy, primary and higher education, formal work, urban population, inadequate water/sewage, crowding, garbage collection, employment in agriculture/manufacturing/mining, life expectancy | Census years 1991, 2000, 2010 → 2000 and 2010 (socioeconomic layer, 15 series; life expectancy 2000/2010 kept in `data/life_expectancy_municipality.tsv`) | Municipality | JSON series parsed; ratios computed where needed (urban population = urban / total) | 6 municipalities created after 2000 have no value. No municipal update from the 2022 census: 2022 comes from the Census 2022 SIDRA tables (next row). Life expectancy is not part of the exposome (an outcome) |
 | **IPEA Atlas da Vulnerabilidade Social** (IVS), full municipal database downloaded by hand from [ivs.ipea.gov.br](https://ivs.ipea.gov.br/) ("Base de dados e shapes") | Social Vulnerability Index (IVS) and its three dimensions: urban infrastructure, human capital, income and work | Census years 2000 and 2010 → 2000, 2010 (root exposome) | Municipality (5,565) | Streaming read of the .xlsx inside the zip (cells placed by their reference; decimal comma or point; "-" = missing); rows of the municipal level with the totals of colour, sex and urban/rural | No municipal IVS for 2022 (the 2022 IVS uses the PNAD Contínua: states and metropolitan regions). Built from the same census data as the Atlas DH variables: illiteracy, inadequate water/sewage and crowding are identical to the socioeconomic layer (checked) |

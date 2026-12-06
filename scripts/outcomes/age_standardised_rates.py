@@ -10,6 +10,9 @@ Population: data/population_municipality_sex_age.tsv.gz (POPSVS, 5-year groups, 
 Standard: config `outcomes.asr.standard` (Segi-Doll world standard, same 5-year groups up to 80+).
 Deaths with unknown age are left out of every rate; deaths with unknown sex count only in sex = "all"; both are
 written to the exclusions table.
+Source (params.source, scripts/outcomes/source.py): deaths or SUS admissions (main diagnosis, compact table of
+scripts/hospital/sih_admissions_cause.py; years and reference series as config `admissions`); admission files are written
+with `admissions` in place of `deaths`.
 
 ASR = sum_i w_i d_i / p_i x 100,000 (w_i = standard weights summing to 1); Var = sum_i w_i^2 d_i / p_i^2 (Poisson
 deaths); 95% CI = ASR +/- 1.96 SE, floored at 0. The truncated ASR of the ages >= `outcomes.asr.truncated_from`
@@ -23,7 +26,11 @@ import pandas as pd
 
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
-cfg = sm.config["outcomes"]
+sys.path.insert(0, sm.scriptdir)
+import source as src  # noqa: E402
+
+cfg = src.load(sm)
+UNIT = cfg["text"]["unit"]
 acfg = cfg["asr"]
 y0, y1 = (int(y) for y in acfg["years"])
 regions = pd.read_csv(sm.input.regions, sep="\t", dtype={"uf": str}).set_index("uf")["region"]
@@ -43,11 +50,11 @@ def by_state(df, keys, value):
 
 
 # The death table has ~21 million rows: read in chunks and keep state-level sums only (15 GB machine)
-d_all = pd.concat([by_state(c, ["sex", "age_group", "cause"], "deaths") for c in pd.read_csv(
-    sm.input.deaths, sep="\t", dtype={"mun": str, "cause": str, "sex": "int8", "age_group": "float32"},
+d_all = pd.concat([by_state(src.from_source(c, cfg), ["sex", "age_group", "cause"], "deaths") for c in pd.read_csv(
+    sm.input.events, sep="\t", dtype={"mun": str, "cause": str, "sex": "int8", "age_group": "float32"},
     chunksize=2_000_000)])
 d_all = d_all.groupby(["year", "uf", "sex", "age_group", "cause"], as_index=False, dropna=False)["deaths"].sum()
-mc_all = by_state(pd.read_csv(sm.input.multiple, sep="\t", dtype={"mun": str, "sex": int, "age_group": "float"}),
+mc_all = by_state(src.read(sm.input.multiple, cfg, dtype={"mun": str, "sex": int, "age_group": "float"}),
                   ["sex", "age_group", "outcome"], "deaths")
 pop = pd.concat([by_state(c, ["sex", "age_group"], "population") for c in pd.read_csv(
     sm.input.population, sep="\t", dtype={"mun": str}, chunksize=2_000_000)])
@@ -120,7 +127,7 @@ for name, meta in series.items():
     rows.append(s.drop(columns=["var", "var_trunc"]).assign(series=name, label=meta["label"], kind=meta["kind"],
                                                             source=meta["source"], codes=meta["codes"]))
     b = s[(s["area"] == "Brazil") & (s["sex"] == "all")].set_index("year")
-    print(f"{name}: {int(x['deaths'].sum()):,} deaths {y0}-{y1}; Brazil ASR {b.loc[y0, 'asr']:.2f} -> "
+    print(f"{name}: {int(x['deaths'].sum()):,} {UNIT} {y0}-{y1}; Brazil ASR {b.loc[y0, 'asr']:.2f} -> "
           f"{b.loc[y1, 'asr']:.2f}; ASR {trunc}+ {b.loc[y0, 'asr_trunc']:.1f} -> {b.loc[y1, 'asr_trunc']:.1f} per 100k",
           file=sys.stderr)
 
@@ -133,5 +140,5 @@ out["series"] = pd.Categorical(out["series"], list(series), ordered=True)
 out = out.sort_values(["series", "area", "sex", "year"])
 out = out[["series", "label", "kind", "source", "codes", "area", "sex", "year", "deaths", "population", "crude_rate",
            "asr", "asr_lo", "asr_hi", "asr_trunc", "asr_trunc_lo", "asr_trunc_hi"]]
-out.to_csv(sm.output.asr, sep="\t", index=False, float_format="%.4f")
-pd.concat(excluded).to_csv(sm.output.excluded, sep="\t", index=False)
+src.write(out, sm.output.asr, cfg, float_format="%.4f")
+src.write(pd.concat(excluded), sm.output.excluded, cfg)

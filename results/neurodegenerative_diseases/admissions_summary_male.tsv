@@ -1,0 +1,25 @@
+period	outcome	label	source	codes	admissions_total	excluded_unknown_sex_or_age	excluded_outside_mesh	admissions_used	municipalities_zero	expected_median	expected_lt5_pct	sar_p5	sar_median	sar_p95	eb_prior_sd	sar_eb_p5	sar_eb_p95	eb_weight_median	sar_center_west	sar_north	sar_northeast	sar_south	sar_southeast	underlying_pct
+2008-2014	dementia	Alzheimer disease and other dementias	underlying	F00,F01,F02,F03,G30,G31	21150	0	222	20928	3490	1.318	88.17	0	0	2.955	2.289	0.05447	2.549	0.8735	0.7223	0.4269	0.3635	1.682	1.283	
+2008-2014	alzheimer	Alzheimer disease	underlying	G30	2188	0	15	2173	4910	0.1509	99.3	0	0	4.785	2.363	0.2196	3.303	0.4573	0.5752	0.7742	0.2896	1.783	1.281	
+2008-2014	parkinson	Parkinson disease	underlying	G20	3166	0	43	3123	4669	0.2035	98.82	0	0	4.871	1.479	0.3746	2.437	0.308	0.6632	0.7538	0.8365	1.732	0.9245	
+2008-2014	dementia_any_mention	Non-Alzheimer dementia, any mention	any_mention	F01,F02,F03,G310,G311,G318; excluding any G30,F00	13361	0	69	13292	3881	0.8442	92.87	0	0	3.425	2.352	0.07098	2.759	0.8237	0.4083	0.4919	0.3538	1.428	1.413	88.75
+2008-2014	motor_neuron	Motor neuron disease and spinal muscular atrophy	underlying	G12	4437	0	56	4381	4446	0.2649	97.9	0	0	5.545	2.85	0.1134	4.026	0.6828	0.5562	0.3322	0.8442	1.737	1.031	
+2008-2014	multiple_sclerosis	Multiple sclerosis	underlying	G35	3723	0	39	3684	4671	0.2149	98.31	0	0	4.933	2.207	0.1901	3.29	0.5114	0.6943	0.5139	0.3952	2.16	1.105	
+2008-2014	huntington	Huntington disease	underlying	G10	438	0	1	437	5349	0.02636	99.89	0	0	0	3.973	0.2686	0.929	0.2938	0.6873	0.4742	1.087	1.34	0.9754	
+2008-2014	vascular_dementia	Vascular dementia	underlying	F01	1631	0	8	1623	5146	0.101	99.46	0	0	2.405	2.544	0.225	2.099	0.3954	0.898	0.5309	0.3186	1.904	1.194	
+2008-2014	unspecified_dementia	Unspecified dementia	underlying	F03	3677	0	36	3641	4872	0.2333	98.51	0	0	3.125	2.259	0.1642	2.43	0.5433	0.4105	0.8783	0.3586	0.9807	1.499	
+2008-2014	other_degenerative	Other degenerative diseases of the nervous system	underlying	G31	7145	0	152	6993	4389	0.4369	96.77	0	0	3.789	3.883	0.0427	3.359	0.8682	0.4214	0.213	0.4515	1.781	1.267	
+2008-2014	epilepsy	Epilepsy and status epilepticus	underlying	G40,G41	194994	0	3272	191722	333	11.42	21.83	0	0.7102	2.802	0.7802	0.2063	2.471	0.8742	0.8859	0.5466	0.6676	1.446	1.182	
+2008-2014	stroke	Stroke	underlying	I60,I61,I62,I63,I64	609168	0	6363	602805	19	38.96	0.1795	0.2484	0.8931	1.971	0.4703	0.3563	1.864	0.896	0.8191	0.9566	0.9568	1.201	0.9886	
+2015-2019	dementia	Alzheimer disease and other dementias	underlying	F00,F01,F02,F03,G30,G31	15655	0	133	15522	3556	0.9808	91.26	0	0	3.523	3.506	0.03221	3.17	0.9234	0.7432	0.3239	0.4769	1.702	1.218	
+2015-2019	alzheimer	Alzheimer disease	underlying	G30	2722	0	23	2699	4699	0.1825	99.03	0	0	5.815	2.699	0.1622	3.959	0.5706	0.9736	0.6916	0.3838	1.393	1.289	
+2015-2019	parkinson	Parkinson disease	underlying	G20	2997	0	27	2970	4661	0.1858	98.8	0	0	5.044	1.864	0.2882	2.944	0.3923	0.8423	0.6095	0.698	1.622	1.032	
+2015-2019	dementia_any_mention	Non-Alzheimer dementia, any mention	any_mention	F01,F02,F03,G310,G311,G318; excluding any G30,F00	12065	0	90	11975	3969	0.757	93.61	0	0	3.357	3.119	0.04412	2.92	0.8804	0.613	0.2367	0.4206	1.462	1.367	75.95
+2015-2019	motor_neuron	Motor neuron disease and spinal muscular atrophy	underlying	G12	3320	0	15	3305	4639	0.1972	98.46	0	0	4.47	2.283	0.1913	3.154	0.5068	0.7925	0.4607	0.8114	1.473	1.087	
+2015-2019	multiple_sclerosis	Multiple sclerosis	underlying	G35	5651	0	160	5491	4699	0.306	97.15	0	0	3.199	2.253	0.1287	2.578	0.6084	0.7983	0.2412	0.2701	1.034	1.631	
+2015-2019	huntington	Huntington disease	underlying	G10	248	0	2	246	5440	0.0145	99.96	0	0	0	4.213	0.3443	0.949	0.2047	0.9095	0.7695	0.9105	0.8948	1.149	
+2015-2019	vascular_dementia	Vascular dementia	underlying	F01	1040	0	30	1010	5231	0.06306	99.73	0	0	1.232	3.62	0.1786	1.212	0.4524	1.195	0.4518	0.443	1.698	1.146	
+2015-2019	unspecified_dementia	Unspecified dementia	underlying	F03	2804	0	29	2775	4981	0.1746	98.96	0	0	3.064	4.111	0.0665	2.772	0.7468	0.6648	0.1326	0.4452	1.491	1.343	
+2015-2019	other_degenerative	Other degenerative diseases of the nervous system	underlying	G31	6079	0	39	6040	4445	0.3684	97.07	0	0	3.899	7.174	0.01387	3.724	0.9499	0.6951	0.2241	0.6014	2.039	1.052	
+2015-2019	epilepsy	Epilepsy and status epilepticus	underlying	G40,G41	152134	0	1656	150478	494	8.738	31.1	0	0.6764	2.765	0.7432	0.2484	2.357	0.8284	0.8644	0.6158	0.8738	1.433	1.04	
+2015-2019	stroke	Stroke	underlying	I60,I61,I62,I63,I64	522930	0	2572	520358	12	32.64	0.4129	0.2722	0.8889	1.9	0.4202	0.4216	1.744	0.8521	0.8275	0.8844	1.03	1.189	0.9598	

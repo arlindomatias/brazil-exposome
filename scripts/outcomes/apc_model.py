@@ -20,6 +20,9 @@ it, and only estimable functions are reported (Holford 1983; Rosenberg et al. 20
 - tests: APC vs age-period model (cohort curvature) and vs age-cohort model (period curvature), F tests on the
   deviance with the APC scale.
 95% CIs from the delta method. Outputs: apc_summary, apc_local_drifts, apc_period_rr, apc_cohort_rr, apc_age_curve.
+Source (params.source, scripts/outcomes/source.py): deaths, or SUS admissions by state with ages to 90+
+(data/<group>/admissions_state_sex_age.tsv.gz, scripts/hospital/sih_outcomes_year.py; years of config
+`admissions.apc`); admission files are written with `admissions` in place of `deaths`.
 """
 import sys
 
@@ -30,9 +33,14 @@ from scipy import stats
 
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
-cfg = sm.config["outcomes"]["apc"]
-labels = {k: v["label"] for k, v in sm.config["outcomes"]["definitions"].items()}
-labels |= {k: v["label"] for k, v in sm.config["outcomes"]["asr"]["reference"].items()}
+sys.path.insert(0, sm.scriptdir)
+import source as src  # noqa: E402
+
+ocfg = src.load(sm)
+UNIT = ocfg["text"]["unit"]
+cfg = ocfg["apc"]
+labels = {k: v["label"] for k, v in ocfg["definitions"].items()}
+labels |= {k: v["label"] for k, v in ocfg["asr"]["reference"].items()}
 regions = pd.read_csv(sm.input.regions, sep="\t", dtype={"uf": str}).set_index("uf")["region"]
 ages = list(range(int(cfg["age_min"]), int(cfg["age_max"]) + 1, 5))
 periods = list(range(int(cfg["first_year"]), int(cfg["last_year"]) - 3, 5))
@@ -40,7 +48,7 @@ P_END = periods[-1] + 4
 if P_END != int(cfg["last_year"]):
     raise ValueError(f"{cfg['first_year']}-{cfg['last_year']} is not a whole number of 5-year periods")
 
-dea = pd.read_csv(sm.input.deaths, sep="\t", dtype={"uf": str, "age_group": "Int64"})
+dea = src.read(sm.input.events, ocfg, dtype={"uf": str, "age_group": "Int64"})
 dea["region"] = dea["uf"].map(regions)
 dea = dea[dea["year"].between(periods[0], P_END)]
 pop = pd.read_csv(sm.input.population, sep="\t", dtype={"uf": str})
@@ -123,7 +131,7 @@ for series, area, sex in runs:
     key = dict(series=series, label=labels[series], area=area, sex=sex)
     t, coverage = lexis(series, area, sex)
     if t["deaths"].sum() < MIN_DEATHS:
-        print(f"{series} / {area} / {sex}: {int(t['deaths'].sum())} deaths < min_deaths {MIN_DEATHS}: skipped",
+        print(f"{series} / {area} / {sex}: {int(t['deaths'].sum())} {UNIT} < min_deaths {MIN_DEATHS}: skipped",
               file=sys.stderr)
         continue
     res, X, blocks, beta, cov, null = fit(t, "apc")
@@ -188,12 +196,12 @@ for series, area, sex in runs:
                               net_drift_hi=100 * np.expm1((nd + 1.96 * nd_se) / 5), deviance=res.deviance,
                               df=res.df_resid, scale=res.scale, **tests))
     s = summary[-1]
-    print(f"{series} / {area} / {sex}: {s['deaths']:,} deaths ({s['coverage_pct']:.0f}% of known-age deaths); net "
+    print(f"{series} / {area} / {sex}: {s['deaths']:,} {UNIT} ({s['coverage_pct']:.0f}% of known-age {UNIT}); net "
           f"drift {s['net_drift']:+.2f}%/yr; scale {s['scale']:.2f}; p cohort {s['p_cohort_curvature']:.3g}, "
           f"p period {s['p_period_curvature']:.3g}", file=sys.stderr)
 
-pd.DataFrame(summary).to_csv(sm.output.summary, sep="\t", index=False, float_format="%.6g")
-pd.DataFrame(local).to_csv(sm.output.local, sep="\t", index=False, float_format="%.4f")
-pd.DataFrame(cohort_rows).to_csv(sm.output.cohort, sep="\t", index=False, float_format="%.4f")
-pd.DataFrame(period_rows).to_csv(sm.output.period, sep="\t", index=False, float_format="%.4f")
-pd.DataFrame(age_rows).to_csv(sm.output.age, sep="\t", index=False, float_format="%.4f")
+src.write(pd.DataFrame(summary), sm.output.summary, ocfg, float_format="%.6g")
+src.write(pd.DataFrame(local), sm.output.local, ocfg, float_format="%.4f")
+src.write(pd.DataFrame(cohort_rows), sm.output.cohort, ocfg, float_format="%.4f")
+src.write(pd.DataFrame(period_rows), sm.output.period, ocfg, float_format="%.4f")
+src.write(pd.DataFrame(age_rows), sm.output.age, ocfg, float_format="%.4f")

@@ -19,13 +19,17 @@ sys.stderr = open(sm.log[0], "w")
 sys.path.insert(0, str(Path(sm.input.style).parent))
 import plot_style as ps  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
+sys.path.insert(0, sm.scriptdir)
+import source as osrc  # noqa: E402
 
 ps.apply()
-summ = pd.read_csv(sm.input.summary, sep="\t")
-local = pd.read_csv(sm.input.local, sep="\t")
-cohort = pd.read_csv(sm.input.cohort, sep="\t")
-period = pd.read_csv(sm.input.period, sep="\t")
-agec = pd.read_csv(sm.input.age, sep="\t")
+ocfg = osrc.load(sm)   # deaths, or SUS admissions (params.source; admissions_apc_*)
+T = ocfg["text"]
+summ = osrc.read(sm.input.summary, ocfg)
+local = osrc.read(sm.input.local, ocfg)
+cohort = osrc.read(sm.input.cohort, ocfg)
+period = osrc.read(sm.input.period, ocfg)
+agec = osrc.read(sm.input.age, ocfg)
 series = list(dict.fromkeys(summ["series"]))
 labels = summ.drop_duplicates("series").set_index("series")["label"]
 ages, periods = summ["ages"].iloc[0], summ["periods"].iloc[0]
@@ -93,12 +97,12 @@ sub = (f"Ages {ages}, periods {periods} (5-year) · Poisson APC, NCI estimable f
 
 # <figure name="apc_effects">
 figure([("Brazil", "all", ps.TEXT, "Brazil")] + [(r, "all", c, r) for r, c in ps.REGION_COLOURS.items()],
-       sm.output.areas, "Age-period-cohort effects on death rates, Brazil and regions, both sexes", sub)
+       sm.output.areas, f"Age-period-cohort effects on {T['rate']}s ({T['system']}), Brazil and regions, both sexes", sub)
 # </figure>
 
 # <figure name="apc_effects_sex">
 figure([("Brazil", "all", ps.TEXT, "Both sexes"), ("Brazil", "male", ps.PALETTE[0], "Men"),
         ("Brazil", "female", ps.PALETTE[1], "Women")],
-       sm.output.sex, "Age-period-cohort effects on death rates, Brazil, by sex", sub)
+       sm.output.sex, f"Age-period-cohort effects on {T['rate']}s ({T['system']}), Brazil, by sex", sub)
 # </figure>
 print("figures written", file=sys.stderr)

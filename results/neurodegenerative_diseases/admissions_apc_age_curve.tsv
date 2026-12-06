@@ -1,0 +1,271 @@
+series	label	area	sex	age_group	age_start	rate	lo	hi
+dementia	Alzheimer disease and other dementias	Brazil	all	60-64	60	5.1534	4.3480	6.1079
+dementia	Alzheimer disease and other dementias	Brazil	all	65-69	65	7.1901	6.2651	8.2516
+dementia	Alzheimer disease and other dementias	Brazil	all	70-74	70	11.9381	10.6916	13.3300
+dementia	Alzheimer disease and other dementias	Brazil	all	75-79	75	20.4925	18.5669	22.6177
+dementia	Alzheimer disease and other dementias	Brazil	all	80-84	80	34.6265	31.3106	38.2937
+dementia	Alzheimer disease and other dementias	Brazil	all	85-89	85	60.7945	54.2414	68.1393
+dementia	Alzheimer disease and other dementias	North	all	60-64	60	1.4502	1.0036	2.0953
+dementia	Alzheimer disease and other dementias	North	all	65-69	65	2.6522	2.0013	3.5148
+dementia	Alzheimer disease and other dementias	North	all	70-74	70	4.1139	3.2699	5.1756
+dementia	Alzheimer disease and other dementias	North	all	75-79	75	9.1708	7.5726	11.1064
+dementia	Alzheimer disease and other dementias	North	all	80-84	80	16.0481	13.1307	19.6136
+dementia	Alzheimer disease and other dementias	North	all	85-89	85	27.2816	21.7538	34.2140
+dementia	Alzheimer disease and other dementias	Northeast	all	60-64	60	1.4486	1.2368	1.6968
+dementia	Alzheimer disease and other dementias	Northeast	all	65-69	65	2.0808	1.8279	2.3687
+dementia	Alzheimer disease and other dementias	Northeast	all	70-74	70	4.1335	3.7285	4.5825
+dementia	Alzheimer disease and other dementias	Northeast	all	75-79	75	7.7032	7.0127	8.4618
+dementia	Alzheimer disease and other dementias	Northeast	all	80-84	80	16.1574	14.6981	17.7616
+dementia	Alzheimer disease and other dementias	Northeast	all	85-89	85	39.1850	35.2439	43.5668
+dementia	Alzheimer disease and other dementias	Center-West	all	60-64	60	1.7482	1.1086	2.7567
+dementia	Alzheimer disease and other dementias	Center-West	all	65-69	65	2.9778	2.0799	4.2633
+dementia	Alzheimer disease and other dementias	Center-West	all	70-74	70	6.2935	4.7334	8.3677
+dementia	Alzheimer disease and other dementias	Center-West	all	75-79	75	15.7166	12.2740	20.1247
+dementia	Alzheimer disease and other dementias	Center-West	all	80-84	80	43.5657	34.1622	55.5576
+dementia	Alzheimer disease and other dementias	Center-West	all	85-89	85	121.2027	92.0311	159.6209
+dementia	Alzheimer disease and other dementias	Southeast	all	60-64	60	9.2163	7.3119	11.6166
+dementia	Alzheimer disease and other dementias	Southeast	all	65-69	65	11.7917	9.7795	14.2181
+dementia	Alzheimer disease and other dementias	Southeast	all	70-74	70	16.5959	14.2680	19.3035
+dementia	Alzheimer disease and other dementias	Southeast	all	75-79	75	24.8144	21.6671	28.4189
+dementia	Alzheimer disease and other dementias	Southeast	all	80-84	80	36.7250	31.9862	42.1660
+dementia	Alzheimer disease and other dementias	Southeast	all	85-89	85	55.9839	47.7851	65.5894
+dementia	Alzheimer disease and other dementias	South	all	60-64	60	5.2622	4.6355	5.9736
+dementia	Alzheimer disease and other dementias	South	all	65-69	65	7.9972	7.2075	8.8734
+dementia	Alzheimer disease and other dementias	South	all	70-74	70	16.5139	15.2081	17.9319
+dementia	Alzheimer disease and other dementias	South	all	75-79	75	31.9275	29.6521	34.3776
+dementia	Alzheimer disease and other dementias	South	all	80-84	80	57.7442	53.4778	62.3510
+dementia	Alzheimer disease and other dementias	South	all	85-89	85	109.3007	100.2397	119.1807
+alzheimer	Alzheimer disease	Brazil	all	60-64	60	0.4433	0.4029	0.4878
+alzheimer	Alzheimer disease	Brazil	all	65-69	65	1.1588	1.0869	1.2354
+alzheimer	Alzheimer disease	Brazil	all	70-74	70	2.9552	2.8261	3.0901
+alzheimer	Alzheimer disease	Brazil	all	75-79	75	7.2233	6.9549	7.5020
+alzheimer	Alzheimer disease	Brazil	all	80-84	80	14.4905	13.9503	15.0516
+alzheimer	Alzheimer disease	Brazil	all	85-89	85	27.3868	26.2638	28.5579
+alzheimer	Alzheimer disease	Northeast	all	60-64	60	0.0655	0.0448	0.0959
+alzheimer	Alzheimer disease	Northeast	all	65-69	65	0.2434	0.1905	0.3112
+alzheimer	Alzheimer disease	Northeast	all	70-74	70	0.9119	0.7744	1.0737
+alzheimer	Alzheimer disease	Northeast	all	75-79	75	2.7210	2.3658	3.1295
+alzheimer	Alzheimer disease	Northeast	all	80-84	80	8.7186	7.6009	10.0006
+alzheimer	Alzheimer disease	Northeast	all	85-89	85	25.1349	21.5155	29.3633
+alzheimer	Alzheimer disease	Southeast	all	60-64	60	0.6771	0.5644	0.8122
+alzheimer	Alzheimer disease	Southeast	all	65-69	65	1.6501	1.4603	1.8646
+alzheimer	Alzheimer disease	Southeast	all	70-74	70	3.7548	3.4447	4.0929
+alzheimer	Alzheimer disease	Southeast	all	75-79	75	8.7321	8.1201	9.3902
+alzheimer	Alzheimer disease	Southeast	all	80-84	80	15.0594	13.9956	16.2041
+alzheimer	Alzheimer disease	Southeast	all	85-89	85	25.4958	23.5149	27.6437
+alzheimer	Alzheimer disease	South	all	60-64	60	0.7289	0.6421	0.8276
+alzheimer	Alzheimer disease	South	all	65-69	65	1.9844	1.8250	2.1576
+alzheimer	Alzheimer disease	South	all	70-74	70	4.8857	4.6038	5.1849
+alzheimer	Alzheimer disease	South	all	75-79	75	10.9093	10.3624	11.4850
+alzheimer	Alzheimer disease	South	all	80-84	80	21.9414	20.8331	23.1087
+alzheimer	Alzheimer disease	South	all	85-89	85	42.4386	40.0934	44.9209
+parkinson	Parkinson disease	Brazil	all	60-64	60	1.9136	1.7443	2.0993
+parkinson	Parkinson disease	Brazil	all	65-69	65	2.6031	2.4086	2.8135
+parkinson	Parkinson disease	Brazil	all	70-74	70	3.1246	2.9215	3.3417
+parkinson	Parkinson disease	Brazil	all	75-79	75	3.7552	3.5264	3.9988
+parkinson	Parkinson disease	Brazil	all	80-84	80	3.9215	3.6625	4.1989
+parkinson	Parkinson disease	Brazil	all	85-89	85	3.5168	3.2063	3.8575
+parkinson	Parkinson disease	Northeast	all	60-64	60	2.1013	1.5913	2.7747
+parkinson	Parkinson disease	Northeast	all	65-69	65	2.7445	2.1799	3.4554
+parkinson	Parkinson disease	Northeast	all	70-74	70	2.2528	1.8318	2.7704
+parkinson	Parkinson disease	Northeast	all	75-79	75	1.9099	1.5652	2.3304
+parkinson	Parkinson disease	Northeast	all	80-84	80	1.7666	1.4175	2.2017
+parkinson	Parkinson disease	Northeast	all	85-89	85	1.5942	1.1943	2.1280
+parkinson	Parkinson disease	Southeast	all	60-64	60	1.6599	1.4631	1.8830
+parkinson	Parkinson disease	Southeast	all	65-69	65	2.3912	2.1517	2.6574
+parkinson	Parkinson disease	Southeast	all	70-74	70	3.0045	2.7457	3.2878
+parkinson	Parkinson disease	Southeast	all	75-79	75	3.7340	3.4334	4.0609
+parkinson	Parkinson disease	Southeast	all	80-84	80	4.0155	3.6699	4.3937
+parkinson	Parkinson disease	Southeast	all	85-89	85	3.6070	3.1955	4.0715
+parkinson	Parkinson disease	South	all	60-64	60	2.8065	2.2131	3.5591
+parkinson	Parkinson disease	South	all	65-69	65	3.7096	3.0337	4.5360
+parkinson	Parkinson disease	South	all	70-74	70	5.2434	4.4108	6.2332
+parkinson	Parkinson disease	South	all	75-79	75	7.4987	6.3917	8.7973
+parkinson	Parkinson disease	South	all	80-84	80	7.7072	6.4537	9.2043
+parkinson	Parkinson disease	South	all	85-89	85	7.3086	5.7544	9.2827
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	60-64	60	2.8105	2.4361	3.2425
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	65-69	65	4.4235	3.9420	4.9637
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	70-74	70	8.0736	7.3536	8.8640
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	75-79	75	15.1533	13.9321	16.4816
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	80-84	80	29.0994	26.7106	31.7018
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	85-89	85	58.5770	53.1648	64.5401
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	60-64	60	1.0597	0.8205	1.3686
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	65-69	65	1.4152	1.1418	1.7540
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	70-74	70	2.7344	2.2952	3.2576
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	75-79	75	4.6539	3.9548	5.4766
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	80-84	80	9.2161	7.8132	10.8707
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	85-89	85	20.7731	17.2288	25.0465
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	60-64	60	0.5293	0.2877	0.9739
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	65-69	65	1.2431	0.7765	1.9900
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	70-74	70	3.3938	2.3528	4.8953
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	75-79	75	9.0141	6.5192	12.4639
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	80-84	80	26.4636	19.1683	36.5354
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	85-89	85	103.3907	71.5513	149.3983
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	60-64	60	4.5354	3.9247	5.2411
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	65-69	65	7.1880	6.4091	8.0616
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	70-74	70	12.0786	11.0046	13.2574
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	75-79	75	21.8336	20.0863	23.7329
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	80-84	80	40.9561	37.6426	44.5614
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	85-89	85	76.9151	69.9015	84.6325
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	60-64	60	2.4848	2.1174	2.9159
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	65-69	65	3.7411	3.2704	4.2795
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	70-74	70	8.2214	7.3643	9.1784
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	75-79	75	17.1869	15.5560	18.9889
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	80-84	80	32.3040	29.0743	35.8926
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	85-89	85	69.6784	61.8592	78.4860
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	60-64	60	1.4950	1.0878	2.0546
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	65-69	65	1.6828	1.2596	2.2481
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	70-74	70	1.8155	1.3937	2.3650
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	75-79	75	1.6861	1.3055	2.1776
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	80-84	80	1.3915	1.0351	1.8706
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	85-89	85	1.2784	0.8605	1.8992
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	60-64	60	0.7240	0.3686	1.4220
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	65-69	65	0.8464	0.4543	1.5769
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	70-74	70	0.8992	0.5012	1.6134
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	75-79	75	1.0636	0.6086	1.8587
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	80-84	80	0.7468	0.3700	1.5072
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	85-89	85	0.9091	0.3631	2.2761
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	60-64	60	1.6006	1.0772	2.3784
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	65-69	65	1.7916	1.2530	2.5617
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	70-74	70	2.0665	1.4961	2.8543
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	75-79	75	1.7916	1.3085	2.4530
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	80-84	80	1.6723	1.1748	2.3806
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	85-89	85	1.6597	1.0531	2.6156
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	60-64	60	3.4225	2.4383	4.8039
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	65-69	65	3.8584	2.8283	5.2636
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	70-74	70	3.4634	2.6131	4.5903
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	75-79	75	2.5803	1.9526	3.4099
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	80-84	80	1.8776	1.3594	2.5934
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	85-89	85	1.2569	0.7803	2.0244
+multiple_sclerosis	Multiple sclerosis	Brazil	all	60-64	60	1.0122	0.5381	1.9038
+multiple_sclerosis	Multiple sclerosis	Brazil	all	65-69	65	1.1838	0.6485	2.1611
+multiple_sclerosis	Multiple sclerosis	Brazil	all	70-74	70	0.8796	0.4957	1.5608
+multiple_sclerosis	Multiple sclerosis	Brazil	all	75-79	75	0.7722	0.4410	1.3521
+multiple_sclerosis	Multiple sclerosis	Brazil	all	80-84	80	0.5816	0.2991	1.1308
+multiple_sclerosis	Multiple sclerosis	Brazil	all	85-89	85	0.5706	0.2324	1.4007
+multiple_sclerosis	Multiple sclerosis	Southeast	all	60-64	60	0.8551	0.4087	1.7891
+multiple_sclerosis	Multiple sclerosis	Southeast	all	65-69	65	1.2597	0.6261	2.5346
+multiple_sclerosis	Multiple sclerosis	Southeast	all	70-74	70	1.0402	0.5337	2.0276
+multiple_sclerosis	Multiple sclerosis	Southeast	all	75-79	75	0.9789	0.5108	1.8757
+multiple_sclerosis	Multiple sclerosis	Southeast	all	80-84	80	0.7989	0.3749	1.7025
+multiple_sclerosis	Multiple sclerosis	Southeast	all	85-89	85	0.8491	0.3213	2.2438
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	60-64	60	113.9377	111.0197	116.9324
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	65-69	65	161.8508	158.2512	165.5323
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	70-74	70	224.0099	219.5873	228.5216
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	75-79	75	302.1652	296.4966	307.9421
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	80-84	80	399.0970	391.0031	407.3585
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	85-89	85	535.8095	522.2962	549.6723
+ill_defined	Ill-defined causes (R00-R99)	North	all	60-64	60	91.4276	86.1100	97.0735
+ill_defined	Ill-defined causes (R00-R99)	North	all	65-69	65	130.3987	123.7565	137.3974
+ill_defined	Ill-defined causes (R00-R99)	North	all	70-74	70	186.8081	178.3055	195.7162
+ill_defined	Ill-defined causes (R00-R99)	North	all	75-79	75	254.3410	243.3169	265.8646
+ill_defined	Ill-defined causes (R00-R99)	North	all	80-84	80	328.9775	313.5223	345.1947
+ill_defined	Ill-defined causes (R00-R99)	North	all	85-89	85	415.7279	390.8474	442.1922
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	60-64	60	96.9579	95.3339	98.6096
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	65-69	65	146.0314	143.9437	148.1493
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	70-74	70	212.8712	210.2078	215.5684
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	75-79	75	303.7462	300.1562	307.3791
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	80-84	80	419.7161	414.3933	425.1073
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	85-89	85	600.6919	591.2943	610.2388
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	60-64	60	111.9052	106.7122	117.3509
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	65-69	65	157.5388	151.1748	164.1707
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	70-74	70	218.7680	210.9095	226.9193
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	75-79	75	303.0091	292.6627	313.7213
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	80-84	80	421.6707	406.2338	437.6943
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	85-89	85	619.7112	591.7383	649.0065
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	60-64	60	124.5505	120.5821	128.6496
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	65-69	65	169.8038	165.0706	174.6728
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	70-74	70	226.8279	221.1927	232.6066
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	75-79	75	294.9390	287.9659	302.0811
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	80-84	80	376.4297	366.7745	386.3391
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	85-89	85	489.3565	473.7902	505.4344
+ill_defined	Ill-defined causes (R00-R99)	South	all	60-64	60	122.2988	117.6663	127.1137
+ill_defined	Ill-defined causes (R00-R99)	South	all	65-69	65	179.0624	173.1521	185.1743
+ill_defined	Ill-defined causes (R00-R99)	South	all	70-74	70	250.1296	242.7376	257.7467
+ill_defined	Ill-defined causes (R00-R99)	South	all	75-79	75	336.8365	327.3353	346.6136
+ill_defined	Ill-defined causes (R00-R99)	South	all	80-84	80	447.5351	433.8394	461.6630
+ill_defined	Ill-defined causes (R00-R99)	South	all	85-89	85	581.9532	559.4985	605.3091
+dementia	Alzheimer disease and other dementias	Brazil	male	60-64	60	5.8414	4.9416	6.9051
+dementia	Alzheimer disease and other dementias	Brazil	male	65-69	65	7.9802	6.9396	9.1768
+dementia	Alzheimer disease and other dementias	Brazil	male	70-74	70	13.1962	11.7675	14.7983
+dementia	Alzheimer disease and other dementias	Brazil	male	75-79	75	19.7460	17.7382	21.9811
+dementia	Alzheimer disease and other dementias	Brazil	male	80-84	80	35.2444	31.6120	39.2942
+dementia	Alzheimer disease and other dementias	Brazil	male	85-89	85	55.7205	48.9244	63.4608
+dementia	Alzheimer disease and other dementias	Brazil	female	60-64	60	4.4418	3.7711	5.2318
+dementia	Alzheimer disease and other dementias	Brazil	female	65-69	65	6.3757	5.6040	7.2538
+dementia	Alzheimer disease and other dementias	Brazil	female	70-74	70	10.7244	9.6921	11.8667
+dementia	Alzheimer disease and other dementias	Brazil	female	75-79	75	20.8136	19.0754	22.7102
+dementia	Alzheimer disease and other dementias	Brazil	female	80-84	80	33.9488	31.0470	37.1218
+dementia	Alzheimer disease and other dementias	Brazil	female	85-89	85	62.8583	56.9774	69.3462
+alzheimer	Alzheimer disease	Brazil	male	60-64	60	0.3924	0.3317	0.4642
+alzheimer	Alzheimer disease	Brazil	male	65-69	65	1.1306	1.0111	1.2642
+alzheimer	Alzheimer disease	Brazil	male	70-74	70	2.9673	2.7423	3.2109
+alzheimer	Alzheimer disease	Brazil	male	75-79	75	6.1534	5.7350	6.6022
+alzheimer	Alzheimer disease	Brazil	male	80-84	80	13.2159	12.3258	14.1704
+alzheimer	Alzheimer disease	Brazil	male	85-89	85	22.0718	20.3655	23.9210
+alzheimer	Alzheimer disease	Brazil	female	60-64	60	0.4874	0.4181	0.5682
+alzheimer	Alzheimer disease	Brazil	female	65-69	65	1.1781	1.0622	1.3066
+alzheimer	Alzheimer disease	Brazil	female	70-74	70	2.9297	2.7267	3.1479
+alzheimer	Alzheimer disease	Brazil	female	75-79	75	8.0169	7.5593	8.5023
+alzheimer	Alzheimer disease	Brazil	female	80-84	80	15.3572	14.4712	16.2975
+alzheimer	Alzheimer disease	Brazil	female	85-89	85	30.4847	28.5905	32.5043
+parkinson	Parkinson disease	Brazil	male	60-64	60	2.3261	1.8745	2.8865
+parkinson	Parkinson disease	Brazil	male	65-69	65	3.2281	2.6818	3.8857
+parkinson	Parkinson disease	Brazil	male	70-74	70	4.0089	3.4019	4.7242
+parkinson	Parkinson disease	Brazil	male	75-79	75	5.2536	4.5043	6.1275
+parkinson	Parkinson disease	Brazil	male	80-84	80	5.2835	4.4538	6.2677
+parkinson	Parkinson disease	Brazil	male	85-89	85	4.1623	3.2484	5.3334
+parkinson	Parkinson disease	Brazil	female	60-64	60	1.5578	1.3467	1.8021
+parkinson	Parkinson disease	Brazil	female	65-69	65	2.0871	1.8549	2.3484
+parkinson	Parkinson disease	Brazil	female	70-74	70	2.4215	2.1937	2.6729
+parkinson	Parkinson disease	Brazil	female	75-79	75	2.6702	2.4343	2.9291
+parkinson	Parkinson disease	Brazil	female	80-84	80	2.9390	2.6645	3.2418
+parkinson	Parkinson disease	Brazil	female	85-89	85	2.9397	2.5929	3.3328
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	60-64	60	3.3458	2.9118	3.8444
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	65-69	65	5.1611	4.6024	5.7877
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	70-74	70	9.2256	8.3904	10.1439
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	75-79	75	16.1582	14.8023	17.6383
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	80-84	80	30.3008	27.6831	33.1660
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	85-89	85	56.4480	50.7464	62.7901
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	60-64	60	2.3284	2.0206	2.6832
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	65-69	65	3.7680	3.3691	4.2142
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	70-74	70	7.0931	6.4899	7.7524
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	75-79	75	14.3510	13.2745	15.5148
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	80-84	80	28.3588	26.2087	30.6852
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	85-89	85	59.8499	54.8524	65.3028
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	60-64	60	1.6930	1.1668	2.4566
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	65-69	65	1.8450	1.3074	2.6036
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	70-74	70	2.0172	1.4701	2.7680
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	75-79	75	1.7921	1.3096	2.4523
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	80-84	80	1.6982	1.1904	2.4226
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	85-89	85	1.5081	0.9196	2.4730
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	60-64	60	1.3107	0.9405	1.8267
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	65-69	65	1.5348	1.1400	2.0663
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	70-74	70	1.6500	1.2601	2.1605
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	75-79	75	1.6078	1.2460	2.0748
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	80-84	80	1.1851	0.8778	1.6000
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	85-89	85	1.1368	0.7706	1.6768
+multiple_sclerosis	Multiple sclerosis	Brazil	male	60-64	60	1.0571	0.5627	1.9860
+multiple_sclerosis	Multiple sclerosis	Brazil	male	65-69	65	1.1050	0.6110	1.9984
+multiple_sclerosis	Multiple sclerosis	Brazil	male	70-74	70	0.9540	0.5474	1.6628
+multiple_sclerosis	Multiple sclerosis	Brazil	male	75-79	75	0.8437	0.4925	1.4454
+multiple_sclerosis	Multiple sclerosis	Brazil	male	80-84	80	0.6005	0.3132	1.1513
+multiple_sclerosis	Multiple sclerosis	Brazil	male	85-89	85	0.4942	0.1938	1.2605
+multiple_sclerosis	Multiple sclerosis	Brazil	female	60-64	60	1.0066	0.5181	1.9556
+multiple_sclerosis	Multiple sclerosis	Brazil	female	65-69	65	1.2257	0.6481	2.3179
+multiple_sclerosis	Multiple sclerosis	Brazil	female	70-74	70	0.8117	0.4399	1.4980
+multiple_sclerosis	Multiple sclerosis	Brazil	female	75-79	75	0.7031	0.3844	1.2859
+multiple_sclerosis	Multiple sclerosis	Brazil	female	80-84	80	0.5545	0.2746	1.1197
+multiple_sclerosis	Multiple sclerosis	Brazil	female	85-89	85	0.6183	0.2484	1.5390
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	60-64	60	138.1958	134.7077	141.7743
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	65-69	65	203.0575	198.5941	207.6213
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	70-74	70	289.7283	284.0514	295.5186
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	75-79	75	396.2687	388.8500	403.8290
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	80-84	80	531.9522	521.1120	543.0179
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	85-89	85	725.9167	707.2006	745.1282
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	60-64	60	92.6922	90.1546	95.3013
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	65-69	65	127.2698	124.2529	130.3598
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	70-74	70	171.9599	168.3594	175.6374
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	75-79	75	233.0569	228.4543	237.7523
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	80-84	80	310.1378	303.5715	316.8462
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	85-89	85	422.6850	411.7592	433.9007

@@ -804,273 +804,273 @@ trend	False	multiple_sclerosis	2010	fire_hotspots	Fire hotspots	Air, fire and pe
 change	False	multiple_sclerosis	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	1356	3837	1.0373	0.9644	1.1157	0.32466	0.7302	False		True
 trend	False	multiple_sclerosis	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	1534	4672	1.0022	0.95883	1.0475	0.92335	0.94765	False		True
 change	False	huntington	2000	altitude_mean	Mean altitude	Altitude	z	469	997	0.99787	0.7824	1.2727	0.98627	0.98627	False		True
-trend	False	huntington	2000	altitude_mean	Mean altitude	Altitude	z	523	1154	0.9417	0.8319	1.066	0.34225	0.59894	False		True
+trend	False	huntington	2000	altitude_mean	Mean altitude	Altitude	z	522	1153	0.94163	0.83176	1.066	0.34201	0.59852	False		True
 change	False	huntington	2000	temperature	Mean temperature	Climate	z	469	997	0.9093	0.64957	1.2729	0.57953	0.85894	False		True
-trend	False	huntington	2000	temperature	Mean temperature	Climate	z	523	1154	1.0007	0.82754	1.21	0.99443	0.99443	False		True
+trend	False	huntington	2000	temperature	Mean temperature	Climate	z	522	1153	1.0009	0.82761	1.2104	0.99292	0.99292	False		True
 change	False	huntington	2000	humidity	Relative humidity	Climate	z	469	997	1.2654	1.0604	1.5101	0.0090572	0.1268	False		True
-trend	False	huntington	2000	humidity	Relative humidity	Climate	z	523	1154	1.1922	1.11	1.2804	1.4118e-06	3.953e-05	True		True
+trend	False	huntington	2000	humidity	Relative humidity	Climate	z	522	1153	1.1919	1.1097	1.2802	1.4717e-06	4.1209e-05	True		True
 change	False	huntington	2000	radiation	Solar radiation	Climate	z	469	997	0.79172	0.6772	0.9256	0.0033909	0.094945	False		True
-trend	False	huntington	2000	radiation	Solar radiation	Climate	z	523	1154	0.85055	0.77718	0.93085	0.00043661	0.0061125	True		True
+trend	False	huntington	2000	radiation	Solar radiation	Climate	z	522	1153	0.85077	0.77737	0.93109	0.00044612	0.0062456	True		True
 change	False	huntington	2000	rainfall	Rainfall	Climate	z	469	997	1.0109	0.57146	1.7884	0.97018	0.98627	False		True
-trend	False	huntington	2000	rainfall	Rainfall	Climate	z	523	1154	1.0529	0.81081	1.3673	0.69892	0.88518	False		True
+trend	False	huntington	2000	rainfall	Rainfall	Climate	z	522	1153	1.0526	0.81036	1.3672	0.70099	0.88785	False		True
 change	False	huntington	2000	income_per_capita	Income per capita	Socioeconomic	z	469	997	1.0386	0.94727	1.1387	0.42011	0.82681	False		True
-trend	False	huntington	2000	income_per_capita	Income per capita	Socioeconomic	z	523	1154	0.98885	0.95803	1.0207	0.48764	0.749	False		True
+trend	False	huntington	2000	income_per_capita	Income per capita	Socioeconomic	z	522	1153	0.98872	0.95795	1.0205	0.48206	0.74987	False		True
 change	False	huntington	2000	poverty	Poverty	Socioeconomic	z	469	997	1.0707	0.72466	1.582	0.73159	0.89062	False		True
-trend	False	huntington	2000	poverty	Poverty	Socioeconomic	z	523	1154	1.0915	0.92314	1.2905	0.30574	0.58396	False		True
+trend	False	huntington	2000	poverty	Poverty	Socioeconomic	z	522	1153	1.0919	0.92348	1.291	0.30368	0.58856	False		True
 change	False	huntington	2000	garbage_collection	Garbage collection	Socioeconomic	z	469	997	1.0965	0.59533	2.0196	0.76752	0.89062	False		True
-trend	False	huntington	2000	garbage_collection	Garbage collection	Socioeconomic	z	523	1154	0.87989	0.66181	1.1698	0.37854	0.62347	False		True
+trend	False	huntington	2000	garbage_collection	Garbage collection	Socioeconomic	z	522	1153	0.87964	0.66158	1.1696	0.3776	0.62193	False		True
 change	False	huntington	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	469	997	1.1162	0.55154	2.2587	0.75996	0.89062	False		True
-trend	False	huntington	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	523	1154	1.0644	0.82985	1.3651	0.62332	0.8319	False		True
+trend	False	huntington	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	522	1153	1.0646	0.82995	1.3657	0.62199	0.82932	False		True
 change	False	huntington	2000	illiteracy	Illiteracy, 15+	Education	z	469	997	1.1093	0.69325	1.775	0.66545	0.89062	False		True
-trend	False	huntington	2000	illiteracy	Illiteracy, 15+	Education	z	523	1154	1.0143	0.86039	1.1958	0.86536	0.92312	False		True
+trend	False	huntington	2000	illiteracy	Illiteracy, 15+	Education	z	522	1153	1.0148	0.8607	1.1964	0.86162	0.9245	False		True
 change	False	huntington	2000	primary_education	Primary education, 25+	Education	z	469	997	1.0709	0.95514	1.2008	0.24047	0.67331	False		True
-trend	False	huntington	2000	primary_education	Primary education, 25+	Education	z	523	1154	1.0123	0.97635	1.0495	0.50825	0.749	False		True
+trend	False	huntington	2000	primary_education	Primary education, 25+	Education	z	522	1153	1.0121	0.97621	1.0494	0.51288	0.75582	False		True
 change	False	huntington	2000	higher_education	Higher education, 25+	Education	log1p, z	469	997	1.0441	0.89517	1.2177	0.58285	0.85894	False		True
-trend	False	huntington	2000	higher_education	Higher education, 25+	Education	log1p, z	523	1154	0.98413	0.92315	1.0491	0.62392	0.8319	False		True
+trend	False	huntington	2000	higher_education	Higher education, 25+	Education	log1p, z	522	1153	0.98398	0.92301	1.049	0.62072	0.82932	False		True
 change	False	huntington	2000	aged_65_plus	Population aged 65+	Demography	z	469	997	1.0806	0.90732	1.287	0.38462	0.82681	False		True
-trend	False	huntington	2000	aged_65_plus	Population aged 65+	Demography	z	523	1154	0.93758	0.84349	1.0422	0.23223	0.54187	False		True
+trend	False	huntington	2000	aged_65_plus	Population aged 65+	Demography	z	522	1153	0.93764	0.84342	1.0424	0.23331	0.5444	False		True
 change	False	huntington	2000	population_density	Population density	Demography	log1p, z	469	997	1.0893	0.98331	1.2068	0.10147	0.40587	False		True
-trend	False	huntington	2000	population_density	Population density	Demography	log1p, z	523	1154	1.0276	0.97488	1.0832	0.31078	0.58396	False		True
+trend	False	huntington	2000	population_density	Population density	Demography	log1p, z	522	1153	1.0275	0.97474	1.083	0.3135	0.58856	False		True
 change	False	huntington	2000	formal_work	Formal work	Demography	z	469	997	1.0529	0.78465	1.4129	0.73107	0.89062	False		True
-trend	False	huntington	2000	formal_work	Formal work	Demography	z	523	1154	1.026	0.8792	1.1972	0.74485	0.88518	False		True
+trend	False	huntington	2000	formal_work	Formal work	Demography	z	522	1153	1.0258	0.87899	1.197	0.74685	0.88785	False		True
 change	False	huntington	2000	urban_population	Urban population	Demography	z	469	997	1.0302	0.82288	1.2898	0.7952	0.89062	False		True
-trend	False	huntington	2000	urban_population	Urban population	Demography	z	523	1154	1.0131	0.93216	1.1012	0.75873	0.88518	False		True
+trend	False	huntington	2000	urban_population	Urban population	Demography	z	522	1153	1.013	0.93202	1.1011	0.76102	0.88785	False		True
 change	False	huntington	2000	race_brown	Brown (parda)	Demography	z	467	995	1.1134	0.79311	1.5629	0.53491	0.85894	False		True
-trend	False	huntington	2000	race_brown	Brown (parda)	Demography	z	521	1152	1.2026	1.0126	1.4282	0.035494	0.14198	False		True
+trend	False	huntington	2000	race_brown	Brown (parda)	Demography	z	520	1151	1.2026	1.0126	1.4283	0.035491	0.14197	False		True
 change	False	huntington	2000	race_white	White	Demography	z	467	995	0.83241	0.57714	1.2006	0.32627	0.7663	False		True
-trend	False	huntington	2000	race_white	White	Demography	z	521	1152	0.8004	0.67764	0.94541	0.0087717	0.049122	True		True
+trend	False	huntington	2000	race_white	White	Demography	z	520	1151	0.80049	0.67762	0.94564	0.0088603	0.049618	True		True
 change	False	huntington	2000	race_black	Black (preta)	Demography	log1p, z	467	995	1.1196	0.83889	1.4943	0.44293	0.82681	False		True
-trend	False	huntington	2000	race_black	Black (preta)	Demography	log1p, z	521	1152	1.0699	0.93833	1.2199	0.31283	0.58396	False		True
+trend	False	huntington	2000	race_black	Black (preta)	Demography	log1p, z	520	1151	1.0696	0.93793	1.2198	0.3153	0.58856	False		True
 change	False	huntington	2000	race_indigenous	Indigenous	Demography	log1p, z	467	995	1.6466	1.0613	2.5548	0.026047	0.19592	False		True
-trend	False	huntington	2000	race_indigenous	Indigenous	Demography	log1p, z	521	1152	1.3263	1.0795	1.6294	0.0071736	0.049122	True		True
+trend	False	huntington	2000	race_indigenous	Indigenous	Demography	log1p, z	520	1151	1.3261	1.0793	1.6294	0.0072239	0.049618	True		True
 change	False	huntington	2000	race_asian	Asian (amarela)	Demography	log1p, z	467	995	1.0622	0.97685	1.1551	0.15789	0.49122	False		True
-trend	False	huntington	2000	race_asian	Asian (amarela)	Demography	log1p, z	521	1152	1.029	0.99479	1.0643	0.097573	0.30356	False		True
+trend	False	huntington	2000	race_asian	Asian (amarela)	Demography	log1p, z	520	1151	1.0288	0.99461	1.0642	0.099651	0.31002	False		True
 change	False	huntington	2000	agriculture	Agriculture	Land use	log1p, z	469	997	0.88443	0.79266	0.98682	0.027989	0.19592	False		True
-trend	False	huntington	2000	agriculture	Agriculture	Land use	log1p, z	523	1154	0.91077	0.85256	0.97295	0.0055407	0.049122	False		True
+trend	False	huntington	2000	agriculture	Agriculture	Land use	log1p, z	522	1153	0.91095	0.85273	0.97316	0.0056513	0.049618	False		True
 change	False	huntington	2000	pasture	Pasture	Land use	z	469	997	0.80519	0.64616	1.0034	0.053601	0.25014	False		True
-trend	False	huntington	2000	pasture	Pasture	Land use	z	523	1154	0.89738	0.82022	0.9818	0.018259	0.085207	False		True
+trend	False	huntington	2000	pasture	Pasture	Land use	z	522	1153	0.89751	0.82034	0.98195	0.018416	0.085942	False		True
 change	False	huntington	2000	natural_forest	Natural forest and savanna	Land use	z	469	997	1.1613	0.8604	1.5674	0.32842	0.7663	False		True
-trend	False	huntington	2000	natural_forest	Natural forest and savanna	Land use	z	523	1154	1.1292	0.9526	1.3385	0.16142	0.45197	False		True
+trend	False	huntington	2000	natural_forest	Natural forest and savanna	Land use	z	522	1153	1.1292	0.95265	1.3386	0.16124	0.45147	False		True
 change	False	huntington	2000	urban_area	Urban area	Land use	log1p, z	469	997	1.0549	0.98393	1.131	0.13256	0.46396	False		True
-trend	False	huntington	2000	urban_area	Urban area	Land use	log1p, z	523	1154	1.0223	0.98659	1.0593	0.22424	0.54187	False		True
+trend	False	huntington	2000	urban_area	Urban area	Land use	log1p, z	522	1153	1.0222	0.9865	1.0591	0.22628	0.5444	False		True
 change	False	huntington	2000	mining_area	Mining area	Land use	log1p, z	469	997	0.99913	0.95266	1.0479	0.97133	0.98627	False		True
-trend	False	huntington	2000	mining_area	Mining area	Land use	log1p, z	523	1154	1.0018	0.97648	1.0278	0.89015	0.92312	False		True
+trend	False	huntington	2000	mining_area	Mining area	Land use	log1p, z	522	1153	1.0018	0.97645	1.0278	0.89148	0.9245	False		True
 change	False	huntington	2000	pm25	PM2.5	Air, fire and pesticides	z	469	997	1.2428	0.99722	1.5488	0.052959	0.25014	False		True
-trend	False	huntington	2000	pm25	PM2.5	Air, fire and pesticides	z	523	1154	1.1232	0.9973	1.265	0.055428	0.194	False		True
+trend	False	huntington	2000	pm25	PM2.5	Air, fire and pesticides	z	522	1153	1.1228	0.99688	1.2647	0.056317	0.19711	False		True
 change	False	huntington	2000	no2	NO2	Air, fire and pesticides	log1p, z	469	997	1.0331	0.92359	1.1555	0.56925	0.85894	False		True
-trend	False	huntington	2000	no2	NO2	Air, fire and pesticides	log1p, z	523	1154	0.9916	0.92888	1.0586	0.80033	0.89637	False		True
+trend	False	huntington	2000	no2	NO2	Air, fire and pesticides	log1p, z	522	1153	0.99144	0.92872	1.0584	0.79646	0.89203	False		True
 change	False	huntington	2010	altitude_mean	Mean altitude	Altitude	z	469	997	0.99787	0.7824	1.2727	0.98627	0.98627	False		True
-trend	False	huntington	2010	altitude_mean	Mean altitude	Altitude	z	523	1154	0.9417	0.8319	1.066	0.34225	0.61137	False		True
+trend	False	huntington	2010	altitude_mean	Mean altitude	Altitude	z	522	1153	0.94163	0.83176	1.066	0.34201	0.6159	False		True
 change	False	huntington	2010	temperature	Mean temperature	Climate	z	469	997	0.89746	0.59946	1.3436	0.59925	0.75198	False		True
-trend	False	huntington	2010	temperature	Mean temperature	Climate	z	523	1154	1.0345	0.81778	1.3086	0.77744	0.91899	False		True
+trend	False	huntington	2010	temperature	Mean temperature	Climate	z	522	1153	1.0347	0.81784	1.309	0.77631	0.91519	False		True
 change	False	huntington	2010	humidity	Relative humidity	Climate	z	469	997	1.1948	0.93415	1.5282	0.15634	0.51884	False		True
-trend	False	huntington	2010	humidity	Relative humidity	Climate	z	523	1154	1.152	1.0165	1.3054	0.026647	0.1299	False		True
+trend	False	huntington	2010	humidity	Relative humidity	Climate	z	522	1153	1.1518	1.0163	1.3054	0.026888	0.13108	False		True
 change	False	huntington	2010	radiation	Solar radiation	Climate	z	469	997	0.85378	0.69522	1.0485	0.13152	0.51884	False		True
-trend	False	huntington	2010	radiation	Solar radiation	Climate	z	523	1154	0.91561	0.83359	1.0057	0.065617	0.23653	False		True
+trend	False	huntington	2010	radiation	Solar radiation	Climate	z	522	1153	0.91584	0.83387	1.0059	0.066138	0.23791	False		True
 change	False	huntington	2010	rainfall	Rainfall	Climate	z	469	997	0.91546	0.57045	1.4692	0.71438	0.77337	False		True
-trend	False	huntington	2010	rainfall	Rainfall	Climate	z	523	1154	0.98883	0.78364	1.2478	0.92459	0.97457	False		True
+trend	False	huntington	2010	rainfall	Rainfall	Climate	z	522	1153	0.9885	0.78324	1.2475	0.92239	0.97225	False		True
 change	False	huntington	2010	income_per_capita	Income per capita	Socioeconomic	z	469	997	1.0286	0.92191	1.1476	0.61404	0.75198	False		True
-trend	False	huntington	2010	income_per_capita	Income per capita	Socioeconomic	z	523	1154	0.9856	0.94781	1.0249	0.46702	0.70053	False		True
+trend	False	huntington	2010	income_per_capita	Income per capita	Socioeconomic	z	522	1153	0.98547	0.94774	1.0247	0.4626	0.6939	False		True
 change	False	huntington	2010	poverty	Poverty	Socioeconomic	z	469	997	1.5013	0.69255	3.2546	0.30332	0.5633	False		True
-trend	False	huntington	2010	poverty	Poverty	Socioeconomic	z	523	1154	1.1908	0.90548	1.566	0.21147	0.51546	False		True
+trend	False	huntington	2010	poverty	Poverty	Socioeconomic	z	522	1153	1.1913	0.90577	1.5667	0.21058	0.51329	False		True
 change	False	huntington	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	469	997	0.73587	0.18068	2.997	0.6686	0.75198	False		True
-trend	False	huntington	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	523	1154	0.76118	0.4297	1.3483	0.34956	0.61137	False		True
+trend	False	huntington	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	522	1153	0.76094	0.42952	1.3481	0.34909	0.6159	False		True
 change	False	huntington	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	469	997	1.2505	0.53417	2.9273	0.60649	0.75198	False		True
-trend	False	huntington	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	523	1154	0.98397	0.73397	1.3191	0.91394	0.97457	False		True
+trend	False	huntington	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	522	1153	0.98427	0.73412	1.3197	0.91561	0.97225	False		True
 change	False	huntington	2010	illiteracy	Illiteracy, 15+	Education	z	469	997	1.1459	0.68295	1.9227	0.60599	0.75198	False		True
-trend	False	huntington	2010	illiteracy	Illiteracy, 15+	Education	z	523	1154	1.0231	0.85672	1.2217	0.80117	0.91899	False		True
+trend	False	huntington	2010	illiteracy	Illiteracy, 15+	Education	z	522	1153	1.0235	0.85699	1.2223	0.79786	0.91519	False		True
 change	False	huntington	2010	primary_education	Primary education, 25+	Education	z	469	997	1.0573	0.91038	1.228	0.46535	0.75198	False		True
-trend	False	huntington	2010	primary_education	Primary education, 25+	Education	z	523	1154	1.0157	0.96014	1.0745	0.58741	0.78997	False		True
+trend	False	huntington	2010	primary_education	Primary education, 25+	Education	z	522	1153	1.0155	0.95997	1.0743	0.59108	0.7949	False		True
 change	False	huntington	2010	higher_education	Higher education, 25+	Education	z	469	997	1.0168	0.94387	1.0954	0.66054	0.75198	False		True
-trend	False	huntington	2010	higher_education	Higher education, 25+	Education	z	523	1154	0.99159	0.96689	1.0169	0.51175	0.7392	False		True
+trend	False	huntington	2010	higher_education	Higher education, 25+	Education	z	522	1153	0.99152	0.96683	1.0168	0.50776	0.73343	False		True
 change	False	huntington	2010	aged_65_plus	Population aged 65+	Demography	z	469	997	1.0856	0.87245	1.3509	0.46137	0.75198	False		True
-trend	False	huntington	2010	aged_65_plus	Population aged 65+	Demography	z	523	1154	0.96942	0.84778	1.1085	0.64981	0.81751	False		True
+trend	False	huntington	2010	aged_65_plus	Population aged 65+	Demography	z	522	1153	0.96946	0.84771	1.1087	0.65054	0.81842	False		True
 change	False	huntington	2010	population_density	Population density	Demography	log1p, z	469	997	1.0863	0.97629	1.2088	0.12861	0.51884	False		True
-trend	False	huntington	2010	population_density	Population density	Demography	log1p, z	523	1154	1.0263	0.97282	1.0828	0.34133	0.61137	False		True
+trend	False	huntington	2010	population_density	Population density	Demography	log1p, z	522	1153	1.0262	0.97268	1.0826	0.3442	0.6159	False		True
 change	False	huntington	2010	formal_work	Formal work	Demography	z	469	997	0.93295	0.62544	1.3916	0.73371	0.77337	False		True
-trend	False	huntington	2010	formal_work	Formal work	Demography	z	523	1154	0.95017	0.77648	1.1627	0.61974	0.80567	False		True
+trend	False	huntington	2010	formal_work	Formal work	Demography	z	522	1153	0.94999	0.77628	1.1626	0.61853	0.80409	False		True
 change	False	huntington	2010	urban_population	Urban population	Demography	z	469	997	1.009	0.77641	1.3114	0.94635	0.97125	False		True
-trend	False	huntington	2010	urban_population	Urban population	Demography	z	523	1154	0.99747	0.90448	1.1	0.9595	0.98476	False		True
+trend	False	huntington	2010	urban_population	Urban population	Demography	z	522	1153	0.99732	0.90432	1.0999	0.9571	0.98229	False		True
 change	False	huntington	2010	race_brown	Brown (parda)	Demography	z	469	997	1.2279	0.87041	1.7322	0.24223	0.5633	False		True
-trend	False	huntington	2010	race_brown	Brown (parda)	Demography	z	523	1154	1.2872	1.1127	1.4892	0.00068373	0.0083138	True		True
+trend	False	huntington	2010	race_brown	Brown (parda)	Demography	z	522	1153	1.2874	1.1128	1.4894	0.00067885	0.008403	True		True
 change	False	huntington	2010	race_white	White	Demography	z	469	997	0.74956	0.50734	1.1074	0.14771	0.51884	False		True
-trend	False	huntington	2010	race_white	White	Demography	z	523	1154	0.71986	0.60065	0.86272	0.00037257	0.0083138	True		True
+trend	False	huntington	2010	race_white	White	Demography	z	522	1153	0.71989	0.60057	0.86291	0.00037836	0.008403	True		True
 change	False	huntington	2010	race_black	Black (preta)	Demography	log1p, z	469	997	1.2534	0.94768	1.6578	0.11334	0.51884	False		True
-trend	False	huntington	2010	race_black	Black (preta)	Demography	log1p, z	523	1154	1.206	1.0816	1.3447	0.00074411	0.0083138	True		True
+trend	False	huntington	2010	race_black	Black (preta)	Demography	log1p, z	522	1153	1.2057	1.0811	1.3446	0.00077514	0.008403	True		True
 change	False	huntington	2010	race_indigenous	Indigenous	Demography	log1p, z	469	997	1.4353	1.1198	1.8398	0.0043284	0.042202	True		True
-trend	False	huntington	2010	race_indigenous	Indigenous	Demography	log1p, z	523	1154	1.2156	1.0838	1.3634	0.0008527	0.0083138	True		True
+trend	False	huntington	2010	race_indigenous	Indigenous	Demography	log1p, z	522	1153	1.2155	1.0837	1.3634	0.00086185	0.008403	True		True
 change	False	huntington	2010	race_asian	Asian (amarela)	Demography	log1p, z	469	997	1.0434	0.91051	1.1957	0.54096	0.75198	False		True
-trend	False	huntington	2010	race_asian	Asian (amarela)	Demography	log1p, z	523	1154	1.065	0.98075	1.1564	0.13426	0.40278	False		True
+trend	False	huntington	2010	race_asian	Asian (amarela)	Demography	log1p, z	522	1153	1.0648	0.98042	1.1564	0.13613	0.40788	False		True
 change	False	huntington	2010	hospital_beds	Hospital beds	Health care	log1p, z	469	997	0.95533	0.78553	1.1618	0.64719	0.75198	False		True
-trend	False	huntington	2010	hospital_beds	Hospital beds	Health care	log1p, z	523	1154	0.93846	0.83678	1.0525	0.27762	0.58895	False		True
+trend	False	huntington	2010	hospital_beds	Hospital beds	Health care	log1p, z	522	1153	0.93839	0.83671	1.0524	0.27714	0.59395	False		True
 change	False	huntington	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	469	997	0.72014	0.60273	0.86042	0.00029964	0.011686	True		True
-trend	False	huntington	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	523	1154	0.8252	0.69161	0.98459	0.032977	0.1429	False		True
+trend	False	huntington	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	522	1153	0.82533	0.69161	0.9849	0.033282	0.14422	False		True
 change	False	huntington	2010	obesity_adults	Adult obesity	Health care	z	446	870	0.84584	0.68389	1.0462	0.12261	0.51884	False		True
-trend	False	huntington	2010	obesity_adults	Adult obesity	Health care	z	497	1007	0.87099	0.7759	0.97772	0.019179	0.10686	False		True
+trend	False	huntington	2010	obesity_adults	Adult obesity	Health care	z	496	1006	0.87092	0.77582	0.97768	0.019151	0.1067	False		True
 change	False	huntington	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	469	997	0.94576	0.78518	1.1392	0.55691	0.75198	False		True
-trend	False	huntington	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	523	1154	0.98643	0.85901	1.1328	0.84652	0.94327	False		True
+trend	False	huntington	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	522	1153	0.98646	0.85894	1.1329	0.84696	0.94375	False		True
 change	False	huntington	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	469	997	1.1639	0.94197	1.4382	0.15964	0.51884	False		True
-trend	False	huntington	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	523	1154	1.0474	0.90279	1.2152	0.5411	0.75367	False		True
+trend	False	huntington	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	522	1153	1.0472	0.90247	1.2152	0.54324	0.75666	False		True
 change	False	huntington	2010	doctors	Doctors	Health-care access	log1p, z	469	997	0.93474	0.82835	1.0548	0.2737	0.5633	False		True
-trend	False	huntington	2010	doctors	Doctors	Health-care access	log1p, z	523	1154	0.97215	0.90897	1.0397	0.41008	0.66639	False		True
+trend	False	huntington	2010	doctors	Doctors	Health-care access	log1p, z	522	1153	0.972	0.90882	1.0396	0.40754	0.66226	False		True
 change	False	huntington	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	469	997	0.93192	0.82144	1.0572	0.27339	0.5633	False		True
-trend	False	huntington	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	523	1154	0.97217	0.90443	1.045	0.4437	0.69217	False		True
+trend	False	huntington	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	522	1153	0.97228	0.90446	1.0452	0.44593	0.6939	False		True
 change	False	huntington	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	469	997	0.92023	0.79992	1.0586	0.24486	0.5633	False		True
-trend	False	huntington	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	523	1154	0.94511	0.88467	1.0097	0.094056	0.30568	False		True
+trend	False	huntington	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	522	1153	0.94522	0.88474	1.0098	0.094925	0.30851	False		True
 change	False	huntington	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	469	997	0.91301	0.86567	0.96293	0.00080695	0.015736	False		True
-trend	False	huntington	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	523	1154	0.97082	0.94888	0.99327	0.011105	0.07218	False		True
+trend	False	huntington	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	522	1153	0.97089	0.94895	0.99334	0.011304	0.073474	False		True
 change	False	huntington	2010	agriculture	Agriculture	Land use	z	469	997	0.90867	0.85462	0.96613	0.0022022	0.028629	True		True
-trend	False	huntington	2010	agriculture	Agriculture	Land use	z	523	1154	0.93433	0.89457	0.97585	0.0021995	0.017156	False		True
+trend	False	huntington	2010	agriculture	Agriculture	Land use	z	522	1153	0.93444	0.8947	0.97595	0.0022291	0.017387	False		True
 change	False	huntington	2010	pasture	Pasture	Land use	z	469	997	0.80335	0.61788	1.0445	0.10207	0.51884	False		True
-trend	False	huntington	2010	pasture	Pasture	Land use	z	523	1154	0.90339	0.81042	1.007	0.066715	0.23653	False		True
+trend	False	huntington	2010	pasture	Pasture	Land use	z	522	1153	0.90352	0.81053	1.0072	0.067102	0.23791	False		True
 change	False	huntington	2010	natural_forest	Natural forest and savanna	Land use	z	469	997	1.1761	0.88725	1.5589	0.25932	0.5633	False		True
-trend	False	huntington	2010	natural_forest	Natural forest and savanna	Land use	z	523	1154	1.124	0.95584	1.3217	0.15747	0.40942	False		True
+trend	False	huntington	2010	natural_forest	Natural forest and savanna	Land use	z	522	1153	1.124	0.9559	1.3217	0.15726	0.40888	False		True
 change	False	huntington	2010	urban_area	Urban area	Land use	log1p, z	469	997	1.0514	0.97506	1.1337	0.19247	0.5633	False		True
-trend	False	huntington	2010	urban_area	Urban area	Land use	log1p, z	523	1154	1.0209	0.98273	1.0606	0.28692	0.58895	False		True
+trend	False	huntington	2010	urban_area	Urban area	Land use	log1p, z	522	1153	1.0208	0.98264	1.0605	0.28936	0.59395	False		True
 change	False	huntington	2010	mining_area	Mining area	Land use	log1p, z	469	997	1.0167	0.95753	1.0796	0.58755	0.75198	False		True
-trend	False	huntington	2010	mining_area	Mining area	Land use	log1p, z	523	1154	1.0167	0.98724	1.047	0.27003	0.58895	False		True
+trend	False	huntington	2010	mining_area	Mining area	Land use	log1p, z	522	1153	1.0166	0.9872	1.047	0.271	0.59395	False		True
 change	False	huntington	2010	pm25	PM2.5	Air, fire and pesticides	z	469	997	1.1619	0.88698	1.5221	0.276	0.5633	False		True
-trend	False	huntington	2010	pm25	PM2.5	Air, fire and pesticides	z	523	1154	1.0736	0.922	1.2501	0.36055	0.61137	False		True
+trend	False	huntington	2010	pm25	PM2.5	Air, fire and pesticides	z	522	1153	1.0732	0.92159	1.2498	0.36322	0.6159	False		True
 change	False	huntington	2010	no2	NO2	Air, fire and pesticides	log1p, z	469	997	1.0336	0.92167	1.1591	0.57193	0.75198	False		True
-trend	False	huntington	2010	no2	NO2	Air, fire and pesticides	log1p, z	523	1154	0.99982	0.94467	1.0582	0.99512	0.99512	False		True
+trend	False	huntington	2010	no2	NO2	Air, fire and pesticides	log1p, z	522	1153	0.99965	0.9445	1.058	0.99024	0.99024	False		True
 change	False	huntington	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	469	997	0.95485	0.76946	1.1849	0.67485	0.75198	False		True
-trend	False	huntington	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	523	1154	0.98203	0.86018	1.1211	0.78843	0.91899	False		True
+trend	False	huntington	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	522	1153	0.98219	0.86024	1.1214	0.79045	0.91519	False		True
 change	False	huntington	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	469	997	1.1598	0.879	1.5304	0.29452	0.5633	False		True
-trend	False	huntington	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	523	1154	1.1527	0.95164	1.3961	0.1462	0.40728	False		True
+trend	False	huntington	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	522	1153	1.1526	0.95156	1.3962	0.14642	0.40788	False		True
 change	False	vascular_dementia	2000	altitude_mean	Mean altitude	Altitude	z	654	3270	1.0681	0.87658	1.3015	0.51342	0.6801	False		True
-trend	False	vascular_dementia	2000	altitude_mean	Mean altitude	Altitude	z	721	3897	1.0015	0.81704	1.2276	0.98856	0.98856	False		True
+trend	False	vascular_dementia	2000	altitude_mean	Mean altitude	Altitude	z	719	3895	1.0014	0.81675	1.2279	0.98901	0.98901	False		True
 change	False	vascular_dementia	2000	temperature	Mean temperature	Climate	z	654	3270	0.9876	0.67529	1.4444	0.94871	0.98384	False		True
-trend	False	vascular_dementia	2000	temperature	Mean temperature	Climate	z	721	3897	1.044	0.75407	1.4453	0.79542	0.85661	False		True
+trend	False	vascular_dementia	2000	temperature	Mean temperature	Climate	z	719	3895	1.0441	0.75379	1.4462	0.79511	0.85628	False		True
 change	False	vascular_dementia	2000	humidity	Relative humidity	Climate	z	654	3270	0.76127	0.59377	0.97601	0.031433	0.17603	False		True
-trend	False	vascular_dementia	2000	humidity	Relative humidity	Climate	z	721	3897	0.89903	0.80384	1.0055	0.062325	0.17451	False		True
+trend	False	vascular_dementia	2000	humidity	Relative humidity	Climate	z	719	3895	0.89893	0.80364	1.0055	0.062368	0.17463	False		True
 change	False	vascular_dementia	2000	radiation	Solar radiation	Climate	z	654	3270	1.1401	0.95481	1.3613	0.14736	0.27185	False		True
-trend	False	vascular_dementia	2000	radiation	Solar radiation	Climate	z	721	3897	1.0882	0.96916	1.2219	0.1527	0.31887	False		True
+trend	False	vascular_dementia	2000	radiation	Solar radiation	Climate	z	719	3895	1.0884	0.96917	1.2222	0.15248	0.31961	False		True
 change	False	vascular_dementia	2000	rainfall	Rainfall	Climate	z	654	3270	0.71606	0.5612	0.91365	0.0072226	0.050558	False		True
-trend	False	vascular_dementia	2000	rainfall	Rainfall	Climate	z	721	3897	0.85002	0.72576	0.99554	0.043864	0.16104	False		True
+trend	False	vascular_dementia	2000	rainfall	Rainfall	Climate	z	719	3895	0.84993	0.72551	0.9957	0.044075	0.16181	False		True
 change	False	vascular_dementia	2000	income_per_capita	Income per capita	Socioeconomic	z	653	3269	0.91315	0.80559	1.0351	0.15534	0.27185	False		True
-trend	False	vascular_dementia	2000	income_per_capita	Income per capita	Socioeconomic	z	720	3896	0.93965	0.87237	1.0121	0.1005	0.2345	False		True
+trend	False	vascular_dementia	2000	income_per_capita	Income per capita	Socioeconomic	z	718	3894	0.93962	0.87227	1.0122	0.10074	0.23505	False		True
 change	False	vascular_dementia	2000	poverty	Poverty	Socioeconomic	z	653	3269	1.5308	0.93722	2.5002	0.088944	0.24904	False		True
-trend	False	vascular_dementia	2000	poverty	Poverty	Socioeconomic	z	720	3896	1.197	0.92541	1.5483	0.17082	0.31887	False		True
+trend	False	vascular_dementia	2000	poverty	Poverty	Socioeconomic	z	718	3894	1.1971	0.92516	1.549	0.17122	0.31961	False		True
 change	False	vascular_dementia	2000	garbage_collection	Garbage collection	Socioeconomic	z	653	3269	0.73369	0.49706	1.083	0.11905	0.25642	False		True
-trend	False	vascular_dementia	2000	garbage_collection	Garbage collection	Socioeconomic	z	720	3896	0.81194	0.64176	1.0272	0.082569	0.21018	False		True
+trend	False	vascular_dementia	2000	garbage_collection	Garbage collection	Socioeconomic	z	718	3894	0.81192	0.64157	1.0275	0.082881	0.21097	False		True
 change	False	vascular_dementia	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	653	3269	2.3345	1.4075	3.8721	0.0010235	0.0095528	True		True
-trend	False	vascular_dementia	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	720	3896	1.3172	1.0403	1.6678	0.022141	0.10332	False		True
+trend	False	vascular_dementia	2000	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	718	3894	1.3172	1.04	1.6684	0.022301	0.10407	False		True
 change	False	vascular_dementia	2000	illiteracy	Illiteracy, 15+	Education	z	653	3269	1.4446	0.98219	2.1248	0.061661	0.21581	False		True
-trend	False	vascular_dementia	2000	illiteracy	Illiteracy, 15+	Education	z	720	3896	1.1433	0.93006	1.4055	0.20349	0.33516	False		True
+trend	False	vascular_dementia	2000	illiteracy	Illiteracy, 15+	Education	z	718	3894	1.1434	0.92988	1.4061	0.20381	0.33568	False		True
 change	False	vascular_dementia	2000	primary_education	Primary education, 25+	Education	z	653	3269	0.86894	0.73	1.0343	0.11402	0.25642	False		True
-trend	False	vascular_dementia	2000	primary_education	Primary education, 25+	Education	z	720	3896	0.91787	0.84254	0.99993	0.049815	0.16104	False		True
+trend	False	vascular_dementia	2000	primary_education	Primary education, 25+	Education	z	718	3894	0.91784	0.84241	1	0.050067	0.16181	False		True
 change	False	vascular_dementia	2000	higher_education	Higher education, 25+	Education	log1p, z	653	3269	0.8223	0.67708	0.99866	0.048437	0.20424	False		True
-trend	False	vascular_dementia	2000	higher_education	Higher education, 25+	Education	log1p, z	720	3896	0.88749	0.8017	0.98246	0.021378	0.10332	False		True
+trend	False	vascular_dementia	2000	higher_education	Higher education, 25+	Education	log1p, z	718	3894	0.88746	0.80156	0.98257	0.021532	0.10407	False		True
 change	False	vascular_dementia	2000	aged_65_plus	Population aged 65+	Demography	z	654	3270	0.86151	0.74169	1.0007	0.051061	0.20424	False		True
-trend	False	vascular_dementia	2000	aged_65_plus	Population aged 65+	Demography	z	721	3897	0.913	0.80354	1.0374	0.16241	0.31887	False		True
+trend	False	vascular_dementia	2000	aged_65_plus	Population aged 65+	Demography	z	719	3895	0.91304	0.80344	1.0376	0.16318	0.31961	False		True
 change	False	vascular_dementia	2000	population_density	Population density	Demography	log1p, z	654	3270	0.95724	0.81712	1.1214	0.58839	0.6801	False		True
-trend	False	vascular_dementia	2000	population_density	Population density	Demography	log1p, z	721	3897	0.96999	0.89979	1.0457	0.42661	0.54296	False		True
+trend	False	vascular_dementia	2000	population_density	Population density	Demography	log1p, z	719	3895	0.96995	0.89965	1.0457	0.42659	0.54293	False		True
 change	False	vascular_dementia	2000	formal_work	Formal work	Demography	z	653	3269	0.75936	0.56016	1.0294	0.076174	0.23699	False		True
-trend	False	vascular_dementia	2000	formal_work	Formal work	Demography	z	720	3896	0.85034	0.72217	1.0012	0.051761	0.16104	False		True
+trend	False	vascular_dementia	2000	formal_work	Formal work	Demography	z	718	3894	0.85029	0.72197	1.0014	0.05201	0.16181	False		True
 change	False	vascular_dementia	2000	urban_population	Urban population	Demography	z	653	3269	0.78177	0.53179	1.1493	0.21044	0.34661	False		True
-trend	False	vascular_dementia	2000	urban_population	Urban population	Demography	z	720	3896	0.88096	0.72981	1.0634	0.18692	0.32711	False		True
+trend	False	vascular_dementia	2000	urban_population	Urban population	Demography	z	718	3894	0.88092	0.72956	1.0637	0.18747	0.32808	False		True
 change	False	vascular_dementia	2000	race_brown	Brown (parda)	Demography	z	651	3266	1.6727	1.3895	2.0136	5.4424e-08	7.6194e-07	True		True
-trend	False	vascular_dementia	2000	race_brown	Brown (parda)	Demography	z	718	3893	1.3155	1.1597	1.4923	2.0219e-05	0.00028306	True		True
+trend	False	vascular_dementia	2000	race_brown	Brown (parda)	Demography	z	716	3891	1.3155	1.1594	1.4925	2.0859e-05	0.00029203	True		True
 change	False	vascular_dementia	2000	race_white	White	Demography	z	651	3266	0.58723	0.48831	0.7062	1.5508e-08	4.3421e-07	True		True
-trend	False	vascular_dementia	2000	race_white	White	Demography	z	718	3893	0.7315	0.65077	0.82223	1.598e-07	4.4744e-06	True		True
+trend	False	vascular_dementia	2000	race_white	White	Demography	z	716	3891	0.73158	0.65075	0.82245	1.6741e-07	4.6875e-06	True		True
 change	False	vascular_dementia	2000	race_black	Black (preta)	Demography	log1p, z	651	3266	1.1889	0.85188	1.6593	0.30897	0.48062	False		True
-trend	False	vascular_dementia	2000	race_black	Black (preta)	Demography	log1p, z	718	3893	1.1548	0.90441	1.4746	0.24836	0.38633	False		True
+trend	False	vascular_dementia	2000	race_black	Black (preta)	Demography	log1p, z	716	3891	1.1546	0.90393	1.4749	0.24961	0.38829	False		True
 change	False	vascular_dementia	2000	race_indigenous	Indigenous	Demography	log1p, z	651	3266	1.1609	0.65831	2.0471	0.60627	0.6801	False		True
-trend	False	vascular_dementia	2000	race_indigenous	Indigenous	Demography	log1p, z	718	3893	1.0955	0.8473	1.4165	0.48643	0.5675	False		True
+trend	False	vascular_dementia	2000	race_indigenous	Indigenous	Demography	log1p, z	716	3891	1.0955	0.84689	1.417	0.48746	0.56871	False		True
 change	False	vascular_dementia	2000	race_asian	Asian (amarela)	Demography	log1p, z	651	3266	0.93451	0.86054	1.0148	0.1074	0.25642	False		True
-trend	False	vascular_dementia	2000	race_asian	Asian (amarela)	Demography	log1p, z	718	3893	0.94486	0.90903	0.9821	0.0040288	0.030535	False		True
+trend	False	vascular_dementia	2000	race_asian	Asian (amarela)	Demography	log1p, z	716	3891	0.9448	0.90892	0.98211	0.0040564	0.031102	False		True
 change	False	vascular_dementia	2000	agriculture	Agriculture	Land use	log1p, z	654	3270	1.0555	0.91672	1.2154	0.45239	0.65984	False		True
-trend	False	vascular_dementia	2000	agriculture	Agriculture	Land use	log1p, z	721	3897	1.0501	0.95418	1.1556	0.3173	0.4676	False		True
+trend	False	vascular_dementia	2000	agriculture	Agriculture	Land use	log1p, z	719	3895	1.0502	0.95412	1.1559	0.31724	0.46751	False		True
 change	False	vascular_dementia	2000	pasture	Pasture	Land use	z	654	3270	1.0015	0.76802	1.3059	0.99134	0.99134	False		True
-trend	False	vascular_dementia	2000	pasture	Pasture	Land use	z	721	3897	1.0183	0.89757	1.1552	0.77843	0.85661	False		True
+trend	False	vascular_dementia	2000	pasture	Pasture	Land use	z	719	3895	1.0183	0.89749	1.1555	0.77799	0.85628	False		True
 change	False	vascular_dementia	2000	natural_forest	Natural forest and savanna	Land use	z	654	3270	1.0765	0.88085	1.3156	0.47131	0.65984	False		True
-trend	False	vascular_dementia	2000	natural_forest	Natural forest and savanna	Land use	z	721	3897	1.0592	0.92482	1.213	0.40618	0.54158	False		True
+trend	False	vascular_dementia	2000	natural_forest	Natural forest and savanna	Land use	z	719	3895	1.0591	0.92461	1.2133	0.40705	0.54274	False		True
 change	False	vascular_dementia	2000	urban_area	Urban area	Land use	log1p, z	654	3270	0.96715	0.86088	1.0865	0.57387	0.6801	False		True
-trend	False	vascular_dementia	2000	urban_area	Urban area	Land use	log1p, z	721	3897	0.97606	0.92564	1.0292	0.37059	0.51883	False		True
+trend	False	vascular_dementia	2000	urban_area	Urban area	Land use	log1p, z	719	3895	0.97603	0.92554	1.0293	0.37075	0.51905	False		True
 change	False	vascular_dementia	2000	mining_area	Mining area	Land use	log1p, z	654	3270	1.0537	0.98487	1.1274	0.12909	0.25818	False		True
-trend	False	vascular_dementia	2000	mining_area	Mining area	Land use	log1p, z	721	3897	1.02	1.0062	1.034	0.0043621	0.030535	False		True
+trend	False	vascular_dementia	2000	mining_area	Mining area	Land use	log1p, z	719	3895	1.02	1.0062	1.034	0.0044432	0.031102	False		True
 change	False	vascular_dementia	2000	pm25	PM2.5	Air, fire and pesticides	z	654	3270	0.90305	0.61211	1.3323	0.60723	0.6801	False		True
-trend	False	vascular_dementia	2000	pm25	PM2.5	Air, fire and pesticides	z	721	3897	0.97421	0.76773	1.2362	0.82978	0.86051	False		True
+trend	False	vascular_dementia	2000	pm25	PM2.5	Air, fire and pesticides	z	719	3895	0.97408	0.7674	1.2364	0.82911	0.85981	False		True
 change	False	vascular_dementia	2000	no2	NO2	Air, fire and pesticides	log1p, z	654	3270	0.9757	0.84842	1.1221	0.73017	0.78634	False		True
-trend	False	vascular_dementia	2000	no2	NO2	Air, fire and pesticides	log1p, z	721	3897	0.97023	0.89633	1.0502	0.45461	0.55344	False		True
+trend	False	vascular_dementia	2000	no2	NO2	Air, fire and pesticides	log1p, z	719	3895	0.97019	0.8962	1.0503	0.45461	0.55344	False		True
 change	False	vascular_dementia	2010	altitude_mean	Mean altitude	Altitude	z	654	3270	1.0681	0.87658	1.3015	0.51342	0.7416	False		True
-trend	False	vascular_dementia	2010	altitude_mean	Mean altitude	Altitude	z	721	3897	1.0015	0.81704	1.2276	0.98856	0.98856	False		True
+trend	False	vascular_dementia	2010	altitude_mean	Mean altitude	Altitude	z	719	3895	1.0014	0.81675	1.2279	0.98901	0.98901	False		True
 change	False	vascular_dementia	2010	temperature	Mean temperature	Climate	z	654	3270	1.0361	0.67788	1.5835	0.86999	0.91702	False		True
-trend	False	vascular_dementia	2010	temperature	Mean temperature	Climate	z	721	3897	1.078	0.74693	1.5559	0.68815	0.83868	False		True
+trend	False	vascular_dementia	2010	temperature	Mean temperature	Climate	z	719	3895	1.0782	0.74661	1.557	0.68808	0.8386	False		True
 change	False	vascular_dementia	2010	humidity	Relative humidity	Climate	z	654	3270	0.77447	0.65934	0.90969	0.0018534	0.024094	True		True
-trend	False	vascular_dementia	2010	humidity	Relative humidity	Climate	z	721	3897	0.86818	0.78054	0.96567	0.0092298	0.089991	False		True
+trend	False	vascular_dementia	2010	humidity	Relative humidity	Climate	z	719	3895	0.86811	0.78035	0.96574	0.0092933	0.09061	False		True
 change	False	vascular_dementia	2010	radiation	Solar radiation	Climate	z	654	3270	1.1533	0.94757	1.4038	0.15478	0.40242	False		True
-trend	False	vascular_dementia	2010	radiation	Solar radiation	Climate	z	721	3897	1.0948	0.97353	1.2311	0.13054	0.33978	False		True
+trend	False	vascular_dementia	2010	radiation	Solar radiation	Climate	z	719	3895	1.0949	0.97354	1.2314	0.13037	0.34117	False		True
 change	False	vascular_dementia	2010	rainfall	Rainfall	Climate	z	654	3270	0.92698	0.78653	1.0925	0.3657	0.54856	False		True
-trend	False	vascular_dementia	2010	rainfall	Rainfall	Climate	z	721	3897	0.98777	0.82963	1.1761	0.89007	0.96188	False		True
+trend	False	vascular_dementia	2010	rainfall	Rainfall	Climate	z	719	3895	0.98765	0.8293	1.1762	0.8891	0.96237	False		True
 change	False	vascular_dementia	2010	income_per_capita	Income per capita	Socioeconomic	z	653	3269	0.91935	0.80948	1.0441	0.19533	0.44434	False		True
-trend	False	vascular_dementia	2010	income_per_capita	Income per capita	Socioeconomic	z	720	3896	0.94172	0.87435	1.0143	0.11287	0.3386	False		True
+trend	False	vascular_dementia	2010	income_per_capita	Income per capita	Socioeconomic	z	718	3894	0.94169	0.87424	1.0143	0.11311	0.33933	False		True
 change	False	vascular_dementia	2010	poverty	Poverty	Socioeconomic	z	653	3269	1.5333	1.0347	2.2724	0.033195	0.25892	False		True
-trend	False	vascular_dementia	2010	poverty	Poverty	Socioeconomic	z	720	3896	1.1705	0.9313	1.4712	0.17708	0.36348	False		True
+trend	False	vascular_dementia	2010	poverty	Poverty	Socioeconomic	z	718	3894	1.1706	0.93106	1.4718	0.1775	0.36435	False		True
 change	False	vascular_dementia	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	653	3269	0.8689	0.72242	1.0451	0.13574	0.38705	False		True
-trend	False	vascular_dementia	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	720	3896	0.88482	0.74732	1.0476	0.15555	0.35684	False		True
+trend	False	vascular_dementia	2010	garbage_collection	Garbage collection	Socioeconomic	log1p, z	718	3894	0.88481	0.74711	1.0479	0.15617	0.35828	False		True
 change	False	vascular_dementia	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	653	3269	1.5403	0.89561	2.649	0.11841	0.38705	False		True
-trend	False	vascular_dementia	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	720	3896	1.1901	0.94966	1.4914	0.13068	0.33978	False		True
+trend	False	vascular_dementia	2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	718	3894	1.1901	0.94935	1.4919	0.13122	0.34117	False		True
 change	False	vascular_dementia	2010	illiteracy	Illiteracy, 15+	Education	z	653	3269	1.4311	0.95155	2.1524	0.085161	0.38705	False		True
-trend	False	vascular_dementia	2010	illiteracy	Illiteracy, 15+	Education	z	720	3896	1.128	0.91772	1.3866	0.25243	0.46879	False		True
+trend	False	vascular_dementia	2010	illiteracy	Illiteracy, 15+	Education	z	718	3894	1.1282	0.91754	1.3871	0.25273	0.46935	False		True
 change	False	vascular_dementia	2010	primary_education	Primary education, 25+	Education	z	653	3269	0.8322	0.65438	1.0583	0.13421	0.38705	False		True
-trend	False	vascular_dementia	2010	primary_education	Primary education, 25+	Education	z	720	3896	0.90251	0.80576	1.0109	0.076227	0.31802	False		True
+trend	False	vascular_dementia	2010	primary_education	Primary education, 25+	Education	z	718	3894	0.90248	0.80559	1.011	0.07658	0.31991	False		True
 change	False	vascular_dementia	2010	higher_education	Higher education, 25+	Education	z	653	3269	0.91574	0.83457	1.0048	0.063046	0.35126	False		True
-trend	False	vascular_dementia	2010	higher_education	Higher education, 25+	Education	z	720	3896	0.94168	0.90044	0.98481	0.0085362	0.089991	False		True
+trend	False	vascular_dementia	2010	higher_education	Higher education, 25+	Education	z	718	3894	0.94166	0.90036	0.98486	0.0086186	0.09061	False		True
 change	False	vascular_dementia	2010	aged_65_plus	Population aged 65+	Demography	z	654	3270	0.8314	0.73594	0.93925	0.0030063	0.029311	True		True
-trend	False	vascular_dementia	2010	aged_65_plus	Population aged 65+	Demography	z	721	3897	0.89861	0.80862	0.99862	0.047078	0.26229	False		True
+trend	False	vascular_dementia	2010	aged_65_plus	Population aged 65+	Demography	z	719	3895	0.89865	0.80854	0.99881	0.047476	0.26451	False		True
 change	False	vascular_dementia	2010	population_density	Population density	Demography	log1p, z	654	3270	0.95571	0.81209	1.1247	0.58562	0.7613	False		True
-trend	False	vascular_dementia	2010	population_density	Population density	Demography	log1p, z	721	3897	0.96956	0.89753	1.0474	0.43245	0.60234	False		True
+trend	False	vascular_dementia	2010	population_density	Population density	Demography	log1p, z	719	3895	0.96951	0.89739	1.0474	0.43242	0.6023	False		True
 change	False	vascular_dementia	2010	formal_work	Formal work	Demography	z	653	3269	0.81504	0.59402	1.1183	0.20508	0.44434	False		True
-trend	False	vascular_dementia	2010	formal_work	Formal work	Demography	z	720	3896	0.91627	0.77559	1.0825	0.30388	0.4938	False		True
+trend	False	vascular_dementia	2010	formal_work	Formal work	Demography	z	718	3894	0.91622	0.77537	1.0827	0.30426	0.49443	False		True
 change	False	vascular_dementia	2010	urban_population	Urban population	Demography	z	653	3269	0.80508	0.55725	1.1631	0.2481	0.4838	False		True
-trend	False	vascular_dementia	2010	urban_population	Urban population	Demography	z	720	3896	0.90995	0.76339	1.0846	0.29224	0.4938	False		True
+trend	False	vascular_dementia	2010	urban_population	Urban population	Demography	z	718	3894	0.90989	0.76313	1.0849	0.29269	0.49443	False		True
 change	False	vascular_dementia	2010	race_brown	Brown (parda)	Demography	z	654	3270	1.7858	1.457	2.1889	2.3426e-08	8.2541e-07	True		True
-trend	False	vascular_dementia	2010	race_brown	Brown (parda)	Demography	z	721	3897	1.3359	1.1512	1.5503	0.00013685	0.0026686	True		True
+trend	False	vascular_dementia	2010	race_brown	Brown (parda)	Demography	z	719	3895	1.3359	1.151	1.5506	0.00013912	0.0027129	True		True
 change	False	vascular_dementia	2010	race_white	White	Demography	z	654	3270	0.57776	0.47484	0.70299	4.2329e-08	8.2541e-07	True		True
-trend	False	vascular_dementia	2010	race_white	White	Demography	z	721	3897	0.73726	0.65258	0.83293	9.7411e-07	3.799e-05	True		True
+trend	False	vascular_dementia	2010	race_white	White	Demography	z	719	3895	0.73734	0.65259	0.83309	1.0014e-06	3.9056e-05	True		True
 change	False	vascular_dementia	2010	race_black	Black (preta)	Demography	log1p, z	654	3270	1.1644	0.88995	1.5235	0.26708	0.49601	False		True
-trend	False	vascular_dementia	2010	race_black	Black (preta)	Demography	log1p, z	721	3897	1.1217	0.90339	1.3927	0.29841	0.4938	False		True
+trend	False	vascular_dementia	2010	race_black	Black (preta)	Demography	log1p, z	719	3895	1.1215	0.90295	1.3929	0.29985	0.49443	False		True
 change	False	vascular_dementia	2010	race_indigenous	Indigenous	Demography	log1p, z	654	3270	1.0166	0.72001	1.4353	0.92564	0.94335	False		True
-trend	False	vascular_dementia	2010	race_indigenous	Indigenous	Demography	log1p, z	721	3897	1.0107	0.83565	1.2225	0.91256	0.96188	False		True
+trend	False	vascular_dementia	2010	race_indigenous	Indigenous	Demography	log1p, z	719	3895	1.0107	0.83535	1.2228	0.91302	0.96237	False		True
 change	False	vascular_dementia	2010	race_asian	Asian (amarela)	Demography	log1p, z	654	3270	1.0037	0.90536	1.1128	0.94335	0.94335	False		True
-trend	False	vascular_dementia	2010	race_asian	Asian (amarela)	Demography	log1p, z	721	3897	0.98969	0.92713	1.0565	0.75567	0.88516	False		True
+trend	False	vascular_dementia	2010	race_asian	Asian (amarela)	Demography	log1p, z	719	3895	0.9896	0.92693	1.0565	0.75423	0.88514	False		True
 change	False	vascular_dementia	2010	hospital_beds	Hospital beds	Health care	log1p, z	654	3270	0.87435	0.67009	1.1409	0.32257	0.54697	False		True
-trend	False	vascular_dementia	2010	hospital_beds	Hospital beds	Health care	log1p, z	721	3897	0.87298	0.74923	1.0172	0.081544	0.31802	False		True
+trend	False	vascular_dementia	2010	hospital_beds	Hospital beds	Health care	log1p, z	719	3895	0.87297	0.74904	1.0174	0.082029	0.31991	False		True
 change	False	vascular_dementia	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	654	3270	0.98328	0.84727	1.1411	0.8243	0.91702	False		True
-trend	False	vascular_dementia	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	721	3897	1.0524	0.93172	1.1886	0.41138	0.59421	False		True
+trend	False	vascular_dementia	2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	719	3895	1.0524	0.93165	1.1889	0.41129	0.59409	False		True
 change	False	vascular_dementia	2010	obesity_adults	Adult obesity	Health care	z	608	2249	0.87828	0.69156	1.1154	0.28718	0.50909	False		True
-trend	False	vascular_dementia	2010	obesity_adults	Adult obesity	Health care	z	671	2663	0.90909	0.77307	1.069	0.24902	0.46879	False		True
+trend	False	vascular_dementia	2010	obesity_adults	Adult obesity	Health care	z	669	2661	0.90907	0.77288	1.0693	0.24964	0.46935	False		True
 change	False	vascular_dementia	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	654	3270	0.94816	0.70782	1.2701	0.72116	0.86728	False		True
-trend	False	vascular_dementia	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	721	3897	1.0252	0.85222	1.2334	0.79154	0.88516	False		True
+trend	False	vascular_dementia	2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	719	3895	1.0252	0.852	1.2337	0.79186	0.88514	False		True
 change	False	vascular_dementia	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	654	3270	0.85995	0.67541	1.0949	0.22085	0.45332	False		True
-trend	False	vascular_dementia	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	721	3897	0.97667	0.81781	1.1664	0.79437	0.88516	False		True
+trend	False	vascular_dementia	2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	719	3895	0.97664	0.81758	1.1666	0.79435	0.88514	False		True
 change	False	vascular_dementia	2010	doctors	Doctors	Health-care access	log1p, z	654	3270	0.8526	0.67866	1.0711	0.17077	0.41626	False		True
-trend	False	vascular_dementia	2010	doctors	Doctors	Health-care access	log1p, z	721	3897	0.89931	0.81695	0.98997	0.030334	0.2366	False		True
+trend	False	vascular_dementia	2010	doctors	Doctors	Health-care access	log1p, z	719	3895	0.89927	0.81677	0.9901	0.030574	0.23847	False		True
 change	False	vascular_dementia	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	654	3270	1.1648	0.96096	1.4118	0.12014	0.38705	False		True
-trend	False	vascular_dementia	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	721	3897	1.0844	0.97379	1.2077	0.13986	0.34091	False		True
+trend	False	vascular_dementia	2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	719	3895	1.0845	0.97363	1.2079	0.14042	0.34226	False		True
 change	False	vascular_dementia	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	654	3270	1.2133	0.99105	1.4854	0.061081	0.35126	False		True
-trend	False	vascular_dementia	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	721	3897	1.0995	0.98167	1.2316	0.10096	0.32811	False		True
+trend	False	vascular_dementia	2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	719	3895	1.0996	0.98151	1.2318	0.10144	0.32967	False		True
 change	False	vascular_dementia	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	654	3270	1.0719	0.97771	1.1752	0.13894	0.38705	False		True
-trend	False	vascular_dementia	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	721	3897	1.0507	0.9909	1.1142	0.098023	0.32811	False		True
+trend	False	vascular_dementia	2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	719	3895	1.0508	0.99085	1.1143	0.09832	0.32967	False		True
 change	False	vascular_dementia	2010	agriculture	Agriculture	Land use	z	654	3270	1.1141	0.98291	1.2629	0.090958	0.38705	False		True
-trend	False	vascular_dementia	2010	agriculture	Agriculture	Land use	z	721	3897	1.0949	0.9929	1.2074	0.069199	0.31802	False		True
+trend	False	vascular_dementia	2010	agriculture	Agriculture	Land use	z	719	3895	1.095	0.99282	1.2076	0.069416	0.31991	False		True
 change	False	vascular_dementia	2010	pasture	Pasture	Land use	z	654	3270	1.0272	0.77002	1.3703	0.85508	0.91702	False		True
-trend	False	vascular_dementia	2010	pasture	Pasture	Land use	z	721	3897	1.0355	0.89646	1.1961	0.63521	0.79913	False		True
+trend	False	vascular_dementia	2010	pasture	Pasture	Land use	z	719	3895	1.0356	0.89637	1.1964	0.63509	0.79899	False		True
 change	False	vascular_dementia	2010	natural_forest	Natural forest and savanna	Land use	z	654	3270	1.0574	0.86797	1.2883	0.57926	0.7613	False		True
-trend	False	vascular_dementia	2010	natural_forest	Natural forest and savanna	Land use	z	721	3897	1.0446	0.91255	1.1958	0.52689	0.68496	False		True
+trend	False	vascular_dementia	2010	natural_forest	Natural forest and savanna	Land use	z	719	3895	1.0446	0.91233	1.196	0.5277	0.686	False		True
 change	False	vascular_dementia	2010	urban_area	Urban area	Land use	log1p, z	654	3270	0.96232	0.84652	1.094	0.55708	0.7613	False		True
-trend	False	vascular_dementia	2010	urban_area	Urban area	Land use	log1p, z	721	3897	0.97433	0.91936	1.0326	0.37998	0.56997	False		True
+trend	False	vascular_dementia	2010	urban_area	Urban area	Land use	log1p, z	719	3895	0.9743	0.91925	1.0326	0.38014	0.57021	False		True
 change	False	vascular_dementia	2010	mining_area	Mining area	Land use	log1p, z	654	3270	1.0373	0.96236	1.1182	0.33817	0.54764	False		True
-trend	False	vascular_dementia	2010	mining_area	Mining area	Land use	log1p, z	721	3897	1.0165	1.0004	1.0329	0.044763	0.26229	False		True
+trend	False	vascular_dementia	2010	mining_area	Mining area	Land use	log1p, z	719	3895	1.0165	1.0003	1.0329	0.045234	0.26451	False		True
 change	False	vascular_dementia	2010	pm25	PM2.5	Air, fire and pesticides	z	654	3270	0.93873	0.65199	1.3516	0.73385	0.86728	False		True
-trend	False	vascular_dementia	2010	pm25	PM2.5	Air, fire and pesticides	z	721	3897	1.0032	0.78844	1.2764	0.97928	0.98856	False		True
+trend	False	vascular_dementia	2010	pm25	PM2.5	Air, fire and pesticides	z	719	3895	1.0031	0.78811	1.2767	0.98011	0.98901	False		True
 change	False	vascular_dementia	2010	no2	NO2	Air, fire and pesticides	log1p, z	654	3270	0.96946	0.84002	1.1188	0.6714	0.84466	False		True
-trend	False	vascular_dementia	2010	no2	NO2	Air, fire and pesticides	log1p, z	721	3897	0.97308	0.90069	1.0513	0.48904	0.65768	False		True
+trend	False	vascular_dementia	2010	no2	NO2	Air, fire and pesticides	log1p, z	719	3895	0.97304	0.90056	1.0514	0.4889	0.65749	False		True
 change	False	vascular_dementia	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	654	3270	1.1078	0.89329	1.3739	0.35105	0.54764	False		True
-trend	False	vascular_dementia	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	721	3897	1.0745	0.96843	1.1921	0.17545	0.36348	False		True
+trend	False	vascular_dementia	2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	719	3895	1.0745	0.96836	1.1924	0.17565	0.36435	False		True
 change	False	vascular_dementia	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	654	3270	0.96708	0.74025	1.2634	0.80607	0.91702	False		True
-trend	False	vascular_dementia	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	721	3897	1.0514	0.94689	1.1675	0.34789	0.54272	False		True
+trend	False	vascular_dementia	2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	719	3895	1.0515	0.94676	1.1678	0.34834	0.54342	False		True
 change	False	unspecified_dementia	2000	altitude_mean	Mean altitude	Altitude	z	2215	29772	1.4245	1.1465	1.77	0.0014046	0.019665	True		True
 trend	False	unspecified_dementia	2000	altitude_mean	Mean altitude	Altitude	z	2430	35888	1.2662	1.0931	1.4666	0.001646	0.021738	True		True
 change	False	unspecified_dementia	2000	temperature	Mean temperature	Climate	z	2215	29772	0.58666	0.39198	0.87805	0.0095386	0.06677	False		True

@@ -8,6 +8,9 @@
   results/neurodegenerative_diseases/outcome_smr_quintiles.tsv (period, outcome, mun, smr_eb, quintile).
 Rare outcomes: when the empirical-Bayes prior variance is ~0 every municipality is shrunk to the national level and the
 quintile cut points tie; the panel is then drawn grey with a note (quintile empty in the table).
+Source (params.source, scripts/outcomes/source.py): deaths (SMR), or SUS admissions (SAR, standardised admission ratio;
+files admissions_smr_map*.png, periods of config `admissions.map_periods`); the code blocks are named after the death
+figures and shared by the admission figures.
 """
 import os
 import sys
@@ -26,13 +29,16 @@ import mesh  # noqa: E402
 import outline  # noqa: E402
 import grid_classes as gc  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
+sys.path.insert(0, sm.scriptdir)
+import source as osrc  # noqa: E402
 
 ps.apply()
-ocfg = sm.config["outcomes"]
+ocfg = osrc.load(sm)
+T = ocfg["text"]
 ecfg = ocfg["exwas"]
 defs = ocfg["definitions"]
-oe = pd.read_csv(sm.input.observed_expected, sep="\t", dtype={"mun": str})
-summ = pd.read_csv(sm.input.summary, sep="\t").set_index(["period", "outcome"])
+oe = osrc.read(sm.input.observed_expected, ocfg, dtype={"mun": str})
+summ = osrc.read(sm.input.summary, ocfg).set_index(["period", "outcome"])
 regions = pd.read_csv(sm.input.regions, sep="\t", dtype={"uf": str}).set_index("uf")["region"]
 
 codes, shapes, state_lines = mesh.load_mesh(sm.input.municipalities, sm.input.states)
@@ -44,6 +50,7 @@ CLASS_COLOURS = ["#eff3ff", "#bdd7e7", "#6baed6", "#3182bd", "#08519c"]   # Colo
 ABBR = {"North": "N", "Northeast": "NE", "Center-West": "CW", "Southeast": "SE", "South": "S"}
 figures = ocfg["smr_maps"]
 outputs = {os.path.basename(f)[:-4]: f for f in sm.output.maps}
+outputs = {k: outputs[osrc.stem(k, ocfg)] for k in figures}   # death stem -> output of this source
 
 
 def smr_figure(names, path):
@@ -77,46 +84,60 @@ def smr_figure(names, path):
             quint_rows.append(pd.DataFrame({"period": per, "outcome": name, "mun": cls.index, "smr_eb": t["smr_eb"].values,
                                             "quintile": cls.values + 1}))
             if q is None:
-                ax.text(0.5, 0.5, "No between-municipality variation\nafter smoothing (too few deaths)",
+                ax.text(0.5, 0.5, "No between-municipality variation\nafter smoothing (too few " + T["unit"] + ")",
                         transform=ax.transAxes, ha="center", va="center", fontsize=9, color=ps.TEXT)
             s = summ.loc[(per, name)]
             reg = t.assign(region=t.index.str[:2].map(regions)).groupby("region")[["observed", "expected"]].sum()
             reg = (reg["observed"] / reg["expected"]).reindex(list(ABBR))
-            note = f"{int(s.deaths_used):,} deaths"
+            note = f"{int(s.deaths_used):,} {T['unit']}"
             if defs[name].get("source") == "any_mention":
-                note += f" ({s.underlying_pct:.0f}% as underlying cause)"
+                note += f" ({s.underlying_pct:.0f}% as {T['main']})"
             ax.text(0.0, -0.02, note + ("\nCut points " + " / ".join(gc.number(v) for v in q[1:-1]) if q is not None else "\nNo classes")
-                    + "\nSMR " + " · ".join(f"{ABBR[r]} {v:.2f}" for r, v in reg.items()),
+                    + f"\n{T['ratio']} " + " · ".join(f"{ABBR[r]} {v:.2f}" for r, v in reg.items()),
                     transform=ax.transAxes, fontsize=7.5, color=ps.TEXT2, va="top", linespacing=1.4)
             if i == 0:
                 src = defs[name].get("source", "underlying")
-                sub = (f"any line of the certificate: {', '.join(defs[name]['any'])}; deaths with "
+                sub = (f"{T['mention']}: {', '.join(defs[name]['any'])}; {T['unit']} with "
                        f"{', '.join(defs[name]['exclude_any'])} left out" if src == "any_mention"
-                       else f"underlying cause {', '.join(defs[name]['codes'])}")
+                       else f"{T['main']} {', '.join(defs[name]['codes'])}")
                 ax.set_title(textwrap.fill(defs[name]["label"], 34), fontsize=11, fontweight="bold", color=ps.TEXT,
                              loc="left", pad=30)
                 ax.text(0, 1.0, textwrap.fill(sub, 60), transform=ax.transAxes, fontsize=7.5, color=ps.TEXT2,
                         va="bottom", linespacing=1.3)
-            print(f"{per} {name}: EB SMR P5 {t['smr_eb'].quantile(.05):.2f}, P95 {t['smr_eb'].quantile(.95):.2f}; median "
+            print(f"{per} {name}: EB {T['ratio']} P5 {t['smr_eb'].quantile(.05):.2f}, P95 {t['smr_eb'].quantile(.95):.2f}; median "
                   f"EB weight {t['eb_weight'].median():.2f}", file=sys.stderr)
     handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in CLASS_COLOURS]
     fig.legend(handles, [f"Q{i + 1}" + (" (lowest 20%)" if i == 0 else " (highest 20%)" if i == K - 1 else "")
                          for i in range(K)],
                loc="lower center", bbox_to_anchor=(0.5, 0.25 / H), ncol=K, frameon=False, fontsize=9.5,
-               title="Quintile of the empirical-Bayes SMR within each outcome and period (cut points under each map)",
+               title=f"Quintile of the empirical-Bayes {T['ratio']} within each outcome and period (cut points under "
+                     f"each map)",
                title_fontsize=9.5)
-    fig.text(0.012, 1 - 0.2 / H, ("Non-degenerative neurological comparators: mortality above or below the "
-                                  "age-expected level, by period") if "comparators" in path else
-             "Neurodegenerative mortality above or below the age-expected level, by period",
+    noun = T["noun"] if ocfg["source"] == "deaths" else "SUS hospital admissions"
+    fig.text(0.012, 1 - 0.2 / H, (f"Non-degenerative neurological comparators: {noun} above or below the "
+                                  f"age-expected level, by period") if "comparators" in path else
+             (f"Neurodegenerative mortality above or below the age-expected level, by period" if ocfg["source"] ==
+              "deaths" else f"Neurological {noun} above or below the age- and sex-expected level, by period"),
              fontsize=14, fontweight="bold", color=ps.TEXT, va="top")
-    fig.text(0.012, 1 - 0.55 / H, textwrap.fill(
-        "SIM deaths by municipality of residence. Expected deaths from the national rates by sex and 5-year age group (80+ "
-        "open) of EACH period, so every row is relative to its own national level (registration of dementia grew a lot: "
-        "classes do not show change over time). Classes = quintiles of the SMR shrunk towards 1 by Poisson-gamma empirical "
-        "Bayes (small municipalities move most), computed separately for each map, so every map has 20% of the "
-        "municipalities in each class. Region values: observed / expected deaths summed over the region (not smoothed). "
-        "First period starts in 2000 (municipal population estimates start in 2000).", int(W * 15)),
-        fontsize=8.5, color=ps.TEXT2, va="top", linespacing=1.4)
+    if ocfg["source"] == "deaths":
+        caption = ("SIM deaths by municipality of residence. Expected deaths from the national rates by sex and 5-year "
+                   "age group (80+ open) of EACH period, so every row is relative to its own national level "
+                   "(registration of dementia grew a lot: classes do not show change over time). Classes = quintiles "
+                   "of the SMR shrunk towards 1 by Poisson-gamma empirical Bayes (small municipalities move most), "
+                   "computed separately for each map, so every map has 20% of the municipalities in each class. Region "
+                   "values: observed / expected deaths summed over the region (not smoothed). First period starts in "
+                   "2000 (municipal population estimates start in 2000).")
+    else:
+        caption = ("SIH/SUS type 1 admissions (competence year) by municipality of residence, main diagnosis (any "
+                   "mention: main or secondary diagnosis). SAR = standardised admission ratio: observed / expected "
+                   "admissions, expected from the national rates by sex and 5-year age group (80+ open) of EACH period, "
+                   "so every row is relative to its own national level. Only SUS-financed admissions: the ratio mixes "
+                   "disease frequency, access to hospitals and dependence on SUS (lower where private health plans are "
+                   "common). Classes = quintiles of the SAR shrunk towards 1 by Poisson-gamma empirical Bayes, computed "
+                   "separately for each map. Region values: observed / expected admissions summed over the region (not "
+                   "smoothed). Periods stop before COVID-19 (SIH reduced files start in 2008).")
+    fig.text(0.012, 1 - 0.55 / H, textwrap.fill(caption, int(W * 15)), fontsize=8.5, color=ps.TEXT2, va="top",
+             linespacing=1.4)
     fig.savefig(path, dpi=ps.DPI)
     plt.close(fig)
 

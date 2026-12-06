@@ -1,0 +1,136 @@
+series	label	area	sex	period	period_start	rr	lo	hi	reference
+dementia	Alzheimer disease and other dementias	Brazil	all	2010-2014	2010	0.9222	0.8426	1.0093	False
+dementia	Alzheimer disease and other dementias	Brazil	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	Brazil	all	2020-2024	2020	0.9868	0.9097	1.0704	False
+dementia	Alzheimer disease and other dementias	North	all	2010-2014	2010	1.3762	1.1316	1.6737	False
+dementia	Alzheimer disease and other dementias	North	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	North	all	2020-2024	2020	1.3739	1.1555	1.6336	False
+dementia	Alzheimer disease and other dementias	Northeast	all	2010-2014	2010	0.7532	0.6898	0.8225	False
+dementia	Alzheimer disease and other dementias	Northeast	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	Northeast	all	2020-2024	2020	1.2988	1.2074	1.3970	False
+dementia	Alzheimer disease and other dementias	Center-West	all	2010-2014	2010	0.6395	0.5017	0.8152	False
+dementia	Alzheimer disease and other dementias	Center-West	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	Center-West	all	2020-2024	2020	1.2227	1.0164	1.4708	False
+dementia	Alzheimer disease and other dementias	Southeast	all	2010-2014	2010	0.9593	0.8521	1.0800	False
+dementia	Alzheimer disease and other dementias	Southeast	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	Southeast	all	2020-2024	2020	0.7656	0.6830	0.8583	False
+dementia	Alzheimer disease and other dementias	South	all	2010-2014	2010	0.9522	0.8872	1.0220	False
+dementia	Alzheimer disease and other dementias	South	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	South	all	2020-2024	2020	1.3325	1.2540	1.4159	False
+alzheimer	Alzheimer disease	Brazil	all	2010-2014	2010	0.7700	0.7419	0.7992	False
+alzheimer	Alzheimer disease	Brazil	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	Brazil	all	2020-2024	2020	0.8705	0.8438	0.8980	False
+alzheimer	Alzheimer disease	Northeast	all	2010-2014	2010	0.5799	0.4988	0.6742	False
+alzheimer	Alzheimer disease	Northeast	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	Northeast	all	2020-2024	2020	1.5171	1.3618	1.6902	False
+alzheimer	Alzheimer disease	Southeast	all	2010-2014	2010	0.7292	0.6807	0.7812	False
+alzheimer	Alzheimer disease	Southeast	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	Southeast	all	2020-2024	2020	0.6773	0.6377	0.7193	False
+alzheimer	Alzheimer disease	South	all	2010-2014	2010	0.9701	0.9216	1.0210	False
+alzheimer	Alzheimer disease	South	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	South	all	2020-2024	2020	0.9913	0.9489	1.0355	False
+parkinson	Parkinson disease	Brazil	all	2010-2014	2010	1.0214	0.9701	1.0755	False
+parkinson	Parkinson disease	Brazil	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	Brazil	all	2020-2024	2020	0.8085	0.7674	0.8518	False
+parkinson	Parkinson disease	Northeast	all	2010-2014	2010	1.3471	1.1536	1.5730	False
+parkinson	Parkinson disease	Northeast	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	Northeast	all	2020-2024	2020	0.8174	0.6899	0.9685	False
+parkinson	Parkinson disease	Southeast	all	2010-2014	2010	0.9504	0.8868	1.0186	False
+parkinson	Parkinson disease	Southeast	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	Southeast	all	2020-2024	2020	0.7900	0.7371	0.8468	False
+parkinson	Parkinson disease	South	all	2010-2014	2010	0.9677	0.8459	1.1070	False
+parkinson	Parkinson disease	South	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	South	all	2020-2024	2020	0.8637	0.7572	0.9852	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	2010-2014	2010	0.8134	0.7521	0.8798	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	2020-2024	2020	1.1476	1.0738	1.2264	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	2010-2014	2010	0.7214	0.6233	0.8350	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	2020-2024	2020	1.2612	1.1152	1.4263	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	2010-2014	2010	0.4974	0.3568	0.6934	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	2020-2024	2020	1.5390	1.2265	1.9311	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	2010-2014	2010	0.8326	0.7711	0.8991	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	2020-2024	2020	1.0116	0.9463	1.0815	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	2010-2014	2010	0.8276	0.7528	0.9098	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	2020-2024	2020	1.5549	1.4387	1.6806	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	2010-2014	2010	1.0023	0.8332	1.2058	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	2020-2024	2020	0.8738	0.7222	1.0572	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	2010-2014	2010	1.0063	0.6721	1.5068	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	2020-2024	2020	1.2058	0.8138	1.7867	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	2010-2014	2010	0.9006	0.7178	1.1300	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	2020-2024	2020	0.7945	0.6292	1.0031	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	2010-2014	2010	1.3900	1.1408	1.6938	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	2020-2024	2020	0.8322	0.6702	1.0335	False
+multiple_sclerosis	Multiple sclerosis	Brazil	all	2010-2014	2010	0.9361	0.6516	1.3448	False
+multiple_sclerosis	Multiple sclerosis	Brazil	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+multiple_sclerosis	Multiple sclerosis	Brazil	all	2020-2024	2020	0.9814	0.6781	1.4204	False
+multiple_sclerosis	Multiple sclerosis	Southeast	all	2010-2014	2010	0.8671	0.5621	1.3377	False
+multiple_sclerosis	Multiple sclerosis	Southeast	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+multiple_sclerosis	Multiple sclerosis	Southeast	all	2020-2024	2020	1.1823	0.7717	1.8115	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	2010-2014	2010	0.8618	0.8485	0.8752	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	2020-2024	2020	1.1323	1.1163	1.1484	False
+ill_defined	Ill-defined causes (R00-R99)	North	all	2010-2014	2010	0.8140	0.7856	0.8434	False
+ill_defined	Ill-defined causes (R00-R99)	North	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	North	all	2020-2024	2020	1.0695	1.0355	1.1047	False
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	2010-2014	2010	0.8158	0.8077	0.8240	False
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	2020-2024	2020	1.1676	1.1572	1.1782	False
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	2010-2014	2010	0.8507	0.8268	0.8751	False
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	2020-2024	2020	1.1163	1.0881	1.1452	False
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	2010-2014	2010	0.8988	0.8816	0.9164	False
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	2020-2024	2020	1.1085	1.0887	1.1287	False
+ill_defined	Ill-defined causes (R00-R99)	South	all	2010-2014	2010	0.8508	0.8313	0.8706	False
+ill_defined	Ill-defined causes (R00-R99)	South	all	2015-2019	2015	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	South	all	2020-2024	2020	1.1614	1.1372	1.1862	False
+dementia	Alzheimer disease and other dementias	Brazil	male	2010-2014	2010	0.9386	0.8543	1.0312	False
+dementia	Alzheimer disease and other dementias	Brazil	male	2015-2019	2015	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	Brazil	male	2020-2024	2020	1.0619	0.9742	1.1575	False
+dementia	Alzheimer disease and other dementias	Brazil	female	2010-2014	2010	0.9123	0.8406	0.9903	False
+dementia	Alzheimer disease and other dementias	Brazil	female	2015-2019	2015	1.0000	1.0000	1.0000	True
+dementia	Alzheimer disease and other dementias	Brazil	female	2020-2024	2020	0.9308	0.8652	1.0013	False
+alzheimer	Alzheimer disease	Brazil	male	2010-2014	2010	0.7789	0.7276	0.8339	False
+alzheimer	Alzheimer disease	Brazil	male	2015-2019	2015	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	Brazil	male	2020-2024	2020	0.8803	0.8309	0.9326	False
+alzheimer	Alzheimer disease	Brazil	female	2010-2014	2010	0.7634	0.7203	0.8090	False
+alzheimer	Alzheimer disease	Brazil	female	2015-2019	2015	1.0000	1.0000	1.0000	True
+alzheimer	Alzheimer disease	Brazil	female	2020-2024	2020	0.8633	0.8225	0.9062	False
+parkinson	Parkinson disease	Brazil	male	2010-2014	2010	0.9781	0.8655	1.1054	False
+parkinson	Parkinson disease	Brazil	male	2015-2019	2015	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	Brazil	male	2020-2024	2020	0.8280	0.7316	0.9371	False
+parkinson	Parkinson disease	Brazil	female	2010-2014	2010	1.0960	1.0140	1.1847	False
+parkinson	Parkinson disease	Brazil	female	2015-2019	2015	1.0000	1.0000	1.0000	True
+parkinson	Parkinson disease	Brazil	female	2020-2024	2020	0.7689	0.7101	0.8325	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	2010-2014	2010	0.8501	0.7852	0.9203	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	2015-2019	2015	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	2020-2024	2020	1.2122	1.1315	1.2987	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	2010-2014	2010	0.7827	0.7266	0.8431	False
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	2015-2019	2015	1.0000	1.0000	1.0000	True
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	2020-2024	2020	1.0949	1.0293	1.1646	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	2010-2014	2010	1.0482	0.8429	1.3035	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	2015-2019	2015	1.0000	1.0000	1.0000	True
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	2020-2024	2020	0.9334	0.7449	1.1696	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	2010-2014	2010	0.9570	0.7906	1.1583	False
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	2015-2019	2015	1.0000	1.0000	1.0000	True
+motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	2020-2024	2020	0.8185	0.6729	0.9958	False
+multiple_sclerosis	Multiple sclerosis	Brazil	male	2010-2014	2010	0.9921	0.6944	1.4173	False
+multiple_sclerosis	Multiple sclerosis	Brazil	male	2015-2019	2015	1.0000	1.0000	1.0000	True
+multiple_sclerosis	Multiple sclerosis	Brazil	male	2020-2024	2020	0.8179	0.5588	1.1972	False
+multiple_sclerosis	Multiple sclerosis	Brazil	female	2010-2014	2010	0.9004	0.6149	1.3185	False
+multiple_sclerosis	Multiple sclerosis	Brazil	female	2015-2019	2015	1.0000	1.0000	1.0000	True
+multiple_sclerosis	Multiple sclerosis	Brazil	female	2020-2024	2020	1.0853	0.7423	1.5867	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	2010-2014	2010	0.8596	0.8466	0.8728	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	2015-2019	2015	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	2020-2024	2020	1.1299	1.1141	1.1459	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	2010-2014	2010	0.8653	0.8511	0.8797	False
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	2015-2019	2015	1.0000	1.0000	1.0000	True
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	2020-2024	2020	1.1352	1.1182	1.1525	False

@@ -14,6 +14,8 @@
 /data/sim_deaths/
 /data/*/*.tsv.gz
 /data/*/sim_multiple_cause/
+/data/*/sih_multiple_cause/
+/data/*/sih_state_age/
 
 # ---- R session files --------------------------------------
 .RData

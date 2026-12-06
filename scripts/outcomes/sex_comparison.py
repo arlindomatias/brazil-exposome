@@ -8,6 +8,7 @@
    empirical-Bayes SMR of men and women (all municipalities, and those with expected >= 5 deaths in both sexes).
 3. Female / male ratio of the yearly age-standardised rates (results/<group>/asr_by_year.tsv), Brazil and regions,
    Segi ASR and the 60+ truncated ASR, with a log-normal 95% CI.
+Source (params.source, scripts/outcomes/source.py): deaths, or SUS admissions (SAR; files admissions_*).
 """
 import sys
 
@@ -18,7 +19,11 @@ from statsmodels.stats.multitest import multipletests
 
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
-alpha = float(sm.config["outcomes"]["exwas"]["alpha"])
+sys.path.insert(0, sm.scriptdir)
+import source as src  # noqa: E402
+
+cfg = src.load(sm)
+alpha = float(cfg["exwas"]["alpha"])
 
 # 1. ExWAS heterogeneity between sexes
 keys = ["approach", "baseline", "outcome", "exposome_year", "exposure", "label", "group"]
@@ -49,7 +54,7 @@ for (ap, out, yr), g in h.groupby(["approach", "outcome", "exposome_year"], sort
 # 2. SMR by region and sex; municipal correlation of the EB SMR between sexes
 rows = []
 for sex in ("male", "female"):
-    s = pd.read_csv(getattr(sm.input, f"summary_{sex}"), sep="\t")
+    s = src.read(getattr(sm.input, f"summary_{sex}"), cfg)
     reg = s.melt(id_vars=["period", "outcome"], value_vars=[c for c in s.columns if c.startswith("smr_")
                                                             and c[4:] in ("north", "northeast", "center_west",
                                                                           "southeast", "south")],
@@ -58,7 +63,7 @@ for sex in ("male", "female"):
                                                "southeast": "Southeast", "south": "South"})
     rows.append(reg.assign(sex=sex))
 reg = pd.concat(rows).pivot_table(index=["period", "outcome", "region"], columns="sex", values="smr").reset_index()
-oe = {sex: pd.read_csv(getattr(sm.input, f"oe_{sex}"), sep="\t", dtype={"mun": str}) for sex in ("male", "female")}
+oe = {sex: src.read(getattr(sm.input, f"oe_{sex}"), cfg, dtype={"mun": str}) for sex in ("male", "female")}
 m = oe["male"].merge(oe["female"], on=["period", "outcome", "mun"], suffixes=("_male", "_female"))
 cor = []
 for (period, outcome), g in m.groupby(["period", "outcome"], sort=False):
@@ -68,11 +73,11 @@ for (period, outcome), g in m.groupby(["period", "outcome"], sort=False):
                     else np.nan, n_e5=len(big)))
 cor = pd.DataFrame(cor)
 smr = reg.merge(cor, on=["period", "outcome"], how="left").rename(columns={"male": "smr_male", "female": "smr_female"})
-smr.to_csv(sm.output.smr, sep="\t", index=False, float_format="%.4g")
+src.write(smr, sm.output.smr, cfg, float_format="%.4g")
 print(cor.to_string(index=False, float_format=lambda v: f"{v:.2f}"), file=sys.stderr)
 
 # 3. Female / male ratio of the yearly ASR
-a = pd.read_csv(sm.input.asr, sep="\t")
+a = src.read(sm.input.asr, cfg)
 a = a[a["kind"] == "outcome"]
 out = []
 for col in ("asr", "asr_trunc"):
@@ -87,4 +92,5 @@ asr = pd.concat(out)
 asr.to_csv(sm.output.asr_ratio, sep="\t", index=False, float_format="%.4f")
 b = asr[(asr["area"] == "Brazil") & (asr["rate"] == "asr")].pivot(index="year", columns="series",
                                                                     values="ratio_female_male")
-print("female / male ASR ratio, Brazil:\n" + b.iloc[[0, 10, 20, -1]].round(2).to_string(), file=sys.stderr)
+print("female / male ASR ratio, Brazil:\n" + b.iloc[sorted({0, len(b) // 2, len(b) - 1})].round(2).to_string(),
+      file=sys.stderr)

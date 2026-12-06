@@ -13,6 +13,13 @@ age group over the period (deaths / person-years of the mesh municipalities) x t
 (data/population_municipality_sex_age.tsv.gz, POPSVS, every year of the period). Each period has its own national rates,
 so SMR 1 = the national level of that period. Empirical Bayes: Poisson-gamma, global prior, Marshall's moments.
 
+Source (params.source, scripts/outcomes/source.py): deaths (default, inputs above) or SUS admissions (config
+`admissions` over `outcomes`; data/<group>/admissions_municipality_sex_age_cause.tsv.gz = main diagnosis,
+admissions_multiple_cause.tsv.gz = main or secondary diagnosis; outputs admissions_* with admissions / sar columns).
+Registration adjuster per municipality-year: deaths = ill-defined (R00-R99) and all deaths; admissions = all-cause
+admissions observed and expected (national sex x age rates of all admissions of the year), i.e. access to SUS
+hospitals.
+
 Outputs: data/neurodegenerative_diseases/outcome_observed_expected.tsv (period, outcome, mun, observed, expected, smr, smr_eb, eb_weight),
 data/neurodegenerative_diseases/outcome_observed_expected_annual.tsv.gz (year, outcome, mun, observed, expected; national rates of each year),
 data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz (year, mun, deaths_all, deaths_ill_defined),
@@ -20,6 +27,7 @@ results/neurodegenerative_diseases/outcome_summary.tsv (per period x outcome: co
 without deaths, expected and SMR percentiles, SMR by region), results/neurodegenerative_diseases/outcome_national_rates.tsv (period, outcome, sex,
 age_group, deaths, person_years, rate per 100,000).
 """
+import os
 import sys
 
 import numpy as np
@@ -27,16 +35,19 @@ import pandas as pd
 
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
-cfg = sm.config["outcomes"]
+sys.path.insert(0, os.path.join(sm.scriptdir))
+import source as src  # noqa: E402
+
+cfg = src.load(sm)
 periods = list(dict.fromkeys((int(a), int(b)) for a, b in cfg["map_periods"] + cfg["change"]["periods"]))
 a0, a1 = (int(y) for y in cfg["change"]["annual"])
 mesh = pd.read_csv(sm.input.coordinates, sep="\t", dtype={"mun": str})["mun"]
 mesh_set = set(mesh)
 regions = pd.read_csv(sm.input.regions, sep="\t", dtype={"uf": str}).set_index("uf")["region"]
 first, last = min([p[0] for p in periods] + [a0]), max([p[1] for p in periods] + [a1])
-d_all = pd.read_csv(sm.input.deaths, sep="\t", dtype={"mun": str, "cause": str, "sex": int, "age_group": "float"})
+d_all = src.read(sm.input.events, cfg, dtype={"mun": str, "cause": str, "sex": int, "age_group": "float"})
 d_all = d_all[d_all["year"].between(first, last)]
-mc_all = pd.read_csv(sm.input.multiple, sep="\t", dtype={"mun": str, "sex": int, "age_group": "float"})
+mc_all = src.read(sm.input.multiple, cfg, dtype={"mun": str, "sex": int, "age_group": "float"})
 pop_all = pd.read_csv(sm.input.population, sep="\t", dtype={"mun": str})
 # Sex-specific run (rule outcome_observed_expected_sex, param `sex` = male / female): deaths and population of that sex
 # only, so the national rates, expected deaths and SMR are within sex (the ill-defined registry output is then
@@ -117,8 +128,9 @@ for y0, y1 in periods:
             row["underlying_pct"] = 100 * x["underlying"].sum() / total
         row.update({f"smr_{r.replace('-', '_').lower()}": v for r, v in reg.items()})
         summary.append(row)
-        print(f"{label} {name}: {total:,} deaths; zero in {row['municipalities_zero']} municipalities; E median "
-              f"{row['expected_median']:.1f} (E < 5 in {row['expected_lt5_pct']:.0f}%); SMR by region "
+        print(f"{label} {name}: {total:,} {cfg['text']['unit']}; zero in {row['municipalities_zero']} municipalities; "
+              f"E median {row['expected_median']:.1f} (E < 5 in {row['expected_lt5_pct']:.0f}%); {cfg['text']['ratio']} "
+              f"by region "
               + ", ".join(f"{r} {v:.2f}" for r, v in reg.items())
               + (f"; underlying cause in {row['underlying_pct']:.0f}%" if "underlying_pct" in row else ""),
               file=sys.stderr)
@@ -143,12 +155,22 @@ for year in range(a0, a1 + 1):
         raise ValueError(f"no population for {year}")
     nat = py.groupby(["sex", "age_group"])["person_years"].sum()
     in_mesh = d["mun"].isin(mesh_set)
-    reg_rows.append(pd.DataFrame({
-        "year": year,
-        "deaths_all": d[in_mesh].groupby("mun")["deaths"].sum(),
-        "deaths_ill_defined": d[in_mesh & d["cause"].str.startswith(cfg["ill_defined_prefix"])].groupby("mun")[
-            "deaths"].sum()}).reindex(mesh).fillna({"deaths_all": 0, "deaths_ill_defined": 0}).assign(year=year)
-        .rename_axis("mun").reset_index())
+    if cfg["adjuster"] == "ill_defined":
+        reg_rows.append(pd.DataFrame({
+            "year": year,
+            "deaths_all": d[in_mesh].groupby("mun")["deaths"].sum(),
+            "deaths_ill_defined": d[in_mesh & d["cause"].str.startswith(cfg["ill_defined_prefix"])].groupby("mun")[
+                "deaths"].sum()}).reindex(mesh).fillna({"deaths_all": 0, "deaths_ill_defined": 0}).assign(year=year)
+            .rename_axis("mun").reset_index())
+    else:   # all-cause observed / expected (national sex x age rates of all events of the year)
+        okall = d[(d["sex"] != 0) & d["age_group"].notna() & in_mesh].assign(
+            age_group=lambda t: t["age_group"].astype(int))
+        rate = (okall.groupby(["sex", "age_group"])["deaths"].sum().reindex(nat.index).fillna(0) / nat).rename("rate")
+        e = py.join(rate, on=["sex", "age_group"])
+        reg_rows.append(pd.DataFrame({
+            "year": year, "mun": mesh.values,
+            "admissions_all_cause": okall.groupby("mun")["deaths"].sum().reindex(mesh).fillna(0).values,
+            "expected_all_cause": (e["person_years"] * e["rate"]).groupby(e["mun"]).sum().reindex(mesh).values}))
     for name, o in cfg["definitions"].items():
         x = select(name, o, d, mc)
         ok = x[(x["sex"] != 0) & x["age_group"].notna() & x["mun"].isin(mesh_set)].assign(
@@ -159,14 +181,25 @@ for year in range(a0, a1 + 1):
                                  "observed": ok.groupby("mun")["deaths"].sum().reindex(mesh).fillna(0).astype(int).values,
                                  "expected": (e["person_years"] * e["rate"]).groupby(e["mun"]).sum().reindex(mesh).values}))
 ann = pd.concat(ann)
-ann.to_csv(sm.output.annual, sep="\t", index=False, float_format="%.6g",
-           compression={"method": "gzip", "compresslevel": 6, "mtime": 0})
-reg = pd.concat(reg_rows)[["year", "mun", "deaths_all", "deaths_ill_defined"]]
-reg[["deaths_all", "deaths_ill_defined"]] = reg[["deaths_all", "deaths_ill_defined"]].astype(int)
-reg.to_csv(sm.output.registry, sep="\t", index=False, compression={"method": "gzip", "compresslevel": 6, "mtime": 0})
-print("annual deaths used: " + "; ".join(f"{n} {int(g['observed'].sum()):,}" for n, g in ann.groupby("outcome",
+src.write(ann, sm.output.annual, cfg, float_format="%.6g",
+          compression={"method": "gzip", "compresslevel": 6, "mtime": 0})
+reg = pd.concat(reg_rows)
+if cfg["adjuster"] == "ill_defined":
+    reg = reg[["year", "mun", "deaths_all", "deaths_ill_defined"]]
+    reg[["deaths_all", "deaths_ill_defined"]] = reg[["deaths_all", "deaths_ill_defined"]].astype(int)
+    reg.to_csv(sm.output.registry, sep="\t", index=False,
+               compression={"method": "gzip", "compresslevel": 6, "mtime": 0})
+else:
+    reg["admissions_all_cause"] = reg["admissions_all_cause"].astype(int)
+    reg.to_csv(sm.output.registry, sep="\t", index=False, float_format="%.6g",
+               compression={"method": "gzip", "compresslevel": 6, "mtime": 0})
+    r = reg.groupby("year")[["admissions_all_cause", "expected_all_cause"]].sum()
+    print(f"all-cause O/E adjuster: national O/E per year {(r.iloc[:, 0] / r.iloc[:, 1]).round(3).unique()}; "
+          f"municipal P5-P95 {(reg.iloc[:, 2] / reg.iloc[:, 3]).quantile([.05, .95]).round(2).tolist()}",
+          file=sys.stderr)
+print(f"annual {cfg['text']['unit']} used: " + "; ".join(f"{n} {int(g['observed'].sum()):,}" for n, g in ann.groupby("outcome",
       sort=False)), file=sys.stderr)
 
-pd.concat(oe_rows).to_csv(sm.output.observed_expected, sep="\t", index=False, float_format="%.6g")
-pd.DataFrame(summary).to_csv(sm.output.summary, sep="\t", index=False, float_format="%.4g")
-pd.concat(rates_out).to_csv(sm.output.rates, sep="\t", index=False, float_format="%.6g")
+src.write(pd.concat(oe_rows), sm.output.observed_expected, cfg, float_format="%.6g")
+src.write(pd.DataFrame(summary), sm.output.summary, cfg, float_format="%.4g")
+src.write(pd.concat(rates_out), sm.output.rates, cfg, float_format="%.6g")

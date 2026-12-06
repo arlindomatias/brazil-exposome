@@ -21,10 +21,13 @@ sys.path.insert(0, os.path.join(sm.scriptdir, "..", "mortality"))
 sys.path.insert(0, os.path.join(sm.scriptdir, "..", "exposome"))
 import plot_style as ps  # noqa: E402
 from map_variables import map_variables  # noqa: E402
+sys.path.insert(0, sm.scriptdir)
+import source as osrc  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
 ps.apply()
-ocfg = sm.config["outcomes"]
+ocfg = osrc.load(sm)   # deaths or SUS admissions (params.source); births pass params.settings
+T = ocfg["text"]
 ecfg, ccfg = ocfg["exwas"], ocfg["change"]
 settings = getattr(sm.params, "settings", None) or {}
 labels = settings.get("labels", {k: v["label"] for k, v in ocfg["definitions"].items()})
@@ -43,11 +46,14 @@ if grouped:
 years = [int(y) for y in ecfg["exposome_years"]]
 (p1a, p1b), (p2a, p2b) = settings.get("periods", ccfg["periods"])
 y0, y1 = settings.get("annual", ccfg["annual"])
-NOUN, RATIO, CASES = (settings.get(k, d) for k, d in (("noun", "mortality"), ("ratio", "SMR"), ("cases", "deaths")))
+NOUN, RATIO, CASES = (settings.get(k, d) for k, d in (("noun", T["noun"]), ("ratio", T["ratio"]),
+                                                      ("cases", T["unit"])))
 STD = settings.get("standard", "sex x age rates")
-ADJ = settings.get("adjuster", "% ill-defined causes")
+ADJ = settings.get("adjuster", "% ill-defined causes" if ocfg["source"] == "deaths" else T["adjuster_short"])
 NOTE = settings.get("note", "Change mostly reflects convergence: municipalities that started low rose most, largely "
-                            "registration catching up.")
+                            "registration catching up." if ocfg["source"] == "deaths" else
+                    "SAR = standardised admission ratio. SIH counts only SUS-financed admissions: associations mix "
+                    "disease, access to hospitals and dependence on SUS.")
 TEXT = {
     "change": (f"Exposome of earlier census years and the CHANGE of {NOUN} between two periods",
                f"Ratio of {RATIO} {p2a}-{p2b} / {RATIO} {p1a}-{p1b} per 1 SD of the exposure (binomial model of the "

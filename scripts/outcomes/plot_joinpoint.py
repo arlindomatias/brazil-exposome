@@ -4,9 +4,11 @@
   joinpoint fit, colour = area (Brazil black, regions in their fixed colours), log y scale shared along each row
   (regional levels differ several-fold), small ticks on the lines = joinpoints;
 - aapc: AAPC over the whole period with 95% CI, one panel per series, rows = areas, colour = sex.
-Reads results/<group>/joinpoint_fitted.tsv, joinpoint_segments.tsv and joinpoint_aapc.tsv.
+Reads results/<group>/joinpoint_fitted.tsv, joinpoint_segments.tsv and joinpoint_aapc.tsv (admissions_joinpoint_* for
+the SUS admissions, params.source; same code blocks).
 """
 import sys
+import textwrap
 
 import numpy as np
 import pandas as pd
@@ -18,11 +20,15 @@ sys.stderr = open(sm.log[0], "w")
 sys.path.insert(0, str(__import__("pathlib").Path(sm.input.style).parent))
 import plot_style as ps  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
+sys.path.insert(0, sm.scriptdir)
+import source as osrc  # noqa: E402
 
 ps.apply()
-fit = pd.read_csv(sm.input.fitted, sep="\t")
-seg = pd.read_csv(sm.input.segments, sep="\t")
-aapc = pd.read_csv(sm.input.aapc, sep="\t")
+ocfg = osrc.load(sm)   # deaths, or SUS admissions (params.source)
+T = ocfg["text"]
+fit = osrc.read(sm.input.fitted, ocfg)
+seg = osrc.read(sm.input.segments, ocfg)
+aapc = osrc.read(sm.input.aapc, ocfg)
 if aapc["skipped"].notna().any():
     print("skipped series:\n" + aapc[aapc["skipped"].notna()].to_string(), file=sys.stderr)
 aapc = aapc[aapc["skipped"].isna()]
@@ -62,7 +68,7 @@ for i, s_name in enumerate(series):
                     color=ps.TEXT, va="bottom")
 handles = [Line2D([], [], color=c, marker="o", markersize=4, linewidth=2, label=a) for a, c in AREAS.items()]
 fig.legend(handles=handles, loc="upper left", ncol=6, frameon=False, fontsize=9, bbox_to_anchor=(0.005, 0.958))
-fig.suptitle(f"Age-standardised death rates and joinpoint trends, Brazil and regions, {first}–{last}",
+fig.suptitle(f"Age-standardised {T['rate']}s ({T['system']}) and joinpoint trends, Brazil and regions, {first}–{last}",
              x=0.01, ha="left", fontsize=13, fontweight="bold", color=ps.TEXT)
 fig.text(0.01, 0.965, "Segi–Doll world standard · points: observed, lines: joinpoint fit, ticks: joinpoints · "
          "log scale shared along each row", fontsize=9, color=ps.TEXT2)
@@ -90,7 +96,7 @@ for ax, s_name in zip(axes.flat, series):
     ax.grid(True, axis="x")
     ax.grid(False, axis="y")
     ax.tick_params(length=0, labelsize=8.5)
-    ax.set_title(labels[s_name], fontsize=10, color=ps.TEXT)
+    ax.set_title(textwrap.fill(labels[s_name], 44), fontsize=10, color=ps.TEXT)
     ax.set_xlabel(f"AAPC {first}–{last} (%)", fontsize=8.5)
     lo, hi = min(a["aapc_lo"].min(), 0), max(a["aapc_hi"].max(), 0)
     ax.set_xlim(lo - 0.08 * (hi - lo), hi + 0.08 * (hi - lo))
@@ -98,7 +104,7 @@ for ax in axes.flat[len(series):]:
     ax.axis("off")
 handles = [Line2D([], [], color=c, marker="o", markersize=5, linewidth=1.8, label=l) for l, c in SEX.values()]
 fig.legend(handles=handles, loc="upper right", ncol=3, frameon=False, fontsize=9, bbox_to_anchor=(0.99, 0.975))
-fig.suptitle(f"Average annual percent change of the age-standardised death rates, {first}–{last}",
+fig.suptitle(f"Average annual percent change of the age-standardised {T['rate']}s ({T['system']}), {first}–{last}",
              x=0.01, ha="left", fontsize=13, fontweight="bold", color=ps.TEXT)
 fig.text(0.01, 0.94, "Joinpoint regression (BIC selection) · 95% confidence intervals · own x scale per panel",
          fontsize=9, color=ps.TEXT2)

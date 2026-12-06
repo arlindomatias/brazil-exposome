@@ -874,28 +874,44 @@ outcomes:
     mark_min_rr: 1.1       # marked: q < alpha and RR >= 1.1 or <= 1/1.1 per SD
 
 admissions:
-  # SUS hospital admissions (SIH, AIH type 1, competence year, municipality of residence, main diagnosis at 3
-  # characters; data/sih_admissions/<year>.tsv.gz) of the neurological outcomes (user request 2026-12-06). Same
-  # indirect standardisation as the deaths: expected = national sex x 5-year age rates of the period x POPSVS
-  # person-years; EB Poisson-gamma ratio. SIH covers only SUS-financed admissions (~70% of the population has no
-  # private plan; coverage varies between municipalities), so the ratio mixes disease, access and SUS dependence.
+  # SUS hospital admissions (SIH/SUS, AIH type 1, competence year, municipality of residence) of the outcomes of
+  # `outcomes.definitions` (user requests 2026-12-06: admissions of the neurological outcomes; "padronize os desfechos";
+  # "tudo o que foi feito para óbito deve ser feito para admissão e vice versa"). Every analysis of the deaths is run on
+  # the admissions with the same scripts (params.source = admissions, scripts/outcomes/source.py): the keys below
+  # override `outcomes`; everything else (definitions, categories, EB, ExWAS, joinpoint method, APC ages) is shared.
+  # Underlying cause -> main diagnosis (3 characters); any mention -> main or secondary diagnoses (DIAG_SECUN, and
+  # DIAGSEC1-9 filled from 2015: a break in the any-mention series). SIH covers only SUS-financed admissions (~70% of
+  # the population has no private plan; coverage varies between municipalities): the ratio (SAR, standardised admission
+  # ratio) mixes disease, access to hospitals and dependence on SUS.
   group: neurodegenerative_diseases
-  # Periods (my choice): 2008-2014 (SIH reduced files start in 2008), 2015-2019 (as the last mortality map period),
-  # 2020-2024 (COVID years and after).
-  periods: [[2008, 2014], [2015, 2019], [2020, 2024]]
-  # Outcomes: NOT listed here. User request 2026-12-06 ("padronize os desfechos de mortes e admissão"): the Snakefile
-  # sets admissions.definitions = every `outcomes.definitions` entry with `codes` (same codes and labels as the
-  # deaths, as main diagnosis). Only dementia_any_mention stays deaths-only: it needs every certificate line, and the
-  # SIH tables keep only the main diagnosis.
-  standard_population: data/standard_population_segi.tsv
-  min_age_trunc: 60        # truncated ASR (60+) next to the all-age ASR
-  # Change / trend ExWAS (user request 2026-12-06, same models as the deaths, scripts/outcomes/exwas_outcomes_change.py;
-  # exposome years and marking from `outcomes.exwas`). My choices: change 2008-2014 -> 2015-2019 (the first two map
-  # periods, before COVID); trend over every year 2008-2024. Adjuster (in place of % ill-defined deaths): all-cause SUS
-  # admissions O/E of the municipality (access to and dependence on SUS hospitals).
+  # Registration / access adjuster in place of the % ill-defined deaths: all-cause SUS admissions observed / expected
+  # of the municipality (national sex x age rates of all admissions), my choice.
+  adjuster: all_cause
+  # Map periods (my choice, 2026-12-06): stop before COVID-19 as the death maps (user decision for the deaths); SIH
+  # reduced files start in 2008. The 2020-2024 period of the first admission maps was dropped.
+  map_periods: [[2008, 2014], [2015, 2019]]
+  # Change / trend ExWAS (my choices): change 2008-2014 -> 2015-2019; trend over every year 2008-2024.
   change:
     periods: [[2008, 2014], [2015, 2019]]
     annual: [2008, 2024]
+  asr:
+    years: [2008, 2024]
+  # Joinpoint (my choices): 17 yearly points -> up to 3 joinpoints (NCI recommendation for 17-21 points); scenarios
+  # with 12 and 14 points -> up to 2; AAPC compared over the common window 2008-2019.
+  joinpoint:
+    max_joinpoints: 3
+    sensitivity:
+      common_window: [2008, 2019]
+      scenarios:
+        pre_covid: {last_year: 2019, max_joinpoints: 2}
+        without_covid_years: {exclude_years: [2020, 2021, 2022], max_joinpoints: 2}
+  # SAR by fifth: each map period paired with the census year at or before its start (as the deaths).
+  gradient:
+    pairs: {"2008-2014": 2000, "2015-2019": 2010}
+  # APC (my choice): three whole 5-year periods 2010-2014, 2015-2019, 2020-2024 (2008-2009 left out), ages 60-89.
+  apc:
+    first_year: 2010
+    last_year: 2024
 
 births:
   # Live-birth outcomes from SINASC (user request 2026-12-06; data/births_municipality_mother_age.tsv.gz and

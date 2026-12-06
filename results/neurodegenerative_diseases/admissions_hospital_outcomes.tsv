@@ -1,0 +1,1255 @@
+scale	period	area	outcome	label	admissions	in_hospital_deaths	in_hospital_mortality_pct	mean_days	icu_pct	mean_cost
+period	2008-2014	Brazil	dementia	Alzheimer disease and other dementias	4.202e+04	2114	5.031	14.58	0.9639	813.5
+period	2008-2014	Center-West	dementia	Alzheimer disease and other dementias	2739	47	1.716	17.19	0.5476	779.1
+period	2008-2014	North	dementia	Alzheimer disease and other dementias	1259	29	2.303	10.53	1.033	558.9
+period	2008-2014	Northeast	dementia	Alzheimer disease and other dementias	3838	257	6.696	15.91	1.98	1001
+period	2008-2014	South	dementia	Alzheimer disease and other dementias	1.072e+04	416	3.882	11.44	0.9612	660.9
+period	2008-2014	Southeast	dementia	Alzheimer disease and other dementias	2.346e+04	1365	5.817	15.71	0.8438	870.2
+period	2008-2014	Brazil	alzheimer	Alzheimer disease	6035	803	13.31	11.21	1.508	687.6
+period	2008-2014	Center-West	alzheimer	Alzheimer disease	248	18	7.258	7.935	2.419	447.7
+period	2008-2014	North	alzheimer	Alzheimer disease	190	16	8.421	9.1	0.5263	424.1
+period	2008-2014	Northeast	alzheimer	Alzheimer disease	477	82	17.19	13.43	2.516	964
+period	2008-2014	South	alzheimer	Alzheimer disease	1678	196	11.68	10.61	1.192	582.6
+period	2008-2014	Southeast	alzheimer	Alzheimer disease	3442	491	14.26	11.56	1.511	732.4
+period	2008-2014	Brazil	parkinson	Parkinson disease	5790	241	4.162	8.937	3.575	1080
+period	2008-2014	Center-West	parkinson	Parkinson disease	315	10	3.175	7.152	2.857	785.1
+period	2008-2014	North	parkinson	Parkinson disease	231	12	5.195	8.424	2.165	615.6
+period	2008-2014	Northeast	parkinson	Parkinson disease	1248	42	3.365	11.68	2.644	810.8
+period	2008-2014	South	parkinson	Parkinson disease	1639	63	3.844	6.903	1.769	1068
+period	2008-2014	Southeast	parkinson	Parkinson disease	2357	114	4.837	9.188	5.558	1316
+period	2008-2014	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	8699	392	4.506	13.32	8.829	1876
+period	2008-2014	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	422	28	6.635	22.9	19.43	3172
+period	2008-2014	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	199	6	3.015	17.11	23.12	3982
+period	2008-2014	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	1814	89	4.906	16.6	13.45	2438
+period	2008-2014	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	2320	77	3.319	9.547	5.56	1306
+period	2008-2014	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	3944	192	4.868	12.81	6.77	1709
+period	2008-2014	Brazil	multiple_sclerosis	Multiple sclerosis	1.246e+04	210	1.686	7.842	1.854	681
+period	2008-2014	Center-West	multiple_sclerosis	Multiple sclerosis	781	11	1.408	8.124	2.945	573.6
+period	2008-2014	North	multiple_sclerosis	Multiple sclerosis	392	14	3.571	9.454	3.827	803.8
+period	2008-2014	Northeast	multiple_sclerosis	Multiple sclerosis	1200	30	2.5	13.53	3.75	870.9
+period	2008-2014	South	multiple_sclerosis	Multiple sclerosis	3687	51	1.383	7.003	1.302	625.1
+period	2008-2014	Southeast	multiple_sclerosis	Multiple sclerosis	6398	104	1.626	7.126	1.563	683.2
+period	2008-2014	Brazil	huntington	Huntington disease	923	31	3.359	10.72	5.959	1025
+period	2008-2014	Center-West	huntington	Huntington disease	53	1	1.887	10.81	5.66	828.9
+period	2008-2014	North	huntington	Huntington disease	32	0	0	9.719	6.25	767.8
+period	2008-2014	Northeast	huntington	Huntington disease	257	6	2.335	11.91	5.837	962.6
+period	2008-2014	South	huntington	Huntington disease	197	7	3.553	7.741	5.584	701.8
+period	2008-2014	Southeast	huntington	Huntington disease	384	17	4.427	11.53	6.25	1281
+period	2008-2014	Brazil	vascular_dementia	Vascular dementia	2814	118	4.193	15.3	0.1066	795.6
+period	2008-2014	Center-West	vascular_dementia	Vascular dementia	247	1	0.4049	15.89	0	647.5
+period	2008-2014	North	vascular_dementia	Vascular dementia	97	0	0	13.48	0	563.6
+period	2008-2014	Northeast	vascular_dementia	Vascular dementia	250	27	10.8	16.3	0.8	944.2
+period	2008-2014	South	vascular_dementia	Vascular dementia	789	19	2.408	14.51	0	755
+period	2008-2014	Southeast	vascular_dementia	Vascular dementia	1431	71	4.962	15.58	0.06988	833.3
+period	2008-2014	Brazil	unspecified_dementia	Unspecified dementia	7176	328	4.571	16.06	0.01394	872.4
+period	2008-2014	Center-West	unspecified_dementia	Unspecified dementia	298	2	0.6711	16.93	0	531.5
+period	2008-2014	North	unspecified_dementia	Unspecified dementia	517	1	0.1934	8.747	0	334.2
+period	2008-2014	Northeast	unspecified_dementia	Unspecified dementia	638	32	5.016	16.33	0	733.4
+period	2008-2014	South	unspecified_dementia	Unspecified dementia	1068	17	1.592	13.89	0	758
+period	2008-2014	Southeast	unspecified_dementia	Unspecified dementia	4655	276	5.929	17.28	0.02148	999.4
+period	2008-2014	Brazil	other_degenerative	Other degenerative diseases of the nervous system	1.34e+04	761	5.68	14.51	2.306	1062
+period	2008-2014	Center-West	other_degenerative	Other degenerative diseases of the nervous system	621	24	3.865	15.8	1.449	958
+period	2008-2014	North	other_degenerative	Other degenerative diseases of the nervous system	175	10	5.714	10.04	6.857	1341
+period	2008-2014	Northeast	other_degenerative	Other degenerative diseases of the nervous system	1586	98	6.179	15.73	3.909	1260
+period	2008-2014	South	other_degenerative	Other degenerative diseases of the nervous system	3743	151	4.034	9.555	2.217	668.4
+period	2008-2014	Southeast	other_degenerative	Other degenerative diseases of the nervous system	7272	478	6.573	16.8	1.966	1224
+period	2008-2014	Brazil	epilepsy	Epilepsy and status epilepticus	3.341e+05	7013	2.099	4.656	6.056	502.8
+period	2008-2014	Center-West	epilepsy	Epilepsy and status epilepticus	2.773e+04	452	1.63	4.161	6.21	458.7
+period	2008-2014	North	epilepsy	Epilepsy and status epilepticus	1.629e+04	288	1.768	4.842	4.309	362.4
+period	2008-2014	Northeast	epilepsy	Epilepsy and status epilepticus	6.062e+04	1893	3.123	4.989	4.279	425.3
+period	2008-2014	South	epilepsy	Epilepsy and status epilepticus	7.066e+04	961	1.36	4.387	8.125	519.4
+period	2008-2014	Southeast	epilepsy	Epilepsy and status epilepticus	1.588e+05	3419	2.153	4.717	5.966	547
+period	2008-2014	Brazil	stroke	Stroke	1.18e+06	2.117e+05	17.94	8.034	14.45	1524
+period	2008-2014	Center-West	stroke	Stroke	7.446e+04	1.332e+04	17.89	8.443	16.62	1570
+period	2008-2014	North	stroke	Stroke	6.63e+04	1.219e+04	18.39	8.015	13.07	1338
+period	2008-2014	Northeast	stroke	Stroke	3.026e+05	5.646e+04	18.66	7.64	10.34	1256
+period	2008-2014	South	stroke	Stroke	2.209e+05	3.323e+04	15.04	7.309	18.97	1706
+period	2008-2014	Southeast	stroke	Stroke	5.157e+05	9.651e+04	18.71	8.519	14.78	1620
+period	2015-2019	Brazil	dementia	Alzheimer disease and other dementias	3.364e+04	2865	8.516	14	1.968	966.1
+period	2015-2019	Center-West	dementia	Alzheimer disease and other dementias	1969	357	18.13	12.22	3.2	1138
+period	2015-2019	North	dementia	Alzheimer disease and other dementias	616	41	6.656	10.4	4.383	949.3
+period	2015-2019	Northeast	dementia	Alzheimer disease and other dementias	4041	306	7.572	13.5	2.722	1072
+period	2015-2019	South	dementia	Alzheimer disease and other dementias	8153	545	6.685	11.28	1.926	754.4
+period	2015-2019	Southeast	dementia	Alzheimer disease and other dementias	1.886e+04	1616	8.566	15.59	1.617	1017
+period	2015-2019	Brazil	alzheimer	Alzheimer disease	7833	1281	16.35	11.62	1.966	812.2
+period	2015-2019	Center-West	alzheimer	Alzheimer disease	449	80	17.82	9.345	2.004	698.8
+period	2015-2019	North	alzheimer	Alzheimer disease	204	25	12.25	6.534	1.471	542
+period	2015-2019	Northeast	alzheimer	Alzheimer disease	808	106	13.12	10.64	2.104	831.9
+period	2015-2019	South	alzheimer	Alzheimer disease	1706	254	14.89	8.914	2.521	657.5
+period	2015-2019	Southeast	alzheimer	Alzheimer disease	4666	816	17.49	13.23	1.757	888.1
+period	2015-2019	Brazil	parkinson	Parkinson disease	5099	240	4.707	8.051	7.59	3257
+period	2015-2019	Center-West	parkinson	Parkinson disease	326	11	3.374	7.018	5.521	2873
+period	2015-2019	North	parkinson	Parkinson disease	203	14	6.897	7.404	3.941	1713
+period	2015-2019	Northeast	parkinson	Parkinson disease	852	44	5.164	9.238	5.047	1421
+period	2015-2019	South	parkinson	Parkinson disease	1368	52	3.801	6.616	6.725	3434
+period	2015-2019	Southeast	parkinson	Parkinson disease	2350	119	5.064	8.654	9.617	4007
+period	2015-2019	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	6287	406	6.458	16.37	14.2	2908
+period	2015-2019	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	391	20	5.115	17.59	17.14	3008
+period	2015-2019	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	275	5	1.818	19.09	25.09	4273
+period	2015-2019	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	1364	62	4.545	18.12	14.59	2701
+period	2015-2019	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	1344	79	5.878	12.69	13.39	2379
+period	2015-2019	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	2913	240	8.239	16.82	12.98	3108
+period	2015-2019	Brazil	multiple_sclerosis	Multiple sclerosis	1.872e+04	157	0.8388	3.807	1.117	570.4
+period	2015-2019	Center-West	multiple_sclerosis	Multiple sclerosis	1943	12	0.6176	2.037	1.029	394.2
+period	2015-2019	North	multiple_sclerosis	Multiple sclerosis	389	9	2.314	12.43	6.941	1920
+period	2015-2019	Northeast	multiple_sclerosis	Multiple sclerosis	1218	25	2.053	10.3	1.724	861.5
+period	2015-2019	South	multiple_sclerosis	Multiple sclerosis	2649	41	1.548	6.151	1.435	765.2
+period	2015-2019	Southeast	multiple_sclerosis	Multiple sclerosis	1.252e+04	70	0.5592	2.686	0.8228	486.3
+period	2015-2019	Brazil	huntington	Huntington disease	481	26	5.405	13.97	5.198	1347
+period	2015-2019	Center-West	huntington	Huntington disease	33	3	9.091	9.879	9.091	605.9
+period	2015-2019	North	huntington	Huntington disease	26	2	7.692	14.23	3.846	1281
+period	2015-2019	Northeast	huntington	Huntington disease	105	5	4.762	14.86	7.619	2186
+period	2015-2019	South	huntington	Huntington disease	84	8	9.524	10.38	1.19	938.6
+period	2015-2019	Southeast	huntington	Huntington disease	233	8	3.433	15.42	5.15	1229
+period	2015-2019	Brazil	vascular_dementia	Vascular dementia	2040	233	11.42	13.98	0.2451	900.9
+period	2015-2019	Center-West	vascular_dementia	Vascular dementia	236	116	49.15	11.63	0.4237	949.8
+period	2015-2019	North	vascular_dementia	Vascular dementia	48	1	2.083	10.15	0	471.9
+period	2015-2019	Northeast	vascular_dementia	Vascular dementia	238	18	7.563	15.24	0	1041
+period	2015-2019	South	vascular_dementia	Vascular dementia	441	27	6.122	14.34	0.2268	934.4
+period	2015-2019	Southeast	vascular_dementia	Vascular dementia	1077	71	6.592	14.25	0.2786	864.7
+period	2015-2019	Brazil	unspecified_dementia	Unspecified dementia	6103	419	6.865	14.34	0.1802	909.9
+period	2015-2019	Center-West	unspecified_dementia	Unspecified dementia	390	91	23.33	12.28	0.5128	878.8
+period	2015-2019	North	unspecified_dementia	Unspecified dementia	50	1	2	12.06	0	628.7
+period	2015-2019	Northeast	unspecified_dementia	Unspecified dementia	659	45	6.829	16.11	0.1517	897.8
+period	2015-2019	South	unspecified_dementia	Unspecified dementia	1328	45	3.389	11.73	0.1506	728.5
+period	2015-2019	Southeast	unspecified_dementia	Unspecified dementia	3676	237	6.447	15.22	0.1632	984.7
+period	2015-2019	Brazil	other_degenerative	Other degenerative diseases of the nervous system	1.185e+04	745	6.288	15.41	4.034	1273
+period	2015-2019	Center-West	other_degenerative	Other degenerative diseases of the nervous system	668	51	7.635	14.74	7.485	1818
+period	2015-2019	North	other_degenerative	Other degenerative diseases of the nervous system	192	12	6.25	14.77	12.5	1943
+period	2015-2019	Northeast	other_degenerative	Other degenerative diseases of the nervous system	1764	109	6.179	14.4	5.045	1365
+period	2015-2019	South	other_degenerative	Other degenerative diseases of the nervous system	3508	178	5.074	11.76	3.079	805
+period	2015-2019	Southeast	other_degenerative	Other degenerative diseases of the nervous system	5716	395	6.91	18.07	3.621	1446
+period	2015-2019	Brazil	epilepsy	Epilepsy and status epilepticus	2.639e+05	6161	2.335	5.049	7.601	736.5
+period	2015-2019	Center-West	epilepsy	Epilepsy and status epilepticus	2.065e+04	325	1.574	4.681	7.826	660.2
+period	2015-2019	North	epilepsy	Epilepsy and status epilepticus	1.494e+04	305	2.042	5.297	5.998	546
+period	2015-2019	Northeast	epilepsy	Epilepsy and status epilepticus	6.056e+04	1703	2.812	5.255	5.058	614.4
+period	2015-2019	South	epilepsy	Epilepsy and status epilepticus	5.697e+04	851	1.494	4.317	8.29	788
+period	2015-2019	Southeast	epilepsy	Epilepsy and status epilepticus	1.108e+05	2977	2.688	5.348	8.812	816.8
+period	2015-2019	Brazil	stroke	Stroke	1.007e+06	1.669e+05	16.57	7.998	15.64	1782
+period	2015-2019	Center-West	stroke	Stroke	6.149e+04	9928	16.15	7.846	19.37	1916
+period	2015-2019	North	stroke	Stroke	5.549e+04	1.055e+04	19.01	8.365	13.63	1661
+period	2015-2019	Northeast	stroke	Stroke	2.702e+05	4.697e+04	17.38	8.132	10.53	1502
+period	2015-2019	South	stroke	Stroke	1.901e+05	2.55e+04	13.42	7.288	19.65	1994
+period	2015-2019	Southeast	stroke	Stroke	4.296e+05	7.391e+04	17.2	8.202	16.81	1860
+year	2008	Brazil	dementia	Alzheimer disease and other dementias	6467	242	3.742	18.16	0.5103	871.4
+year	2008	Center-West	dementia	Alzheimer disease and other dementias	647	5	0.7728	19.16	0.3091	834.4
+year	2008	North	dementia	Alzheimer disease and other dementias	208	5	2.404	12.47	0	365.7
+year	2008	Northeast	dementia	Alzheimer disease and other dementias	587	26	4.429	24.87	0.3407	1066
+year	2008	South	dementia	Alzheimer disease and other dementias	1075	37	3.442	10.47	1.209	429.4
+year	2008	Southeast	dementia	Alzheimer disease and other dementias	3950	169	4.278	19.4	0.4051	995.4
+year	2008	Brazil	alzheimer	Alzheimer disease	488	63	12.91	13.65	1.23	764.5
+year	2008	Center-West	alzheimer	Alzheimer disease	20	2	10	8.1	5	385.4
+year	2008	North	alzheimer	Alzheimer disease	18	3	16.67	5.722	0	315.2
+year	2008	Northeast	alzheimer	Alzheimer disease	40	2	5	21.43	2.5	1297
+year	2008	South	alzheimer	Alzheimer disease	117	14	11.97	10.71	1.709	494.4
+year	2008	Southeast	alzheimer	Alzheimer disease	293	42	14.33	14.62	0.6826	853.2
+year	2008	Brazil	parkinson	Parkinson disease	782	29	3.708	9.164	1.918	510.2
+year	2008	Center-West	parkinson	Parkinson disease	60	1	1.667	6.233	3.333	455.6
+year	2008	North	parkinson	Parkinson disease	23	0	0	7.478	4.348	387.7
+year	2008	Northeast	parkinson	Parkinson disease	118	4	3.39	10.19	1.695	516.2
+year	2008	South	parkinson	Parkinson disease	243	6	2.469	7.276	1.646	422.4
+year	2008	Southeast	parkinson	Parkinson disease	338	18	5.325	10.8	1.775	589.2
+year	2008	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1338	54	4.036	11.26	4.783	860.9
+year	2008	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	53	6	11.32	16.72	7.547	1249
+year	2008	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	17	1	5.882	7.412	0	373.9
+year	2008	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	158	5	3.165	14.44	5.063	672.4
+year	2008	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	470	11	2.34	8.374	3.191	518.6
+year	2008	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	640	31	4.844	12.25	5.781	1140
+year	2008	Brazil	multiple_sclerosis	Multiple sclerosis	1682	51	3.032	9.158	1.189	551.8
+year	2008	Center-West	multiple_sclerosis	Multiple sclerosis	117	2	1.709	8.615	3.419	483.9
+year	2008	North	multiple_sclerosis	Multiple sclerosis	22	2	9.091	12.59	0	516.6
+year	2008	Northeast	multiple_sclerosis	Multiple sclerosis	160	5	3.125	17.12	1.875	685.8
+year	2008	South	multiple_sclerosis	Multiple sclerosis	549	17	3.097	7.658	0.9107	473.7
+year	2008	Southeast	multiple_sclerosis	Multiple sclerosis	834	25	2.998	8.603	0.9592	588
+year	2008	Brazil	huntington	Huntington disease	180	11	6.111	10.5	3.889	625.8
+year	2008	Center-West	huntington	Huntington disease	4	0	0	8.5	0	459.5
+year	2008	North	huntington	Huntington disease	5	0	0	12.2	20	2252
+year	2008	Northeast	huntington	Huntington disease	29	2	6.897	12.86	3.448	456.3
+year	2008	South	huntington	Huntington disease	40	2	5	8	5	632.6
+year	2008	Southeast	huntington	Huntington disease	102	7	6.863	10.8	2.941	598.2
+year	2008	Brazil	vascular_dementia	Vascular dementia	610	23	3.77	17	0	725.6
+year	2008	Center-West	vascular_dementia	Vascular dementia	19	0	0	8.421	0	272
+year	2008	North	vascular_dementia	Vascular dementia	33	0	0	19.21	0	652
+year	2008	Northeast	vascular_dementia	Vascular dementia	68	11	16.18	26.94	0	1339
+year	2008	South	vascular_dementia	Vascular dementia	181	3	1.657	9.133	0	203.9
+year	2008	Southeast	vascular_dementia	Vascular dementia	309	9	2.913	19.71	0	932.1
+year	2008	Brazil	unspecified_dementia	Unspecified dementia	1198	23	1.92	19.66	0	859.9
+year	2008	Center-West	unspecified_dementia	Unspecified dementia	60	0	0	19.88	0	581.9
+year	2008	North	unspecified_dementia	Unspecified dementia	92	0	0	13.09	0	390.5
+year	2008	Northeast	unspecified_dementia	Unspecified dementia	140	2	1.429	18.26	0	657.9
+year	2008	South	unspecified_dementia	Unspecified dementia	113	0	0	14.31	0	520.4
+year	2008	Southeast	unspecified_dementia	Unspecified dementia	793	21	2.648	21.41	0	1019
+year	2008	Brazil	other_degenerative	Other degenerative diseases of the nervous system	1828	108	5.908	19.65	1.477	1290
+year	2008	Center-West	other_degenerative	Other degenerative diseases of the nervous system	155	3	1.935	24.65	0.6452	1557
+year	2008	North	other_degenerative	Other degenerative diseases of the nervous system	11	2	18.18	15.55	0	360.2
+year	2008	Northeast	other_degenerative	Other degenerative diseases of the nervous system	60	3	5	23.53	1.667	1173
+year	2008	South	other_degenerative	Other degenerative diseases of the nervous system	280	15	5.357	9.564	3.929	560.4
+year	2008	Southeast	other_degenerative	Other degenerative diseases of the nervous system	1322	85	6.43	21.06	1.059	1426
+year	2008	Brazil	epilepsy	Epilepsy and status epilepticus	4.391e+04	846	1.927	4.494	5.203	356.2
+year	2008	Center-West	epilepsy	Epilepsy and status epilepticus	3954	56	1.416	3.989	4.578	267.9
+year	2008	North	epilepsy	Epilepsy and status epilepticus	1512	30	1.984	5.159	3.77	292.9
+year	2008	Northeast	epilepsy	Epilepsy and status epilepticus	6296	191	3.034	4.823	4.161	288
+year	2008	South	epilepsy	Epilepsy and status epilepticus	1.01e+04	124	1.228	4.264	7.724	376.6
+year	2008	Southeast	epilepsy	Epilepsy and status epilepticus	2.205e+04	445	2.018	4.55	4.557	386.4
+year	2008	Brazil	stroke	Stroke	1.419e+05	2.727e+04	19.22	7.951	14.69	1332
+year	2008	Center-West	stroke	Stroke	8965	1827	20.38	7.478	15.69	1225
+year	2008	North	stroke	Stroke	7022	1236	17.6	8.382	9.541	942.7
+year	2008	Northeast	stroke	Stroke	3.311e+04	6536	19.74	7.469	11.04	1099
+year	2008	South	stroke	Stroke	2.794e+04	4729	16.92	7.4	20.24	1536
+year	2008	Southeast	stroke	Stroke	6.49e+04	1.294e+04	19.95	8.452	14.58	1420
+year	2009	Brazil	dementia	Alzheimer disease and other dementias	6088	288	4.731	13.82	0.7556	730.9
+year	2009	Center-West	dementia	Alzheimer disease and other dementias	416	6	1.442	15.71	0.2404	666.3
+year	2009	North	dementia	Alzheimer disease and other dementias	209	2	0.9569	9.306	0	422.5
+year	2009	Northeast	dementia	Alzheimer disease and other dementias	419	37	8.831	16.12	0.716	898.9
+year	2009	South	dementia	Alzheimer disease and other dementias	1658	48	2.895	9.745	0.6634	526.4
+year	2009	Southeast	dementia	Alzheimer disease and other dementias	3386	195	5.759	15.58	0.9155	837.2
+year	2009	Brazil	alzheimer	Alzheimer disease	710	92	12.96	10.63	1.69	669.5
+year	2009	Center-West	alzheimer	Alzheimer disease	30	1	3.333	7.1	0	407.3
+year	2009	North	alzheimer	Alzheimer disease	19	1	5.263	8.947	0	350.6
+year	2009	Northeast	alzheimer	Alzheimer disease	55	10	18.18	11.04	0	757.2
+year	2009	South	alzheimer	Alzheimer disease	193	19	9.845	8.637	1.036	461.2
+year	2009	Southeast	alzheimer	Alzheimer disease	413	61	14.77	11.85	2.421	788.8
+year	2009	Brazil	parkinson	Parkinson disease	790	33	4.177	8.827	2.025	704.7
+year	2009	Center-West	parkinson	Parkinson disease	47	1	2.128	8.043	0	532.7
+year	2009	North	parkinson	Parkinson disease	35	2	5.714	8.857	0	388.6
+year	2009	Northeast	parkinson	Parkinson disease	137	5	3.65	12.8	3.65	1025
+year	2009	South	parkinson	Parkinson disease	277	11	3.971	6.498	1.805	478.3
+year	2009	Southeast	parkinson	Parkinson disease	294	14	4.762	9.289	2.041	833.9
+year	2009	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1258	67	5.326	11.24	6.121	1163
+year	2009	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	81	4	4.938	25.86	17.28	2575
+year	2009	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	22	1	4.545	13	13.64	1999
+year	2009	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	233	19	8.155	13.68	6.867	1120
+year	2009	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	363	13	3.581	8.044	3.857	866
+year	2009	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	559	30	5.367	10.1	5.367	1137
+year	2009	Brazil	multiple_sclerosis	Multiple sclerosis	1697	24	1.414	7.829	1.591	599.2
+year	2009	Center-West	multiple_sclerosis	Multiple sclerosis	140	0	0	8.779	2.143	700.4
+year	2009	North	multiple_sclerosis	Multiple sclerosis	39	1	2.564	7.282	0	369.9
+year	2009	Northeast	multiple_sclerosis	Multiple sclerosis	174	5	2.874	14.65	2.299	803.8
+year	2009	South	multiple_sclerosis	Multiple sclerosis	473	5	1.057	6.484	1.057	506.1
+year	2009	Southeast	multiple_sclerosis	Multiple sclerosis	871	13	1.493	7.068	1.722	602.9
+year	2009	Brazil	huntington	Huntington disease	147	0	0	9.973	4.082	584.5
+year	2009	Center-West	huntington	Huntington disease	11	0	0	8.455	0	416.9
+year	2009	North	huntington	Huntington disease	1	0	0	4	0	179.5
+year	2009	Northeast	huntington	Huntington disease	52	0	0	11.06	3.846	500.2
+year	2009	South	huntington	Huntington disease	36	0	0	7.417	11.11	845.5
+year	2009	Southeast	huntington	Huntington disease	47	0	0	11.21	0	525.7
+year	2009	Brazil	vascular_dementia	Vascular dementia	462	18	3.896	16.04	0	771.3
+year	2009	Center-West	vascular_dementia	Vascular dementia	116	1	0.8621	16.52	0	676.4
+year	2009	North	vascular_dementia	Vascular dementia	14	0	0	11.64	0	530.3
+year	2009	Northeast	vascular_dementia	Vascular dementia	25	4	16	18.24	0	787.1
+year	2009	South	vascular_dementia	Vascular dementia	91	1	1.099	12.34	0	511.9
+year	2009	Southeast	vascular_dementia	Vascular dementia	216	12	5.556	17.37	0	945.2
+year	2009	Brazil	unspecified_dementia	Unspecified dementia	920	38	4.13	15.83	0	822.3
+year	2009	Center-West	unspecified_dementia	Unspecified dementia	41	0	0	15.68	0	453.4
+year	2009	North	unspecified_dementia	Unspecified dementia	112	0	0	9.223	0	393
+year	2009	Northeast	unspecified_dementia	Unspecified dementia	94	4	4.255	16.7	0	702.1
+year	2009	South	unspecified_dementia	Unspecified dementia	107	0	0	11.72	0	524.1
+year	2009	Southeast	unspecified_dementia	Unspecified dementia	566	34	6.007	17.78	0	1010
+year	2009	Brazil	other_degenerative	Other degenerative diseases of the nervous system	1940	125	6.443	13.42	1.753	1040
+year	2009	Center-West	other_degenerative	Other degenerative diseases of the nervous system	79	4	5.063	15.86	1.266	904.9
+year	2009	North	other_degenerative	Other degenerative diseases of the nervous system	24	0	0	6.875	0	386.6
+year	2009	Northeast	other_degenerative	Other degenerative diseases of the nervous system	163	16	9.816	13.74	1.84	986.9
+year	2009	South	other_degenerative	Other degenerative diseases of the nervous system	623	23	3.692	8.835	1.445	626.3
+year	2009	Southeast	other_degenerative	Other degenerative diseases of the nervous system	1051	82	7.802	16.06	1.998	1318
+year	2009	Brazil	epilepsy	Epilepsy and status epilepticus	4.662e+04	942	2.021	4.527	5.436	431.5
+year	2009	Center-West	epilepsy	Epilepsy and status epilepticus	4003	67	1.674	3.998	5.021	396.8
+year	2009	North	epilepsy	Epilepsy and status epilepticus	2150	46	2.14	4.607	4	335.8
+year	2009	Northeast	epilepsy	Epilepsy and status epilepticus	7743	233	3.009	4.935	3.745	351.5
+year	2009	South	epilepsy	Epilepsy and status epilepticus	1.026e+04	150	1.463	4.345	7.362	438.9
+year	2009	Southeast	epilepsy	Epilepsy and status epilepticus	2.247e+04	446	1.985	4.556	5.35	471
+year	2009	Brazil	stroke	Stroke	1.607e+05	3.05e+04	18.98	7.871	14.28	1505
+year	2009	Center-West	stroke	Stroke	1.015e+04	1958	19.3	8.142	16.24	1519
+year	2009	North	stroke	Stroke	9292	1622	17.46	8.218	10.42	1150
+year	2009	Northeast	stroke	Stroke	4.001e+04	7843	19.6	7.418	10.54	1246
+year	2009	South	stroke	Stroke	3.126e+04	5061	16.19	7.11	18.79	1721
+year	2009	Southeast	stroke	Stroke	6.995e+04	1.401e+04	20.03	8.385	14.63	1602
+year	2010	Brazil	dementia	Alzheimer disease and other dementias	6285	315	5.012	14.42	0.6842	775.8
+year	2010	Center-West	dementia	Alzheimer disease and other dementias	555	9	1.622	18.2	0	749.1
+year	2010	North	dementia	Alzheimer disease and other dementias	299	4	1.338	10.44	1.003	548.1
+year	2010	Northeast	dementia	Alzheimer disease and other dementias	450	42	9.333	15.16	0.6667	912.5
+year	2010	South	dementia	Alzheimer disease and other dementias	1582	49	3.097	11.14	0.6953	643.2
+year	2010	Southeast	dementia	Alzheimer disease and other dementias	3399	211	6.208	15.58	0.7649	843.8
+year	2010	Brazil	alzheimer	Alzheimer disease	847	124	14.64	12.02	1.771	715
+year	2010	Center-West	alzheimer	Alzheimer disease	43	5	11.63	12.07	0	388.9
+year	2010	North	alzheimer	Alzheimer disease	31	2	6.452	6.161	3.226	376.2
+year	2010	Northeast	alzheimer	Alzheimer disease	68	17	25	18.13	1.471	1274
+year	2010	South	alzheimer	Alzheimer disease	238	20	8.403	11.5	0.8403	532.6
+year	2010	Southeast	alzheimer	Alzheimer disease	467	80	17.13	11.77	2.355	779.1
+year	2010	Brazil	parkinson	Parkinson disease	740	35	4.73	9.309	5.676	1122
+year	2010	Center-West	parkinson	Parkinson disease	45	0	0	8.644	2.222	502.7
+year	2010	North	parkinson	Parkinson disease	27	1	3.704	7.111	3.704	387.5
+year	2010	Northeast	parkinson	Parkinson disease	140	9	6.429	13.1	0.7143	726.2
+year	2010	South	parkinson	Parkinson disease	211	10	4.739	7.322	1.422	536.3
+year	2010	Southeast	parkinson	Parkinson disease	317	15	4.732	9.24	11.36	1836
+year	2010	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1268	53	4.18	12.92	6.703	1707
+year	2010	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	60	3	5	24.22	15	2231
+year	2010	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	33	1	3.03	22.79	27.27	5946
+year	2010	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	292	10	3.425	13.49	6.507	1362
+year	2010	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	296	9	3.041	10.33	5.405	1784
+year	2010	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	587	30	5.111	12.23	5.451	1548
+year	2010	Brazil	multiple_sclerosis	Multiple sclerosis	1666	31	1.861	7.728	1.801	670.7
+year	2010	Center-West	multiple_sclerosis	Multiple sclerosis	114	5	4.386	7.781	1.754	667.5
+year	2010	North	multiple_sclerosis	Multiple sclerosis	49	4	8.163	8.857	6.122	942.2
+year	2010	Northeast	multiple_sclerosis	Multiple sclerosis	152	5	3.289	13.38	2.632	899.1
+year	2010	South	multiple_sclerosis	Multiple sclerosis	504	3	0.5952	7.359	1.984	694.4
+year	2010	Southeast	multiple_sclerosis	Multiple sclerosis	847	14	1.653	6.861	1.299	600.3
+year	2010	Brazil	huntington	Huntington disease	119	4	3.361	11.98	6.723	1156
+year	2010	Center-West	huntington	Huntington disease	9	0	0	10.22	0	469.6
+year	2010	North	huntington	Huntington disease	4	0	0	13.75	0	517.7
+year	2010	Northeast	huntington	Huntington disease	42	0	0	14.55	11.9	2124
+year	2010	South	huntington	Huntington disease	27	1	3.704	6.815	7.407	647.3
+year	2010	Southeast	huntington	Huntington disease	37	3	8.108	13.08	2.703	663.1
+year	2010	Brazil	vascular_dementia	Vascular dementia	385	25	6.494	14.41	0.2597	772.4
+year	2010	Center-West	vascular_dementia	Vascular dementia	90	0	0	17.59	0	760.8
+year	2010	North	vascular_dementia	Vascular dementia	18	0	0	7.389	0	369.3
+year	2010	Northeast	vascular_dementia	Vascular dementia	29	5	17.24	12.31	0	759.8
+year	2010	South	vascular_dementia	Vascular dementia	66	3	4.545	13.71	0	765.7
+year	2010	Southeast	vascular_dementia	Vascular dementia	182	17	9.341	14.12	0.5495	822.4
+year	2010	Brazil	unspecified_dementia	Unspecified dementia	1084	35	3.229	14.35	0	783.2
+year	2010	Center-West	unspecified_dementia	Unspecified dementia	51	1	1.961	16.78	0	251.8
+year	2010	North	unspecified_dementia	Unspecified dementia	137	1	0.7299	6.949	0	330.4
+year	2010	Northeast	unspecified_dementia	Unspecified dementia	131	6	4.58	11.67	0	624.9
+year	2010	South	unspecified_dementia	Unspecified dementia	98	3	3.061	14.26	0	810.5
+year	2010	Southeast	unspecified_dementia	Unspecified dementia	667	24	3.598	16.22	0	944
+year	2010	Brazil	other_degenerative	Other degenerative diseases of the nervous system	1732	114	6.582	15.46	1.559	1043
+year	2010	Center-West	other_degenerative	Other degenerative diseases of the nervous system	82	2	2.439	17.24	0	706.5
+year	2010	North	other_degenerative	Other degenerative diseases of the nervous system	21	1	4.762	8.238	9.524	1439
+year	2010	Northeast	other_degenerative	Other degenerative diseases of the nervous system	140	11	7.857	17.69	1.429	1210
+year	2010	South	other_degenerative	Other degenerative diseases of the nervous system	398	17	4.271	10.12	2.261	720.7
+year	2010	Southeast	other_degenerative	Other degenerative diseases of the nervous system	1091	83	7.608	17.13	1.283	1157
+year	2010	Brazil	epilepsy	Epilepsy and status epilepticus	4.785e+04	1065	2.226	4.571	6.023	468.3
+year	2010	Center-West	epilepsy	Epilepsy and status epilepticus	3834	70	1.826	4.159	6.938	455.7
+year	2010	North	epilepsy	Epilepsy and status epilepticus	2059	32	1.554	4.77	3.983	345
+year	2010	Northeast	epilepsy	Epilepsy and status epilepticus	8765	284	3.24	4.821	4.073	370.4
+year	2010	South	epilepsy	Epilepsy and status epilepticus	1.007e+04	138	1.371	4.447	8.601	498.4
+year	2010	Southeast	epilepsy	Epilepsy and status epilepticus	2.312e+04	541	2.34	4.582	5.671	505.4
+year	2010	Brazil	stroke	Stroke	1.679e+05	3.16e+04	18.82	7.983	13.94	1512
+year	2010	Center-West	stroke	Stroke	1.107e+04	1982	17.91	9.068	14.59	1443
+year	2010	North	stroke	Stroke	8988	1725	19.19	8.176	13.9	1340
+year	2010	Northeast	stroke	Stroke	4.217e+04	7965	18.89	7.334	9.296	1161
+year	2010	South	stroke	Stroke	3.168e+04	5134	16.21	7.088	18.66	1722
+year	2010	Southeast	stroke	Stroke	7.401e+04	1.479e+04	19.99	8.55	14.47	1653
+year	2011	Brazil	dementia	Alzheimer disease and other dementias	5707	266	4.661	14.27	1.016	824
+year	2011	Center-West	dementia	Alzheimer disease and other dementias	327	2	0.6116	17.29	0.3058	796
+year	2011	North	dementia	Alzheimer disease and other dementias	215	1	0.4651	10.21	0.4651	538.5
+year	2011	Northeast	dementia	Alzheimer disease and other dementias	416	27	6.49	14.56	1.442	896.9
+year	2011	South	dementia	Alzheimer disease and other dementias	1572	58	3.69	11.5	1.272	694.7
+year	2011	Southeast	dementia	Alzheimer disease and other dementias	3177	178	5.603	15.57	0.9443	900.7
+year	2011	Brazil	alzheimer	Alzheimer disease	864	103	11.92	10.73	1.505	612.6
+year	2011	Center-West	alzheimer	Alzheimer disease	26	0	0	5.077	0	335.2
+year	2011	North	alzheimer	Alzheimer disease	28	0	0	10.32	0	491.9
+year	2011	Northeast	alzheimer	Alzheimer disease	75	11	14.67	10.01	5.333	915.5
+year	2011	South	alzheimer	Alzheimer disease	260	21	8.077	13.99	1.154	602.6
+year	2011	Southeast	alzheimer	Alzheimer disease	475	71	14.95	9.385	1.263	592.6
+year	2011	Brazil	parkinson	Parkinson disease	803	41	5.106	9.816	2.74	965.9
+year	2011	Center-West	parkinson	Parkinson disease	29	3	10.34	5.759	6.897	644.4
+year	2011	North	parkinson	Parkinson disease	32	2	6.25	8.594	3.125	672
+year	2011	Northeast	parkinson	Parkinson disease	159	5	3.145	18.09	1.887	938.3
+year	2011	South	parkinson	Parkinson disease	227	8	3.524	6.498	0.8811	484.8
+year	2011	Southeast	parkinson	Parkinson disease	356	23	6.461	8.677	3.933	1338
+year	2011	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1307	56	4.285	14.02	8.416	1952
+year	2011	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	56	3	5.357	20.45	19.64	2976
+year	2011	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	35	0	0	12.57	11.43	3168
+year	2011	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	411	17	4.136	17.07	12.41	2496
+year	2011	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	256	10	3.906	9.605	5.859	1332
+year	2011	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	549	26	4.736	13.23	5.282	1652
+year	2011	Brazil	multiple_sclerosis	Multiple sclerosis	1793	28	1.562	7.822	1.84	672.7
+year	2011	Center-West	multiple_sclerosis	Multiple sclerosis	152	3	1.974	8.592	2.632	550.4
+year	2011	North	multiple_sclerosis	Multiple sclerosis	100	2	2	6.9	3	570.9
+year	2011	Northeast	multiple_sclerosis	Multiple sclerosis	163	4	2.454	12.4	4.908	851.1
+year	2011	South	multiple_sclerosis	Multiple sclerosis	478	5	1.046	6.833	0.8368	556.1
+year	2011	Southeast	multiple_sclerosis	Multiple sclerosis	900	14	1.556	7.49	1.556	734.3
+year	2011	Brazil	huntington	Huntington disease	127	6	4.724	11.93	8.661	1390
+year	2011	Center-West	huntington	Huntington disease	9	0	0	7.778	22.22	2054
+year	2011	North	huntington	Huntington disease	3	0	0	9	0	409.6
+year	2011	Northeast	huntington	Huntington disease	35	3	8.571	13.34	2.857	620.7
+year	2011	South	huntington	Huntington disease	28	1	3.571	7.893	3.571	688.8
+year	2011	Southeast	huntington	Huntington disease	52	2	3.846	14.04	13.46	2226
+year	2011	Brazil	vascular_dementia	Vascular dementia	276	15	5.435	12.86	0	799.3
+year	2011	Center-West	vascular_dementia	Vascular dementia	5	0	0	15.8	0	334.3
+year	2011	North	vascular_dementia	Vascular dementia	7	0	0	15.86	0	937.2
+year	2011	Northeast	vascular_dementia	Vascular dementia	25	1	4	16.88	0	1196
+year	2011	South	vascular_dementia	Vascular dementia	71	4	5.634	13.83	0	833.7
+year	2011	Southeast	vascular_dementia	Vascular dementia	168	10	5.952	11.64	0	733.8
+year	2011	Brazil	unspecified_dementia	Unspecified dementia	1032	42	4.07	15.96	0	894.4
+year	2011	Center-West	unspecified_dementia	Unspecified dementia	48	0	0	15.23	0	425.3
+year	2011	North	unspecified_dementia	Unspecified dementia	114	0	0	8.237	0	305.5
+year	2011	Northeast	unspecified_dementia	Unspecified dementia	75	8	10.67	18.45	0	785.1
+year	2011	South	unspecified_dementia	Unspecified dementia	151	1	0.6623	12.34	0	677.1
+year	2011	Southeast	unspecified_dementia	Unspecified dementia	644	33	5.124	17.93	0	1097
+year	2011	Brazil	other_degenerative	Other degenerative diseases of the nervous system	1813	91	5.019	14.23	2.482	1060
+year	2011	Center-West	other_degenerative	Other degenerative diseases of the nervous system	57	2	3.509	12.54	1.754	678.6
+year	2011	North	other_degenerative	Other degenerative diseases of the nervous system	31	1	3.226	5.839	3.226	938.8
+year	2011	Northeast	other_degenerative	Other degenerative diseases of the nervous system	181	6	3.315	14.02	1.105	925.8
+year	2011	South	other_degenerative	Other degenerative diseases of the nervous system	482	25	5.187	8.346	3.527	707.5
+year	2011	Southeast	other_degenerative	Other degenerative diseases of the nervous system	1062	57	5.367	17.27	2.26	1267
+year	2011	Brazil	epilepsy	Epilepsy and status epilepticus	4.909e+04	1102	2.245	4.614	6.182	512.1
+year	2011	Center-West	epilepsy	Epilepsy and status epilepticus	3889	63	1.62	4.001	6.248	487.8
+year	2011	North	epilepsy	Epilepsy and status epilepticus	2506	44	1.756	4.935	3.871	359.9
+year	2011	Northeast	epilepsy	Epilepsy and status epilepticus	9077	318	3.503	4.958	4.164	409.4
+year	2011	South	epilepsy	Epilepsy and status epilepticus	9966	146	1.465	4.411	8.409	532.1
+year	2011	Southeast	epilepsy	Epilepsy and status epilepticus	2.366e+04	531	2.245	4.634	6.252	563.2
+year	2011	Brazil	stroke	Stroke	1.748e+05	3.111e+04	17.8	7.964	13.55	1459
+year	2011	Center-West	stroke	Stroke	1.103e+04	1928	17.47	8.852	14.79	1492
+year	2011	North	stroke	Stroke	9415	1790	19.01	7.882	12.51	1317
+year	2011	Northeast	stroke	Stroke	4.734e+04	8916	18.83	7.716	9.163	1168
+year	2011	South	stroke	Stroke	3.122e+04	4570	14.64	7.021	18.01	1599
+year	2011	Southeast	stroke	Stroke	7.579e+04	1.39e+04	18.35	8.388	14.41	1597
+year	2012	Brazil	dementia	Alzheimer disease and other dementias	5533	315	5.693	14.87	1.265	899.9
+year	2012	Center-West	dementia	Alzheimer disease and other dementias	367	8	2.18	17.82	0.8174	822.8
+year	2012	North	dementia	Alzheimer disease and other dementias	128	5	3.906	9.508	2.344	681.9
+year	2012	Northeast	dementia	Alzheimer disease and other dementias	608	50	8.224	15.21	2.303	1233
+year	2012	South	dementia	Alzheimer disease and other dementias	1426	62	4.348	13.4	1.052	812.7
+year	2012	Southeast	dementia	Alzheimer disease and other dementias	3004	190	6.325	15.37	1.165	892.7
+year	2012	Brazil	alzheimer	Alzheimer disease	922	139	15.08	11.05	1.735	669.4
+year	2012	Center-West	alzheimer	Alzheimer disease	30	3	10	5.9	6.667	413.2
+year	2012	North	alzheimer	Alzheimer disease	23	4	17.39	10.39	0	502.1
+year	2012	Northeast	alzheimer	Alzheimer disease	75	22	29.33	11.83	2.667	871.8
+year	2012	South	alzheimer	Alzheimer disease	277	27	9.747	10.65	1.083	596.4
+year	2012	Southeast	alzheimer	Alzheimer disease	517	83	16.05	11.49	1.741	701.4
+year	2012	Brazil	parkinson	Parkinson disease	713	37	5.189	10.02	2.805	778.5
+year	2012	Center-West	parkinson	Parkinson disease	39	1	2.564	7.103	0	410.4
+year	2012	North	parkinson	Parkinson disease	26	2	7.692	8.192	0	463.1
+year	2012	Northeast	parkinson	Parkinson disease	180	6	3.333	13.44	1.667	676.1
+year	2012	South	parkinson	Parkinson disease	156	6	3.846	7.59	1.282	581.3
+year	2012	Southeast	parkinson	Parkinson disease	312	22	7.051	9.772	4.808	1008
+year	2012	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1232	66	5.357	14.02	12.5	2525
+year	2012	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	69	6	8.696	24.39	24.64	3650
+year	2012	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	21	0	0	17.86	38.1	5389
+year	2012	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	252	18	7.143	16.94	28.57	4543
+year	2012	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	312	11	3.526	10.54	6.09	1760
+year	2012	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	578	31	5.363	13.25	6.574	1819
+year	2012	Brazil	multiple_sclerosis	Multiple sclerosis	1806	21	1.163	7.736	2.049	713.1
+year	2012	Center-West	multiple_sclerosis	Multiple sclerosis	91	1	1.099	8.121	4.396	563.2
+year	2012	North	multiple_sclerosis	Multiple sclerosis	71	4	5.634	12.76	4.225	797.5
+year	2012	Northeast	multiple_sclerosis	Multiple sclerosis	158	4	2.532	12.62	6.962	911.9
+year	2012	South	multiple_sclerosis	Multiple sclerosis	522	6	1.149	6.828	0.7663	637.8
+year	2012	Southeast	multiple_sclerosis	Multiple sclerosis	964	6	0.6224	7.022	1.556	729.3
+year	2012	Brazil	huntington	Huntington disease	153	5	3.268	12.1	11.11	2080
+year	2012	Center-West	huntington	Huntington disease	5	0	0	27.6	0	928.7
+year	2012	North	huntington	Huntington disease	6	0	0	5	16.67	705.6
+year	2012	Northeast	huntington	Huntington disease	45	1	2.222	10.69	8.889	1465
+year	2012	South	huntington	Huntington disease	31	1	3.226	10.1	6.452	737.1
+year	2012	Southeast	huntington	Huntington disease	66	3	4.545	13.47	15.15	3341
+year	2012	Brazil	vascular_dementia	Vascular dementia	246	9	3.659	14.98	0	795.3
+year	2012	Center-West	vascular_dementia	Vascular dementia	7	0	0	19	0	523.9
+year	2012	North	vascular_dementia	Vascular dementia	10	0	0	7.5	0	228.5
+year	2012	Northeast	vascular_dementia	Vascular dementia	14	2	14.29	17.64	0	1096
+year	2012	South	vascular_dementia	Vascular dementia	78	2	2.564	17.32	0	979.6
+year	2012	Southeast	vascular_dementia	Vascular dementia	137	5	3.65	13.71	0	714.8
+year	2012	Brazil	unspecified_dementia	Unspecified dementia	922	39	4.23	16.43	0.1085	959.5
+year	2012	Center-West	unspecified_dementia	Unspecified dementia	42	0	0	14.05	0	458.9
+year	2012	North	unspecified_dementia	Unspecified dementia	42	0	0	6.452	0	162.6
+year	2012	Northeast	unspecified_dementia	Unspecified dementia	57	4	7.018	16.25	0	827
+year	2012	South	unspecified_dementia	Unspecified dementia	123	1	0.813	16.49	0	945.9
+year	2012	Southeast	unspecified_dementia	Unspecified dementia	658	34	5.167	17.22	0.152	1056
+year	2012	Brazil	other_degenerative	Other degenerative diseases of the nervous system	1903	117	6.148	14.19	2.785	1137
+year	2012	Center-West	other_degenerative	Other degenerative diseases of the nervous system	102	5	4.902	11.44	0.9804	674.7
+year	2012	North	other_degenerative	Other degenerative diseases of the nervous system	20	1	5	9.65	15	2506
+year	2012	Northeast	other_degenerative	Other degenerative diseases of the nervous system	416	21	5.048	15.82	2.885	1423
+year	2012	South	other_degenerative	Other degenerative diseases of the nervous system	482	28	5.809	9.834	2.49	809
+year	2012	Southeast	other_degenerative	Other degenerative diseases of the nervous system	883	62	7.022	16.23	2.831	1203
+year	2012	Brazil	epilepsy	Epilepsy and status epilepticus	4.793e+04	1007	2.101	4.642	6.097	530.2
+year	2012	Center-West	epilepsy	Epilepsy and status epilepticus	3884	56	1.442	4.034	5.484	483.3
+year	2012	North	epilepsy	Epilepsy and status epilepticus	2576	54	2.096	4.612	4.425	372.1
+year	2012	Northeast	epilepsy	Epilepsy and status epilepticus	8887	316	3.556	4.972	4.4	433.6
+year	2012	South	epilepsy	Epilepsy and status epilepticus	9943	121	1.217	4.345	7.885	541.7
+year	2012	Southeast	epilepsy	Epilepsy and status epilepticus	2.264e+04	460	2.032	4.751	6.273	589.1
+year	2012	Brazil	stroke	Stroke	1.725e+05	3.034e+04	17.58	8.07	14.52	1539
+year	2012	Center-West	stroke	Stroke	1.069e+04	1828	17.11	9.178	18.29	1760
+year	2012	North	stroke	Stroke	9728	1929	19.83	7.866	14.21	1410
+year	2012	Northeast	stroke	Stroke	4.455e+04	8423	18.91	7.569	10.28	1238
+year	2012	South	stroke	Stroke	3.173e+04	4481	14.12	7.296	19.08	1726
+year	2012	Southeast	stroke	Stroke	7.583e+04	1.367e+04	18.03	8.558	14.6	1623
+year	2013	Brazil	dementia	Alzheimer disease and other dementias	5878	340	5.784	13.64	1.225	825.3
+year	2013	Center-West	dementia	Alzheimer disease and other dementias	252	7	2.778	14.8	1.19	778.1
+year	2013	North	dementia	Alzheimer disease and other dementias	86	6	6.977	10.29	4.651	999.3
+year	2013	Northeast	dementia	Alzheimer disease and other dementias	590	36	6.102	15.13	2.881	1081
+year	2013	South	dementia	Alzheimer disease and other dementias	1687	75	4.446	12.02	1.008	752.8
+year	2013	Southeast	dementia	Alzheimer disease and other dementias	3263	216	6.62	14.2	0.95	815.6
+year	2013	Brazil	alzheimer	Alzheimer disease	1002	135	13.47	9.986	1.697	664.3
+year	2013	Center-West	alzheimer	Alzheimer disease	51	3	5.882	7.843	1.961	486
+year	2013	North	alzheimer	Alzheimer disease	27	4	14.81	10.26	0	397.1
+year	2013	Northeast	alzheimer	Alzheimer disease	74	8	10.81	13.26	4.054	983.2
+year	2013	South	alzheimer	Alzheimer disease	258	40	15.5	9.143	1.55	642
+year	2013	Southeast	alzheimer	Alzheimer disease	592	80	13.51	10.12	1.52	661.8
+year	2013	Brazil	parkinson	Parkinson disease	818	35	4.279	8.133	3.178	1216
+year	2013	Center-West	parkinson	Parkinson disease	34	2	5.882	8.176	8.824	1478
+year	2013	North	parkinson	Parkinson disease	42	4	9.524	10.1	2.381	905.9
+year	2013	Northeast	parkinson	Parkinson disease	233	5	2.146	7.906	3.004	721.3
+year	2013	South	parkinson	Parkinson disease	198	10	5.051	7.768	3.03	1253
+year	2013	Southeast	parkinson	Parkinson disease	311	14	4.502	8.267	2.894	1576
+year	2013	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1131	40	3.537	14.71	12.2	2473
+year	2013	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	58	3	5.172	20.78	25.86	5249
+year	2013	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	24	1	4.167	17.17	33.33	4919
+year	2013	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	216	8	3.704	17.76	16.67	3011
+year	2013	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	295	8	2.712	11.37	9.492	1876
+year	2013	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	538	20	3.717	14.55	9.48	2176
+year	2013	Brazil	multiple_sclerosis	Multiple sclerosis	1793	20	1.115	7.302	1.896	730.2
+year	2013	Center-West	multiple_sclerosis	Multiple sclerosis	93	0	0	6.323	4.301	445.1
+year	2013	North	multiple_sclerosis	Multiple sclerosis	51	1	1.961	9.588	5.882	1409
+year	2013	Northeast	multiple_sclerosis	Multiple sclerosis	157	3	1.911	14.22	3.822	1130
+year	2013	South	multiple_sclerosis	Multiple sclerosis	583	6	1.029	6.851	1.887	638.6
+year	2013	Southeast	multiple_sclerosis	Multiple sclerosis	909	10	1.1	6.37	1.1	710.9
+year	2013	Brazil	huntington	Huntington disease	131	3	2.29	8.405	2.29	553.8
+year	2013	Center-West	huntington	Huntington disease	10	1	10	8.9	10	763.3
+year	2013	North	huntington	Huntington disease	10	0	0	7.7	0	238.5
+year	2013	Northeast	huntington	Huntington disease	41	0	0	9.293	2.439	535.2
+year	2013	South	huntington	Huntington disease	22	1	4.545	6.636	0	717
+year	2013	Southeast	huntington	Huntington disease	48	1	2.083	8.5	2.083	516.9
+year	2013	Brazil	vascular_dementia	Vascular dementia	404	12	2.97	16.41	0	909.1
+year	2013	Center-West	vascular_dementia	Vascular dementia	5	0	0	6.6	0	323.5
+year	2013	North	vascular_dementia	Vascular dementia	4	0	0	7	0	440.3
+year	2013	Northeast	vascular_dementia	Vascular dementia	27	2	7.407	14.56	0	931.9
+year	2013	South	vascular_dementia	Vascular dementia	145	1	0.6897	18.01	0	1072
+year	2013	Southeast	vascular_dementia	Vascular dementia	223	9	4.036	15.97	0	821.6
+year	2013	Brazil	unspecified_dementia	Unspecified dementia	1023	80	7.82	15.73	0	959.8
+year	2013	Center-West	unspecified_dementia	Unspecified dementia	27	0	0	21.26	0	1104
+year	2013	North	unspecified_dementia	Unspecified dementia	7	0	0	4.286	0	137.5
+year	2013	Northeast	unspecified_dementia	Unspecified dementia	65	4	6.154	18.55	0	840.5
+year	2013	South	unspecified_dementia	Unspecified dementia	235	7	2.979	14.65	0	879.4
+year	2013	Southeast	unspecified_dementia	Unspecified dementia	689	69	10.01	15.73	0	1001
+year	2013	Brazil	other_degenerative	Other degenerative diseases of the nervous system	2154	106	4.921	12.53	2.507	938.9
+year	2013	Center-West	other_degenerative	Other degenerative diseases of the nervous system	79	4	5.063	7.975	2.532	653
+year	2013	North	other_degenerative	Other degenerative diseases of the nervous system	30	2	6.667	13	13.33	2195
+year	2013	Northeast	other_degenerative	Other degenerative diseases of the nervous system	378	21	5.556	14.51	3.704	1149
+year	2013	South	other_degenerative	Other degenerative diseases of the nervous system	743	24	3.23	9.669	1.75	643.9
+year	2013	Southeast	other_degenerative	Other degenerative diseases of the nervous system	924	55	5.952	14.39	2.273	1074
+year	2013	Brazil	epilepsy	Epilepsy and status epilepticus	4.914e+04	1059	2.155	4.821	6.367	576
+year	2013	Center-West	epilepsy	Epilepsy and status epilepticus	4335	73	1.684	4.335	7.29	530.2
+year	2013	North	epilepsy	Epilepsy and status epilepticus	2666	40	1.5	4.979	5.064	380
+year	2013	Northeast	epilepsy	Epilepsy and status epilepticus	9790	269	2.748	5.047	4.127	481.4
+year	2013	South	epilepsy	Epilepsy and status epilepticus	9960	140	1.406	4.506	8.313	609.7
+year	2013	Southeast	epilepsy	Epilepsy and status epilepticus	2.239e+04	537	2.398	4.937	6.458	634.6
+year	2013	Brazil	stroke	Stroke	1.776e+05	3.035e+04	17.09	8.168	15.1	1624
+year	2013	Center-West	stroke	Stroke	1.121e+04	1909	17.02	8.022	18.39	1700
+year	2013	North	stroke	Stroke	1.053e+04	1926	18.3	7.72	15.12	1482
+year	2013	Northeast	stroke	Stroke	4.621e+04	8305	17.97	7.776	11.14	1377
+year	2013	South	stroke	Stroke	3.274e+04	4572	13.96	7.646	19.51	1836
+year	2013	Southeast	stroke	Stroke	7.686e+04	1.364e+04	17.74	8.709	15.13	1691
+year	2014	Brazil	dementia	Alzheimer disease and other dementias	6059	348	5.744	12.61	1.37	773.6
+year	2014	Center-West	dementia	Alzheimer disease and other dementias	175	10	5.714	12.14	2.857	816.4
+year	2014	North	dementia	Alzheimer disease and other dementias	114	6	5.263	11.39	1.754	757.3
+year	2014	Northeast	dementia	Alzheimer disease and other dementias	768	39	5.078	11.28	4.036	871.7
+year	2014	South	dementia	Alzheimer disease and other dementias	1716	87	5.07	11.7	0.9324	704.6
+year	2014	Southeast	dementia	Alzheimer disease and other dementias	3286	206	6.269	13.47	0.8825	784.9
+year	2014	Brazil	alzheimer	Alzheimer disease	1202	147	12.23	11.51	0.9983	735.3
+year	2014	Center-West	alzheimer	Alzheimer disease	48	4	8.333	7.604	4.167	593.3
+year	2014	North	alzheimer	Alzheimer disease	44	2	4.545	10.45	0	466.6
+year	2014	Northeast	alzheimer	Alzheimer disease	90	12	13.33	12.1	1.111	810.3
+year	2014	South	alzheimer	Alzheimer disease	335	55	16.42	9.531	1.194	646.5
+year	2014	Southeast	alzheimer	Alzheimer disease	685	74	10.8	12.73	0.7299	796
+year	2014	Brazil	parkinson	Parkinson disease	1144	31	2.71	7.904	5.769	1873
+year	2014	Center-West	parkinson	Parkinson disease	61	2	3.279	6.393	1.639	1432
+year	2014	North	parkinson	Parkinson disease	46	1	2.174	7.826	2.174	818.3
+year	2014	Northeast	parkinson	Parkinson disease	281	8	2.847	9.434	4.27	960.5
+year	2014	South	parkinson	Parkinson disease	327	12	3.67	6.128	2.141	2917
+year	2014	Southeast	parkinson	Parkinson disease	429	8	1.865	8.478	10.49	1851
+year	2014	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1165	56	4.807	15.48	12.02	2648
+year	2014	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	45	3	6.667	26.6	26.67	4598
+year	2014	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	47	2	4.255	21.55	29.79	4336
+year	2014	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	252	12	4.762	22.2	16.67	3320
+year	2014	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	328	15	4.573	9.555	6.707	1524
+year	2014	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	493	24	4.868	14.39	10.14	2713
+year	2014	Brazil	multiple_sclerosis	Multiple sclerosis	2021	35	1.732	7.443	2.474	800.9
+year	2014	Center-West	multiple_sclerosis	Multiple sclerosis	74	0	0	7.946	2.703	553
+year	2014	North	multiple_sclerosis	Multiple sclerosis	60	0	0	10.43	5	959.2
+year	2014	Northeast	multiple_sclerosis	Multiple sclerosis	236	4	1.695	11.28	3.814	841.8
+year	2014	South	multiple_sclerosis	Multiple sclerosis	578	9	1.557	6.948	1.557	838.2
+year	2014	Southeast	multiple_sclerosis	Multiple sclerosis	1073	22	2.05	6.664	2.516	780.1
+year	2014	Brazil	huntington	Huntington disease	66	2	3.03	9.818	4.545	645.6
+year	2014	Center-West	huntington	Huntington disease	5	0	0	11.4	0	504.6
+year	2014	North	huntington	Huntington disease	3	0	0	19	0	1070
+year	2014	Northeast	huntington	Huntington disease	13	0	0	13.23	7.692	716
+year	2014	South	huntington	Huntington disease	13	1	7.692	5.692	0	548.9
+year	2014	Southeast	huntington	Huntington disease	32	1	3.125	9	6.25	638.4
+year	2014	Brazil	vascular_dementia	Vascular dementia	431	16	3.712	13.6	0.464	832.9
+year	2014	Center-West	vascular_dementia	Vascular dementia	5	0	0	4.4	0	171.8
+year	2014	North	vascular_dementia	Vascular dementia	11	0	0	14.91	0	770.4
+year	2014	Northeast	vascular_dementia	Vascular dementia	62	2	3.226	5.935	3.226	530.7
+year	2014	South	vascular_dementia	Vascular dementia	157	5	3.185	17.96	0	1087
+year	2014	Southeast	vascular_dementia	Vascular dementia	196	9	4.592	12.68	0	745.7
+year	2014	Brazil	unspecified_dementia	Unspecified dementia	997	71	7.121	13.91	0	837.8
+year	2014	Center-West	unspecified_dementia	Unspecified dementia	29	1	3.448	15.76	0	776.8
+year	2014	North	unspecified_dementia	Unspecified dementia	13	0	0	7.154	0	383
+year	2014	Northeast	unspecified_dementia	Unspecified dementia	76	4	5.263	16.43	0	885.2
+year	2014	South	unspecified_dementia	Unspecified dementia	241	5	2.075	13.41	0	788.5
+year	2014	Southeast	unspecified_dementia	Unspecified dementia	638	61	9.561	13.85	0	862.8
+year	2014	Brazil	other_degenerative	Other degenerative diseases of the nervous system	2027	100	4.933	12.77	3.404	958.9
+year	2014	Center-West	other_degenerative	Other degenerative diseases of the nervous system	67	4	5.97	12.09	4.478	972.2
+year	2014	North	other_degenerative	Other degenerative diseases of the nervous system	38	3	7.895	12.74	5.263	1216
+year	2014	Northeast	other_degenerative	Other degenerative diseases of the nervous system	248	20	8.065	16.99	11.29	1631
+year	2014	South	other_degenerative	Other degenerative diseases of the nervous system	735	19	2.585	10.35	1.633	623.7
+year	2014	Southeast	other_degenerative	Other degenerative diseases of the nervous system	939	54	5.751	13.6	2.556	1032
+year	2014	Brazil	epilepsy	Epilepsy and status epilepticus	4.955e+04	992	2.002	4.898	6.952	624.6
+year	2014	Center-West	epilepsy	Epilepsy and status epilepticus	3829	67	1.75	4.604	7.887	588
+year	2014	North	epilepsy	Epilepsy and status epilepticus	2821	42	1.489	4.905	4.644	409.6
+year	2014	Northeast	epilepsy	Epilepsy and status epilepticus	1.007e+04	282	2.802	5.267	5.086	568.4
+year	2014	South	epilepsy	Epilepsy and status epilepticus	1.037e+04	142	1.37	4.391	8.586	638.2
+year	2014	Southeast	epilepsy	Epilepsy and status epilepticus	2.247e+04	459	2.043	5.017	7.164	676.6
+year	2014	Brazil	stroke	Stroke	1.846e+05	3.056e+04	16.55	8.188	15.02	1649
+year	2014	Center-West	stroke	Stroke	1.135e+04	1890	16.66	8.19	18.12	1778
+year	2014	North	stroke	Stroke	1.133e+04	1965	17.34	8.003	14.33	1557
+year	2014	Northeast	stroke	Stroke	4.922e+04	8469	17.21	8.061	11.06	1435
+year	2014	South	stroke	Stroke	3.433e+04	4686	13.65	7.571	18.68	1771
+year	2014	Southeast	stroke	Stroke	7.84e+04	1.354e+04	17.28	8.565	15.56	1724
+year	2015	Brazil	dementia	Alzheimer disease and other dementias	6576	445	6.767	14.15	1.597	842.8
+year	2015	Center-West	dementia	Alzheimer disease and other dementias	250	14	5.6	10.89	1.6	750.8
+year	2015	North	dementia	Alzheimer disease and other dementias	89	8	8.989	8.843	2.247	667.5
+year	2015	Northeast	dementia	Alzheimer disease and other dementias	816	53	6.495	14.24	2.696	1062
+year	2015	South	dementia	Alzheimer disease and other dementias	1663	108	6.494	11.29	1.383	768.8
+year	2015	Southeast	dementia	Alzheimer disease and other dementias	3758	262	6.972	15.73	1.437	838.2
+year	2015	Brazil	alzheimer	Alzheimer disease	1614	190	11.77	13.78	1.673	711.9
+year	2015	Center-West	alzheimer	Alzheimer disease	51	3	5.882	9.922	0	569.3
+year	2015	North	alzheimer	Alzheimer disease	42	4	9.524	7.071	2.381	638.3
+year	2015	Northeast	alzheimer	Alzheimer disease	144	19	13.19	11.78	2.778	809
+year	2015	South	alzheimer	Alzheimer disease	337	46	13.65	8.751	1.78	671.9
+year	2015	Southeast	alzheimer	Alzheimer disease	1040	118	11.35	16.15	1.538	721.4
+year	2015	Brazil	parkinson	Parkinson disease	1138	44	3.866	8.792	5.185	1851
+year	2015	Center-West	parkinson	Parkinson disease	64	1	1.562	5.984	4.688	2129
+year	2015	North	parkinson	Parkinson disease	51	3	5.882	7.882	5.882	1480
+year	2015	Northeast	parkinson	Parkinson disease	289	9	3.114	8.059	3.114	919.6
+year	2015	South	parkinson	Parkinson disease	284	10	3.521	5.856	2.817	2049
+year	2015	Southeast	parkinson	Parkinson disease	450	21	4.667	11.62	8	2327
+year	2015	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1251	70	5.596	17.08	10.39	2720
+year	2015	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	75	4	5.333	25.84	20	5273
+year	2015	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	34	0	0	21.97	35.29	5902
+year	2015	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	321	9	2.804	18.32	9.657	2281
+year	2015	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	292	14	4.795	10.83	4.795	1399
+year	2015	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	529	43	8.129	18.22	10.96	3149
+year	2015	Brazil	multiple_sclerosis	Multiple sclerosis	2078	25	1.203	7.08	1.973	773.5
+year	2015	Center-West	multiple_sclerosis	Multiple sclerosis	121	1	0.8264	7.777	1.653	547.2
+year	2015	North	multiple_sclerosis	Multiple sclerosis	69	1	1.449	11.35	10.14	2094
+year	2015	Northeast	multiple_sclerosis	Multiple sclerosis	232	7	3.017	10.69	1.724	815.1
+year	2015	South	multiple_sclerosis	Multiple sclerosis	604	9	1.49	7.252	1.656	819.6
+year	2015	Southeast	multiple_sclerosis	Multiple sclerosis	1052	7	0.6654	5.827	1.711	677.3
+year	2015	Brazil	huntington	Huntington disease	68	2	2.941	11.47	2.941	1058
+year	2015	Center-West	huntington	Huntington disease	4	0	0	7.5	25	601.3
+year	2015	North	huntington	Huntington disease	1	0	0	31	0	2620
+year	2015	Northeast	huntington	Huntington disease	16	0	0	15.56	6.25	2685
+year	2015	South	huntington	Huntington disease	11	2	18.18	9.364	0	469.1
+year	2015	Southeast	huntington	Huntington disease	36	0	0	10.19	0	522.2
+year	2015	Brazil	vascular_dementia	Vascular dementia	341	16	4.692	14.1	0.2933	790.6
+year	2015	Center-West	vascular_dementia	Vascular dementia	11	1	9.091	11.18	0	821.2
+year	2015	North	vascular_dementia	Vascular dementia	9	0	0	12.67	0	721.5
+year	2015	Northeast	vascular_dementia	Vascular dementia	40	0	0	11.38	0	599.4
+year	2015	South	vascular_dementia	Vascular dementia	101	8	7.921	14.55	0.9901	965
+year	2015	Southeast	vascular_dementia	Vascular dementia	180	7	3.889	14.69	0	736.8
+year	2015	Brazil	unspecified_dementia	Unspecified dementia	1018	99	9.725	14.37	0.2947	839
+year	2015	Center-West	unspecified_dementia	Unspecified dementia	30	4	13.33	12.7	3.333	734.4
+year	2015	North	unspecified_dementia	Unspecified dementia	6	0	0	15.67	0	1096
+year	2015	Northeast	unspecified_dementia	Unspecified dementia	109	8	7.339	19.36	0	984.9
+year	2015	South	unspecified_dementia	Unspecified dementia	225	13	5.778	13.91	0.4444	915.5
+year	2015	Southeast	unspecified_dementia	Unspecified dementia	648	74	11.42	13.75	0.1543	790.4
+year	2015	Brazil	other_degenerative	Other degenerative diseases of the nervous system	2398	113	4.712	13.89	2.961	1039
+year	2015	Center-West	other_degenerative	Other degenerative diseases of the nervous system	128	3	2.344	11.39	2.344	909.1
+year	2015	North	other_degenerative	Other degenerative diseases of the nervous system	22	3	13.64	9.591	4.545	661.7
+year	2015	Northeast	other_degenerative	Other degenerative diseases of the nervous system	429	22	5.128	14.14	3.963	1219
+year	2015	South	other_degenerative	Other degenerative diseases of the nervous system	746	32	4.29	10.48	1.877	718.5
+year	2015	Southeast	other_degenerative	Other degenerative diseases of the nervous system	1073	53	4.939	16.54	3.355	1213
+year	2015	Brazil	epilepsy	Epilepsy and status epilepticus	5.064e+04	1121	2.214	5.027	7.347	684.2
+year	2015	Center-West	epilepsy	Epilepsy and status epilepticus	3774	53	1.404	4.799	9.168	710.8
+year	2015	North	epilepsy	Epilepsy and status epilepticus	2868	45	1.569	5.148	5.439	497.5
+year	2015	Northeast	epilepsy	Epilepsy and status epilepticus	1.055e+04	317	3.006	5.273	5.167	573.7
+year	2015	South	epilepsy	Epilepsy and status epilepticus	1.089e+04	156	1.433	4.562	8.431	720.2
+year	2015	Southeast	epilepsy	Epilepsy and status epilepticus	2.256e+04	550	2.438	5.159	7.78	737.7
+year	2015	Brazil	stroke	Stroke	1.905e+05	3.212e+04	16.86	8.175	14.97	1690
+year	2015	Center-West	stroke	Stroke	1.155e+04	1851	16.03	8.203	19.19	1805
+year	2015	North	stroke	Stroke	1.092e+04	2027	18.57	8.039	13.78	1559
+year	2015	Northeast	stroke	Stroke	5.201e+04	9375	18.03	8.098	10.34	1412
+year	2015	South	stroke	Stroke	3.558e+04	4876	13.71	7.617	19.1	1900
+year	2015	Southeast	stroke	Stroke	8.044e+04	1.4e+04	17.4	8.485	15.69	1777
+year	2016	Brazil	dementia	Alzheimer disease and other dementias	6313	461	7.302	14.43	1.663	986.2
+year	2016	Center-West	dementia	Alzheimer disease and other dementias	336	52	15.48	11.5	1.786	933.5
+year	2016	North	dementia	Alzheimer disease and other dementias	135	12	8.889	10.27	2.222	575.8
+year	2016	Northeast	dementia	Alzheimer disease and other dementias	640	56	8.75	15.17	4.531	1330
+year	2016	South	dementia	Alzheimer disease and other dementias	1361	83	6.098	11.35	1.763	797
+year	2016	Southeast	dementia	Alzheimer disease and other dementias	3841	258	6.717	15.81	1.12	1015
+year	2016	Brazil	alzheimer	Alzheimer disease	1501	183	12.19	10.61	1.799	757
+year	2016	Center-West	alzheimer	Alzheimer disease	83	13	15.66	6.88	2.41	628.9
+year	2016	North	alzheimer	Alzheimer disease	41	7	17.07	6.39	2.439	468
+year	2016	Northeast	alzheimer	Alzheimer disease	142	15	10.56	10.06	2.113	1166
+year	2016	South	alzheimer	Alzheimer disease	318	30	9.434	9.019	3.145	669
+year	2016	Southeast	alzheimer	Alzheimer disease	917	118	12.87	11.78	1.2	748.7
+year	2016	Brazil	parkinson	Parkinson disease	1154	58	5.026	7.951	7.452	2937
+year	2016	Center-West	parkinson	Parkinson disease	68	3	4.412	6.397	1.471	1391
+year	2016	North	parkinson	Parkinson disease	44	2	4.545	9.023	0	2306
+year	2016	Northeast	parkinson	Parkinson disease	194	9	4.639	8.995	6.186	1566
+year	2016	South	parkinson	Parkinson disease	300	13	4.333	6.17	4.333	2919
+year	2016	Southeast	parkinson	Parkinson disease	548	31	5.657	8.662	10.95	3675
+year	2016	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1223	85	6.95	17.1	12.92	3026
+year	2016	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	66	6	9.091	20.08	24.24	4374
+year	2016	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	44	1	2.273	23.66	22.73	4525
+year	2016	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	291	11	3.78	17.75	9.966	2146
+year	2016	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	263	18	6.844	10.42	11.79	2147
+year	2016	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	559	49	8.766	19.04	12.88	3621
+year	2016	Brazil	multiple_sclerosis	Multiple sclerosis	3168	34	1.073	4.337	1.263	591.5
+year	2016	Center-West	multiple_sclerosis	Multiple sclerosis	246	4	1.626	3.541	3.252	517.6
+year	2016	North	multiple_sclerosis	Multiple sclerosis	76	0	0	12.51	9.211	2485
+year	2016	Northeast	multiple_sclerosis	Multiple sclerosis	225	2	0.8889	11.08	0.8889	859
+year	2016	South	multiple_sclerosis	Multiple sclerosis	476	10	2.101	5.868	1.471	717.8
+year	2016	Southeast	multiple_sclerosis	Multiple sclerosis	2145	18	0.8392	3.092	0.7459	476.8
+year	2016	Brazil	huntington	Huntington disease	103	9	8.738	14.84	2.913	1118
+year	2016	Center-West	huntington	Huntington disease	11	1	9.091	11.73	9.091	658
+year	2016	North	huntington	Huntington disease	8	0	0	17.25	0	1019
+year	2016	Northeast	huntington	Huntington disease	21	1	4.762	17.81	0	1241
+year	2016	South	huntington	Huntington disease	20	2	10	13.95	5	1346
+year	2016	Southeast	huntington	Huntington disease	43	5	11.63	14.16	2.326	1089
+year	2016	Brazil	vascular_dementia	Vascular dementia	354	41	11.58	15.78	0	860.8
+year	2016	Center-West	vascular_dementia	Vascular dementia	36	17	47.22	10.11	0	842.4
+year	2016	North	vascular_dementia	Vascular dementia	11	1	9.091	14.09	0	589.8
+year	2016	Northeast	vascular_dementia	Vascular dementia	34	3	8.824	14.91	0	1149
+year	2016	South	vascular_dementia	Vascular dementia	72	8	11.11	15.72	0	976.3
+year	2016	Southeast	vascular_dementia	Vascular dementia	201	12	5.97	17.06	0	788.8
+year	2016	Brazil	unspecified_dementia	Unspecified dementia	1265	68	5.375	14.94	0	875.9
+year	2016	Center-West	unspecified_dementia	Unspecified dementia	65	16	24.62	13.82	0	1109
+year	2016	North	unspecified_dementia	Unspecified dementia	9	0	0	15.67	0	797.6
+year	2016	Northeast	unspecified_dementia	Unspecified dementia	125	6	4.8	16.14	0	820.2
+year	2016	South	unspecified_dementia	Unspecified dementia	234	6	2.564	10.79	0	646.1
+year	2016	Southeast	unspecified_dementia	Unspecified dementia	832	40	4.808	16	0	931.5
+year	2016	Brazil	other_degenerative	Other degenerative diseases of the nervous system	2163	136	6.288	16.33	3.56	1376
+year	2016	Center-West	other_degenerative	Other degenerative diseases of the nervous system	126	6	4.762	13.1	3.175	1087
+year	2016	North	other_degenerative	Other degenerative diseases of the nervous system	34	3	8.824	12.44	5.882	766.5
+year	2016	Northeast	other_degenerative	Other degenerative diseases of the nervous system	241	28	11.62	17.58	10.37	1724
+year	2016	South	other_degenerative	Other degenerative diseases of the nervous system	518	29	5.598	11.88	2.703	955.4
+year	2016	Southeast	other_degenerative	Other degenerative diseases of the nervous system	1244	70	5.627	18.38	2.572	1530
+year	2016	Brazil	epilepsy	Epilepsy and status epilepticus	5.198e+04	1276	2.455	4.973	7.242	723.9
+year	2016	Center-West	epilepsy	Epilepsy and status epilepticus	4004	79	1.973	4.34	7.143	571.2
+year	2016	North	epilepsy	Epilepsy and status epilepticus	3034	60	1.978	5.256	6.46	554.4
+year	2016	Northeast	epilepsy	Epilepsy and status epilepticus	1.13e+04	348	3.078	5.372	5.139	612.5
+year	2016	South	epilepsy	Epilepsy and status epilepticus	1.145e+04	163	1.424	4.165	7.871	752.7
+year	2016	Southeast	epilepsy	Epilepsy and status epilepticus	2.219e+04	626	2.822	5.262	8.113	816.5
+year	2016	Brazil	stroke	Stroke	1.954e+05	3.359e+04	17.19	8.18	15.06	1735
+year	2016	Center-West	stroke	Stroke	1.186e+04	2072	17.47	8.017	18.45	1838
+year	2016	North	stroke	Stroke	1.107e+04	2183	19.73	8.638	13.93	1650
+year	2016	Northeast	stroke	Stroke	5.233e+04	9437	18.03	8.196	10.49	1428
+year	2016	South	stroke	Stroke	3.706e+04	5069	13.68	7.451	18.63	1924
+year	2016	Southeast	stroke	Stroke	8.311e+04	1.483e+04	17.85	8.457	16.01	1841
+year	2017	Brazil	dementia	Alzheimer disease and other dementias	6609	557	8.428	14.11	1.982	978.2
+year	2017	Center-West	dementia	Alzheimer disease and other dementias	396	84	21.21	12.75	3.283	1048
+year	2017	North	dementia	Alzheimer disease and other dementias	123	4	3.252	11.79	4.065	1083
+year	2017	Northeast	dementia	Alzheimer disease and other dementias	727	58	7.978	12.92	3.301	1069
+year	2017	South	dementia	Alzheimer disease and other dementias	1591	92	5.783	10.65	2.64	736.6
+year	2017	Southeast	dementia	Alzheimer disease and other dementias	3772	319	8.457	16.02	1.246	1052
+year	2017	Brazil	alzheimer	Alzheimer disease	1568	269	17.16	11.3	2.041	835.8
+year	2017	Center-West	alzheimer	Alzheimer disease	94	20	21.28	9.787	2.128	684
+year	2017	North	alzheimer	Alzheimer disease	40	2	5	7.175	0	444
+year	2017	Northeast	alzheimer	Alzheimer disease	178	20	11.24	9.91	3.371	729.5
+year	2017	South	alzheimer	Alzheimer disease	337	51	15.13	8.588	3.561	692.4
+year	2017	Southeast	alzheimer	Alzheimer disease	919	176	19.15	12.91	1.306	941.5
+year	2017	Brazil	parkinson	Parkinson disease	939	40	4.26	7.902	7.774	3362
+year	2017	Center-West	parkinson	Parkinson disease	53	1	1.887	7.472	5.66	1741
+year	2017	North	parkinson	Parkinson disease	28	1	3.571	5.214	0	356
+year	2017	Northeast	parkinson	Parkinson disease	129	5	3.876	11.31	5.426	1154
+year	2017	South	parkinson	Parkinson disease	274	6	2.19	7.401	7.664	3076
+year	2017	Southeast	parkinson	Parkinson disease	455	27	5.934	7.453	9.231	4534
+year	2017	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1187	76	6.403	17.02	16.09	3296
+year	2017	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	83	2	2.41	15.61	16.87	1919
+year	2017	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	53	1	1.887	18.96	26.42	4733
+year	2017	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	237	18	7.595	20.05	15.19	3134
+year	2017	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	208	10	4.808	14.73	22.12	3843
+year	2017	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	606	45	7.426	16.64	13.37	3235
+year	2017	Brazil	multiple_sclerosis	Multiple sclerosis	4134	29	0.7015	3.318	1.161	559.6
+year	2017	Center-West	multiple_sclerosis	Multiple sclerosis	663	3	0.4525	1.255	0.6033	331.4
+year	2017	North	multiple_sclerosis	Multiple sclerosis	82	3	3.659	14.41	8.537	2464
+year	2017	Northeast	multiple_sclerosis	Multiple sclerosis	217	5	2.304	10.55	3.687	979.1
+year	2017	South	multiple_sclerosis	Multiple sclerosis	479	5	1.044	6.244	1.461	752.7
+year	2017	Southeast	multiple_sclerosis	Multiple sclerosis	2693	13	0.4827	2.385	0.8169	489.6
+year	2017	Brazil	huntington	Huntington disease	95	3	3.158	12.87	7.368	1613
+year	2017	Center-West	huntington	Huntington disease	4	1	25	12.5	0	469.1
+year	2017	North	huntington	Huntington disease	8	0	0	9.625	0	627.4
+year	2017	Northeast	huntington	Huntington disease	17	0	0	11.82	5.882	974
+year	2017	South	huntington	Huntington disease	20	2	10	9.3	0	1053
+year	2017	Southeast	huntington	Huntington disease	46	0	0	15.41	13.04	2363
+year	2017	Brazil	vascular_dementia	Vascular dementia	418	55	13.16	12.73	0.2392	862.1
+year	2017	Center-West	vascular_dementia	Vascular dementia	56	34	60.71	12.21	0	1136
+year	2017	North	vascular_dementia	Vascular dementia	6	0	0	4.5	0	167.2
+year	2017	Northeast	vascular_dementia	Vascular dementia	41	7	17.07	12.95	0	870.6
+year	2017	South	vascular_dementia	Vascular dementia	94	2	2.128	14.39	0	973.9
+year	2017	Southeast	vascular_dementia	Vascular dementia	221	12	5.43	12.33	0.4525	762.5
+year	2017	Brazil	unspecified_dementia	Unspecified dementia	1345	74	5.502	14.34	0	912.7
+year	2017	Center-West	unspecified_dementia	Unspecified dementia	78	15	19.23	14.06	0	910.4
+year	2017	North	unspecified_dementia	Unspecified dementia	12	0	0	13.08	0	659
+year	2017	Northeast	unspecified_dementia	Unspecified dementia	145	9	6.207	15.75	0	849.7
+year	2017	South	unspecified_dementia	Unspecified dementia	309	5	1.618	10.38	0	666.9
+year	2017	Southeast	unspecified_dementia	Unspecified dementia	801	45	5.618	15.67	0	1023
+year	2017	Brazil	other_degenerative	Other degenerative diseases of the nervous system	2147	132	6.148	15.79	4.471	1360
+year	2017	Center-West	other_degenerative	Other degenerative diseases of the nervous system	114	12	10.53	13.72	9.649	1540
+year	2017	North	other_degenerative	Other degenerative diseases of the nervous system	49	2	4.082	17.12	10.2	2095
+year	2017	Northeast	other_degenerative	Other degenerative diseases of the nervous system	272	21	7.721	14.67	6.25	1658
+year	2017	South	other_degenerative	Other degenerative diseases of the nervous system	629	26	4.134	11.52	4.769	800.5
+year	2017	Southeast	other_degenerative	Other degenerative diseases of the nervous system	1083	71	6.556	18.71	3.047	1558
+year	2017	Brazil	epilepsy	Epilepsy and status epilepticus	5.146e+04	1169	2.272	5.053	7.642	753.6
+year	2017	Center-West	epilepsy	Epilepsy and status epilepticus	3924	68	1.733	4.596	7.9	660.4
+year	2017	North	epilepsy	Epilepsy and status epilepticus	2893	68	2.351	5.108	5.842	539.6
+year	2017	Northeast	epilepsy	Epilepsy and status epilepticus	1.188e+04	336	2.829	5.276	5.699	674.7
+year	2017	South	epilepsy	Epilepsy and status epilepticus	1.141e+04	158	1.385	4.346	7.759	780.1
+year	2017	Southeast	epilepsy	Epilepsy and status epilepticus	2.136e+04	539	2.523	5.384	8.857	829.4
+year	2017	Brazil	stroke	Stroke	2.002e+05	3.285e+04	16.41	7.995	15.3	1782
+year	2017	Center-West	stroke	Stroke	1.221e+04	1911	15.66	7.628	18.02	1811
+year	2017	North	stroke	Stroke	1.09e+04	2070	19	8.44	12.66	1655
+year	2017	Northeast	stroke	Stroke	5.329e+04	9215	17.29	8.179	10.39	1499
+year	2017	South	stroke	Stroke	3.868e+04	5078	13.13	7.225	19.61	2026
+year	2017	Southeast	stroke	Stroke	8.512e+04	1.458e+04	17.13	8.225	16.37	1859
+year	2018	Brazil	dementia	Alzheimer disease and other dementias	6806	651	9.565	13.63	2.219	982.4
+year	2018	Center-West	dementia	Alzheimer disease and other dementias	492	89	18.09	12.98	4.472	1283
+year	2018	North	dementia	Alzheimer disease and other dementias	117	6	5.128	11.22	6.838	1373
+year	2018	Northeast	dementia	Alzheimer disease and other dementias	805	68	8.447	12.26	2.484	1000
+year	2018	South	dementia	Alzheimer disease and other dementias	1749	122	6.975	11.43	1.83	718
+year	2018	Southeast	dementia	Alzheimer disease and other dementias	3643	366	10.05	15.14	1.894	1052
+year	2018	Brazil	alzheimer	Alzheimer disease	1550	297	19.16	11.94	2	866.8
+year	2018	Center-West	alzheimer	Alzheimer disease	114	17	14.91	11.4	2.632	751.4
+year	2018	North	alzheimer	Alzheimer disease	41	4	9.756	7.098	2.439	809.5
+year	2018	Northeast	alzheimer	Alzheimer disease	157	30	19.11	10.11	0.6369	731.4
+year	2018	South	alzheimer	Alzheimer disease	346	59	17.05	9.436	2.312	610.8
+year	2018	Southeast	alzheimer	Alzheimer disease	892	187	20.96	13.52	2.018	1007
+year	2018	Brazil	parkinson	Parkinson disease	921	45	4.886	7.793	8.252	4166
+year	2018	Center-West	parkinson	Parkinson disease	75	1	1.333	7.813	6.667	3389
+year	2018	North	parkinson	Parkinson disease	32	4	12.5	9.375	9.375	1719
+year	2018	Northeast	parkinson	Parkinson disease	111	7	6.306	10.5	3.604	1688
+year	2018	South	parkinson	Parkinson disease	247	13	5.263	6.903	9.312	4645
+year	2018	Southeast	parkinson	Parkinson disease	456	20	4.386	7.5	8.991	4810
+year	2018	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1289	85	6.594	16.8	14.12	2830
+year	2018	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	77	3	3.896	14.1	7.792	1510
+year	2018	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	76	3	3.947	19.46	25	4123
+year	2018	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	232	11	4.741	19.53	15.09	3050
+year	2018	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	283	18	6.36	14.25	15.55	2401
+year	2018	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	621	50	8.052	16.94	12.56	2949
+year	2018	Brazil	multiple_sclerosis	Multiple sclerosis	4963	22	0.4433	2.906	0.7052	508
+year	2018	Center-West	multiple_sclerosis	Multiple sclerosis	821	0	0	0.8343	0	342.4
+year	2018	North	multiple_sclerosis	Multiple sclerosis	83	2	2.41	11.94	3.614	1517
+year	2018	Northeast	multiple_sclerosis	Multiple sclerosis	234	3	1.282	11.53	1.282	895.7
+year	2018	South	multiple_sclerosis	Multiple sclerosis	554	7	1.264	5.769	1.444	779.7
+year	2018	Southeast	multiple_sclerosis	Multiple sclerosis	3271	10	0.3057	2.095	0.642	450.2
+year	2018	Brazil	huntington	Huntington disease	109	6	5.505	12.05	2.752	947.7
+year	2018	Center-West	huntington	Huntington disease	6	1	16.67	12.83	0	784.2
+year	2018	North	huntington	Huntington disease	5	1	20	10.4	0	282.5
+year	2018	Northeast	huntington	Huntington disease	24	1	4.167	10.67	4.167	1679
+year	2018	South	huntington	Huntington disease	17	1	5.882	5.235	0	627.4
+year	2018	Southeast	huntington	Huntington disease	57	2	3.509	14.72	3.509	810.9
+year	2018	Brazil	vascular_dementia	Vascular dementia	477	61	12.79	13.15	0.2096	899.2
+year	2018	Center-West	vascular_dementia	Vascular dementia	73	37	50.68	12.38	1.37	1008
+year	2018	North	vascular_dementia	Vascular dementia	7	0	0	5.143	0	178.4
+year	2018	Northeast	vascular_dementia	Vascular dementia	53	3	5.66	14.43	0	1062
+year	2018	South	vascular_dementia	Vascular dementia	87	3	3.448	13.36	0	873.6
+year	2018	Southeast	vascular_dementia	Vascular dementia	257	18	7.004	13.25	0	862.9
+year	2018	Brazil	unspecified_dementia	Unspecified dementia	1228	79	6.433	13.82	0.2443	906
+year	2018	Center-West	unspecified_dementia	Unspecified dementia	106	21	19.81	10.51	0.9434	859.3
+year	2018	North	unspecified_dementia	Unspecified dementia	8	0	0	13.75	0	423.5
+year	2018	Northeast	unspecified_dementia	Unspecified dementia	138	14	10.14	15.15	0.7246	920
+year	2018	South	unspecified_dementia	Unspecified dementia	310	6	1.935	11.15	0	648.3
+year	2018	Southeast	unspecified_dementia	Unspecified dementia	666	38	5.706	15.32	0.1502	1036
+year	2018	Brazil	other_degenerative	Other degenerative diseases of the nervous system	2363	163	6.898	15.18	4.782	1298
+year	2018	Center-West	other_degenerative	Other degenerative diseases of the nervous system	143	10	6.993	18.05	11.89	2441
+year	2018	North	other_degenerative	Other degenerative diseases of the nervous system	47	2	4.255	14.85	14.89	2439
+year	2018	Northeast	other_degenerative	Other degenerative diseases of the nervous system	320	11	3.438	13.03	5.625	1395
+year	2018	South	other_degenerative	Other degenerative diseases of the nervous system	765	45	5.882	12.2	3.137	785.8
+year	2018	Southeast	other_degenerative	Other degenerative diseases of the nervous system	1088	95	8.732	17.54	4.32	1429
+year	2018	Brazil	epilepsy	Epilepsy and status epilepticus	5.398e+04	1274	2.36	5.124	7.823	758.6
+year	2018	Center-West	epilepsy	Epilepsy and status epilepticus	4231	56	1.324	4.832	7.161	639.4
+year	2018	North	epilepsy	Epilepsy and status epilepticus	3071	68	2.214	5.313	6.74	561.2
+year	2018	Northeast	epilepsy	Epilepsy and status epilepticus	1.302e+04	347	2.666	5.22	4.786	632
+year	2018	South	epilepsy	Epilepsy and status epilepticus	1.131e+04	182	1.609	4.315	8.787	828
+year	2018	Southeast	epilepsy	Epilepsy and status epilepticus	2.235e+04	621	2.778	5.506	9.377	846.8
+year	2018	Brazil	stroke	Stroke	2.062e+05	3.363e+04	16.31	7.882	15.94	1819
+year	2018	Center-West	stroke	Stroke	1.247e+04	1963	15.74	7.767	19.57	2005
+year	2018	North	stroke	Stroke	1.109e+04	2182	19.67	8.193	13.39	1661
+year	2018	Northeast	stroke	Stroke	5.433e+04	9136	16.81	8.21	10.44	1553
+year	2018	South	stroke	Stroke	3.859e+04	5234	13.56	7.112	20.34	2054
+year	2018	Southeast	stroke	Stroke	8.974e+04	1.512e+04	16.84	7.992	17.19	1873
+year	2019	Brazil	dementia	Alzheimer disease and other dementias	7340	751	10.23	13.75	2.316	1033
+year	2019	Center-West	dementia	Alzheimer disease and other dementias	495	118	23.84	12.19	3.636	1400
+year	2019	North	dementia	Alzheimer disease and other dementias	152	11	7.237	9.671	5.921	1012
+year	2019	Northeast	dementia	Alzheimer disease and other dementias	1053	71	6.743	13.27	1.425	981.2
+year	2019	South	dementia	Alzheimer disease and other dementias	1789	140	7.826	11.61	2.012	759.8
+year	2019	Southeast	dementia	Alzheimer disease and other dementias	3851	411	10.67	15.25	2.389	1128
+year	2019	Brazil	alzheimer	Alzheimer disease	1600	342	21.38	10.41	2.312	889.2
+year	2019	Center-West	alzheimer	Alzheimer disease	107	27	25.23	8.402	1.869	771.8
+year	2019	North	alzheimer	Alzheimer disease	40	8	20	4.9	0	340.6
+year	2019	Northeast	alzheimer	Alzheimer disease	187	22	11.76	11.34	1.604	777.8
+year	2019	South	alzheimer	Alzheimer disease	368	68	18.48	8.783	1.902	646.2
+year	2019	Southeast	alzheimer	Alzheimer disease	898	217	24.16	11.37	2.784	1050
+year	2019	Brazil	parkinson	Parkinson disease	947	53	5.597	7.68	9.82	4350
+year	2019	Center-West	parkinson	Parkinson disease	66	5	7.576	7.394	9.091	5444
+year	2019	North	parkinson	Parkinson disease	48	4	8.333	5.375	4.167	2204
+year	2019	Northeast	parkinson	Parkinson disease	129	14	10.85	9.085	8.527	2360
+year	2019	South	parkinson	Parkinson disease	263	10	3.802	6.859	10.27	4751
+year	2019	Southeast	parkinson	Parkinson disease	441	20	4.535	8.052	10.66	4762
+year	2019	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1337	90	6.731	14.04	17.35	2708
+year	2019	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	90	5	5.556	13.71	17.78	2404
+year	2019	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	68	0	0	14.37	20.59	3105
+year	2019	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	283	13	4.594	15.5	24.03	3099
+year	2019	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	298	19	6.376	13.59	15.1	2500
+year	2019	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	598	53	8.863	13.59	14.88	2627
+year	2019	Brazil	multiple_sclerosis	Multiple sclerosis	4374	47	1.075	3.351	1.029	539.7
+year	2019	Center-West	multiple_sclerosis	Multiple sclerosis	92	4	4.348	6.837	6.522	777.4
+year	2019	North	multiple_sclerosis	Multiple sclerosis	79	3	3.797	11.75	3.797	1085
+year	2019	Northeast	multiple_sclerosis	Multiple sclerosis	310	8	2.581	8.329	1.29	789.7
+year	2019	South	multiple_sclerosis	Multiple sclerosis	536	10	1.866	5.476	1.119	742.1
+year	2019	Southeast	multiple_sclerosis	Multiple sclerosis	3357	22	0.6553	2.259	0.7745	465
+year	2019	Brazil	huntington	Huntington disease	106	6	5.66	17.69	9.434	1929
+year	2019	Center-West	huntington	Huntington disease	8	0	0	5	12.5	471.3
+year	2019	North	huntington	Huntington disease	4	1	25	18	25	4024
+year	2019	Northeast	huntington	Huntington disease	27	3	11.11	17.78	18.52	3840
+year	2019	South	huntington	Huntington disease	16	1	6.25	13.44	0	940
+year	2019	Southeast	huntington	Huntington disease	51	1	1.961	20.94	5.882	1292
+year	2019	Brazil	vascular_dementia	Vascular dementia	450	60	13.33	14.54	0.4444	1054
+year	2019	Center-West	vascular_dementia	Vascular dementia	60	27	45	11.17	0	792.7
+year	2019	North	vascular_dementia	Vascular dementia	15	0	0	10.33	0	494.7
+year	2019	Northeast	vascular_dementia	Vascular dementia	70	5	7.143	19.56	0	1323
+year	2019	South	vascular_dementia	Vascular dementia	87	6	6.897	13.86	0	882.4
+year	2019	Southeast	vascular_dementia	Vascular dementia	218	22	10.09	14.41	0.9174	1146
+year	2019	Brazil	unspecified_dementia	Unspecified dementia	1247	99	7.939	14.24	0.401	1003
+year	2019	Center-West	unspecified_dementia	Unspecified dementia	111	35	31.53	11.71	0	779.4
+year	2019	North	unspecified_dementia	Unspecified dementia	15	1	6.667	6.733	0	425.8
+year	2019	Northeast	unspecified_dementia	Unspecified dementia	142	8	5.634	14.88	0	927
+year	2019	South	unspecified_dementia	Unspecified dementia	250	15	6	13.03	0.4	812.8
+year	2019	Southeast	unspecified_dementia	Unspecified dementia	729	40	5.487	15.07	0.5487	1129
+year	2019	Brazil	other_degenerative	Other degenerative diseases of the nervous system	2777	201	7.238	15.92	4.357	1308
+year	2019	Center-West	other_degenerative	Other degenerative diseases of the nervous system	157	20	12.74	16.5	9.554	2782
+year	2019	North	other_degenerative	Other degenerative diseases of the nervous system	40	2	5	16.62	22.5	2877
+year	2019	Northeast	other_degenerative	Other degenerative diseases of the nervous system	502	27	5.378	13.84	2.39	1140
+year	2019	South	other_degenerative	Other degenerative diseases of the nervous system	850	46	5.412	12.61	3.059	809.8
+year	2019	Southeast	other_degenerative	Other degenerative diseases of the nervous system	1228	106	8.632	18.97	4.805	1482
+year	2019	Brazil	epilepsy	Epilepsy and status epilepticus	5.582e+04	1321	2.366	5.062	7.915	758.7
+year	2019	Center-West	epilepsy	Epilepsy and status epilepticus	4717	69	1.463	4.81	7.865	713.6
+year	2019	North	epilepsy	Epilepsy and status epilepticus	3073	64	2.083	5.637	5.467	573.6
+year	2019	Northeast	epilepsy	Epilepsy and status epilepticus	1.381e+04	355	2.571	5.16	4.613	578.3
+year	2019	South	epilepsy	Epilepsy and status epilepticus	1.192e+04	192	1.611	4.211	8.601	853.4
+year	2019	Southeast	epilepsy	Epilepsy and status epilepticus	2.23e+04	641	2.874	5.431	9.939	854.8
+year	2019	Brazil	stroke	Stroke	2.146e+05	3.467e+04	16.15	7.789	16.8	1870
+year	2019	Center-West	stroke	Stroke	1.34e+04	2131	15.9	7.66	21.4	2093
+year	2019	North	stroke	Stroke	1.152e+04	2088	18.12	8.508	14.33	1777
+year	2019	Northeast	stroke	Stroke	5.828e+04	9808	16.83	7.99	10.96	1603
+year	2019	South	stroke	Stroke	4.02e+04	5248	13.05	7.076	20.46	2053
+year	2019	Southeast	stroke	Stroke	9.12e+04	1.539e+04	16.88	7.904	18.55	1939
+year	2020	Brazil	dementia	Alzheimer disease and other dementias	5829	693	11.89	13.62	3.002	1087
+year	2020	Center-West	dementia	Alzheimer disease and other dementias	447	124	27.74	10.19	2.013	938.1
+year	2020	North	dementia	Alzheimer disease and other dementias	119	9	7.563	10.16	8.403	1267
+year	2020	Northeast	dementia	Alzheimer disease and other dementias	721	74	10.26	12.72	2.635	981.1
+year	2020	South	dementia	Alzheimer disease and other dementias	1878	167	8.892	12.69	2.716	900.1
+year	2020	Southeast	dementia	Alzheimer disease and other dementias	2664	319	11.97	15.24	3.228	1265
+year	2020	Brazil	alzheimer	Alzheimer disease	1212	293	24.17	10.35	2.805	885.3
+year	2020	Center-West	alzheimer	Alzheimer disease	89	20	22.47	6.27	2.247	637.7
+year	2020	North	alzheimer	Alzheimer disease	37	3	8.108	6.541	0	392.3
+year	2020	Northeast	alzheimer	Alzheimer disease	162	26	16.05	13.69	3.086	958.8
+year	2020	South	alzheimer	Alzheimer disease	358	67	18.72	9.391	1.397	578.4
+year	2020	Southeast	alzheimer	Alzheimer disease	566	177	31.27	10.89	3.887	1129
+year	2020	Brazil	parkinson	Parkinson disease	676	39	5.769	8.075	7.396	3790
+year	2020	Center-West	parkinson	Parkinson disease	32	2	6.25	8.312	9.375	2810
+year	2020	North	parkinson	Parkinson disease	26	1	3.846	7.154	26.92	4041
+year	2020	Northeast	parkinson	Parkinson disease	101	7	6.931	10.15	2.97	1356
+year	2020	South	parkinson	Parkinson disease	208	13	6.25	7.245	3.365	3565
+year	2020	Southeast	parkinson	Parkinson disease	309	16	5.178	8.01	9.709	4817
+year	2020	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1352	91	6.731	12.7	17.83	2793
+year	2020	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	133	10	7.519	8.241	18.8	2545
+year	2020	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	82	3	3.659	17.13	32.93	4488
+year	2020	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	320	15	4.688	13.55	18.44	2579
+year	2020	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	304	22	7.237	9.5	6.579	1485
+year	2020	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	513	41	7.992	14.51	21.44	3494
+year	2020	Brazil	multiple_sclerosis	Multiple sclerosis	3972	23	0.5791	2.799	1.007	539.8
+year	2020	Center-West	multiple_sclerosis	Multiple sclerosis	92	0	0	6.793	3.261	715.2
+year	2020	North	multiple_sclerosis	Multiple sclerosis	67	7	10.45	7.597	7.463	1043
+year	2020	Northeast	multiple_sclerosis	Multiple sclerosis	249	2	0.8032	7.55	2.41	840
+year	2020	South	multiple_sclerosis	Multiple sclerosis	528	3	0.5682	4.958	0.947	764
+year	2020	Southeast	multiple_sclerosis	Multiple sclerosis	3036	11	0.3623	1.807	0.6917	459.8
+year	2020	Brazil	huntington	Huntington disease	106	5	4.717	12.82	6.604	1652
+year	2020	Center-West	huntington	Huntington disease	12	1	8.333	6.917	8.333	559.7
+year	2020	North	huntington	Huntington disease	1	0	0	8	0	360.8
+year	2020	Northeast	huntington	Huntington disease	33	0	0	15.61	12.12	3004
+year	2020	South	huntington	Huntington disease	19	1	5.263	5.474	5.263	896
+year	2020	Southeast	huntington	Huntington disease	41	3	7.317	15.83	2.439	1265
+year	2020	Brazil	vascular_dementia	Vascular dementia	364	46	12.64	13.88	0.2747	1045
+year	2020	Center-West	vascular_dementia	Vascular dementia	56	26	46.43	9.732	0	967.6
+year	2020	North	vascular_dementia	Vascular dementia	6	0	0	5	0	137.4
+year	2020	Northeast	vascular_dementia	Vascular dementia	54	5	9.259	16.2	0	1044
+year	2020	South	vascular_dementia	Vascular dementia	95	6	6.316	14.62	1.053	1003
+year	2020	Southeast	vascular_dementia	Vascular dementia	153	9	5.882	14.47	0	1136
+year	2020	Brazil	unspecified_dementia	Unspecified dementia	1078	102	9.462	14.19	0.1855	1036
+year	2020	Center-West	unspecified_dementia	Unspecified dementia	118	33	27.97	10.64	0	992.9
+year	2020	North	unspecified_dementia	Unspecified dementia	16	0	0	4.75	0	133.6
+year	2020	Northeast	unspecified_dementia	Unspecified dementia	115	14	12.17	15.31	0.8696	971.3
+year	2020	South	unspecified_dementia	Unspecified dementia	280	24	8.571	15.51	0	982.6
+year	2020	Southeast	unspecified_dementia	Unspecified dementia	549	31	5.647	14.32	0.1821	1112
+year	2020	Brazil	other_degenerative	Other degenerative diseases of the nervous system	2196	196	8.925	15.29	6.056	1409
+year	2020	Center-West	other_degenerative	Other degenerative diseases of the nervous system	134	37	27.61	11.91	4.478	1111
+year	2020	North	other_degenerative	Other degenerative diseases of the nervous system	48	5	10.42	15.62	20.83	2738
+year	2020	Northeast	other_degenerative	Other degenerative diseases of the nervous system	285	19	6.667	12.06	4.211	1170
+year	2020	South	other_degenerative	Other degenerative diseases of the nervous system	929	62	6.674	13.1	4.736	1017
+year	2020	Southeast	other_degenerative	Other degenerative diseases of the nervous system	800	73	9.125	19.54	7.625	1918
+year	2020	Brazil	epilepsy	Epilepsy and status epilepticus	4.92e+04	1237	2.514	5.154	9.436	814.8
+year	2020	Center-West	epilepsy	Epilepsy and status epilepticus	4110	69	1.679	4.552	9.562	787.7
+year	2020	North	epilepsy	Epilepsy and status epilepticus	2777	55	1.981	5.002	5.654	509.3
+year	2020	Northeast	epilepsy	Epilepsy and status epilepticus	1.186e+04	331	2.79	5.524	6.726	714.7
+year	2020	South	epilepsy	Epilepsy and status epilepticus	1.029e+04	177	1.719	4.277	10.26	857.1
+year	2020	Southeast	epilepsy	Epilepsy and status epilepticus	2.016e+04	605	3.001	5.527	11.11	899.6
+year	2020	Brazil	stroke	Stroke	2.043e+05	3.362e+04	16.46	7.475	18.85	1974
+year	2020	Center-West	stroke	Stroke	1.324e+04	1936	14.62	7.245	21.99	2192
+year	2020	North	stroke	Stroke	1.08e+04	1946	18.02	7.875	15.69	1867
+year	2020	Northeast	stroke	Stroke	5.191e+04	9228	17.78	7.629	12.78	1711
+year	2020	South	stroke	Stroke	3.865e+04	5214	13.49	6.839	23.78	2170
+year	2020	Southeast	stroke	Stroke	8.966e+04	1.53e+04	17.06	7.645	20.16	2024
+year	2021	Brazil	dementia	Alzheimer disease and other dementias	6164	691	11.21	13.21	2.271	987.6
+year	2021	Center-West	dementia	Alzheimer disease and other dementias	410	74	18.05	11.99	2.195	1002
+year	2021	North	dementia	Alzheimer disease and other dementias	177	18	10.17	10.38	6.215	838.9
+year	2021	Northeast	dementia	Alzheimer disease and other dementias	886	102	11.51	12.88	2.144	1005
+year	2021	South	dementia	Alzheimer disease and other dementias	1930	187	9.689	12.45	2.176	857
+year	2021	Southeast	dementia	Alzheimer disease and other dementias	2761	310	11.23	14.2	2.137	1081
+year	2021	Brazil	alzheimer	Alzheimer disease	1307	288	22.04	10.12	1.76	754.9
+year	2021	Center-West	alzheimer	Alzheimer disease	77	11	14.29	6.494	2.597	731.1
+year	2021	North	alzheimer	Alzheimer disease	55	10	18.18	5.8	1.818	406.3
+year	2021	Northeast	alzheimer	Alzheimer disease	244	42	17.21	12.98	1.639	829.9
+year	2021	South	alzheimer	Alzheimer disease	350	79	22.57	9.351	1.429	649.5
+year	2021	Southeast	alzheimer	Alzheimer disease	581	146	25.13	10.27	1.893	823
+year	2021	Brazil	parkinson	Parkinson disease	747	52	6.961	7.788	5.087	4035
+year	2021	Center-West	parkinson	Parkinson disease	38	4	10.53	6.737	5.263	3914
+year	2021	North	parkinson	Parkinson disease	35	4	11.43	10.77	0	560.2
+year	2021	Northeast	parkinson	Parkinson disease	112	5	4.464	8.446	9.821	2481
+year	2021	South	parkinson	Parkinson disease	217	17	7.834	8.244	1.382	3377
+year	2021	Southeast	parkinson	Parkinson disease	345	22	6.377	7.101	6.377	5320
+year	2021	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1529	93	6.082	12.31	16.42	2685
+year	2021	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	128	6	4.688	6.047	15.62	948
+year	2021	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	125	7	5.6	18.85	30.4	4278
+year	2021	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	424	17	4.009	11.24	14.86	2684
+year	2021	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	294	19	6.463	9.537	7.143	1512
+year	2021	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	558	44	7.885	14.56	19.53	3345
+year	2021	Brazil	multiple_sclerosis	Multiple sclerosis	5456	26	0.4765	2.294	0.7881	478.2
+year	2021	Center-West	multiple_sclerosis	Multiple sclerosis	306	2	0.6536	2.013	0.9804	247
+year	2021	North	multiple_sclerosis	Multiple sclerosis	66	0	0	11.36	6.061	1232
+year	2021	Northeast	multiple_sclerosis	Multiple sclerosis	464	7	1.509	5.233	1.078	628.5
+year	2021	South	multiple_sclerosis	Multiple sclerosis	503	10	1.988	5.998	1.193	790.4
+year	2021	Southeast	multiple_sclerosis	Multiple sclerosis	4117	7	0.17	1.385	0.6072	428.2
+year	2021	Brazil	huntington	Huntington disease	116	9	7.759	11.57	5.172	1252
+year	2021	Center-West	huntington	Huntington disease	14	1	7.143	8.571	7.143	636
+year	2021	North	huntington	Huntington disease	1	0	0	13	0	609.5
+year	2021	Northeast	huntington	Huntington disease	41	2	4.878	10.1	12.2	2012
+year	2021	South	huntington	Huntington disease	9	1	11.11	13.56	0	2502
+year	2021	Southeast	huntington	Huntington disease	51	5	9.804	13.2	0	601.5
+year	2021	Brazil	vascular_dementia	Vascular dementia	367	46	12.53	11.79	0.8174	953.2
+year	2021	Center-West	vascular_dementia	Vascular dementia	52	19	36.54	10.94	1.923	1252
+year	2021	North	vascular_dementia	Vascular dementia	9	0	0	10.44	11.11	807.3
+year	2021	Northeast	vascular_dementia	Vascular dementia	34	6	17.65	13.32	0	1041
+year	2021	South	vascular_dementia	Vascular dementia	128	10	7.812	13.39	0.7812	938.7
+year	2021	Southeast	vascular_dementia	Vascular dementia	144	11	7.639	10.4	0	846.7
+year	2021	Brazil	unspecified_dementia	Unspecified dementia	1081	85	7.863	14.08	0.37	987.6
+year	2021	Center-West	unspecified_dementia	Unspecified dementia	84	15	17.86	13.13	0	1007
+year	2021	North	unspecified_dementia	Unspecified dementia	12	1	8.333	6.667	0	292.8
+year	2021	Northeast	unspecified_dementia	Unspecified dementia	151	11	7.285	14.56	0	887.4
+year	2021	South	unspecified_dementia	Unspecified dementia	220	18	8.182	14.03	0	966.1
+year	2021	Southeast	unspecified_dementia	Unspecified dementia	614	40	6.515	14.25	0.6515	1031
+year	2021	Brazil	other_degenerative	Other degenerative diseases of the nervous system	2326	229	9.845	14.91	4.557	1275
+year	2021	Center-West	other_degenerative	Other degenerative diseases of the nervous system	134	25	18.66	12.42	4.478	1067
+year	2021	North	other_degenerative	Other degenerative diseases of the nervous system	73	6	8.219	13.78	12.33	1480
+year	2021	Northeast	other_degenerative	Other degenerative diseases of the nervous system	358	36	10.06	13.39	4.19	1332
+year	2021	South	other_degenerative	Other degenerative diseases of the nervous system	984	68	6.911	13.41	3.557	918.1
+year	2021	Southeast	other_degenerative	Other degenerative diseases of the nervous system	777	94	12.1	18.03	5.277	1717
+year	2021	Brazil	epilepsy	Epilepsy and status epilepticus	5.353e+04	1446	2.701	5.225	9.048	819.1
+year	2021	Center-West	epilepsy	Epilepsy and status epilepticus	4490	88	1.96	4.598	8.886	783.3
+year	2021	North	epilepsy	Epilepsy and status epilepticus	3278	79	2.41	4.713	5.034	460.6
+year	2021	Northeast	epilepsy	Epilepsy and status epilepticus	1.434e+04	406	2.832	5.697	6.954	716.5
+year	2021	South	epilepsy	Epilepsy and status epilepticus	1.018e+04	193	1.896	4.405	8.853	883.7
+year	2021	Southeast	epilepsy	Epilepsy and status epilepticus	2.124e+04	680	3.201	5.51	11.21	920.3
+year	2021	Brazil	stroke	Stroke	2.142e+05	3.711e+04	17.33	7.56	18.43	1994
+year	2021	Center-West	stroke	Stroke	1.304e+04	2087	16.01	7.133	20.84	2166
+year	2021	North	stroke	Stroke	1.242e+04	2157	17.36	7.712	15.99	1824
+year	2021	Northeast	stroke	Stroke	5.616e+04	9818	17.48	7.714	13.06	1746
+year	2021	South	stroke	Stroke	3.86e+04	5994	15.53	7.09	21.71	2193
+year	2021	Southeast	stroke	Stroke	9.397e+04	1.705e+04	18.15	7.701	20.29	2059
+year	2022	Brazil	dementia	Alzheimer disease and other dementias	7592	909	11.97	12.92	2.674	1024
+year	2022	Center-West	dementia	Alzheimer disease and other dementias	565	176	31.15	10.76	2.832	1096
+year	2022	North	dementia	Alzheimer disease and other dementias	185	19	10.27	8.378	4.865	1024
+year	2022	Northeast	dementia	Alzheimer disease and other dementias	1157	102	8.816	13.47	3.284	1202
+year	2022	South	dementia	Alzheimer disease and other dementias	2345	221	9.424	12.52	1.748	920.3
+year	2022	Southeast	dementia	Alzheimer disease and other dementias	3340	391	11.71	13.62	2.964	1023
+year	2022	Brazil	alzheimer	Alzheimer disease	1626	336	20.66	10.8	2.399	799.6
+year	2022	Center-West	alzheimer	Alzheimer disease	98	24	24.49	7.082	2.041	630
+year	2022	North	alzheimer	Alzheimer disease	51	14	27.45	6.02	1.961	520.8
+year	2022	Northeast	alzheimer	Alzheimer disease	337	38	11.28	14.5	2.671	832.8
+year	2022	South	alzheimer	Alzheimer disease	436	76	17.43	10.1	1.835	751.5
+year	2022	Southeast	alzheimer	Alzheimer disease	704	184	26.14	10.34	2.699	857.4
+year	2022	Brazil	parkinson	Parkinson disease	930	68	7.312	8.249	6.344	3985
+year	2022	Center-West	parkinson	Parkinson disease	61	4	6.557	8.148	9.836	5344
+year	2022	North	parkinson	Parkinson disease	33	4	12.12	9.455	6.061	1187
+year	2022	Northeast	parkinson	Parkinson disease	148	13	8.784	9.851	11.49	2451
+year	2022	South	parkinson	Parkinson disease	284	18	6.338	6.884	3.521	3744
+year	2022	Southeast	parkinson	Parkinson disease	404	29	7.178	8.54	5.941	4740
+year	2022	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	2038	93	4.563	9.624	14.33	2543
+year	2022	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	185	9	4.865	4.151	5.946	676.3
+year	2022	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	120	4	3.333	18.32	27.5	4693
+year	2022	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	767	11	1.434	6.284	10.69	1752
+year	2022	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	299	21	7.023	7	8.696	1680
+year	2022	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	667	48	7.196	14.59	20.99	3972
+year	2022	Brazil	multiple_sclerosis	Multiple sclerosis	7299	31	0.4247	2.046	0.7398	470.8
+year	2022	Center-West	multiple_sclerosis	Multiple sclerosis	603	1	0.1658	1.7	0.8292	250.5
+year	2022	North	multiple_sclerosis	Multiple sclerosis	67	1	1.493	10.28	2.985	690.4
+year	2022	Northeast	multiple_sclerosis	Multiple sclerosis	555	9	1.622	4.953	0.9009	646.2
+year	2022	South	multiple_sclerosis	Multiple sclerosis	615	9	1.463	6.122	2.276	966.7
+year	2022	Southeast	multiple_sclerosis	Multiple sclerosis	5459	11	0.2015	1.228	0.5129	418.7
+year	2022	Brazil	huntington	Huntington disease	141	3	2.128	11.45	7.092	1353
+year	2022	Center-West	huntington	Huntington disease	20	0	0	13.9	15	1217
+year	2022	North	huntington	Huntington disease	2	0	0	15	0	339.1
+year	2022	Northeast	huntington	Huntington disease	51	0	0	8.667	7.843	2028
+year	2022	South	huntington	Huntington disease	20	3	15	11.5	5	1336
+year	2022	Southeast	huntington	Huntington disease	48	0	0	13.23	4.167	741.4
+year	2022	Brazil	vascular_dementia	Vascular dementia	407	65	15.97	13.25	0.4914	1033
+year	2022	Center-West	vascular_dementia	Vascular dementia	52	24	46.15	11.19	0	1001
+year	2022	North	vascular_dementia	Vascular dementia	6	0	0	8.5	0	326.7
+year	2022	Northeast	vascular_dementia	Vascular dementia	39	5	12.82	10.64	0	936.7
+year	2022	South	vascular_dementia	Vascular dementia	141	15	10.64	14.62	0	1129
+year	2022	Southeast	vascular_dementia	Vascular dementia	169	21	12.43	13.52	1.183	1011
+year	2022	Brazil	unspecified_dementia	Unspecified dementia	1285	123	9.572	13.35	0.4669	946.7
+year	2022	Center-West	unspecified_dementia	Unspecified dementia	129	39	30.23	12.57	0	1089
+year	2022	North	unspecified_dementia	Unspecified dementia	27	1	3.704	5.481	0	305.3
+year	2022	Northeast	unspecified_dementia	Unspecified dementia	149	7	4.698	15.39	0.6711	842.2
+year	2022	South	unspecified_dementia	Unspecified dementia	261	28	10.73	14.07	0	1118
+year	2022	Southeast	unspecified_dementia	Unspecified dementia	719	48	6.676	13.1	0.6954	904.9
+year	2022	Brazil	other_degenerative	Other degenerative diseases of the nervous system	2955	312	10.56	13.86	5.076	1365
+year	2022	Center-West	other_degenerative	Other degenerative diseases of the nervous system	227	86	37.89	10.83	5.727	1384
+year	2022	North	other_degenerative	Other degenerative diseases of the nervous system	72	3	4.167	11.62	11.11	2020
+year	2022	Northeast	other_degenerative	Other degenerative diseases of the nervous system	462	35	7.576	13.5	6.061	1843
+year	2022	South	other_degenerative	Other degenerative diseases of the nervous system	1225	94	7.673	13.19	2.694	970
+year	2022	Southeast	other_degenerative	Other degenerative diseases of the nervous system	969	94	9.701	15.77	7.018	1583
+year	2022	Brazil	epilepsy	Epilepsy and status epilepticus	6.204e+04	1701	2.742	5.569	10.59	967
+year	2022	Center-West	epilepsy	Epilepsy and status epilepticus	5340	142	2.659	5.019	10.69	908
+year	2022	North	epilepsy	Epilepsy and status epilepticus	3398	77	2.266	5.35	6.975	646.3
+year	2022	Northeast	epilepsy	Epilepsy and status epilepticus	1.642e+04	469	2.856	6.239	8.154	833.7
+year	2022	South	epilepsy	Epilepsy and status epilepticus	1.197e+04	246	2.055	4.852	11.05	1105
+year	2022	Southeast	epilepsy	Epilepsy and status epilepticus	2.491e+04	767	3.079	5.619	12.44	1045
+year	2022	Brazil	stroke	Stroke	2.416e+05	3.902e+04	16.15	7.86	20.45	2222
+year	2022	Center-West	stroke	Stroke	1.477e+04	2347	15.89	7.574	22.99	2330
+year	2022	North	stroke	Stroke	1.353e+04	2230	16.48	8.192	16.87	2067
+year	2022	Northeast	stroke	Stroke	6.484e+04	1.075e+04	16.57	7.931	14.9	1876
+year	2022	South	stroke	Stroke	4.449e+04	6315	14.2	7.395	22.64	2437
+year	2022	Southeast	stroke	Stroke	1.04e+05	1.738e+04	16.71	8.011	23.08	2351
+year	2023	Brazil	dementia	Alzheimer disease and other dementias	8524	1108	13	13.54	2.78	1106
+year	2023	Center-West	dementia	Alzheimer disease and other dementias	681	234	34.36	9.479	1.322	834
+year	2023	North	dementia	Alzheimer disease and other dementias	251	12	4.781	10.33	4.382	1014
+year	2023	Northeast	dementia	Alzheimer disease and other dementias	1420	170	11.97	15.26	3.028	1368
+year	2023	South	dementia	Alzheimer disease and other dementias	2505	243	9.701	12.93	2.595	1043
+year	2023	Southeast	dementia	Alzheimer disease and other dementias	3667	449	12.24	14.26	2.972	1103
+year	2023	Brazil	alzheimer	Alzheimer disease	2125	441	20.75	12.27	2.682	876.4
+year	2023	Center-West	alzheimer	Alzheimer disease	145	45	31.03	8.752	1.379	827.6
+year	2023	North	alzheimer	Alzheimer disease	89	6	6.742	8.573	3.371	615.9
+year	2023	Northeast	alzheimer	Alzheimer disease	469	69	14.71	15.28	1.706	747.6
+year	2023	South	alzheimer	Alzheimer disease	497	85	17.1	10.92	2.817	808.2
+year	2023	Southeast	alzheimer	Alzheimer disease	925	236	25.51	12.39	3.243	1011
+year	2023	Brazil	parkinson	Parkinson disease	1101	86	7.811	8.199	8.447	4217
+year	2023	Center-West	parkinson	Parkinson disease	60	7	11.67	8.2	10	4215
+year	2023	North	parkinson	Parkinson disease	47	5	10.64	7.532	12.77	2812
+year	2023	Northeast	parkinson	Parkinson disease	166	12	7.229	8.5	13.25	2733
+year	2023	South	parkinson	Parkinson disease	321	25	7.788	8.097	3.115	4528
+year	2023	Southeast	parkinson	Parkinson disease	507	37	7.298	8.227	9.665	4636
+year	2023	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	2603	123	4.725	9.073	12.29	2456
+year	2023	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	206	3	1.456	5.689	8.738	1213
+year	2023	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	120	4	3.333	19.96	42.5	7121
+year	2023	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	1210	17	1.405	4.955	5.868	1256
+year	2023	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	370	29	7.838	10.16	14.32	2956
+year	2023	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	697	70	10.04	14.77	18.22	3838
+year	2023	Brazil	multiple_sclerosis	Multiple sclerosis	6485	35	0.5397	2.652	1.264	553.4
+year	2023	Center-West	multiple_sclerosis	Multiple sclerosis	150	2	1.333	7.967	2.667	996.4
+year	2023	North	multiple_sclerosis	Multiple sclerosis	99	2	2.02	9.707	4.04	985.1
+year	2023	Northeast	multiple_sclerosis	Multiple sclerosis	868	4	0.4608	3.909	1.498	546.6
+year	2023	South	multiple_sclerosis	Multiple sclerosis	615	10	1.626	5.675	4.065	1076
+year	2023	Southeast	multiple_sclerosis	Multiple sclerosis	4753	17	0.3577	1.717	0.7574	464
+year	2023	Brazil	huntington	Huntington disease	152	15	9.868	15.33	10.53	2068
+year	2023	Center-West	huntington	Huntington disease	13	1	7.692	11.69	0	591.5
+year	2023	North	huntington	Huntington disease	3	1	33.33	11.67	0	314.4
+year	2023	Northeast	huntington	Huntington disease	43	4	9.302	9.651	13.95	2950
+year	2023	South	huntington	Huntington disease	23	2	8.696	16.87	0	751.3
+year	2023	Southeast	huntington	Huntington disease	70	7	10	19.14	14.29	2307
+year	2023	Brazil	vascular_dementia	Vascular dementia	436	57	13.07	12.78	0.9174	951
+year	2023	Center-West	vascular_dementia	Vascular dementia	40	23	57.5	12.6	0	913.8
+year	2023	North	vascular_dementia	Vascular dementia	10	1	10	4.8	0	166.8
+year	2023	Northeast	vascular_dementia	Vascular dementia	39	2	5.128	11.13	2.564	1167
+year	2023	South	vascular_dementia	Vascular dementia	179	21	11.73	15.49	0.5587	1172
+year	2023	Southeast	vascular_dementia	Vascular dementia	168	10	5.952	10.78	1.19	720.8
+year	2023	Brazil	unspecified_dementia	Unspecified dementia	1647	185	11.23	14.24	0.5464	1073
+year	2023	Center-West	unspecified_dementia	Unspecified dementia	183	56	30.6	10.91	0.5464	937.4
+year	2023	North	unspecified_dementia	Unspecified dementia	14	0	0	6.643	0	202.3
+year	2023	Northeast	unspecified_dementia	Unspecified dementia	125	14	11.2	14.41	0	955.2
+year	2023	South	unspecified_dementia	Unspecified dementia	379	37	9.763	16.21	0.2639	1199
+year	2023	Southeast	unspecified_dementia	Unspecified dementia	946	78	8.245	14.18	0.74	1077
+year	2023	Brazil	other_degenerative	Other degenerative diseases of the nervous system	3030	337	11.12	14.28	5.314	1472
+year	2023	Center-West	other_degenerative	Other degenerative diseases of the nervous system	249	100	40.16	8.361	2.008	742.4
+year	2023	North	other_degenerative	Other degenerative diseases of the nervous system	89	4	4.494	11.31	8.989	1923
+year	2023	Northeast	other_degenerative	Other degenerative diseases of the nervous system	612	59	9.641	16.79	5.556	2197
+year	2023	South	other_degenerative	Other degenerative diseases of the nervous system	1128	88	7.801	13.12	4.344	1177
+year	2023	Southeast	other_degenerative	Other degenerative diseases of the nervous system	952	86	9.034	15.88	6.828	1505
+year	2023	Brazil	epilepsy	Epilepsy and status epilepticus	6.474e+04	1864	2.879	5.724	12.33	1102
+year	2023	Center-West	epilepsy	Epilepsy and status epilepticus	5893	110	1.867	5.045	10.86	920.4
+year	2023	North	epilepsy	Epilepsy and status epilepticus	3581	103	2.876	5.465	8.796	783.2
+year	2023	Northeast	epilepsy	Epilepsy and status epilepticus	1.658e+04	542	3.269	6.63	10.26	993
+year	2023	South	epilepsy	Epilepsy and status epilepticus	1.285e+04	266	2.07	5.017	12.6	1257
+year	2023	Southeast	epilepsy	Epilepsy and status epilepticus	2.583e+04	843	3.264	5.685	14.36	1181
+year	2023	Brazil	stroke	Stroke	2.552e+05	3.887e+04	15.23	7.749	21.52	2308
+year	2023	Center-West	stroke	Stroke	1.61e+04	2367	14.71	7.384	23.68	2395
+year	2023	North	stroke	Stroke	1.578e+04	2377	15.06	8.152	18.56	2184
+year	2023	Northeast	stroke	Stroke	6.786e+04	1.117e+04	16.46	7.964	16.15	1933
+year	2023	South	stroke	Stroke	4.713e+04	5971	12.67	7.277	23.82	2533
+year	2023	Southeast	stroke	Stroke	1.083e+05	1.699e+04	15.68	7.814	23.99	2450
+year	2024	Brazil	dementia	Alzheimer disease and other dementias	8746	1093	12.5	13.15	2.973	1091
+year	2024	Center-West	dementia	Alzheimer disease and other dementias	643	193	30.02	11.25	3.421	1332
+year	2024	North	dementia	Alzheimer disease and other dementias	254	18	7.087	10.85	7.087	1277
+year	2024	Northeast	dementia	Alzheimer disease and other dementias	1400	157	11.21	13.82	3.357	1189
+year	2024	South	dementia	Alzheimer disease and other dementias	2428	268	11.04	13.47	1.73	1107
+year	2024	Southeast	dementia	Alzheimer disease and other dementias	4021	457	11.37	13.18	3.258	997.2
+year	2024	Brazil	alzheimer	Alzheimer disease	1927	389	20.19	11.85	2.75	905.7
+year	2024	Center-West	alzheimer	Alzheimer disease	112	22	19.64	10.55	5.357	1363
+year	2024	North	alzheimer	Alzheimer disease	74	15	20.27	10.01	5.405	577.3
+year	2024	Northeast	alzheimer	Alzheimer disease	393	63	16.03	13.09	3.562	862.9
+year	2024	South	alzheimer	Alzheimer disease	491	86	17.52	10.27	1.018	764.3
+year	2024	Southeast	alzheimer	Alzheimer disease	857	203	23.69	12.51	2.8	974.9
+year	2024	Brazil	parkinson	Parkinson disease	1228	77	6.27	7.721	10.67	4932
+year	2024	Center-West	parkinson	Parkinson disease	65	6	9.231	6.923	24.62	6149
+year	2024	North	parkinson	Parkinson disease	44	2	4.545	5.636	29.55	6124
+year	2024	Northeast	parkinson	Parkinson disease	203	16	7.882	9.675	17.24	4349
+year	2024	South	parkinson	Parkinson disease	338	17	5.03	7.618	7.988	5061
+year	2024	Southeast	parkinson	Parkinson disease	578	36	6.228	7.344	6.92	4833
+year	2024	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	2345	111	4.733	11.19	13.86	2815
+year	2024	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	183	9	4.918	4.552	3.825	939.9
+year	2024	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	177	7	3.955	20.24	33.33	6050
+year	2024	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	839	16	1.907	7.754	8.224	1795
+year	2024	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	359	23	6.407	10.85	13.93	2535
+year	2024	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	787	56	7.116	14.51	17.79	3740
+year	2024	Brazil	multiple_sclerosis	Multiple sclerosis	8375	36	0.4299	2.178	1.003	512
+year	2024	Center-West	multiple_sclerosis	Multiple sclerosis	138	1	0.7246	7.717	7.246	1370
+year	2024	North	multiple_sclerosis	Multiple sclerosis	90	5	5.556	10.93	4.444	1921
+year	2024	Northeast	multiple_sclerosis	Multiple sclerosis	1377	10	0.7262	3.203	0.9441	486.9
+year	2024	South	multiple_sclerosis	Multiple sclerosis	719	9	1.252	4.992	2.503	854.5
+year	2024	Southeast	multiple_sclerosis	Multiple sclerosis	6051	11	0.1818	1.354	0.6445	436.5
+year	2024	Brazil	huntington	Huntington disease	159	11	6.918	11.77	5.66	1091
+year	2024	Center-West	huntington	Huntington disease	11	3	27.27	8.273	0	589.5
+year	2024	North	huntington	Huntington disease	4	0	0	9.5	0	560.5
+year	2024	Northeast	huntington	Huntington disease	48	3	6.25	6.479	14.58	1405
+year	2024	South	huntington	Huntington disease	42	0	0	12.64	2.381	1150
+year	2024	Southeast	huntington	Huntington disease	54	5	9.259	16.69	1.852	907.2
+year	2024	Brazil	vascular_dementia	Vascular dementia	576	81	14.06	13.88	0.8681	1033
+year	2024	Center-West	vascular_dementia	Vascular dementia	61	20	32.79	14.16	0	1406
+year	2024	North	vascular_dementia	Vascular dementia	6	0	0	6	0	35.87
+year	2024	Northeast	vascular_dementia	Vascular dementia	62	9	14.52	12.39	4.839	1078
+year	2024	South	vascular_dementia	Vascular dementia	211	31	14.69	18.09	0	1355
+year	2024	Southeast	vascular_dementia	Vascular dementia	236	21	8.898	10.63	0.8475	662.7
+year	2024	Brazil	unspecified_dementia	Unspecified dementia	1839	221	12.02	12.58	0.3806	946.6
+year	2024	Center-West	unspecified_dementia	Unspecified dementia	156	48	30.77	13.27	0.641	1097
+year	2024	North	unspecified_dementia	Unspecified dementia	27	0	0	6.63	0	315.9
+year	2024	Northeast	unspecified_dementia	Unspecified dementia	153	14	9.15	15.13	0	988.4
+year	2024	South	unspecified_dementia	Unspecified dementia	527	62	11.76	15.25	0.3795	1311
+year	2024	Southeast	unspecified_dementia	Unspecified dementia	976	97	9.939	10.79	0.4098	736.8
+year	2024	Brazil	other_degenerative	Other degenerative diseases of the nervous system	3015	333	11.04	14.57	6.335	1549
+year	2024	Center-West	other_degenerative	Other degenerative diseases of the nervous system	260	97	37.31	9.873	5.769	1571
+year	2024	North	other_degenerative	Other degenerative diseases of the nervous system	110	3	2.727	12.24	12.73	2363
+year	2024	Northeast	other_degenerative	Other degenerative diseases of the nervous system	628	55	8.758	14.96	4.459	1611
+year	2024	South	other_degenerative	Other degenerative diseases of the nervous system	877	73	8.324	13.83	3.877	1269
+year	2024	Southeast	other_degenerative	Other degenerative diseases of the nervous system	1140	105	9.211	16.22	8.772	1647
+year	2024	Brazil	epilepsy	Epilepsy and status epilepticus	6.744e+04	2011	2.982	5.745	12.59	1152
+year	2024	Center-West	epilepsy	Epilepsy and status epilepticus	5939	150	2.526	5.306	12.43	1066
+year	2024	North	epilepsy	Epilepsy and status epilepticus	4045	92	2.274	5.658	8.677	791.7
+year	2024	Northeast	epilepsy	Epilepsy and status epilepticus	1.741e+04	585	3.361	6.761	10.21	987
+year	2024	South	epilepsy	Epilepsy and status epilepticus	1.309e+04	316	2.415	4.854	13.16	1358
+year	2024	Southeast	epilepsy	Epilepsy and status epilepticus	2.697e+04	868	3.219	5.632	14.47	1232
+year	2024	Brazil	stroke	Stroke	2.569e+05	3.894e+04	15.16	7.591	21.47	2370
+year	2024	Center-West	stroke	Stroke	1.624e+04	2397	14.76	7.225	24.81	2518
+year	2024	North	stroke	Stroke	1.616e+04	2441	15.1	7.836	19.22	2108
+year	2024	Northeast	stroke	Stroke	6.925e+04	1.112e+04	16.05	7.859	15.65	1981
+year	2024	South	stroke	Stroke	4.754e+04	6126	12.88	6.946	22.88	2504
+year	2024	Southeast	stroke	Stroke	1.077e+05	1.686e+04	15.66	7.723	24.42	2578

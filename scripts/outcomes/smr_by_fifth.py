@@ -13,6 +13,8 @@ Summary per period x variable x area x outcome: ratio of the SMR of the highest 
 of log = 1/O1 + 1/O5), and the trend per group from a quasi-Poisson regression of the municipal observed deaths on the
 group number (offset log expected), the same with the % ill-defined of the municipality as adjuster.
 Municipalities without a value in the census year (installed later) are left out and counted in the log.
+Source (params.source, scripts/outcomes/source.py): deaths, or SUS admissions (SAR; periods of config
+`admissions.gradient.pairs`; the adjuster is the all-cause SUS admission O/E in %, columns all_cause_oe_*).
 """
 import sys
 
@@ -23,21 +25,24 @@ from scipy import stats
 
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
-ocfg = sm.config["outcomes"]
+sys.path.insert(0, sm.scriptdir)
+import source as src  # noqa: E402
+
+ocfg = src.load(sm)
 cfg = ocfg["gradient"]
 k = int(cfg["groups"])
 pairs = {str(p): int(y) for p, y in cfg["pairs"].items()}
 variables = cfg["variables"]
 regions = pd.read_csv(sm.input.regions, sep="\t", dtype={"uf": str}).set_index("uf")["region"]
 
-oe = pd.read_csv(sm.input.observed_expected, sep="\t", dtype={"mun": str})
+oe = src.read(sm.input.observed_expected, ocfg, dtype={"mun": str})
 oe = oe[oe["period"].isin(pairs)]
 missing = set(pairs) - set(oe["period"])
 if missing:
     raise ValueError(f"periods without observed/expected deaths: {sorted(missing)}")
 expo = pd.read_csv(sm.input.exposome, sep="\t", dtype={"mun": str})
 expo = expo[expo["variable"].isin(variables) & expo["year"].isin(set(pairs.values()))]
-reg = pd.read_csv(sm.input.registry, sep="\t", dtype={"mun": str})
+reg = src.read_adjuster(sm.input.registry)   # num / den: ill-defined / all deaths, or all-cause admissions O / E
 pop = pd.concat([c[c["year"].isin(set(pairs.values()))].groupby(["year", "mun"])["population"].sum()
                  for c in pd.read_csv(sm.input.population, sep="\t", dtype={"mun": str}, chunksize=2_000_000)])
 pop = pop.groupby(level=[0, 1]).sum().rename("population").reset_index()
@@ -74,8 +79,8 @@ def trend(t, adjust):
 groups_out, summary = [], []
 for period, cyear in pairs.items():
     y0, y1 = (int(y) for y in period.split("-"))
-    r = reg[reg["year"].between(y0, y1)].groupby("mun")[["deaths_all", "deaths_ill_defined"]].sum()
-    ill = (100 * r["deaths_ill_defined"] / r["deaths_all"]).rename("ill_defined_pct")
+    r = reg[reg["year"].between(y0, y1)].groupby("mun")[["num", "den"]].sum()
+    ill = (100 * r["num"] / r["den"]).rename("ill_defined_pct")
     for var in variables:
         v = expo[(expo["variable"] == var) & (expo["year"] == cyear)][["mun", "value"]]
         m = pop[pop["year"] == cyear][["mun", "population"]].merge(v, on="mun", how="left")
@@ -92,9 +97,8 @@ for period, cyear in pairs.items():
             sub = sub.merge(ill, left_on="mun", right_index=True, how="left")
             gstat = sub.groupby("group").agg(value_min=("value", "min"), value_max=("value", "max"),
                                             municipalities=("mun", "size"), population=("population", "sum"))
-            gill = sub.merge(r, left_on="mun", right_index=True).groupby("group")[
-                ["deaths_all", "deaths_ill_defined"]].sum()
-            gstat["ill_defined_pct"] = 100 * gill["deaths_ill_defined"] / gill["deaths_all"]
+            gill = sub.merge(r, left_on="mun", right_index=True).groupby("group")[["num", "den"]].sum()
+            gstat["ill_defined_pct"] = 100 * gill["num"] / gill["den"]
             for outcome, o in oe[oe["period"] == period].groupby("outcome", sort=False):
                 t = sub.merge(o[["mun", "observed", "expected"]], on="mun")
                 g = t.groupby("group")[["observed", "expected"]].sum().join(gstat)
@@ -121,9 +125,10 @@ for period, cyear in pairs.items():
                                     ill_defined_top=gstat.loc[k, "ill_defined_pct"]))
                 if area == "Brazil":
                     s = summary[-1]
-                    print(f"  {outcome}: SMR by group " + " ".join(f"{x:.2f}" for x in g["observed"] / g["expected"])
-                          + f"; top/bottom {ratio:.2f}; trend {tr[0]:.3f}, adjusted for ill-defined {tr_adj[0]:.3f}; "
-                          f"ill-defined % {s['ill_defined_bottom']:.1f} -> {s['ill_defined_top']:.1f}", file=sys.stderr)
+                    print(f"  {outcome}: {ocfg['text']['ratio']} by group " + " ".join(f"{x:.2f}" for x in g["observed"] / g["expected"])
+                          + f"; top/bottom {ratio:.2f}; trend {tr[0]:.3f}, adjusted for {ocfg['text']['adjuster_short']} "
+                          f"{tr_adj[0]:.3f}; {ocfg['text']['adjuster_short']} {s['ill_defined_bottom']:.1f} -> "
+                          f"{s['ill_defined_top']:.1f}", file=sys.stderr)
 
-pd.DataFrame(groups_out).to_csv(sm.output.groups, sep="\t", index=False, float_format="%.6g")
-pd.DataFrame(summary).to_csv(sm.output.summary, sep="\t", index=False, float_format="%.6g")
+src.write(pd.DataFrame(groups_out), sm.output.groups, ocfg, float_format="%.6g")
+src.write(pd.DataFrame(summary), sm.output.summary, ocfg, float_format="%.6g")

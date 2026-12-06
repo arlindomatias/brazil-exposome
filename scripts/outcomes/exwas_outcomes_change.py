@@ -25,7 +25,8 @@ Other outcome sources (SIH admissions, SINASC births) pass `params.settings` = d
 periods = the two change periods, annual = [first, last] year of the trend): the inputs then are their period and
 annual observed / expected tables, and `registry` is their adjuster (columns year, mun, [outcome,] num, den: the
 adjuster is 100 x num / den of the municipality, period or year; e.g. all-cause SUS admissions O/E, % of births with an
-unknown value). Without `params.settings` the SIM settings of config `outcomes` are used (registry = % ill-defined).
+unknown value). Without `params.settings` the settings of the source (params.source, scripts/outcomes/source.py) are used: deaths
+(registry = % ill-defined) or SUS admissions (registry = all-cause admission O/E, periods of config `admissions.change`).
 
 Output results/neurodegenerative_diseases/exwas_outcomes_change.tsv: approach, baseline, outcome, exposome_year, exposure, label, group,
 transform, n (municipalities), cases (deaths), rr, rr_lo, rr_hi, p, q_bh, marked, baseline_rr (per SD of the initial
@@ -45,9 +46,12 @@ sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
 sys.path.insert(0, os.path.join(sm.scriptdir, "..", "exposome"))
 from map_variables import map_variables  # noqa: E402
+sys.path.insert(0, sm.scriptdir)
+import source as src  # noqa: E402
 
 warnings.simplefilter("ignore")
-ocfg = sm.config["outcomes"]
+ocfg = src.load(sm)   # deaths, or SUS admissions (params.source; config `admissions` over `outcomes`)
+UNIT = "cases" if getattr(sm.params, "settings", None) else ocfg["text"]["unit"]
 ecfg, ccfg = ocfg["exwas"], ocfg["change"]
 settings = getattr(sm.params, "settings", None) or {}
 names = list(settings.get("definitions", ocfg["definitions"]))
@@ -61,11 +65,12 @@ coords = pd.read_csv(sm.input.coordinates, sep="\t", dtype={"mun": str})
 muns = pd.Index(coords["mun"])
 uf = pd.Series(muns.str[:2], index=muns)
 oe = pd.read_csv(sm.input.observed_expected, sep="\t", dtype={"mun": str}).rename(
-    columns={"indicator": "outcome", "ratio_eb": "smr_eb"})
+    columns={"indicator": "outcome", "ratio_eb": "smr_eb", "sar_eb": "smr_eb"})
 ann = pd.read_csv(sm.input.annual, sep="\t", dtype={"mun": str})
 ann = ann[ann["year"].between(y0, y1)]
 reg_all = pd.read_csv(sm.input.registry, sep="\t", dtype={"mun": str}).rename(
-    columns={"deaths_all": "den", "deaths_ill_defined": "num"})
+    columns={"deaths_all": "den", "deaths_ill_defined": "num",                     # deaths: % ill-defined
+             "admissions_all_cause": "num", "expected_all_cause": "den"})          # admissions: all-cause O/E
 long = pd.read_csv(sm.input.exposome, sep="\t", dtype={"mun": str})
 
 
@@ -152,7 +157,19 @@ def fit_trend(Y, E, Z, groups, max_iter=50, tol=1e-9):
     return theta, np.sqrt(np.diag(V)), conv
 
 
-rows = []
+def identifiable(idx, Ya):
+    """Municipalities of the trend model, without the states whose events all fall in one year: their state trend
+    would go to +/- infinity (singular Hessian; seen for sparse admission outcomes within one sex). Such
+    municipalities carry no information on the exposure in the limit, so leaving them out is the limit model."""
+    years_with = (Ya.loc[idx] > 0).groupby(uf[idx].to_numpy()).any().sum(axis=1)
+    bad = set(years_with.index[years_with < 2])
+    if bad:
+        dropped.update(bad)
+        idx = idx[~uf[idx].isin(bad).to_numpy()]
+    return idx
+
+
+rows, dropped = [], set()
 for name in names:
     if "outcome" in reg_all.columns:
         d_ill, ill_y = adjusters(reg_all[reg_all["outcome"] == name])
@@ -166,8 +183,8 @@ for name in names:
     Ya = ann[ann["outcome"] == name].pivot(index="mun", columns="year", values="observed").reindex(muns).fillna(0)
     Ea = ann[ann["outcome"] == name].pivot(index="mun", columns="year", values="expected").reindex(muns).fillna(0)
     base2 = Ya.sum(axis=1) > 0
-    print(f"{name}: change {P1} -> {P2}: {int(a['observed'].sum()):,} -> {int(b['observed'].sum()):,} deaths, "
-          f"{int(base1.sum())} municipalities; trend {y0}-{y1}: {int(Ya.to_numpy().sum()):,} deaths, "
+    print(f"{name}: change {P1} -> {P2}: {int(a['observed'].sum()):,} -> {int(b['observed'].sum()):,} {UNIT}, "
+          f"{int(base1.sum())} municipalities; trend {y0}-{y1}: {int(Ya.to_numpy().sum()):,} {UNIT}, "
           f"{int(base2.sum())} municipalities; Spearman(log SMR change, initial level) "
           f"{np.log(b['smr_eb'] / a['smr_eb']).corr(level, method='spearman'):.2f}", file=sys.stderr)
     for year in [int(y) for y in ecfg["exposome_years"]]:
@@ -194,7 +211,7 @@ for name in names:
                 except (np.linalg.LinAlgError, ValueError) as err:
                     print(f"  change {name} {year} {e} {baseline}: {err}", file=sys.stderr)
                 # approach 2: annual trend
-                idx = muns[base2 & x.notna()]
+                idx = identifiable(muns[base2 & x.notna()], Ya)
                 comps = [t[None, :] * x[idx].to_numpy()[:, None], ill_y.loc[idx].to_numpy()]
                 if baseline == "yes":
                     comps.append(t[None, :] * level[idx].to_numpy()[:, None])
@@ -212,12 +229,16 @@ for name in names:
                 except np.linalg.LinAlgError as err:
                     print(f"  trend {name} {year} {e} {baseline}: {err}", file=sys.stderr)
 
+if dropped:
+    print(f"trend models without the states whose events all fall in one year: {sorted(dropped)}", file=sys.stderr)
 res = pd.DataFrame(rows)
 res["label"] = res["exposure"].map(short)
 res["group"] = res["exposure"].map(group_of)
 res["q_bh"] = np.nan
 for _, g in res.groupby(["approach", "baseline", "outcome", "exposome_year"]):
     g = g[g["converged"] & g["p"].notna()]
+    if g.empty:   # no converged model (sparse outcome within one sex): q stays NaN, listed under NOT CONVERGED
+        continue
     res.loc[g.index, "q_bh"] = multipletests(g["p"], method="fdr_bh")[1]
 thr = float(ecfg["mark_min_rr"])
 res["marked"] = (res["q_bh"] < float(ecfg["alpha"])) & ((res["rr"] >= thr) | (res["rr"] <= 1 / thr))

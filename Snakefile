@@ -3,6 +3,7 @@
 # live in a sub-folder per outcome group (data/, results/, plots/, logs/<group>/), the exposome at the folder roots.
 
 import os
+import re
 import urllib.parse
 from pathlib import Path
 
@@ -50,6 +51,47 @@ def census2022_url(name):
     return urllib.parse.quote(url, safe=":/?=&,()'")
 
 
+# Outcome sources (SIM deaths, SIH admissions): file names and final targets; rules near the end of the file.
+OUT_SOURCES = {
+    "deaths": dict(
+        events="data/deaths_municipality_sex_age_cause.tsv.gz",
+        multiple="data/neurodegenerative_diseases/deaths_multiple_cause.tsv.gz",
+        state_age="data/neurodegenerative_diseases/deaths_state_sex_age.tsv.gz"),
+    "admissions": dict(
+        events="data/neurodegenerative_diseases/admissions_municipality_sex_age_cause.tsv.gz",
+        multiple="data/neurodegenerative_diseases/admissions_multiple_cause.tsv.gz",
+        state_age="data/neurodegenerative_diseases/admissions_state_sex_age.tsv.gz"),
+}
+OUT_SPECIAL = {"outcome_ill_defined_annual": "admissions_all_cause_annual",
+               "outcome_ill_defined_annual_{sex}": "admissions_all_cause_annual_{sex}"}
+
+
+def opath(path, source):
+    """File of a source: death paths as they are; admissions_<basename without outcome_> for the admissions."""
+    if source == "deaths":
+        return path
+    d, base = os.path.split(path)
+    stem, ext = base.split(".", 1)
+    stem = OUT_SPECIAL.get(stem, "admissions_" + re.sub(r"^outcome_", "", stem))
+    return os.path.join(d, f"{stem}.{ext}")
+
+
+def oname(name, source):
+    return name if source == "deaths" else f"admissions_{name}"
+
+
+def outcome_targets(source):
+    """Final figures and tables of one source (rule all)."""
+    g = "neurodegenerative_diseases"
+    files = [f"plots/{g}/{s}.png" for s in config["outcomes"]["smr_maps"]] + [
+        f"results/{g}/exwas_outcomes_change.tsv", f"plots/{g}/exwas_outcomes_change.png",
+        f"plots/{g}/exwas_outcomes_trend.png", f"plots/{g}/asr_joinpoint.png", f"plots/{g}/joinpoint_aapc.png",
+        f"plots/{g}/apc_effects.png", f"plots/{g}/apc_effects_sex.png", f"plots/{g}/smr_by_fifth.png",
+        f"plots/{g}/smr_fifth_ratio_regions.png", f"plots/{g}/asr_sex_ratio.png",
+        f"plots/{g}/exwas_sex_comparison.png"]
+    return [opath(f, source) for f in files]
+
+
 rule all:
     input:
         "data/municipality_coordinates.tsv",
@@ -76,26 +118,13 @@ rule all:
         "results/maps_mfa_eigenvalues.tsv",
         "plots/maps_mfa_groups.png",
         "plots/maps_mfa_scores_2d.png",
-        expand("plots/neurodegenerative_diseases/{stem}.png", stem=config["outcomes"]["smr_maps"]),
+        [f for s in ("deaths", "admissions") for f in outcome_targets(s)],
         "results/neurodegenerative_diseases/outcome_definitions.tsv",
         "results/sih_admissions_summary.tsv",
+        "results/neurodegenerative_diseases/admissions_hospital_outcomes.tsv",
         "results/sinasc_births_summary.tsv",
-        expand(f"plots/{config['admissions']['group']}/{{stem}}.png",
-               stem=[s.replace("outcome_smr_map", "admissions_map") for s in config["outcomes"]["smr_maps"]]),
         f"plots/{config['births']['group']}/birth_outcome_map.png",
-        f"plots/{config['admissions']['group']}/admissions_exwas_trend.png",
         f"plots/{config['births']['group']}/births_exwas_trend.png",
-        "results/neurodegenerative_diseases/exwas_outcomes_change.tsv",
-        "plots/neurodegenerative_diseases/exwas_outcomes_change.png",
-        "plots/neurodegenerative_diseases/exwas_outcomes_trend.png",
-        "plots/neurodegenerative_diseases/asr_joinpoint.png",
-        "plots/neurodegenerative_diseases/joinpoint_aapc.png",
-        "plots/neurodegenerative_diseases/apc_effects.png",
-        "plots/neurodegenerative_diseases/apc_effects_sex.png",
-        "plots/neurodegenerative_diseases/smr_by_fifth.png",
-        "plots/neurodegenerative_diseases/smr_fifth_ratio_regions.png",
-        "plots/neurodegenerative_diseases/asr_sex_ratio.png",
-        "plots/neurodegenerative_diseases/exwas_sex_comparison.png",
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -1097,6 +1126,53 @@ rule sih_admissions_year:
         "scripts/hospital/sih_admissions_year.py"
 
 
+rule sih_outcomes_year:
+    """SUS admissions of one year for the outcome series: any mention (main + secondary diagnoses) by municipality, and
+    every series by state x sex x age group up to 90+ (age-period-cohort models)."""
+    input:
+        files=lambda w: sih_files(w.year),
+    output:
+        multiple=temp("data/neurodegenerative_diseases/sih_multiple_cause/{year}.tsv.gz"),
+        state_age=temp("data/neurodegenerative_diseases/sih_state_age/{year}.tsv.gz"),
+    log:
+        "logs/neurodegenerative_diseases/sih_outcomes/{year}.log",
+    conda:
+        "envs/dbc.yaml"
+    script:
+        "scripts/hospital/sih_outcomes_year.py"
+
+
+rule sih_outcomes:
+    """All years of the SIH outcome series: any-mention admissions by municipality, all series by state to 90+."""
+    input:
+        multiple=expand("data/neurodegenerative_diseases/sih_multiple_cause/{year}.tsv.gz", year=SIH_YEARS),
+        state_age=expand("data/neurodegenerative_diseases/sih_state_age/{year}.tsv.gz", year=SIH_YEARS),
+    output:
+        multiple="data/neurodegenerative_diseases/admissions_multiple_cause.tsv.gz",
+        state_age="data/neurodegenerative_diseases/admissions_state_sex_age.tsv.gz",
+    log:
+        "logs/neurodegenerative_diseases/sih_outcomes.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/hospital/merge_sih_outcomes.py"
+
+
+rule sih_admissions_cause:
+    """Compact admission table for the outcome analyses: year x municipality x sex x age group x main diagnosis, with
+    the diagnoses that are neither outcome codes nor reference prefixes summed into cause "*"."""
+    input:
+        expand("data/sih_admissions/{year}.tsv.gz", year=SIH_YEARS),
+    output:
+        "data/neurodegenerative_diseases/admissions_municipality_sex_age_cause.tsv.gz",
+    log:
+        "logs/neurodegenerative_diseases/sih_admissions_cause.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/hospital/sih_admissions_cause.py"
+
+
 rule sih_admissions:
     """Yearly summary of the SIH tables (admissions, deaths, unknown fields, codes outside the mesh, by ICD chapter)."""
     input:
@@ -1164,69 +1240,22 @@ rule plot_birth_outcomes:
         "scripts/births/plot_birth_outcomes.py"
 
 
-ADM = config["admissions"]
-# same outcomes as the deaths (user request 2026-12-06): every underlying-cause definition of `outcomes.definitions`
-ADM["definitions"] = {k: v for k, v in config["outcomes"]["definitions"].items() if "codes" in v}
-ADM_MAPS = {stem.replace("outcome_smr_map", "admissions_map"): [o for o in outs if o in ADM["definitions"]]
-            for stem, outs in config["outcomes"]["smr_maps"].items()}
-
-
-rule admissions_outcomes:
-    """SUS admissions of the neurological outcomes: O/E per municipality and period, yearly ASR (Brazil, regions)."""
+rule admissions_hospital_outcomes:
+    """Admission-only extra: in-hospital mortality, length of stay, ICU use and cost per outcome x period / year."""
     input:
         admissions=expand("data/sih_admissions/{year}.tsv.gz", year=SIH_YEARS),
-        population="data/population_municipality_sex_age.tsv.gz",
-        standard=ADM["standard_population"],
-        coordinates="data/municipality_coordinates.tsv",
         regions="data/uf_regions.tsv",
     output:
-        observed_expected=f"data/{ADM['group']}/admissions_observed_expected.tsv",
-        annual=f"data/{ADM['group']}/admissions_observed_expected_annual.tsv.gz",
-        access=f"data/{ADM['group']}/admissions_all_cause_annual.tsv.gz",
-        summary=f"results/{ADM['group']}/admissions_summary.tsv",
-        asr=f"results/{ADM['group']}/admissions_asr_by_year.tsv",
+        "results/neurodegenerative_diseases/admissions_hospital_outcomes.tsv",
     log:
-        f"logs/{ADM['group']}/admissions_outcomes.log",
+        "logs/neurodegenerative_diseases/admissions_hospital_outcomes.log",
     conda:
         "envs/timeseries.yaml"
     script:
-        "scripts/hospital/admissions_outcomes.py"
-
-
-rule plot_admissions:
-    """Quintile map of the admission O/E and yearly ASR trends."""
-    input:
-        observed_expected=f"data/{ADM['group']}/admissions_observed_expected.tsv",
-        summary=f"results/{ADM['group']}/admissions_summary.tsv",
-        asr=f"results/{ADM['group']}/admissions_asr_by_year.tsv",
-        regions="data/uf_regions.tsv",
-        municipalities="cache/ibge_municipalities.geojson",
-        states="cache/ibge_states.geojson",
-        mesh="scripts/geo/mesh.py",
-        outline="scripts/geo/outline.py",
-        classes="scripts/exposome/grid_classes.py",
-        maps="scripts/outcomes/ratio_maps.py",
-        style="scripts/mortality/plot_style.py",
-    output:
-        maps=expand(f"plots/{ADM['group']}/{{stem}}.png", stem=ADM_MAPS),
-        trend=f"plots/{ADM['group']}/admissions_asr_trend.png",
-        quintiles=f"results/{ADM['group']}/admissions_quintiles.tsv",
-    log:
-        f"logs/{ADM['group']}/plot_admissions.log",
-    conda:
-        "envs/report.yaml"
-    params:
-        maps=ADM_MAPS,
-    script:
-        "scripts/hospital/plot_admissions.py"
+        "scripts/hospital/admissions_hospital_outcomes.py"
 
 
 EXWAS_SETS = {
-    "admissions": dict(
-        group=ADM["group"], prefix="admissions", oe="admissions_observed_expected.tsv",
-        annual="admissions_observed_expected_annual.tsv.gz", registry="admissions_all_cause_annual.tsv.gz",
-        settings=dict(definitions=list(ADM["definitions"]), periods=ADM["change"]["periods"],
-                      annual=ADM["change"]["annual"])),
     "births": dict(
         group=BIRTHS["group"], prefix="birth", oe="birth_observed_expected.tsv",
         annual="birth_observed_expected_annual.tsv.gz", registry="birth_unknown_annual.tsv.gz",
@@ -1234,10 +1263,6 @@ EXWAS_SETS = {
                       annual=BIRTHS["change"]["annual"])),
 }
 EXWAS_TEXT = {
-    "admissions": dict(labels={k: v["label"] for k, v in ADM["definitions"].items()}, noun="SUS admissions",
-                       ratio="O/E", cases="admissions", adjuster="all-cause SUS admissions O/E",
-                       note="SIH counts only SUS-financed admissions: associations mix disease, access to hospitals and "
-                            "dependence on SUS."),
     "births": dict(labels={k: v["label"] for k, v in BIRTHS["indicators"].items()}, noun="live-birth outcomes",
                    ratio="O/E", cases="births with the outcome", standard="proportions by mother's 5-year age",
                    adjuster="% of births with an unknown value", note="Only years after the 2011 birth-certificate "
@@ -1248,8 +1273,8 @@ EXWAS_TEXT = {
 rule exwas_other_change:
     """Change and trend ExWAS of the SIH admission or SINASC birth outcomes (same models as the deaths)."""
     wildcard_constraints:
-        kind="admissions|births",
-        group="births|neurodegenerative_diseases",
+        kind="births",
+        group="births",
     input:
         observed_expected=lambda w: f"data/{EXWAS_SETS[w.kind]['group']}/{EXWAS_SETS[w.kind]['oe']}",
         annual=lambda w: f"data/{EXWAS_SETS[w.kind]['group']}/{EXWAS_SETS[w.kind]['annual']}",
@@ -1272,8 +1297,8 @@ rule exwas_other_change:
 rule plot_exwas_other_change:
     """Heatmaps of the change and trend ExWAS of the SIH admission or SINASC birth outcomes."""
     wildcard_constraints:
-        kind="admissions|births",
-        group="births|neurodegenerative_diseases",
+        kind="births",
+        group="births",
     input:
         table="results/{group}/{kind}_exwas_change.tsv",
         variables="scripts/exposome/map_variables.py",
@@ -1673,138 +1698,6 @@ rule sim_multiple_cause:
         "scripts/mortality/merge_multiple_cause.py"
 
 
-rule outcome_observed_expected:
-    """Observed and expected deaths per municipality for config `outcomes.definitions` (SIM underlying cause, SIM any
-    mention) in each period of `outcomes.map_periods` and `outcomes.change`, and per year."""
-    input:
-        deaths="data/deaths_municipality_sex_age_cause.tsv.gz",
-        multiple="data/neurodegenerative_diseases/deaths_multiple_cause.tsv.gz",
-        population="data/population_municipality_sex_age.tsv.gz",
-        coordinates="data/municipality_coordinates.tsv",
-        regions="data/uf_regions.tsv",
-    output:
-        observed_expected="data/neurodegenerative_diseases/outcome_observed_expected.tsv",
-        annual="data/neurodegenerative_diseases/outcome_observed_expected_annual.tsv.gz",
-        registry="data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz",
-        summary="results/neurodegenerative_diseases/outcome_summary.tsv",
-        rates="results/neurodegenerative_diseases/outcome_national_rates.tsv",
-    log:
-        "logs/neurodegenerative_diseases/outcome_observed_expected.log",
-    conda:
-        "envs/timeseries.yaml"
-    script:
-        "scripts/outcomes/observed_expected.py"
-
-
-rule outcome_observed_expected_sex:
-    """Observed and expected deaths within one sex (national rates of that sex), for the sex-stratified analyses."""
-    wildcard_constraints:
-        sex="male|female",
-    input:
-        deaths="data/deaths_municipality_sex_age_cause.tsv.gz",
-        multiple="data/neurodegenerative_diseases/deaths_multiple_cause.tsv.gz",
-        population="data/population_municipality_sex_age.tsv.gz",
-        coordinates="data/municipality_coordinates.tsv",
-        regions="data/uf_regions.tsv",
-    output:
-        observed_expected="data/neurodegenerative_diseases/outcome_observed_expected_{sex}.tsv",
-        annual="data/neurodegenerative_diseases/outcome_observed_expected_annual_{sex}.tsv.gz",
-        registry=temp("data/neurodegenerative_diseases/outcome_ill_defined_annual_{sex}.tsv.gz"),
-        summary="results/neurodegenerative_diseases/outcome_summary_{sex}.tsv",
-        rates="results/neurodegenerative_diseases/outcome_national_rates_{sex}.tsv",
-    params:
-        sex="{sex}",
-    log:
-        "logs/neurodegenerative_diseases/outcome_observed_expected_{sex}.log",
-    conda:
-        "envs/timeseries.yaml"
-    script:
-        "scripts/outcomes/observed_expected.py"
-
-
-rule exwas_outcomes_change_sex:
-    """Change and trend ExWAS within one sex (registration adjuster: ill-defined causes of both sexes)."""
-    wildcard_constraints:
-        sex="male|female",
-    input:
-        observed_expected="data/neurodegenerative_diseases/outcome_observed_expected_{sex}.tsv",
-        annual="data/neurodegenerative_diseases/outcome_observed_expected_annual_{sex}.tsv.gz",
-        registry="data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz",
-        exposome="results/exposome_long.tsv",
-        coordinates="data/municipality_coordinates.tsv",
-        variables="scripts/exposome/map_variables.py",
-    output:
-        "results/neurodegenerative_diseases/exwas_outcomes_change_{sex}.tsv",
-    log:
-        "logs/neurodegenerative_diseases/exwas_outcomes_change_{sex}.log",
-    conda:
-        "envs/timeseries.yaml"
-    script:
-        "scripts/outcomes/exwas_outcomes_change.py"
-
-
-rule outcome_sex_comparison:
-    """Men vs women: ExWAS heterogeneity, regional SMR and municipal SMR correlation, female / male ASR ratio."""
-    input:
-        exwas_male="results/neurodegenerative_diseases/exwas_outcomes_change_male.tsv",
-        exwas_female="results/neurodegenerative_diseases/exwas_outcomes_change_female.tsv",
-        summary_male="results/neurodegenerative_diseases/outcome_summary_male.tsv",
-        summary_female="results/neurodegenerative_diseases/outcome_summary_female.tsv",
-        oe_male="data/neurodegenerative_diseases/outcome_observed_expected_male.tsv",
-        oe_female="data/neurodegenerative_diseases/outcome_observed_expected_female.tsv",
-        asr="results/neurodegenerative_diseases/asr_by_year.tsv",
-    output:
-        exwas="results/neurodegenerative_diseases/exwas_sex_heterogeneity.tsv",
-        smr="results/neurodegenerative_diseases/smr_by_sex.tsv",
-        asr_ratio="results/neurodegenerative_diseases/asr_sex_ratio.tsv",
-    log:
-        "logs/neurodegenerative_diseases/outcome_sex_comparison.log",
-    conda:
-        "envs/timeseries.yaml"
-    script:
-        "scripts/outcomes/sex_comparison.py"
-
-
-rule plot_outcome_sex_comparison:
-    """Female / male ASR ratio over time and the ExWAS RR of women vs men."""
-    input:
-        asr_ratio="results/neurodegenerative_diseases/asr_sex_ratio.tsv",
-        exwas="results/neurodegenerative_diseases/exwas_sex_heterogeneity.tsv",
-        style="scripts/mortality/plot_style.py",
-    output:
-        asr_ratio="plots/neurodegenerative_diseases/asr_sex_ratio.png",
-        exwas="plots/neurodegenerative_diseases/exwas_sex_comparison.png",
-    log:
-        "logs/neurodegenerative_diseases/plot_outcome_sex_comparison.log",
-    conda:
-        "envs/report.yaml"
-    script:
-        "scripts/outcomes/plot_sex_comparison.py"
-
-
-rule plot_outcomes:
-    """SMR quintile maps (empirical Bayes) of the outcomes by period."""
-    input:
-        observed_expected="data/neurodegenerative_diseases/outcome_observed_expected.tsv",
-        summary="results/neurodegenerative_diseases/outcome_summary.tsv",
-        regions="data/uf_regions.tsv",
-        municipalities="cache/ibge_municipalities.geojson",
-        states="cache/ibge_states.geojson",
-        mesh="scripts/geo/mesh.py",
-        outline="scripts/geo/outline.py",
-        classes="scripts/exposome/grid_classes.py",
-        style="scripts/mortality/plot_style.py",
-    output:
-        maps=expand("plots/neurodegenerative_diseases/{stem}.png", stem=OUT["smr_maps"]),
-        quintiles="results/neurodegenerative_diseases/outcome_smr_quintiles.tsv",
-    log:
-        "logs/neurodegenerative_diseases/plot_outcomes.log",
-    conda:
-        "envs/report.yaml"
-    script:
-        "scripts/outcomes/plot_outcomes.py"
-
-
 rule outcome_definitions:
     """Outcome definitions with their category (neurodegenerative / mixed / non-degenerative)."""
     output:
@@ -1815,135 +1708,6 @@ rule outcome_definitions:
         "envs/timeseries.yaml"
     script:
         "scripts/outcomes/outcome_definitions.py"
-
-
-rule exwas_outcomes_change:
-    """Exposome vs change of the outcomes: two periods (binomial) and annual trend (conditional Poisson)."""
-    input:
-        observed_expected="data/neurodegenerative_diseases/outcome_observed_expected.tsv",
-        annual="data/neurodegenerative_diseases/outcome_observed_expected_annual.tsv.gz",
-        registry="data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz",
-        exposome="results/exposome_long.tsv",
-        coordinates="data/municipality_coordinates.tsv",
-        variables="scripts/exposome/map_variables.py",
-    output:
-        "results/neurodegenerative_diseases/exwas_outcomes_change.tsv",
-    log:
-        "logs/neurodegenerative_diseases/exwas_outcomes_change.log",
-    conda:
-        "envs/timeseries.yaml"
-    script:
-        "scripts/outcomes/exwas_outcomes_change.py"
-
-
-rule plot_outcomes_change:
-    """Heatmaps of the change (two periods) and trend (annual) ExWAS."""
-    input:
-        table="results/neurodegenerative_diseases/exwas_outcomes_change.tsv",
-        variables="scripts/exposome/map_variables.py",
-        style="scripts/mortality/plot_style.py",
-    output:
-        change="plots/neurodegenerative_diseases/exwas_outcomes_change.png",
-        trend="plots/neurodegenerative_diseases/exwas_outcomes_trend.png",
-    log:
-        "logs/neurodegenerative_diseases/plot_outcomes_change.log",
-    conda:
-        "envs/report.yaml"
-    script:
-        "scripts/outcomes/plot_outcomes_change.py"
-
-
-rule outcome_asr:
-    """Yearly age-standardised death rates (Segi, direct method) of the outcomes and reference series, Brazil and
-    regions, by sex (config `outcomes.asr`)."""
-    input:
-        deaths="data/deaths_municipality_sex_age_cause.tsv.gz",
-        multiple="data/neurodegenerative_diseases/deaths_multiple_cause.tsv.gz",
-        population="data/population_municipality_sex_age.tsv.gz",
-        standard=OUT["asr"]["standard"],
-        regions="data/uf_regions.tsv",
-    output:
-        asr="results/neurodegenerative_diseases/asr_by_year.tsv",
-        excluded="results/neurodegenerative_diseases/asr_excluded.tsv",
-    log:
-        "logs/neurodegenerative_diseases/outcome_asr.log",
-    conda:
-        "envs/timeseries.yaml"
-    script:
-        "scripts/outcomes/age_standardised_rates.py"
-
-
-rule outcome_joinpoint:
-    """Joinpoint regression (BIC selection) of the yearly ASR per series x area x sex, with COVID-19 sensitivity
-    scenarios (config `outcomes.joinpoint`)."""
-    input:
-        asr="results/neurodegenerative_diseases/asr_by_year.tsv",
-    output:
-        segments="results/neurodegenerative_diseases/joinpoint_segments.tsv",
-        aapc="results/neurodegenerative_diseases/joinpoint_aapc.tsv",
-        fitted="results/neurodegenerative_diseases/joinpoint_fitted.tsv",
-        selection="results/neurodegenerative_diseases/joinpoint_model_selection.tsv",
-        sensitivity="results/neurodegenerative_diseases/joinpoint_sensitivity.tsv",
-    log:
-        "logs/neurodegenerative_diseases/outcome_joinpoint.log",
-    conda:
-        "envs/timeseries.yaml"
-    script:
-        "scripts/outcomes/joinpoint.py"
-
-
-rule plot_outcome_joinpoint:
-    """ASR with the joinpoint fit (series x sex, lines = Brazil and regions) and the AAPC forest plot."""
-    input:
-        fitted="results/neurodegenerative_diseases/joinpoint_fitted.tsv",
-        segments="results/neurodegenerative_diseases/joinpoint_segments.tsv",
-        aapc="results/neurodegenerative_diseases/joinpoint_aapc.tsv",
-        style="scripts/mortality/plot_style.py",
-    output:
-        trends="plots/neurodegenerative_diseases/asr_joinpoint.png",
-        aapc="plots/neurodegenerative_diseases/joinpoint_aapc.png",
-    log:
-        "logs/neurodegenerative_diseases/plot_outcome_joinpoint.log",
-    conda:
-        "envs/report.yaml"
-    script:
-        "scripts/outcomes/plot_joinpoint.py"
-
-
-rule outcome_smr_by_fifth:
-    """SMR of the outcomes by population-weighted fifths of income and illiteracy (Brazil and within regions)."""
-    input:
-        observed_expected="data/neurodegenerative_diseases/outcome_observed_expected.tsv",
-        registry="data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz",
-        exposome="results/exposome_long.tsv",
-        population="data/population_municipality_sex_age.tsv.gz",
-        regions="data/uf_regions.tsv",
-    output:
-        groups="results/neurodegenerative_diseases/smr_by_fifth.tsv",
-        summary="results/neurodegenerative_diseases/smr_fifth_summary.tsv",
-    log:
-        "logs/neurodegenerative_diseases/outcome_smr_by_fifth.log",
-    conda:
-        "envs/timeseries.yaml"
-    script:
-        "scripts/outcomes/smr_by_fifth.py"
-
-
-rule plot_outcome_smr_by_fifth:
-    """SMR by socioeconomic fifth (Brazil) and highest / lowest fifth ratio (Brazil and within regions)."""
-    input:
-        groups="results/neurodegenerative_diseases/smr_by_fifth.tsv",
-        summary="results/neurodegenerative_diseases/smr_fifth_summary.tsv",
-        style="scripts/mortality/plot_style.py",
-    output:
-        brazil="plots/neurodegenerative_diseases/smr_by_fifth.png",
-        regions="plots/neurodegenerative_diseases/smr_fifth_ratio_regions.png",
-    log:
-        "logs/neurodegenerative_diseases/plot_outcome_smr_by_fifth.log",
-    conda:
-        "envs/report.yaml"
-    script:
-        "scripts/outcomes/plot_smr_by_fifth.py"
 
 
 PROJ = config["population_projection"]
@@ -2010,44 +1774,342 @@ rule sim_outcomes_state_age:
         "scripts/mortality/merge_outcomes_state_age.py"
 
 
-rule outcome_apc:
-    """Age-period-cohort models (net / local drifts, period and cohort RR, age curve) per series x area x sex."""
-    input:
-        deaths="data/neurodegenerative_diseases/deaths_state_sex_age.tsv.gz",
-        population="data/population_uf_sex_age_projection.tsv",
-        regions="data/uf_regions.tsv",
-    output:
-        summary="results/neurodegenerative_diseases/apc_summary.tsv",
-        local="results/neurodegenerative_diseases/apc_local_drifts.tsv",
-        cohort="results/neurodegenerative_diseases/apc_cohort_rr.tsv",
-        period="results/neurodegenerative_diseases/apc_period_rr.tsv",
-        age="results/neurodegenerative_diseases/apc_age_curve.tsv",
-    log:
-        "logs/neurodegenerative_diseases/outcome_apc.log",
-    conda:
-        "envs/timeseries.yaml"
-    script:
-        "scripts/outcomes/apc_model.py"
+# ---------------------------------------------------------------------------------------------------------------
+# Outcome analyses, run identically on two sources (user request 2026-12-06: "tudo o que foi feito para óbito deve ser
+# feito para admissão e vice versa"): SIM deaths (config `outcomes`, rule names and files as before) and SIH/SUS
+# admissions (config `admissions` over `outcomes`; rules admissions_<name>, files admissions_<file without outcome_>).
+# The scripts take params.source (scripts/outcomes/source.py).
+# ---------------------------------------------------------------------------------------------------------------
+for SRC, SIN in OUT_SOURCES.items():
+    P = lambda path, s=SRC: opath(path, s)  # noqa: E731
 
+    rule:
+        name: oname("outcome_observed_expected", SRC)
+        # Observed and expected per municipality (outcomes.definitions; underlying cause / main diagnosis, any mention)
+        # in each period of `map_periods` and `change`, and per year; registration adjuster per municipality-year.
+        input:
+            events=SIN["events"],
+            multiple=SIN["multiple"],
+            population="data/population_municipality_sex_age.tsv.gz",
+            coordinates="data/municipality_coordinates.tsv",
+            regions="data/uf_regions.tsv",
+        output:
+            observed_expected=P("data/neurodegenerative_diseases/outcome_observed_expected.tsv"),
+            annual=P("data/neurodegenerative_diseases/outcome_observed_expected_annual.tsv.gz"),
+            registry=P("data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz"),
+            summary=P("results/neurodegenerative_diseases/outcome_summary.tsv"),
+            rates=P("results/neurodegenerative_diseases/outcome_national_rates.tsv"),
+        params:
+            source=SRC,
+        log:
+            P("logs/neurodegenerative_diseases/outcome_observed_expected.log"),
+        conda:
+            "envs/timeseries.yaml"
+        script:
+            "scripts/outcomes/observed_expected.py"
 
-rule plot_outcome_apc:
-    """APC figures: local drifts, period RR, cohort RR and age curve; areas (both sexes) and Brazil by sex."""
-    input:
-        summary="results/neurodegenerative_diseases/apc_summary.tsv",
-        local="results/neurodegenerative_diseases/apc_local_drifts.tsv",
-        cohort="results/neurodegenerative_diseases/apc_cohort_rr.tsv",
-        period="results/neurodegenerative_diseases/apc_period_rr.tsv",
-        age="results/neurodegenerative_diseases/apc_age_curve.tsv",
-        style="scripts/mortality/plot_style.py",
-    output:
-        areas="plots/neurodegenerative_diseases/apc_effects.png",
-        sex="plots/neurodegenerative_diseases/apc_effects_sex.png",
-    log:
-        "logs/neurodegenerative_diseases/plot_outcome_apc.log",
-    conda:
-        "envs/report.yaml"
-    script:
-        "scripts/outcomes/plot_apc.py"
+    rule:
+        name: oname("outcome_observed_expected_sex", SRC)
+        # Observed and expected within one sex (national rates of that sex), for the sex-stratified analyses.
+        wildcard_constraints:
+            sex="male|female",
+        input:
+            events=SIN["events"],
+            multiple=SIN["multiple"],
+            population="data/population_municipality_sex_age.tsv.gz",
+            coordinates="data/municipality_coordinates.tsv",
+            regions="data/uf_regions.tsv",
+        output:
+            observed_expected=P("data/neurodegenerative_diseases/outcome_observed_expected_{sex}.tsv"),
+            annual=P("data/neurodegenerative_diseases/outcome_observed_expected_annual_{sex}.tsv.gz"),
+            registry=temp(P("data/neurodegenerative_diseases/outcome_ill_defined_annual_{sex}.tsv.gz")),
+            summary=P("results/neurodegenerative_diseases/outcome_summary_{sex}.tsv"),
+            rates=P("results/neurodegenerative_diseases/outcome_national_rates_{sex}.tsv"),
+        params:
+            sex="{sex}",
+            source=SRC,
+        log:
+            P("logs/neurodegenerative_diseases/outcome_observed_expected_{sex}.log"),
+        conda:
+            "envs/timeseries.yaml"
+        script:
+            "scripts/outcomes/observed_expected.py"
+
+    rule:
+        name: oname("exwas_outcomes_change", SRC)
+        # Exposome vs change of the outcomes: two periods (binomial) and annual trend (conditional Poisson).
+        input:
+            observed_expected=P("data/neurodegenerative_diseases/outcome_observed_expected.tsv"),
+            annual=P("data/neurodegenerative_diseases/outcome_observed_expected_annual.tsv.gz"),
+            registry=P("data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz"),
+            exposome="results/exposome_long.tsv",
+            coordinates="data/municipality_coordinates.tsv",
+            variables="scripts/exposome/map_variables.py",
+        output:
+            P("results/neurodegenerative_diseases/exwas_outcomes_change.tsv"),
+        params:
+            source=SRC,
+        log:
+            P("logs/neurodegenerative_diseases/exwas_outcomes_change.log"),
+        conda:
+            "envs/timeseries.yaml"
+        script:
+            "scripts/outcomes/exwas_outcomes_change.py"
+
+    rule:
+        name: oname("exwas_outcomes_change_sex", SRC)
+        # Change and trend ExWAS within one sex (registration adjuster of both sexes).
+        wildcard_constraints:
+            sex="male|female",
+        input:
+            observed_expected=P("data/neurodegenerative_diseases/outcome_observed_expected_{sex}.tsv"),
+            annual=P("data/neurodegenerative_diseases/outcome_observed_expected_annual_{sex}.tsv.gz"),
+            registry=P("data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz"),
+            exposome="results/exposome_long.tsv",
+            coordinates="data/municipality_coordinates.tsv",
+            variables="scripts/exposome/map_variables.py",
+        output:
+            P("results/neurodegenerative_diseases/exwas_outcomes_change_{sex}.tsv"),
+        params:
+            source=SRC,
+        log:
+            P("logs/neurodegenerative_diseases/exwas_outcomes_change_{sex}.log"),
+        conda:
+            "envs/timeseries.yaml"
+        script:
+            "scripts/outcomes/exwas_outcomes_change.py"
+
+    rule:
+        name: oname("plot_outcomes_change", SRC)
+        # Heatmaps of the change (two periods) and trend (annual) ExWAS.
+        input:
+            table=P("results/neurodegenerative_diseases/exwas_outcomes_change.tsv"),
+            variables="scripts/exposome/map_variables.py",
+            style="scripts/mortality/plot_style.py",
+        output:
+            change=P("plots/neurodegenerative_diseases/exwas_outcomes_change.png"),
+            trend=P("plots/neurodegenerative_diseases/exwas_outcomes_trend.png"),
+        params:
+            source=SRC,
+        log:
+            P("logs/neurodegenerative_diseases/plot_outcomes_change.log"),
+        conda:
+            "envs/report.yaml"
+        script:
+            "scripts/outcomes/plot_outcomes_change.py"
+
+    rule:
+        name: oname("plot_outcomes", SRC)
+        # Quintile maps (empirical Bayes) of the standardised ratio of the outcomes by period.
+        input:
+            observed_expected=P("data/neurodegenerative_diseases/outcome_observed_expected.tsv"),
+            summary=P("results/neurodegenerative_diseases/outcome_summary.tsv"),
+            regions="data/uf_regions.tsv",
+            municipalities="cache/ibge_municipalities.geojson",
+            states="cache/ibge_states.geojson",
+            mesh="scripts/geo/mesh.py",
+            outline="scripts/geo/outline.py",
+            classes="scripts/exposome/grid_classes.py",
+            style="scripts/mortality/plot_style.py",
+        output:
+            maps=[P(f"plots/neurodegenerative_diseases/{s}.png") for s in OUT["smr_maps"]],
+            quintiles=P("results/neurodegenerative_diseases/outcome_smr_quintiles.tsv"),
+        params:
+            source=SRC,
+        log:
+            P("logs/neurodegenerative_diseases/plot_outcomes.log"),
+        conda:
+            "envs/report.yaml"
+        script:
+            "scripts/outcomes/plot_outcomes.py"
+
+    rule:
+        name: oname("outcome_asr", SRC)
+        # Yearly age-standardised rates (Segi) of the outcomes and reference series, Brazil and regions, by sex.
+        input:
+            events=SIN["events"],
+            multiple=SIN["multiple"],
+            population="data/population_municipality_sex_age.tsv.gz",
+            standard=OUT["asr"]["standard"],
+            regions="data/uf_regions.tsv",
+        output:
+            asr=P("results/neurodegenerative_diseases/asr_by_year.tsv"),
+            excluded=P("results/neurodegenerative_diseases/asr_excluded.tsv"),
+        params:
+            source=SRC,
+        log:
+            P("logs/neurodegenerative_diseases/outcome_asr.log"),
+        conda:
+            "envs/timeseries.yaml"
+        script:
+            "scripts/outcomes/age_standardised_rates.py"
+
+    rule:
+        name: oname("outcome_joinpoint", SRC)
+        # Joinpoint regression (BIC) of the yearly ASR per series x area x sex, with COVID-19 sensitivity scenarios.
+        input:
+            asr=P("results/neurodegenerative_diseases/asr_by_year.tsv"),
+        output:
+            segments=P("results/neurodegenerative_diseases/joinpoint_segments.tsv"),
+            aapc=P("results/neurodegenerative_diseases/joinpoint_aapc.tsv"),
+            fitted=P("results/neurodegenerative_diseases/joinpoint_fitted.tsv"),
+            selection=P("results/neurodegenerative_diseases/joinpoint_model_selection.tsv"),
+            sensitivity=P("results/neurodegenerative_diseases/joinpoint_sensitivity.tsv"),
+        params:
+            source=SRC,
+        log:
+            P("logs/neurodegenerative_diseases/outcome_joinpoint.log"),
+        conda:
+            "envs/timeseries.yaml"
+        script:
+            "scripts/outcomes/joinpoint.py"
+
+    rule:
+        name: oname("plot_outcome_joinpoint", SRC)
+        # ASR with the joinpoint fit (series x sex, lines = Brazil and regions) and the AAPC forest plot.
+        input:
+            fitted=P("results/neurodegenerative_diseases/joinpoint_fitted.tsv"),
+            segments=P("results/neurodegenerative_diseases/joinpoint_segments.tsv"),
+            aapc=P("results/neurodegenerative_diseases/joinpoint_aapc.tsv"),
+            style="scripts/mortality/plot_style.py",
+        output:
+            trends=P("plots/neurodegenerative_diseases/asr_joinpoint.png"),
+            aapc=P("plots/neurodegenerative_diseases/joinpoint_aapc.png"),
+        params:
+            source=SRC,
+        log:
+            P("logs/neurodegenerative_diseases/plot_outcome_joinpoint.log"),
+        conda:
+            "envs/report.yaml"
+        script:
+            "scripts/outcomes/plot_joinpoint.py"
+
+    rule:
+        name: oname("outcome_smr_by_fifth", SRC)
+        # Standardised ratio by population-weighted fifths of income and illiteracy (Brazil and within regions).
+        input:
+            observed_expected=P("data/neurodegenerative_diseases/outcome_observed_expected.tsv"),
+            registry=P("data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz"),
+            exposome="results/exposome_long.tsv",
+            population="data/population_municipality_sex_age.tsv.gz",
+            regions="data/uf_regions.tsv",
+        output:
+            groups=P("results/neurodegenerative_diseases/smr_by_fifth.tsv"),
+            summary=P("results/neurodegenerative_diseases/smr_fifth_summary.tsv"),
+        params:
+            source=SRC,
+        log:
+            P("logs/neurodegenerative_diseases/outcome_smr_by_fifth.log"),
+        conda:
+            "envs/timeseries.yaml"
+        script:
+            "scripts/outcomes/smr_by_fifth.py"
+
+    rule:
+        name: oname("plot_outcome_smr_by_fifth", SRC)
+        # Ratio by socioeconomic fifth (Brazil) and highest / lowest fifth ratio (Brazil and within regions).
+        input:
+            groups=P("results/neurodegenerative_diseases/smr_by_fifth.tsv"),
+            summary=P("results/neurodegenerative_diseases/smr_fifth_summary.tsv"),
+            style="scripts/mortality/plot_style.py",
+        output:
+            brazil=P("plots/neurodegenerative_diseases/smr_by_fifth.png"),
+            regions=P("plots/neurodegenerative_diseases/smr_fifth_ratio_regions.png"),
+        params:
+            source=SRC,
+        log:
+            P("logs/neurodegenerative_diseases/plot_outcome_smr_by_fifth.log"),
+        conda:
+            "envs/report.yaml"
+        script:
+            "scripts/outcomes/plot_smr_by_fifth.py"
+
+    rule:
+        name: oname("outcome_sex_comparison", SRC)
+        # Men vs women: ExWAS heterogeneity, regional ratio and municipal correlation, female / male ASR ratio.
+        input:
+            exwas_male=P("results/neurodegenerative_diseases/exwas_outcomes_change_male.tsv"),
+            exwas_female=P("results/neurodegenerative_diseases/exwas_outcomes_change_female.tsv"),
+            summary_male=P("results/neurodegenerative_diseases/outcome_summary_male.tsv"),
+            summary_female=P("results/neurodegenerative_diseases/outcome_summary_female.tsv"),
+            oe_male=P("data/neurodegenerative_diseases/outcome_observed_expected_male.tsv"),
+            oe_female=P("data/neurodegenerative_diseases/outcome_observed_expected_female.tsv"),
+            asr=P("results/neurodegenerative_diseases/asr_by_year.tsv"),
+        output:
+            exwas=P("results/neurodegenerative_diseases/exwas_sex_heterogeneity.tsv"),
+            smr=P("results/neurodegenerative_diseases/smr_by_sex.tsv"),
+            asr_ratio=P("results/neurodegenerative_diseases/asr_sex_ratio.tsv"),
+        params:
+            source=SRC,
+        log:
+            P("logs/neurodegenerative_diseases/outcome_sex_comparison.log"),
+        conda:
+            "envs/timeseries.yaml"
+        script:
+            "scripts/outcomes/sex_comparison.py"
+
+    rule:
+        name: oname("plot_outcome_sex_comparison", SRC)
+        # Female / male ASR ratio over time and the ExWAS RR of women vs men.
+        input:
+            asr_ratio=P("results/neurodegenerative_diseases/asr_sex_ratio.tsv"),
+            exwas=P("results/neurodegenerative_diseases/exwas_sex_heterogeneity.tsv"),
+            style="scripts/mortality/plot_style.py",
+        output:
+            asr_ratio=P("plots/neurodegenerative_diseases/asr_sex_ratio.png"),
+            exwas=P("plots/neurodegenerative_diseases/exwas_sex_comparison.png"),
+        params:
+            source=SRC,
+        log:
+            P("logs/neurodegenerative_diseases/plot_outcome_sex_comparison.log"),
+        conda:
+            "envs/report.yaml"
+        script:
+            "scripts/outcomes/plot_sex_comparison.py"
+
+    rule:
+        name: oname("outcome_apc", SRC)
+        # Age-period-cohort models (net / local drifts, period and cohort RR, age curve) per series x area x sex.
+        input:
+            events=SIN["state_age"],
+            population="data/population_uf_sex_age_projection.tsv",
+            regions="data/uf_regions.tsv",
+        output:
+            summary=P("results/neurodegenerative_diseases/apc_summary.tsv"),
+            local=P("results/neurodegenerative_diseases/apc_local_drifts.tsv"),
+            cohort=P("results/neurodegenerative_diseases/apc_cohort_rr.tsv"),
+            period=P("results/neurodegenerative_diseases/apc_period_rr.tsv"),
+            age=P("results/neurodegenerative_diseases/apc_age_curve.tsv"),
+        params:
+            source=SRC,
+        log:
+            P("logs/neurodegenerative_diseases/outcome_apc.log"),
+        conda:
+            "envs/timeseries.yaml"
+        script:
+            "scripts/outcomes/apc_model.py"
+
+    rule:
+        name: oname("plot_outcome_apc", SRC)
+        # APC figures: local drifts, period RR, cohort RR and age curve; areas (both sexes) and Brazil by sex.
+        input:
+            summary=P("results/neurodegenerative_diseases/apc_summary.tsv"),
+            local=P("results/neurodegenerative_diseases/apc_local_drifts.tsv"),
+            cohort=P("results/neurodegenerative_diseases/apc_cohort_rr.tsv"),
+            period=P("results/neurodegenerative_diseases/apc_period_rr.tsv"),
+            age=P("results/neurodegenerative_diseases/apc_age_curve.tsv"),
+            style="scripts/mortality/plot_style.py",
+        output:
+            areas=P("plots/neurodegenerative_diseases/apc_effects.png"),
+            sex=P("plots/neurodegenerative_diseases/apc_effects_sex.png"),
+        params:
+            source=SRC,
+        log:
+            P("logs/neurodegenerative_diseases/plot_outcome_apc.log"),
+        conda:
+            "envs/report.yaml"
+        script:
+            "scripts/outcomes/plot_apc.py"
 
 
 # ---------------------------------------------------------------------------------------------------------------
