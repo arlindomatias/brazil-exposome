@@ -13,8 +13,10 @@ The repository has one Snakemake workflow at the root, with two parts:
 
 - **The exposome**: 89 outcome-agnostic municipal variables in 10 layers, plus maps, correlations and a multiple
   factor analysis of the mapped subset. It lives at the root of `data/`, `results/` and `plots/`.
-- **Outcomes**, each group in its own sub-folder. The current group is **neurodegenerative diseases** (dementia,
-  Alzheimer disease, Parkinson disease; SIM mortality), in `data/`, `results/` and `plots/neurodegenerative_diseases/`.
+- **Outcomes**, each group in its own sub-folder of `data/`, `results/` and `plots/`:
+  - `neurodegenerative_diseases/`: dementia, Alzheimer disease, Parkinson disease and six more neurological causes
+    (SIM mortality), plus their SUS hospital admissions (SIH);
+  - `births/`: live-birth outcomes (SINASC): low birth weight, preterm birth, low Apgar score, congenital anomalies.
 
 Cancer mortality was the first outcome and the proof of concept of the methods. It was **archived on 2026-12-05**:
 its ready-to-use tables are in [`data/cancer/`](data/cancer/), and the rest is in the git history (see
@@ -126,11 +128,12 @@ agriculture, mining, poisoning) get their own zero class. There is also an altit
 
 | Outcome | Source | Status |
 |---|---|---|
-| Neurodegenerative mortality: dementia (F00–F03, G30, G31), Alzheimer (G30) and Parkinson (G20) as underlying cause; non-Alzheimer dementia (F01–F03, G31.0/.1/.8) on any line of the certificate, deaths with G30/F00 left out | DATASUS SIM (underlying and multiple causes) | **Current.** Age-standardised rates and joinpoint trends; age–period–cohort models; SMR maps for 2000–2004, 2005–2014 and 2015–2019; SMR by income and illiteracy fifths; change and annual-trend ExWAS; sex-stratified versions (below) |
+| Neurodegenerative mortality: dementia (F00–F03, G30, G31), Alzheimer (G30) and Parkinson (G20) as underlying cause; non-Alzheimer dementia (F01–F03, G31.0/.1/.8) on any line of the certificate, deaths with G30/F00 left out; motor neuron disease (G12), multiple sclerosis (G35, comparator), Huntington disease (G10), vascular (F01), unspecified (F03) and other degenerative (G31) dementia | DATASUS SIM (underlying and multiple causes) | **Current.** Age-standardised rates and joinpoint trends; age–period–cohort models; SMR maps for 2000–2004, 2005–2014 and 2015–2019; SMR by income and illiteracy fifths; change and annual-trend ExWAS; sex-stratified versions (below) |
+| SUS hospital admissions of the neurological outcomes, epilepsy (G40–G41) and stroke (I60–I64) | DATASUS SIH/SUS 2008–2024 | **Current.** O/E maps, yearly ASR, change and annual-trend ExWAS ([below](#sus-hospital-admissions-sih)) |
+| Live-birth outcomes: low and very low birth weight, preterm birth, Apgar 5 < 7, any congenital anomaly and six anomaly groups | DATASUS SINASC 2000–2024 | **Current.** O/E maps standardised for the mother's age, yearly trends, change and annual-trend ExWAS ([below](#live-birth-outcomes-sinasc)) |
 | Cancer mortality (ICD-10 C00–C97, 11 sites); SUS cancer cases (Painel-Oncologia) | DATASUS SIM 1996–2024; Painel-Oncologia 2013–2026 | Done and archived (proof of concept) |
 | Deaths of all causes and by cause group (communicable, non-communicable, external, ill-defined) | DATASUS SIM | Planned (all-cause deaths by municipality already in `data/`) |
-| Hospitalisations by cause | DATASUS SIH/SUS | Planned |
-| Birth outcomes (low birth weight, preterm birth, congenital anomalies) | DATASUS SINASC | Planned |
+| Hospitalisations of other cause groups | DATASUS SIH/SUS | Planned |
 | Notifiable diseases (e.g. dengue, tuberculosis, leprosy, poisoning) | DATASUS SINAN | Planned |
 
 ### Roadmap
@@ -141,7 +144,9 @@ agriculture, mining, poisoning) get their own zero class. There is also an altit
    - non-linear, variance-explained and replication versions of the change and trend ExWAS;
    - seasonality and immediate cause of death (new SIM extracts);
    - SUS dispensing of Alzheimer and Parkinson drugs (SIA/APAC, CEAF).
-2. More outcome groups: all-cause and cause-group mortality, then SIH, SINASC and SINAN.
+2. More outcome groups: all-cause and cause-group mortality, SINAN; robustness (sex, non-linear) of the SIH and SINASC
+   ExWAS. Done (2026-12-06): six more neurological causes of death, SUS admissions (SIH) and live-birth outcomes
+   (SINASC), with maps, trends and ExWAS.
 3. Exposome: decide on SISAGUA nitrate.
 
 ## Neurodegenerative diseases
@@ -220,6 +225,56 @@ associated with mortality above the level expected for the municipality's age an
   0.97–0.99 for dementia and Alzheimer, and regional SMRs are alike in men and women. The female/male ASR ratio of
   Alzheimer rose from 1.11 (2000) to 1.25 (2024) and of dementia from 1.00 to 1.19; Parkinson stays near 0.5. At
   60–89 the dementia rates of men and women are similar: the female excess is in the oldest ages.
+- **More neurological causes of death** (config `outcomes.definitions`; run through every analysis above; maps in
+  `plots/neurodegenerative_diseases/outcome_smr_map_more.png`): motor neuron disease (G12, including infant spinal
+  muscular atrophy), multiple sclerosis (G35, a non-degenerative comparator), Huntington disease (G10), vascular
+  (F01), unspecified (F03) and other degenerative (G31) dementia. AAPC 2000–2024: motor neuron +3.4%, multiple
+  sclerosis −1.6% (the only falling series), Huntington +9.2%, vascular dementia +5.3%, unspecified +4.2%, other
+  degenerative +6.0%. In the South, unspecified dementia drops after 2012 while G31 rises: a coding shift from F03 to
+  G31, not a change in disease. Where the empirical-Bayes prior variance is ~0 (too few deaths), SMR maps are grey and
+  APC models are skipped below 1,000 deaths at 60–89.
+
+### SUS hospital admissions (SIH)
+
+SUS-financed admissions (AIH type 1, competence year 2008–2024) by municipality of residence × sex × 5-year age ×
+main diagnosis (`scripts/hospital/`; personal fields are never read). Config `admissions`.
+
+- **O/E maps and yearly ASR** (`scripts/hospital/admissions_outcomes.py`, `plot_admissions.py` →
+  `results/neurodegenerative_diseases/admissions_{summary,asr_by_year,quintiles}.tsv`,
+  `plots/neurodegenerative_diseases/admissions_map.png`, `admissions_asr_trend.png`): expected admissions from the
+  national sex × age rates of each period (2008–2014, 2015–2019, 2020–2024), empirical-Bayes O/E in quintiles, and
+  Segi ASR by year for Brazil and the regions. The South has the highest O/E for every outcome (dementia 1.6–1.9) and
+  the North and Northeast the lowest, mixing access to hospitals and dependence on SUS. Multiple-sclerosis admissions
+  tripled after 2015 with in-hospital mortality falling to 0.5%, most likely admissions for infusion therapy rather
+  than incidence. In-hospital mortality of dementia admissions rose from 5% to 12%.
+- **Change and trend ExWAS** (same models as the deaths; rule `exwas_other_change` →
+  `results/neurodegenerative_diseases/admissions_exwas_change.tsv`,
+  `plots/neurodegenerative_diseases/admissions_exwas_{change,trend}.png`): change 2008–2014 → 2015–2019 and annual
+  trend 2008–2024, adjusted for the all-cause SUS admission O/E of the municipality (access) instead of ill-defined
+  deaths. Dementia and Alzheimer admissions repeat the death pattern (poverty, illiteracy and inadequate sanitation RR
+  1.3–1.7; PM2.5, formal work and urban population below 1). Multiple-sclerosis admissions rise with the % brown
+  (RR 2.0) and fall with the % white (0.47): the spread of infusion care. Stroke and epilepsy: nothing marked.
+
+### Live-birth outcomes (SINASC)
+
+Live births 2000–2024 by municipality of the mother's residence × mother's 5-year age (`scripts/births/`; folders
+`data|results|plots/births/`). Config `births`.
+
+- **O/E maps and yearly trends** (`scripts/births/birth_outcomes.py`, `plot_birth_outcomes.py` →
+  `results/births/birth_{outcome_summary,indicators_by_year,national_proportions,outcome_quintiles}.tsv`,
+  `plots/births/birth_outcome_map{,_more}.png`, `birth_indicators_trend.png`): indirect standardisation for the
+  mother's age (unknown age as its own group), periods 2000–2004, 2008–2012 and 2020–2024, empirical-Bayes O/E.
+  Low birth weight rose from 8.1% to 9.1% of births. Preterm birth jumps from ~7% to ~12% in 2011, when the new
+  birth certificate recorded gestational age in weeks (a series break). Microcephaly peaks in 2015–2016 (Zika,
+  Northeast O/E 1.9 in 2012–2016), and registration of any anomaly rose from 5.3 to 9.6 per 1,000. Low birth weight and
+  anomalies are higher in the South and Southeast (better registration, more survival of small births); low Apgar
+  was highest in the Northeast early on.
+- **Change and trend ExWAS** (rule `exwas_other_change` → `results/births/births_exwas_change.tsv`,
+  `plots/births/births_exwas_{change,trend}.png`): only years after the 2011 certificate change (change 2012–2016 →
+  2020–2024, trend 2012–2024), adjusted for the % of births with an unknown value of the indicator's field. Preterm
+  birth, any anomaly, clefts and limb defects: nothing marked. Low birth weight has many q < 0.05 but every RR within
+  0.9–1.1. Microcephaly rises with natural forest (RR 1.3) and poverty (1.36), because the window holds the 2015–2016
+  Zika peak (arbovirus geography). Heart defects fall with formal work and urban population (access to diagnosis).
 
 ## Data
 
@@ -319,8 +374,9 @@ pixels; the 300 dpi PNGs stay in `plots/`. While the analyses are being explored
   correlations, MFA, pyramids), plus shared inputs (municipal geography, population and SIM deaths by municipality
   × sex × age × cause, `population_uf_sex_age_projection.tsv` (IBGE projections by state, to 90+),
   `standard_population_segi.tsv`, `life_expectancy_municipality.tsv` from the Atlas DH 2000/2010).
-- `<folder>/neurodegenerative_diseases/`: the neurodegenerative outcomes. Each future outcome group gets its own
-  sub-folder; logs follow the same layout.
+- `<folder>/neurodegenerative_diseases/` (deaths and SUS admissions) and `<folder>/births/` (SINASC): the outcome
+  groups. Each future group gets its own sub-folder; logs follow the same layout. Per-year SIH tables
+  (`data/sih_admissions/<year>.tsv.gz`) and the SINASC analysis copies are git-ignored and rebuilt from `$DATA`.
 - `data/cancer/`: ready-to-use tables of the archived cancer project:
   - `municipality_certificate_indicators.tsv`: % of cancer deaths in hospital and with an unspecified site,
     2015–2024;
@@ -345,7 +401,7 @@ snakemake --use-conda reports/report.html   # rebuilds the report (not part of t
 `config.yaml`): `datasus_sim/`, `datasus_pop/`, `datasus_cnes/`, `datasus_sia_tabnet/`, `datasus_pni/`,
 `datasus_sisvan/`, `datasus_sinan/`, `acag_pm25/`, `anenberg_no2/`, `inpe_queimadas/`, `mapbiomas/`, `br_dwgd/`,
 `worldclim/`, `ipea_ivs/`, `cidacs_ibp/`, `ibge_censo_agro/`, `ibge_census_race/`, `sisagua/`, `atlas_desastres/`,
-`ibge_projecao_populacao/`.
+`ibge_projecao_populacao/`, `datasus_sinasc/`, `datasus_sih/`.
 Most are filled by the download rules. Three were downloaded by hand because their sites refuse automated
 downloads or require a form: the IVS database (`ipea_ivs/`), the IBP file (`cidacs_ibp/`) and the Anenberg NO2
 GeoTIFFs (`anenberg_no2/`). The POPSVS zips were downloaded by hand once (`datasus_pop/POPSVS/`).
