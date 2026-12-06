@@ -35,6 +35,11 @@ population:
   years: [2000, 2024]
   age_groups: {width: 5, top: 80}
 
+# Population pyramids (user request 2026-12-05): Brazil and each region, one figure per census year, POPSVS estimates.
+pyramids:
+  years: [2000, 2010, 2022]
+  areas: [Brazil, North, Northeast, Center-West, Southeast, South]
+
 sim:
   # DATASUS SIM national death files (all causes), aggregated once into data/deaths_municipality_sex_age_cause.tsv.gz
   # (user decision 2026-12-05): deaths by year x municipality of residence x sex x 5-year age group (same groups as

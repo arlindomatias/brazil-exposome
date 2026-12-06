@@ -66,6 +66,8 @@ rule all:
         "results/exposome_long.tsv",
         "results/exposome_dictionary.tsv",
         "plots/altitude_municipality_map.png",
+        "results/population_pyramids.tsv",
+        expand("plots/population_pyramid_{year}.png", year=config["pyramids"]["years"]),
         expand("plots/{grid}_municipality_map.png", grid=config["maps"]["grids"]),
         "results/maps_data.xlsx",
         expand("plots/maps_correlation_{year}.png", year=YEARS),
@@ -1125,6 +1127,23 @@ rule maps_correlation_matrix:
         "envs/timeseries.yaml"
     script:
         "scripts/exposome/maps_correlation_matrix.py"
+
+
+rule plot_population_pyramids:
+    """Population pyramids (men / women by 5-year age group), Brazil and regions, one figure per census year."""
+    input:
+        population="data/population_municipality_sex_age.tsv.gz",
+        regions="data/uf_regions.tsv",
+        style="scripts/mortality/plot_style.py",
+    output:
+        table="results/population_pyramids.tsv",
+        plots=expand("plots/population_pyramid_{year}.png", year=config["pyramids"]["years"]),
+    log:
+        "logs/plot_population_pyramids.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/population/plot_population_pyramids.py"
 
 
 rule plot_altitude_map:
