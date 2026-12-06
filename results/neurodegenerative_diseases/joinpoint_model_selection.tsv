@@ -1,0 +1,541 @@
+series	label	area	sex	k	joinpoints	sse	bic
+dementia	Alzheimer disease and other dementias	Brazil	all	0		4339.6941	135.3548
+dementia	Alzheimer disease and other dementias	Brazil	all	1	2009	347.2345	78.6536
+dementia	Alzheimer disease and other dementias	Brazil	all	2	2006,2010	242.9362	76.1613
+dementia	Alzheimer disease and other dementias	Brazil	all	3	2006,2010,2022	230.2824	81.2618
+dementia	Alzheimer disease and other dementias	Brazil	all	4	2006,2010,2018,2022	215.0513	85.9888
+dementia	Alzheimer disease and other dementias	Brazil	male	0		1589.4660	110.2447
+dementia	Alzheimer disease and other dementias	Brazil	male	1	2009	119.7081	52.0300
+dementia	Alzheimer disease and other dementias	Brazil	male	2	2006,2011	88.5227	50.9228
+dementia	Alzheimer disease and other dementias	Brazil	male	3	2006,2010,2022	72.8710	52.4964
+dementia	Alzheimer disease and other dementias	Brazil	male	4	2006,2011,2014,2022	69.5193	57.7570
+dementia	Alzheimer disease and other dementias	Brazil	female	0		2774.8022	124.1742
+dementia	Alzheimer disease and other dementias	Brazil	female	1	2009	270.0426	72.3681
+dementia	Alzheimer disease and other dementias	Brazil	female	2	2006,2010	194.8444	70.6464
+dementia	Alzheimer disease and other dementias	Brazil	female	3	2006,2010,2020	183.4042	75.5714
+dementia	Alzheimer disease and other dementias	Brazil	female	4	2006,2010,2019,2022	165.3372	79.4165
+dementia	Alzheimer disease and other dementias	North	all	0		201.0992	58.5608
+dementia	Alzheimer disease and other dementias	North	all	1	2015	62.1532	35.6437
+dementia	Alzheimer disease and other dementias	North	all	2	2006,2015	49.0136	36.1438
+dementia	Alzheimer disease and other dementias	North	all	3	2003,2006,2015	45.4890	40.7159
+dementia	Alzheimer disease and other dementias	North	all	4	2006,2012,2015,2018	43.1921	45.8583
+dementia	Alzheimer disease and other dementias	North	male	0		102.8708	41.8027
+dementia	Alzheimer disease and other dementias	North	male	1	2015	35.5690	21.6905
+dementia	Alzheimer disease and other dementias	North	male	2	2008,2015	28.4269	22.5247
+dementia	Alzheimer disease and other dementias	North	male	3	2008,2012,2015	24.6302	25.3785
+dementia	Alzheimer disease and other dementias	North	male	4	2008,2012,2015,2022	22.6423	29.7123
+dementia	Alzheimer disease and other dementias	North	female	0		116.2362	44.8565
+dementia	Alzheimer disease and other dementias	North	female	1	2014	42.7429	26.2837
+dementia	Alzheimer disease and other dementias	North	female	2	2015,2018	36.4185	28.7183
+dementia	Alzheimer disease and other dementias	North	female	3	2006,2015,2018	32.2798	32.1401
+dementia	Alzheimer disease and other dementias	North	female	4	2006,2010,2015,2018	29.8341	36.6082
+dementia	Alzheimer disease and other dementias	Northeast	all	0		1169.7000	102.5784
+dementia	Alzheimer disease and other dementias	Northeast	all	1	2010	187.4693	63.2440
+dementia	Alzheimer disease and other dementias	Northeast	all	2	2008,2015	117.3106	57.9620
+dementia	Alzheimer disease and other dementias	Northeast	all	3	2003,2007,2015	102.4135	61.0046
+dementia	Alzheimer disease and other dementias	Northeast	all	4	2003,2006,2010,2015	92.3959	64.8689
+dementia	Alzheimer disease and other dementias	Northeast	male	0		525.0839	82.5548
+dementia	Alzheimer disease and other dementias	Northeast	male	1	2010	99.3223	47.3629
+dementia	Alzheimer disease and other dementias	Northeast	male	2	2008,2015	58.2154	40.4451
+dementia	Alzheimer disease and other dementias	Northeast	male	3	2008,2015,2022	53.4746	44.7593
+dementia	Alzheimer disease and other dementias	Northeast	male	4	2004,2007,2015,2022	49.8146	49.4246
+dementia	Alzheimer disease and other dementias	Northeast	female	0		661.3796	88.3241
+dementia	Alzheimer disease and other dementias	Northeast	female	1	2009	108.0934	49.4785
+dementia	Alzheimer disease and other dementias	Northeast	female	2	2007,2015	75.3851	46.9066
+dementia	Alzheimer disease and other dementias	Northeast	female	3	2003,2006,2013	62.6153	48.7044
+dementia	Alzheimer disease and other dementias	Northeast	female	4	2003,2006,2010,2015	55.6776	52.2063
+dementia	Alzheimer disease and other dementias	Center-West	all	0		426.7918	77.3733
+dementia	Alzheimer disease and other dementias	Center-West	all	1	2011	74.3104	40.1099
+dementia	Alzheimer disease and other dementias	Center-West	all	2	2010,2017	55.1141	39.0765
+dementia	Alzheimer disease and other dementias	Center-West	all	3	2003,2011,2019	43.0938	39.3636
+dementia	Alzheimer disease and other dementias	Center-West	all	4	2003,2011,2014,2017	39.0046	43.3088
+dementia	Alzheimer disease and other dementias	Center-West	male	0		193.0187	57.5355
+dementia	Alzheimer disease and other dementias	Center-West	male	1	2012	57.5833	33.7344
+dementia	Alzheimer disease and other dementias	Center-West	male	2	2003,2012	46.1413	34.6341
+dementia	Alzheimer disease and other dementias	Center-West	male	3	2003,2012,2020	38.5809	36.5980
+dementia	Alzheimer disease and other dementias	Center-West	male	4	2004,2008,2011,2020	33.8813	39.7884
+dementia	Alzheimer disease and other dementias	Center-West	female	0		267.4288	65.6872
+dementia	Alzheimer disease and other dementias	Center-West	female	1	2010	48.5952	29.4917
+dementia	Alzheimer disease and other dementias	Center-West	female	2	2010,2017	34.7148	27.5205
+dementia	Alzheimer disease and other dementias	Center-West	female	3	2007,2010,2017	30.6386	30.8357
+dementia	Alzheimer disease and other dementias	Center-West	female	4	2007,2010,2013,2017	29.2370	36.1027
+dementia	Alzheimer disease and other dementias	Southeast	all	0		2842.6860	124.7785
+dementia	Alzheimer disease and other dementias	Southeast	all	1	2009	258.5168	71.2776
+dementia	Alzheimer disease and other dementias	Southeast	all	2	2006,2010	195.8505	70.7751
+dementia	Alzheimer disease and other dementias	Southeast	all	3	2006,2010,2018	158.7797	71.9670
+dementia	Alzheimer disease and other dementias	Southeast	all	4	2006,2010,2018,2022	131.5043	73.6929
+dementia	Alzheimer disease and other dementias	Southeast	male	0		1028.9500	99.3732
+dementia	Alzheimer disease and other dementias	Southeast	male	1	2009	80.7722	42.1944
+dementia	Alzheimer disease and other dementias	Southeast	male	2	2006,2010	62.0442	42.0375
+dementia	Alzheimer disease and other dementias	Southeast	male	3	2006,2011,2014	54.4766	45.2234
+dementia	Alzheimer disease and other dementias	Southeast	male	4	2004,2010,2017,2022	48.7942	48.9071
+dementia	Alzheimer disease and other dementias	Southeast	female	0		1843.5720	113.9524
+dementia	Alzheimer disease and other dementias	Southeast	female	1	2009	212.1209	66.3325
+dementia	Alzheimer disease and other dementias	Southeast	female	2	2010,2018	153.6769	64.7127
+dementia	Alzheimer disease and other dementias	Southeast	female	3	2006,2010,2018	127.8684	66.5542
+dementia	Alzheimer disease and other dementias	Southeast	female	4	2006,2011,2018,2022	105.6659	68.2239
+dementia	Alzheimer disease and other dementias	South	all	0		581.6796	85.1138
+dementia	Alzheimer disease and other dementias	South	all	1	2007	157.1053	58.8265
+dementia	Alzheimer disease and other dementias	South	all	2	2007,2018	131.4226	60.8018
+dementia	Alzheimer disease and other dementias	South	all	3	2007,2018,2021	123.0479	65.5934
+dementia	Alzheimer disease and other dementias	South	all	4	2007,2015,2018,2021	116.6405	70.6943
+dementia	Alzheimer disease and other dementias	South	male	0		202.9029	58.7840
+dementia	Alzheimer disease and other dementias	South	male	1	2008	68.9237	38.2286
+dementia	Alzheimer disease and other dementias	South	male	2	2007,2018	55.8023	39.3867
+dementia	Alzheimer disease and other dementias	South	male	3	2007,2014,2018	53.4507	44.7481
+dementia	Alzheimer disease and other dementias	South	male	4	2007,2015,2018,2021	48.6276	48.8216
+dementia	Alzheimer disease and other dementias	South	female	0		396.0900	75.5069
+dementia	Alzheimer disease and other dementias	South	female	1	2007	99.5707	47.4253
+dementia	Alzheimer disease and other dementias	South	female	2	2007,2018	87.1363	50.5282
+dementia	Alzheimer disease and other dementias	South	female	3	2007,2018,2021	81.4459	55.2776
+dementia	Alzheimer disease and other dementias	South	female	4	2007,2014,2017,2020	78.6078	60.8286
+alzheimer	Alzheimer disease	Brazil	all	0		5519.0945	141.3651
+alzheimer	Alzheimer disease	Brazil	all	1	2010	445.9470	84.9086
+alzheimer	Alzheimer disease	Brazil	all	2	2007,2012	260.2088	77.8785
+alzheimer	Alzheimer disease	Brazil	all	3	2006,2011,2022	193.3327	76.8894
+alzheimer	Alzheimer disease	Brazil	all	4	2006,2011,2019,2022	180.3471	81.5889
+alzheimer	Alzheimer disease	Brazil	male	0		2098.5067	117.1904
+alzheimer	Alzheimer disease	Brazil	male	1	2010	163.6399	59.8453
+alzheimer	Alzheimer disease	Brazil	male	2	2006,2012	95.7317	52.8801
+alzheimer	Alzheimer disease	Brazil	male	3	2006,2011,2022	46.1625	41.0833
+alzheimer	Alzheimer disease	Brazil	male	4	2005,2010,2015,2022	41.5873	44.9117
+alzheimer	Alzheimer disease	Brazil	female	0		3426.4358	129.4478
+alzheimer	Alzheimer disease	Brazil	female	1	2010	318.4042	76.4866
+alzheimer	Alzheimer disease	Brazil	female	2	2007,2012	196.0544	70.8012
+alzheimer	Alzheimer disease	Brazil	female	3	2006,2011,2022	177.6123	74.7692
+alzheimer	Alzheimer disease	Brazil	female	4	2007,2014,2019,2022	134.0452	74.1713
+alzheimer	Alzheimer disease	North	all	0		170.2501	54.3976
+alzheimer	Alzheimer disease	North	all	1	2013	51.5200	30.9529
+alzheimer	Alzheimer disease	North	all	2	2006,2015	37.7715	29.6302
+alzheimer	Alzheimer disease	North	all	3	2006,2015,2018	32.0642	31.9726
+alzheimer	Alzheimer disease	North	all	4	2006,2015,2018,2022	30.2669	36.9682
+alzheimer	Alzheimer disease	North	male	0		77.0150	34.5659
+alzheimer	Alzheimer disease	North	male	1	2009	26.9139	14.7196
+alzheimer	Alzheimer disease	North	male	2	2006,2015	17.6302	10.5817
+alzheimer	Alzheimer disease	North	male	3	2006,2015,2022	16.3853	15.1887
+alzheimer	Alzheimer disease	North	male	4	2006,2016,2019,2022	14.7736	19.0380
+alzheimer	Alzheimer disease	North	female	0		106.9557	42.7762
+alzheimer	Alzheimer disease	North	female	1	2013	37.5864	23.0697
+alzheimer	Alzheimer disease	North	female	2	2015,2018	30.2908	24.1125
+alzheimer	Alzheimer disease	North	female	3	2006,2015,2018	25.6141	26.3577
+alzheimer	Alzheimer disease	North	female	4	2003,2006,2015,2018	25.1491	32.3374
+alzheimer	Alzheimer disease	Northeast	all	0		1198.4272	103.1850
+alzheimer	Alzheimer disease	Northeast	all	1	2011	190.3146	63.6206
+alzheimer	Alzheimer disease	Northeast	all	2	2008,2015	84.3362	49.7116
+alzheimer	Alzheimer disease	Northeast	all	3	2002,2007,2015	66.0792	50.0505
+alzheimer	Alzheimer disease	Northeast	all	4	2002,2007,2015,2022	51.6333	50.3211
+alzheimer	Alzheimer disease	Northeast	male	0		565.4722	84.4074
+alzheimer	Alzheimer disease	Northeast	male	1	2012	100.0839	47.5538
+alzheimer	Alzheimer disease	Northeast	male	2	2008,2015	46.8982	35.0408
+alzheimer	Alzheimer disease	Northeast	male	3	2008,2015,2022	32.6191	32.4016
+alzheimer	Alzheimer disease	Northeast	male	4	2002,2008,2015,2022	28.1068	35.1171
+alzheimer	Alzheimer disease	Northeast	female	0		650.0253	87.8911
+alzheimer	Alzheimer disease	Northeast	female	1	2011	109.0484	49.6984
+alzheimer	Alzheimer disease	Northeast	female	2	2007,2015	50.2465	36.7649
+alzheimer	Alzheimer disease	Northeast	female	3	2003,2006,2015	36.0050	34.8705
+alzheimer	Alzheimer disease	Northeast	female	4	2003,2006,2015,2022	32.6606	38.8711
+alzheimer	Alzheimer disease	Center-West	all	0		482.8804	80.4601
+alzheimer	Alzheimer disease	Center-West	all	1	2011	96.4348	46.6253
+alzheimer	Alzheimer disease	Center-West	all	2	2004,2012	65.2343	43.2910
+alzheimer	Alzheimer disease	Center-West	all	3	2004,2012,2020	50.7732	43.4633
+alzheimer	Alzheimer disease	Center-West	all	4	2003,2007,2012,2020	48.8848	48.9535
+alzheimer	Alzheimer disease	Center-West	male	0		213.9458	60.1089
+alzheimer	Alzheimer disease	Center-West	male	1	2012	72.0202	39.3273
+alzheimer	Alzheimer disease	Center-West	male	2	2004,2013	55.3183	39.1690
+alzheimer	Alzheimer disease	Center-West	male	3	2004,2012,2020	45.2107	40.5625
+alzheimer	Alzheimer disease	Center-West	male	4	2004,2008,2012,2020	43.3528	45.9512
+alzheimer	Alzheimer disease	Center-West	female	0		300.9412	68.6387
+alzheimer	Alzheimer disease	Center-West	female	1	2010	54.8961	32.5397
+alzheimer	Alzheimer disease	Center-West	female	2	2007,2017	37.6042	29.5192
+alzheimer	Alzheimer disease	Center-West	female	3	2007,2012,2019	31.1822	31.2753
+alzheimer	Alzheimer disease	Center-West	female	4	2003,2007,2012,2019	30.1289	36.8539
+alzheimer	Alzheimer disease	Southeast	all	0		3405.7822	129.2966
+alzheimer	Alzheimer disease	Southeast	all	1	2010	287.1671	73.9052
+alzheimer	Alzheimer disease	Southeast	all	2	2006,2011	185.7516	69.4516
+alzheimer	Alzheimer disease	Southeast	all	3	2006,2011,2022	151.2053	70.7451
+alzheimer	Alzheimer disease	Southeast	all	4	2006,2011,2019,2022	117.7269	70.9261
+alzheimer	Alzheimer disease	Southeast	male	0		1258.8853	104.4154
+alzheimer	Alzheimer disease	Southeast	male	1	2010	99.5593	47.4225
+alzheimer	Alzheimer disease	Southeast	male	2	2006,2011	58.3964	40.5227
+alzheimer	Alzheimer disease	Southeast	male	3	2006,2011,2022	37.7840	36.0762
+alzheimer	Alzheimer disease	Southeast	male	4	2006,2011,2018,2022	34.9553	40.5686
+alzheimer	Alzheimer disease	Southeast	female	0		2154.4005	117.8476
+alzheimer	Alzheimer disease	Southeast	female	1	2010	215.3778	66.7135
+alzheimer	Alzheimer disease	Southeast	female	2	2006,2011	157.2220	65.2828
+alzheimer	Alzheimer disease	Southeast	female	3	2006,2011,2022	143.0817	69.3645
+alzheimer	Alzheimer disease	Southeast	female	4	2007,2014,2018,2022	92.3587	64.8589
+alzheimer	Alzheimer disease	South	all	0		936.0750	97.0082
+alzheimer	Alzheimer disease	South	all	1	2009	189.2690	63.4828
+alzheimer	Alzheimer disease	South	all	2	2005,2011	142.6719	62.8550
+alzheimer	Alzheimer disease	South	all	3	2004,2007,2012	139.0168	68.6440
+alzheimer	Alzheimer disease	South	all	4	2004,2010,2017,2020	124.6260	72.3498
+alzheimer	Alzheimer disease	South	male	0		348.3670	72.2973
+alzheimer	Alzheimer disease	South	male	1	2009	75.9310	40.6492
+alzheimer	Alzheimer disease	South	male	2	2005,2012	60.6859	41.4841
+alzheimer	Alzheimer disease	South	male	3	2004,2009,2016	57.4428	46.5489
+alzheimer	Alzheimer disease	South	male	4	2004,2009,2017,2020	53.7618	51.3309
+alzheimer	Alzheimer disease	South	female	0		605.6766	86.1245
+alzheimer	Alzheimer disease	South	female	1	2010	128.7662	53.8536
+alzheimer	Alzheimer disease	South	female	2	2005,2011	96.3488	53.0407
+alzheimer	Alzheimer disease	South	female	3	2005,2011,2020	92.0139	58.3276
+alzheimer	Alzheimer disease	South	female	4	2005,2010,2017,2020	83.9165	62.4624
+parkinson	Parkinson disease	Brazil	all	0		185.9839	56.6074
+parkinson	Parkinson disease	Brazil	all	1	2005	95.3425	46.3405
+parkinson	Parkinson disease	Brazil	all	2	2006,2017	36.3993	28.7051
+parkinson	Parkinson disease	Brazil	all	3	2006,2016,2021	34.9452	34.1237
+parkinson	Parkinson disease	Brazil	all	4	2006,2009,2012,2016	32.2559	38.5594
+parkinson	Parkinson disease	Brazil	male	0		90.0627	38.4785
+parkinson	Parkinson disease	Brazil	male	1	2005	50.4317	30.4191
+parkinson	Parkinson disease	Brazil	male	2	2006,2017	21.0953	15.0676
+parkinson	Parkinson disease	Brazil	male	3	2006,2009,2017	20.5027	20.7931
+parkinson	Parkinson disease	Brazil	male	4	2006,2009,2012,2015	15.0563	19.5118
+parkinson	Parkinson disease	Brazil	female	0		125.1003	46.6937
+parkinson	Parkinson disease	Brazil	female	1	2005	65.7571	37.0528
+parkinson	Parkinson disease	Brazil	female	2	2006,2017	37.4952	29.4467
+parkinson	Parkinson disease	Brazil	female	3	2006,2016,2021	35.6576	34.6281
+parkinson	Parkinson disease	Brazil	female	4	2006,2009,2016,2020	35.0479	40.6347
+parkinson	Parkinson disease	North	all	0		35.0480	14.8838
+parkinson	Parkinson disease	North	all	1	2006	22.8677	10.6467
+parkinson	Parkinson disease	North	all	2	2006,2010	21.5249	15.5716
+parkinson	Parkinson disease	North	all	3	2006,2010,2022	21.3221	21.7727
+parkinson	Parkinson disease	North	all	4	2002,2006,2016,2020	21.0877	27.9341
+parkinson	Parkinson disease	North	male	0		33.2200	13.5447
+parkinson	Parkinson disease	North	male	1	2005	20.1476	7.4808
+parkinson	Parkinson disease	North	male	2	2006,2019	19.0461	12.5129
+parkinson	Parkinson disease	North	male	3	2003,2006,2019	18.2344	17.8619
+parkinson	Parkinson disease	North	male	4	2006,2009,2012,2019	17.7921	23.6858
+parkinson	Parkinson disease	North	female	0		20.0517	0.9237
+parkinson	Parkinson disease	North	female	1	2002	19.3154	6.4262
+parkinson	Parkinson disease	North	female	2	2006,2013	18.5421	11.8424
+parkinson	Parkinson disease	North	female	3	2006,2015,2020	16.6849	15.6418
+parkinson	Parkinson disease	North	female	4	2006,2015,2019,2022	15.8260	20.7582
+parkinson	Parkinson disease	Northeast	all	0		123.3595	46.3434
+parkinson	Parkinson disease	Northeast	all	1	2006	41.7512	25.6968
+parkinson	Parkinson disease	Northeast	all	2	2007,2018	36.8658	29.0234
+parkinson	Parkinson disease	Northeast	all	3	2003,2006,2018	32.5351	32.3371
+parkinson	Parkinson disease	Northeast	all	4	2003,2006,2018,2022	28.6136	35.5639
+parkinson	Parkinson disease	Northeast	male	0		85.9731	37.3167
+parkinson	Parkinson disease	Northeast	male	1	2007	46.6515	28.4712
+parkinson	Parkinson disease	Northeast	male	2	2007,2018	41.5488	32.0130
+parkinson	Parkinson disease	Northeast	male	3	2003,2006,2018	38.9236	36.8191
+parkinson	Parkinson disease	Northeast	male	4	2003,2006,2015,2018	38.2533	42.8226
+parkinson	Parkinson disease	Northeast	female	0		68.9777	31.8104
+parkinson	Parkinson disease	Northeast	female	1	2006	20.8669	8.3577
+parkinson	Parkinson disease	Northeast	female	2	2006,2022	19.0494	12.5172
+parkinson	Parkinson disease	Northeast	female	3	2006,2019,2022	13.5297	10.4013
+parkinson	Parkinson disease	Northeast	female	4	2002,2006,2019,2022	12.0057	13.8515
+parkinson	Parkinson disease	Center-West	all	0		27.2974	8.6357
+parkinson	Parkinson disease	Center-West	all	1	2003	19.3407	6.4589
+parkinson	Parkinson disease	Center-West	all	2	2003,2019	18.1297	11.2802
+parkinson	Parkinson disease	Center-West	all	3	2003,2016,2019	15.0444	13.0543
+parkinson	Parkinson disease	Center-West	all	4	2003,2016,2019,2022	9.1693	7.1134
+parkinson	Parkinson disease	Center-West	male	0		13.6567	-8.6783
+parkinson	Parkinson disease	Center-West	male	1	2002	11.2332	-7.1246
+parkinson	Parkinson disease	Center-West	male	2	2019,2022	8.9560	-6.3505
+parkinson	Parkinson disease	Center-West	male	3	2016,2019,2022	7.1974	-5.3780
+parkinson	Parkinson disease	Center-West	male	4	2002,2016,2019,2022	4.9143	-8.4795
+parkinson	Parkinson disease	Center-West	female	0		27.8619	9.1474
+parkinson	Parkinson disease	Center-West	female	1	2004	21.1591	8.7054
+parkinson	Parkinson disease	Center-West	female	2	2004,2007	19.3457	12.9031
+parkinson	Parkinson disease	Center-West	female	3	2004,2016,2019	18.3907	18.0752
+parkinson	Parkinson disease	Center-West	female	4	2004,2016,2019,2022	16.4485	21.7228
+parkinson	Parkinson disease	Southeast	all	0		115.4523	44.6873
+parkinson	Parkinson disease	Southeast	all	1	2005	68.4264	38.0476
+parkinson	Parkinson disease	Southeast	all	2	2006,2017	43.3460	33.0717
+parkinson	Parkinson disease	Southeast	all	3	2006,2017,2021	42.6762	39.1202
+parkinson	Parkinson disease	Southeast	all	4	2006,2009,2014,2017	41.2431	44.7039
+parkinson	Parkinson disease	Southeast	male	0		61.9142	29.1096
+parkinson	Parkinson disease	Southeast	male	1	2005	41.0757	25.2890
+parkinson	Parkinson disease	Southeast	male	2	2006,2017	24.3341	18.6383
+parkinson	Parkinson disease	Southeast	male	3	2006,2012,2015	22.2556	22.8439
+parkinson	Parkinson disease	Southeast	male	4	2006,2009,2012,2015	18.7847	25.0430
+parkinson	Parkinson disease	Southeast	female	0		75.7542	34.1532
+parkinson	Parkinson disease	Southeast	female	1	2005	46.3997	28.3359
+parkinson	Parkinson disease	Southeast	female	2	2006,2021	34.9634	27.6989
+parkinson	Parkinson disease	Southeast	female	3	2006,2009,2021	34.0065	33.4429
+parkinson	Parkinson disease	Southeast	female	4	2006,2012,2015,2020	32.9624	39.1010
+parkinson	Parkinson disease	South	all	0		89.2437	38.2501
+parkinson	Parkinson disease	South	all	1	2020	41.6387	25.6293
+parkinson	Parkinson disease	South	all	2	2006,2016	37.0726	29.1633
+parkinson	Parkinson disease	South	all	3	2006,2015,2020	30.7708	30.9433
+parkinson	Parkinson disease	South	all	4	2006,2009,2012,2015	27.9328	34.9619
+parkinson	Parkinson disease	South	male	0		46.6427	22.0288
+parkinson	Parkinson disease	South	male	1	2020	22.3371	10.0598
+parkinson	Parkinson disease	South	male	2	2015,2021	20.9533	14.8988
+parkinson	Parkinson disease	South	male	3	2004,2009,2020	16.6245	15.5510
+parkinson	Parkinson disease	South	male	4	2004,2009,2015,2021	16.2972	21.4917
+parkinson	Parkinson disease	South	female	0		72.7367	33.1370
+parkinson	Parkinson disease	South	female	1	2020	49.4768	29.9412
+parkinson	Parkinson disease	South	female	2	2012,2015	37.8136	29.6581
+parkinson	Parkinson disease	South	female	3	2006,2012,2015	34.7381	33.9750
+parkinson	Parkinson disease	South	female	4	2006,2009,2012,2015	32.0817	38.4240
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	0		847.1787	94.5136
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	1	2016	718.4168	96.8299
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	2	2017,2020	465.1918	92.4026
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	3	2011,2017,2020	210.3674	79.0005
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	4	2002,2011,2017,2020	193.6704	83.3708
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	0		362.3491	73.2811
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	1	2016	299.1688	74.9288
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	2	2017,2020	154.1345	64.7870
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	3	2011,2017,2020	70.9627	51.8330
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	4	2008,2011,2017,2020	66.3656	56.5963
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	0		523.7179	82.4897
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	1	2017	453.7880	85.3444
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	2	2011,2014	320.5987	83.0961
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	3	2010,2017,2020	162.7807	72.5892
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	4	2002,2011,2017,2020	144.1629	75.9905
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	0		52.2446	24.8643
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	1	2020	46.6887	28.4912
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	2	2012,2020	43.2293	33.0043
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	3	2008,2012,2015	33.4360	33.0199
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	4	2008,2012,2015,2020	31.4800	37.9507
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	male	0		41.0818	18.8550
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	male	1	2020	35.8231	21.8684
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	male	2	2012,2015	35.2889	27.9306
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	male	3	2009,2012,2015	31.7690	31.7414
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	male	4	2003,2009,2012,2015	29.9890	36.7376
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	female	0		44.3735	20.7819
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	female	1	2021	42.1002	25.9049
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	female	2	2006,2010	33.2522	26.4443
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	female	3	2007,2011,2015	21.8634	22.3994
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	female	4	2007,2011,2014,2021	18.4349	24.5730
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	0		148.2596	50.9400
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	1	2021	129.6450	54.0236
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	2	2017,2020	106.8148	55.6188
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	3	2011,2017,2020	71.9173	52.1670
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	4	2002,2011,2017,2020	69.6637	57.8088
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	male	0		75.7350	34.1469
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	male	1	2020	64.6925	36.6447
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	male	2	2017,2020	48.8223	36.0460
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	male	3	2008,2017,2020	36.8280	35.4356
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	male	4	2002,2008,2017,2020	36.2613	41.4857
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	female	0		98.6470	40.7546
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	female	1	2022	87.2694	44.1286
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	female	2	2018,2021	79.6685	48.2882
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	female	3	2011,2017,2020	57.3184	46.4946
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	female	4	2007,2010,2017,2020	55.7231	52.2267
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	0		106.2781	42.6173
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	1	2020	93.1985	45.7719
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	2	2015,2019	68.0639	44.3525
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	3	2015,2019,2022	51.5780	43.8565
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	4	2010,2015,2019,2022	46.3125	47.6021
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	male	0		60.9853	28.7317
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	male	1	2020	54.2762	32.2557
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	male	2	2015,2020	39.2245	30.5739
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	male	3	2015,2019,2022	35.9592	34.8387
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	male	4	2007,2010,2015,2020	34.1377	39.9769
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	female	0		64.3618	30.0789
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	female	1	2020	58.1903	33.9966
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	female	2	2015,2018	44.6599	33.8183
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	female	3	2015,2019,2022	33.6215	33.1583
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	female	4	2010,2015,2019,2022	27.8035	34.8459
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	0		755.2272	91.6413
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	1	2002	676.0199	95.3092
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	2	2012,2016	343.1987	84.7991
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	3	2012,2017,2021	177.1298	74.7012
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	4	2008,2011,2017,2021	149.8790	76.9626
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	male	0		274.2849	66.3200
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	male	1	2010	251.4241	70.5821
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	male	2	2012,2016	145.8956	63.4136
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	male	3	2012,2017,2020	50.0676	43.1135
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	male	4	2011,2014,2017,2020	43.1414	45.8290
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	female	0		516.8407	82.1592
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	female	1	2002	454.5406	85.3858
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	female	2	2011,2016	226.8069	74.4438
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	female	3	2011,2017,2021	147.9468	70.2004
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	female	4	2008,2011,2017,2021	129.7067	73.3488
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	0		675.8263	88.8643
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	1	2012	379.8101	80.8954
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	2	2014,2020	106.8849	55.6352
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	3	2010,2013,2020	67.4042	50.5468
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	4	2010,2013,2016,2020	65.0022	56.0774
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	male	0		315.8121	69.8445
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	male	1	2013	127.5462	53.6156
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	male	2	2014,2020	38.0394	29.8069
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	male	3	2010,2013,2020	31.4451	31.4852
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	male	4	2003,2010,2013,2020	30.5134	37.1710
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	female	0		393.4519	75.3398
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	female	1	2012	272.0703	72.5551
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	female	2	2014,2020	87.7258	50.6968
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	female	3	2010,2013,2019	55.1803	45.5442
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	female	4	2010,2013,2018,2021	46.4103	47.6549
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	0		57786.9894	200.0788
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	1	2010	15765.4400	174.0430
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	2	2004,2007	9891.4002	168.8269
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	3	2008,2018,2021	8247.6029	170.7211
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	4	2004,2007,2018,2021	1968.6658	141.3446
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	0		32327.7394	185.5579
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	1	2010	8978.7472	159.9690
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	2	2004,2007	5889.1309	155.8630
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	3	2009,2018,2021	4674.7026	156.5271
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	4	2004,2007,2018,2021	1301.8534	131.0055
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	0		25309.1845	179.4389
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	1	2010	7036.5797	153.8755
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	2	2004,2007	4130.3340	146.9942
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	3	2004,2007,2022	3498.7176	149.2829
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	4	2004,2007,2018,2021	750.5323	117.2364
+ill_defined	Ill-defined causes (R00-R99)	North	all	0		3092.8396	126.8870
+ill_defined	Ill-defined causes (R00-R99)	North	all	1	2014	1576.0857	116.4711
+ill_defined	Ill-defined causes (R00-R99)	North	all	2	2017,2020	727.4710	103.5807
+ill_defined	Ill-defined causes (R00-R99)	North	all	3	2003,2017,2020	667.4917	107.8673
+ill_defined	Ill-defined causes (R00-R99)	North	all	4	2004,2007,2017,2020	392.2569	101.0148
+ill_defined	Ill-defined causes (R00-R99)	North	male	0		1951.3486	115.3728
+ill_defined	Ill-defined causes (R00-R99)	North	male	1	2014	957.8113	104.0199
+ill_defined	Ill-defined causes (R00-R99)	North	male	2	2017,2020	488.9408	93.6474
+ill_defined	Ill-defined causes (R00-R99)	North	male	3	2003,2017,2020	450.2029	98.0216
+ill_defined	Ill-defined causes (R00-R99)	North	male	4	2004,2007,2017,2020	228.8314	87.5415
+ill_defined	Ill-defined causes (R00-R99)	North	female	0		1168.7871	102.5589
+ill_defined	Ill-defined causes (R00-R99)	North	female	1	2014	663.9329	94.8581
+ill_defined	Ill-defined causes (R00-R99)	North	female	2	2017,2020	274.4648	79.2119
+ill_defined	Ill-defined causes (R00-R99)	North	female	3	2003,2017,2020	252.4042	83.5549
+ill_defined	Ill-defined causes (R00-R99)	North	female	4	2004,2007,2017,2020	190.5160	82.9603
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	0		58472.4146	200.3736
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	1	2009	20238.3926	180.2870
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	2	2004,2007	4726.2159	150.3634
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	3	2004,2007,2021	2633.4578	142.1804
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	4	2004,2007,2018,2021	2408.3771	146.3846
+ill_defined	Ill-defined causes (R00-R99)	Northeast	male	0		32399.9927	185.6137
+ill_defined	Ill-defined causes (R00-R99)	Northeast	male	1	2009	11018.4078	165.0867
+ill_defined	Ill-defined causes (R00-R99)	Northeast	male	2	2004,2007	2700.3417	136.3697
+ill_defined	Ill-defined causes (R00-R99)	Northeast	male	3	2004,2007,2021	1501.6925	128.1378
+ill_defined	Ill-defined causes (R00-R99)	Northeast	male	4	2004,2007,2010,2021	1393.3413	132.7034
+ill_defined	Ill-defined causes (R00-R99)	Northeast	female	0		25719.2323	179.8407
+ill_defined	Ill-defined causes (R00-R99)	Northeast	female	1	2009	9397.8003	161.1094
+ill_defined	Ill-defined causes (R00-R99)	Northeast	female	2	2004,2007	2152.3375	130.6991
+ill_defined	Ill-defined causes (R00-R99)	Northeast	female	3	2004,2007,2022	1167.4305	121.8431
+ill_defined	Ill-defined causes (R00-R99)	Northeast	female	4	2004,2007,2018,2021	1074.4863	126.2068
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	0		1803.6755	113.4054
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	1	2013	553.3156	90.3018
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	2	2003,2014	475.0643	92.9276
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	3	2008,2011,2014	358.0475	92.2958
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	4	2008,2011,2014,2020	283.0229	92.8551
+ill_defined	Ill-defined causes (R00-R99)	Center-West	male	0		1145.8329	102.0630
+ill_defined	Ill-defined causes (R00-R99)	Center-West	male	1	2013	385.4482	81.2638
+ill_defined	Ill-defined causes (R00-R99)	Center-West	male	2	2003,2014	316.4955	82.7741
+ill_defined	Ill-defined causes (R00-R99)	Center-West	male	3	2007,2010,2013	242.2603	82.5294
+ill_defined	Ill-defined causes (R00-R99)	Center-West	male	4	2008,2011,2014,2020	191.1888	83.0484
+ill_defined	Ill-defined causes (R00-R99)	Center-West	female	0		673.6203	88.7825
+ill_defined	Ill-defined causes (R00-R99)	Center-West	female	1	2014	193.8142	64.0761
+ill_defined	Ill-defined causes (R00-R99)	Center-West	female	2	2007,2015	179.6662	68.6189
+ill_defined	Ill-defined causes (R00-R99)	Center-West	female	3	2008,2011,2014	131.5869	67.2708
+ill_defined	Ill-defined causes (R00-R99)	Center-West	female	4	2008,2011,2014,2020	113.1560	69.9360
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	0		11793.5865	160.3486
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	1	2014	4333.3295	141.7559
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	2	2016,2021	1112.0843	114.1911
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	3	2015,2018,2021	711.5339	109.4647
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	4	2010,2014,2018,2021	581.0758	110.8389
+ill_defined	Ill-defined causes (R00-R99)	Southeast	male	0		6842.1883	146.7374
+ill_defined	Ill-defined causes (R00-R99)	Southeast	male	1	2014	2647.1554	129.4346
+ill_defined	Ill-defined causes (R00-R99)	Southeast	male	2	2016,2021	712.8481	103.0731
+ill_defined	Ill-defined causes (R00-R99)	Southeast	male	3	2015,2018,2021	497.3527	100.5116
+ill_defined	Ill-defined causes (R00-R99)	Southeast	male	4	2010,2014,2018,2021	397.4994	101.3467
+ill_defined	Ill-defined causes (R00-R99)	Southeast	female	0		4980.0704	138.7958
+ill_defined	Ill-defined causes (R00-R99)	Southeast	female	1	2014	1755.6159	119.1680
+ill_defined	Ill-defined causes (R00-R99)	Southeast	female	2	2017,2021	456.1995	91.9146
+ill_defined	Ill-defined causes (R00-R99)	Southeast	female	3	2014,2018,2021	252.5764	83.5720
+ill_defined	Ill-defined causes (R00-R99)	Southeast	female	4	2010,2013,2018,2021	210.6508	85.4719
+ill_defined	Ill-defined causes (R00-R99)	South	all	0		1323.7014	105.6705
+ill_defined	Ill-defined causes (R00-R99)	South	all	1	2015	757.4299	98.1519
+ill_defined	Ill-defined causes (R00-R99)	South	all	2	2018,2021	462.3213	92.2479
+ill_defined	Ill-defined causes (R00-R99)	South	all	3	2003,2018,2021	270.2677	85.2644
+ill_defined	Ill-defined causes (R00-R99)	South	all	4	2003,2015,2018,2021	239.3848	88.6687
+ill_defined	Ill-defined causes (R00-R99)	South	male	0		873.6668	95.2833
+ill_defined	Ill-defined causes (R00-R99)	South	male	1	2015	476.1970	86.5494
+ill_defined	Ill-defined causes (R00-R99)	South	male	2	2018,2021	293.4311	80.8824
+ill_defined	Ill-defined causes (R00-R99)	South	male	3	2003,2017,2021	185.8556	75.9034
+ill_defined	Ill-defined causes (R00-R99)	South	male	4	2003,2012,2015,2022	158.5801	78.3734
+ill_defined	Ill-defined causes (R00-R99)	South	female	0		458.2735	79.1525
+ill_defined	Ill-defined causes (R00-R99)	South	female	1	2017	301.3531	75.1107
+ill_defined	Ill-defined causes (R00-R99)	South	female	2	2018,2021	195.2959	70.7043
+ill_defined	Ill-defined causes (R00-R99)	South	female	3	2003,2018,2021	112.1935	63.2847
+ill_defined	Ill-defined causes (R00-R99)	South	female	4	2003,2015,2018,2021	108.1522	68.8053
+all_causes	All causes	Brazil	all	0		102181.4841	214.3285
+all_causes	All causes	Brazil	all	1	2013	91602.5526	218.0340
+all_causes	All causes	Brazil	all	2	2018,2021	27579.2098	194.4618
+all_causes	All causes	Brazil	all	3	2015,2018,2021	26082.0027	199.5041
+all_causes	All causes	Brazil	all	4	2007,2015,2018,2021	24361.4454	204.2358
+all_causes	All causes	Brazil	male	0		58406.2836	200.3453
+all_causes	All causes	Brazil	male	1	2021	53303.1586	204.4974
+all_causes	All causes	Brazil	male	2	2018,2021	16377.8863	181.4335
+all_causes	All causes	Brazil	male	3	2015,2018,2021	15193.3367	185.9944
+all_causes	All causes	Brazil	male	4	2007,2015,2018,2021	14364.1244	191.0291
+all_causes	All causes	Brazil	female	0		45644.5487	194.1818
+all_causes	All causes	Brazil	female	1	2014	39106.4680	196.7547
+all_causes	All causes	Brazil	female	2	2018,2021	11670.2185	172.9612
+all_causes	All causes	Brazil	female	3	2015,2018,2021	11227.6028	178.4324
+all_causes	All causes	Brazil	female	4	2007,2015,2018,2021	10479.9256	183.1473
+all_causes	All causes	North	all	0		11319.7837	159.3235
+all_causes	All causes	North	all	1	2021	7988.8069	157.0485
+all_causes	All causes	North	all	2	2018,2021	2888.1412	138.0506
+all_causes	All causes	North	all	3	2015,2018,2021	2777.9444	143.5158
+all_causes	All causes	North	all	4	2007,2015,2018,2021	2723.9118	149.4625
+all_causes	All causes	North	male	0		6847.2828	146.7560
+all_causes	All causes	North	male	1	2021	4476.8822	142.5707
+all_causes	All causes	North	male	2	2018,2021	1803.6696	126.2808
+all_causes	All causes	North	male	3	2015,2018,2021	1713.0354	131.4297
+all_causes	All causes	North	male	4	2007,2015,2018,2021	1686.0305	137.4702
+all_causes	All causes	North	female	0		4743.7608	137.5805
+all_causes	All causes	North	female	1	2021	3718.2009	137.9285
+all_causes	All causes	North	female	2	2018,2021	1212.5145	116.3526
+all_causes	All causes	North	female	3	2015,2018,2021	1182.0870	122.1550
+all_causes	All causes	North	female	4	2006,2015,2018,2021	1154.7071	128.0069
+all_causes	All causes	Northeast	all	0		15305.2229	166.8646
+all_causes	All causes	Northeast	all	1	2021	11834.3078	166.8726
+all_causes	All causes	Northeast	all	2	2018,2021	5451.1981	153.9311
+all_causes	All causes	Northeast	all	3	2015,2018,2021	5107.3103	158.7398
+all_causes	All causes	Northeast	all	4	2009,2015,2018,2021	4234.5805	160.4929
+all_causes	All causes	Northeast	male	0		9238.0312	154.2430
+all_causes	All causes	Northeast	male	1	2021	6285.4726	151.0535
+all_causes	All causes	Northeast	male	2	2018,2021	3812.1353	144.9900
+all_causes	All causes	Northeast	male	3	2015,2018,2021	3352.2143	148.2135
+all_causes	All causes	Northeast	male	4	2007,2015,2018,2021	2920.2786	151.2027
+all_causes	All causes	Northeast	female	0		7128.1293	147.7610
+all_causes	All causes	Northeast	female	1	2009	6224.9953	150.8118
+all_causes	All causes	Northeast	female	2	2018,2021	1930.1869	127.9757
+all_causes	All causes	Northeast	female	3	2007,2018,2021	1772.5614	132.2836
+all_causes	All causes	Northeast	female	4	2010,2015,2018,2021	1498.9771	134.5303
+all_causes	All causes	Center-West	all	0		11627.4197	159.9939
+all_causes	All causes	Center-West	all	1	2021	10447.8990	163.7575
+all_causes	All causes	Center-West	all	2	2018,2021	4086.9353	146.7301
+all_causes	All causes	Center-West	all	3	2015,2018,2021	3329.4218	148.0430
+all_causes	All causes	Center-West	all	4	2007,2015,2018,2021	3264.0708	153.9851
+all_causes	All causes	Center-West	male	0		6874.8452	146.8565
+all_causes	All causes	Center-West	male	1	2021	6054.6048	150.1180
+all_causes	All causes	Center-West	male	2	2018,2021	2447.4769	133.9117
+all_causes	All causes	Center-West	male	3	2015,2018,2021	1970.6075	134.9315
+all_causes	All causes	Center-West	male	4	2007,2015,2018,2021	1918.5311	140.6997
+all_causes	All causes	Center-West	female	0		4928.0210	138.5332
+all_causes	All causes	Center-West	female	1	2021	4564.2265	143.0537
+all_causes	All causes	Center-West	female	2	2018,2021	1707.4185	124.9098
+all_causes	All causes	Center-West	female	3	2015,2018,2021	1431.6393	126.9435
+all_causes	All causes	Center-West	female	4	2007,2015,2018,2021	1417.8173	133.1387
+all_causes	All causes	Southeast	all	0		56879.5485	199.6831
+all_causes	All causes	Southeast	all	1	2014	45979.7980	200.8025
+all_causes	All causes	Southeast	all	2	2018,2021	13713.0469	176.9939
+all_causes	All causes	Southeast	all	3	2005,2018,2021	13394.2396	182.8436
+all_causes	All causes	Southeast	all	4	2007,2015,2018,2021	12623.1062	187.7990
+all_causes	All causes	Southeast	male	0		32937.1537	186.0248
+all_causes	All causes	Southeast	male	1	2014	26974.0552	187.4694
+all_causes	All causes	Southeast	male	2	2018,2021	7674.6925	162.4834
+all_causes	All causes	Southeast	male	3	2015,2018,2021	7500.0436	168.3457
+all_causes	All causes	Southeast	male	4	2007,2015,2018,2021	7125.8982	173.5041
+all_causes	All causes	Southeast	female	0		24309.3025	178.4312
+all_causes	All causes	Southeast	female	1	2014	19686.4266	179.5957
+all_causes	All causes	Southeast	female	2	2018,2021	6180.7679	157.0713
+all_causes	All causes	Southeast	female	3	2005,2018,2021	6009.0501	162.8047
+all_causes	All causes	Southeast	female	4	2005,2015,2018,2021	5657.8139	167.7367
+all_causes	All causes	South	all	0		19733.4616	173.2176
+all_causes	All causes	South	all	1	2017	16909.2249	175.7940
+all_causes	All causes	South	all	2	2018,2021	7437.1334	161.6974
+all_causes	All causes	South	all	3	2015,2018,2021	6797.3160	165.8862
+all_causes	All causes	South	all	4	2006,2015,2018,2021	6743.7025	172.1260
+all_causes	All causes	South	male	0		11195.8457	159.0483
+all_causes	All causes	South	male	1	2017	9908.4704	162.4322
+all_causes	All causes	South	male	2	2018,2021	4230.8240	147.5952
+all_causes	All causes	South	male	3	2015,2018,2021	3778.9791	151.2093
+all_causes	All causes	South	male	4	2011,2015,2018,2021	3773.3507	157.6098
+all_causes	All causes	South	female	0		8837.2453	153.1341
+all_causes	All causes	South	female	1	2015	7270.1874	154.6920
+all_causes	All causes	South	female	2	2018,2021	3341.5808	141.6963
+all_causes	All causes	South	female	3	2015,2018,2021	3138.1512	146.5638
+all_causes	All causes	South	female	4	2005,2015,2018,2021	3060.0630	152.3716

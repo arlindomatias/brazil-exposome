@@ -80,6 +80,8 @@ rule all:
         "results/neurodegenerative_diseases/exwas_outcomes_change.tsv",
         "plots/neurodegenerative_diseases/exwas_outcomes_change.png",
         "plots/neurodegenerative_diseases/exwas_outcomes_trend.png",
+        "plots/neurodegenerative_diseases/asr_joinpoint.png",
+        "plots/neurodegenerative_diseases/joinpoint_aapc.png",
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -1440,6 +1442,63 @@ rule plot_outcomes_change:
         "envs/report.yaml"
     script:
         "scripts/outcomes/plot_outcomes_change.py"
+
+
+rule outcome_asr:
+    """Yearly age-standardised death rates (Segi, direct method) of the outcomes and reference series, Brazil and
+    regions, by sex (config `outcomes.asr`)."""
+    input:
+        deaths="data/deaths_municipality_sex_age_cause.tsv.gz",
+        multiple="data/neurodegenerative_diseases/deaths_multiple_cause.tsv.gz",
+        population="data/population_municipality_sex_age.tsv.gz",
+        standard=OUT["asr"]["standard"],
+        regions="data/uf_regions.tsv",
+    output:
+        asr="results/neurodegenerative_diseases/asr_by_year.tsv",
+        excluded="results/neurodegenerative_diseases/asr_excluded.tsv",
+    log:
+        "logs/neurodegenerative_diseases/outcome_asr.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/outcomes/age_standardised_rates.py"
+
+
+rule outcome_joinpoint:
+    """Joinpoint regression (BIC selection) of the yearly ASR per series x area x sex, with COVID-19 sensitivity
+    scenarios (config `outcomes.joinpoint`)."""
+    input:
+        asr="results/neurodegenerative_diseases/asr_by_year.tsv",
+    output:
+        segments="results/neurodegenerative_diseases/joinpoint_segments.tsv",
+        aapc="results/neurodegenerative_diseases/joinpoint_aapc.tsv",
+        fitted="results/neurodegenerative_diseases/joinpoint_fitted.tsv",
+        selection="results/neurodegenerative_diseases/joinpoint_model_selection.tsv",
+        sensitivity="results/neurodegenerative_diseases/joinpoint_sensitivity.tsv",
+    log:
+        "logs/neurodegenerative_diseases/outcome_joinpoint.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/outcomes/joinpoint.py"
+
+
+rule plot_outcome_joinpoint:
+    """ASR with the joinpoint fit (series x sex, lines = Brazil and regions) and the AAPC forest plot."""
+    input:
+        fitted="results/neurodegenerative_diseases/joinpoint_fitted.tsv",
+        segments="results/neurodegenerative_diseases/joinpoint_segments.tsv",
+        aapc="results/neurodegenerative_diseases/joinpoint_aapc.tsv",
+        style="scripts/mortality/plot_style.py",
+    output:
+        trends="plots/neurodegenerative_diseases/asr_joinpoint.png",
+        aapc="plots/neurodegenerative_diseases/joinpoint_aapc.png",
+    log:
+        "logs/neurodegenerative_diseases/plot_outcome_joinpoint.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/outcomes/plot_joinpoint.py"
 
 
 # ---------------------------------------------------------------------------------------------------------------

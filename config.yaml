@@ -757,6 +757,31 @@ outcomes:
     annual: [2000, 2024]
     trend_unit: 10
     baseline: [no]          # [no, yes] to add the version adjusted for the initial level
+  # Yearly age-standardised rates (scripts/outcomes/age_standardised_rates.py; user choice 2026-12-06: ASR + joinpoint
+  # for Brazil and regions). Direct method, Segi-Doll world standard (same groups as POPSVS, 80+ open); years from 2000
+  # (POPSVS). The truncated ASR (ages >= truncated_from, weights rescaled) is written too because the Segi standard
+  # gives 80+ only 1% of the weight (my choice). Reference series (underlying cause codes starting with any prefix;
+  # "" = all causes) give context: the registration of ill-defined causes fell sharply in the North and Northeast.
+  asr:
+    years: [2000, 2024]
+    standard: data/standard_population_segi.tsv
+    truncated_from: 60
+    reference:
+      ill_defined: {label: "Ill-defined causes (R00-R99)", prefixes: [R]}
+      all_causes: {label: "All causes", prefixes: [""]}
+  # Joinpoint regression of the yearly rates (scripts/outcomes/joinpoint.py; NCI-like, BIC selection). Up to 4
+  # joinpoints for 25 years (NCI recommendation for 22-26 points). Sensitivity: before COVID-19 only and without
+  # 2020-2022; AAPC compared over the common window 2000-2019.
+  joinpoint:
+    rate: asr
+    max_joinpoints: 4
+    min_obs_end: 2
+    min_obs_between: 2
+    sensitivity:
+      common_window: [2000, 2019]
+      scenarios:
+        pre_covid: {last_year: 2019, max_joinpoints: 3}
+        without_covid_years: {exclude_years: [2020, 2021, 2022], max_joinpoints: 3}
   ill_defined_prefix: R   # R00-R99: % of all deaths of the municipality in the period = registration quality (adjuster)
   exwas:
     # Settings shared by the change and trend ExWAS (scripts/outcomes/exwas_outcomes_change.py): exposure z-score

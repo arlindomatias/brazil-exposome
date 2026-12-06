@@ -1,0 +1,325 @@
+series	label	area	sex	scenario	years	n_years	max_joinpoints	n_joinpoints	joinpoints	aapc_own_period	window	aapc_window	aapc_window_lo	aapc_window_hi	resid_lag1_autocorr
+dementia	Alzheimer disease and other dementias	Brazil	all	main	2000-2024	25	4	2	2006,2010	7.7554	2000-2019	8.7164	8.2238	9.2114	-0.2830
+dementia	Alzheimer disease and other dementias	Brazil	all	pre_covid	2000-2019	20	3	2	2006,2010	8.7697	2000-2019	8.7697	8.3927	9.1480	-0.2128
+dementia	Alzheimer disease and other dementias	Brazil	all	without_covid_years	2000-2024	22	3	2	2006,2010	7.7418	2000-2019	8.7110	8.3524	9.0709	-0.1713
+dementia	Alzheimer disease and other dementias	Brazil	male	main	2000-2024	25	4	2	2006,2011	7.3224	2000-2019	8.2724	7.8138	8.7329	-0.1848
+dementia	Alzheimer disease and other dementias	Brazil	male	pre_covid	2000-2019	20	3	3	2006,2011,2017	8.5124	2000-2019	8.5124	8.1316	8.8945	0.0635
+dementia	Alzheimer disease and other dementias	Brazil	male	without_covid_years	2000-2024	22	3	3	2006,2010,2019	7.2224	2000-2019	8.3550	7.9574	8.7541	-0.1337
+dementia	Alzheimer disease and other dementias	Brazil	female	main	2000-2024	25	4	2	2006,2010	8.0392	2000-2019	9.0306	8.4519	9.6125	-0.1647
+dementia	Alzheimer disease and other dementias	Brazil	female	pre_covid	2000-2019	20	3	2	2006,2010	9.0353	2000-2019	9.0353	8.6172	9.4551	-0.2423
+dementia	Alzheimer disease and other dementias	Brazil	female	without_covid_years	2000-2024	22	3	2	2006,2010	8.0309	2000-2019	9.0304	8.6440	9.4182	-0.1722
+dementia	Alzheimer disease and other dementias	North	all	main	2000-2024	25	4	1	2015	11.5719	2000-2019	13.0636	11.7985	14.3430	-0.0481
+dementia	Alzheimer disease and other dementias	North	all	pre_covid	2000-2019	20	3	1	2015	12.8039	2000-2019	12.8039	11.5096	14.1131	-0.1229
+dementia	Alzheimer disease and other dementias	North	all	without_covid_years	2000-2024	22	3	1	2015	11.5491	2000-2019	13.0297	11.6790	14.3967	-0.0338
+dementia	Alzheimer disease and other dementias	North	male	main	2000-2024	25	4	1	2015	11.1972	2000-2019	12.8081	11.3524	14.2828	-0.0967
+dementia	Alzheimer disease and other dementias	North	male	pre_covid	2000-2019	20	3	1	2008	15.2374	2000-2019	15.2374	12.8656	17.6591	-0.2033
+dementia	Alzheimer disease and other dementias	North	male	without_covid_years	2000-2024	22	3	1	2015	11.0975	2000-2019	12.7447	11.1925	14.3185	-0.1502
+dementia	Alzheimer disease and other dementias	North	female	main	2000-2024	25	4	1	2014	12.0645	2000-2019	13.4488	11.9825	14.9343	-0.0892
+dementia	Alzheimer disease and other dementias	North	female	pre_covid	2000-2019	20	3	1	2015	12.8932	2000-2019	12.8932	11.5201	14.2832	-0.2370
+dementia	Alzheimer disease and other dementias	North	female	without_covid_years	2000-2024	22	3	1	2014	12.0727	2000-2019	13.4229	11.9128	14.9533	-0.0306
+dementia	Alzheimer disease and other dementias	Northeast	all	main	2000-2024	25	4	2	2008,2015	13.0298	2000-2019	14.7669	13.6877	15.8563	-0.2920
+dementia	Alzheimer disease and other dementias	Northeast	all	pre_covid	2000-2019	20	3	1	2008	15.1736	2000-2019	15.1736	14.0199	16.3390	-0.0051
+dementia	Alzheimer disease and other dementias	Northeast	all	without_covid_years	2000-2024	22	3	2	2008,2015	12.9749	2000-2019	14.7431	13.6729	15.8233	-0.2325
+dementia	Alzheimer disease and other dementias	Northeast	male	main	2000-2024	25	4	2	2008,2015	12.5168	2000-2019	14.3187	13.1683	15.4808	-0.2985
+dementia	Alzheimer disease and other dementias	Northeast	male	pre_covid	2000-2019	20	3	1	2008	14.8061	2000-2019	14.8061	13.5972	16.0279	-0.1149
+dementia	Alzheimer disease and other dementias	Northeast	male	without_covid_years	2000-2024	22	3	2	2008,2015	12.4528	2000-2019	14.2825	13.0799	15.4979	-0.3512
+dementia	Alzheimer disease and other dementias	Northeast	female	main	2000-2024	25	4	2	2007,2015	13.6472	2000-2019	15.4526	14.1940	16.7251	-0.2321
+dementia	Alzheimer disease and other dementias	Northeast	female	pre_covid	2000-2019	20	3	1	2008	15.3743	2000-2019	15.3743	14.1751	16.5861	0.0358
+dementia	Alzheimer disease and other dementias	Northeast	female	without_covid_years	2000-2024	22	3	2	2007,2015	13.5976	2000-2019	15.4363	14.2633	16.6212	-0.1825
+dementia	Alzheimer disease and other dementias	Center-West	all	main	2000-2024	25	4	2	2010,2017	8.5259	2000-2019	10.0857	9.2106	10.9678	-0.0756
+dementia	Alzheimer disease and other dementias	Center-West	all	pre_covid	2000-2019	20	3	2	2003,2011	11.7699	2000-2019	11.7699	10.2601	13.3005	-0.4276
+dementia	Alzheimer disease and other dementias	Center-West	all	without_covid_years	2000-2024	22	3	3	2003,2011,2019	9.6953	2000-2019	11.7904	10.1992	13.4044	-0.4019
+dementia	Alzheimer disease and other dementias	Center-West	male	main	2000-2024	25	4	1	2012	8.2484	2000-2019	9.4471	8.3246	10.5812	0.0248
+dementia	Alzheimer disease and other dementias	Center-West	male	pre_covid	2000-2019	20	3	2	2003,2012	12.0271	2000-2019	12.0271	9.6145	14.4928	-0.3026
+dementia	Alzheimer disease and other dementias	Center-West	male	without_covid_years	2000-2024	22	3	1	2012	8.2390	2000-2019	9.4168	8.2882	10.5571	0.0042
+dementia	Alzheimer disease and other dementias	Center-West	female	main	2000-2024	25	4	2	2010,2017	8.6344	2000-2019	10.2505	9.3166	11.1922	-0.2262
+dementia	Alzheimer disease and other dementias	Center-West	female	pre_covid	2000-2019	20	3	1	2010	10.5129	2000-2019	10.5129	9.6878	11.3442	-0.2713
+dementia	Alzheimer disease and other dementias	Center-West	female	without_covid_years	2000-2024	22	3	2	2010,2019	8.6323	2000-2019	10.5215	9.6774	11.3722	-0.2869
+dementia	Alzheimer disease and other dementias	Southeast	all	main	2000-2024	25	4	2	2006,2010	6.0496	2000-2019	7.0109	6.4775	7.5471	0.0189
+dementia	Alzheimer disease and other dementias	Southeast	all	pre_covid	2000-2019	20	3	2	2006,2010	6.9101	2000-2019	6.9101	6.4537	7.3683	-0.1801
+dementia	Alzheimer disease and other dementias	Southeast	all	without_covid_years	2000-2024	22	3	2	2006,2010	6.0317	2000-2019	7.0021	6.5560	7.4502	0.1101
+dementia	Alzheimer disease and other dementias	Southeast	male	main	2000-2024	25	4	2	2006,2010	5.5351	2000-2019	6.4660	5.9948	6.9392	-0.1792
+dementia	Alzheimer disease and other dementias	Southeast	male	pre_covid	2000-2019	20	3	3	2004,2010,2017	6.7747	2000-2019	6.7747	6.2592	7.2926	-0.3784
+dementia	Alzheimer disease and other dementias	Southeast	male	without_covid_years	2000-2024	22	3	2	2006,2010	5.5098	2000-2019	6.4499	6.0038	6.8979	-0.0770
+dementia	Alzheimer disease and other dementias	Southeast	female	main	2000-2024	25	4	2	2010,2018	6.1905	2000-2019	6.8422	6.3880	7.2983	-0.0596
+dementia	Alzheimer disease and other dementias	Southeast	female	pre_covid	2000-2019	20	3	2	2006,2010	7.2146	2000-2019	7.2146	6.7054	7.7262	-0.2431
+dementia	Alzheimer disease and other dementias	Southeast	female	without_covid_years	2000-2024	22	3	2	2006,2010	6.3606	2000-2019	7.3534	6.8179	7.8916	0.0873
+dementia	Alzheimer disease and other dementias	South	all	main	2000-2024	25	4	1	2007	7.8086	2000-2019	8.4701	7.7519	9.1930	-0.0108
+dementia	Alzheimer disease and other dementias	South	all	pre_covid	2000-2019	20	3	1	2007	8.6126	2000-2019	8.6126	8.1420	9.0852	-0.1797
+dementia	Alzheimer disease and other dementias	South	all	without_covid_years	2000-2024	22	3	2	2007,2018	7.5875	2000-2019	8.5231	8.0285	9.0201	-0.1695
+dementia	Alzheimer disease and other dementias	South	male	main	2000-2024	25	4	1	2008	6.9320	2000-2019	7.4988	6.8174	8.1846	-0.1429
+dementia	Alzheimer disease and other dementias	South	male	pre_covid	2000-2019	20	3	1	2007	7.8233	2000-2019	7.8233	7.2544	8.3952	-0.3187
+dementia	Alzheimer disease and other dementias	South	male	without_covid_years	2000-2024	22	3	2	2007,2018	6.8377	2000-2019	7.7253	7.1466	8.3072	-0.2858
+dementia	Alzheimer disease and other dementias	South	female	main	2000-2024	25	4	1	2007	8.3057	2000-2019	9.0301	8.2729	9.7927	-0.0393
+dementia	Alzheimer disease and other dementias	South	female	pre_covid	2000-2019	20	3	1	2007	9.1607	2000-2019	9.1607	8.6699	9.6538	-0.1463
+dementia	Alzheimer disease and other dementias	South	female	without_covid_years	2000-2024	22	3	2	2007,2018	8.1004	2000-2019	9.0771	8.5533	9.6033	-0.1591
+alzheimer	Alzheimer disease	Brazil	all	main	2000-2024	25	4	3	2006,2011,2022	8.8902	2000-2019	10.4912	9.8860	11.0999	-0.0593
+alzheimer	Alzheimer disease	Brazil	all	pre_covid	2000-2019	20	3	3	2006,2010,2015	10.4126	2000-2019	10.4126	9.9726	10.8544	-0.3807
+alzheimer	Alzheimer disease	Brazil	all	without_covid_years	2000-2024	22	3	3	2006,2010,2015	8.9295	2000-2019	10.4305	9.9738	10.8890	-0.2663
+alzheimer	Alzheimer disease	Brazil	male	main	2000-2024	25	4	3	2006,2011,2022	8.4626	2000-2019	10.1598	9.6896	10.6321	-0.1906
+alzheimer	Alzheimer disease	Brazil	male	pre_covid	2000-2019	20	3	2	2006,2011	10.2441	2000-2019	10.2441	9.8465	10.6433	-0.1882
+alzheimer	Alzheimer disease	Brazil	male	without_covid_years	2000-2024	22	3	3	2006,2011,2019	8.5217	2000-2019	10.2551	9.8210	10.6909	-0.1636
+alzheimer	Alzheimer disease	Brazil	female	main	2000-2024	25	4	2	2007,2012	9.1050	2000-2019	10.4827	9.8119	11.1577	-0.0275
+alzheimer	Alzheimer disease	Brazil	female	pre_covid	2000-2019	20	3	3	2007,2011,2015	10.3932	2000-2019	10.3932	9.9149	10.8736	-0.2613
+alzheimer	Alzheimer disease	Brazil	female	without_covid_years	2000-2024	22	3	2	2007,2012	9.0600	2000-2019	10.4582	9.9613	10.9574	-0.0689
+alzheimer	Alzheimer disease	North	all	main	2000-2024	25	4	2	2006,2015	14.7405	2000-2019	16.8895	14.3871	19.4466	-0.2263
+alzheimer	Alzheimer disease	North	all	pre_covid	2000-2019	20	3	2	2006,2015	16.3458	2000-2019	16.3458	14.2629	18.4666	-0.4444
+alzheimer	Alzheimer disease	North	all	without_covid_years	2000-2024	22	3	2	2006,2015	14.7606	2000-2019	16.9016	14.4583	19.3971	-0.2261
+alzheimer	Alzheimer disease	North	male	main	2000-2024	25	4	2	2006,2015	15.3791	2000-2019	17.7879	14.9499	20.6959	-0.4999
+alzheimer	Alzheimer disease	North	male	pre_covid	2000-2019	20	3	2	2006,2015	17.6111	2000-2019	17.6111	15.0225	20.2579	-0.6128
+alzheimer	Alzheimer disease	North	male	without_covid_years	2000-2024	22	3	2	2006,2015	15.3216	2000-2019	17.7584	14.9258	20.6608	-0.6533
+alzheimer	Alzheimer disease	North	female	main	2000-2024	25	4	1	2013	12.7501	2000-2019	14.2161	12.5833	15.8726	-0.0731
+alzheimer	Alzheimer disease	North	female	pre_covid	2000-2019	20	3	1	2015	13.1883	2000-2019	13.1883	11.8463	14.5465	-0.2092
+alzheimer	Alzheimer disease	North	female	without_covid_years	2000-2024	22	3	2	2015,2018	12.6906	2000-2019	13.4981	12.1782	14.8335	-0.1220
+alzheimer	Alzheimer disease	Northeast	all	main	2000-2024	25	4	2	2008,2015	13.6319	2000-2019	15.6966	14.6164	16.7869	-0.1108
+alzheimer	Alzheimer disease	Northeast	all	pre_covid	2000-2019	20	3	3	2002,2007,2015	14.4006	2000-2019	14.4006	12.5483	16.2833	-0.7221
+alzheimer	Alzheimer disease	Northeast	all	without_covid_years	2000-2024	22	3	3	2002,2007,2015	12.5772	2000-2019	14.4147	12.6536	16.2033	-0.6265
+alzheimer	Alzheimer disease	Northeast	male	main	2000-2024	25	4	3	2008,2015,2022	13.2007	2000-2019	15.8136	14.6795	16.9589	-0.5157
+alzheimer	Alzheimer disease	Northeast	male	pre_covid	2000-2019	20	3	2	2008,2015	15.7467	2000-2019	15.7467	14.4495	17.0585	-0.5677
+alzheimer	Alzheimer disease	Northeast	male	without_covid_years	2000-2024	22	3	2	2008,2015	13.2966	2000-2019	15.6012	14.4001	16.8150	-0.4762
+alzheimer	Alzheimer disease	Northeast	female	main	2000-2024	25	4	3	2003,2006,2015	12.9190	2000-2019	14.6670	13.1073	16.2481	-0.2973
+alzheimer	Alzheimer disease	Northeast	female	pre_covid	2000-2019	20	3	3	2003,2006,2015	14.5397	2000-2019	14.5397	13.0122	16.0878	-0.6396
+alzheimer	Alzheimer disease	Northeast	female	without_covid_years	2000-2024	22	3	3	2003,2006,2015	12.8573	2000-2019	14.6365	13.1403	16.1525	-0.4945
+alzheimer	Alzheimer disease	Center-West	all	main	2000-2024	25	4	2	2004,2012	11.3560	2000-2019	13.4503	11.2822	15.6607	-0.1901
+alzheimer	Alzheimer disease	Center-West	all	pre_covid	2000-2019	20	3	2	2004,2012	13.7553	2000-2019	13.7553	12.0303	15.5068	-0.4946
+alzheimer	Alzheimer disease	Center-West	all	without_covid_years	2000-2024	22	3	3	2004,2012,2019	11.2583	2000-2019	13.7576	12.0323	15.5094	-0.4667
+alzheimer	Alzheimer disease	Center-West	male	main	2000-2024	25	4	2	2004,2013	11.6606	2000-2019	13.8467	10.6674	17.1174	-0.1637
+alzheimer	Alzheimer disease	Center-West	male	pre_covid	2000-2019	20	3	2	2004,2012	13.9590	2000-2019	13.9590	11.1852	16.8020	-0.4602
+alzheimer	Alzheimer disease	Center-West	male	without_covid_years	2000-2024	22	3	2	2004,2012	11.6069	2000-2019	13.6852	11.0478	16.3851	-0.4156
+alzheimer	Alzheimer disease	Center-West	female	main	2000-2024	25	4	2	2007,2017	10.6287	2000-2019	12.9615	11.4574	14.4859	-0.2892
+alzheimer	Alzheimer disease	Center-West	female	pre_covid	2000-2019	20	3	2	2007,2012	12.8310	2000-2019	12.8310	11.5531	14.1236	-0.4254
+alzheimer	Alzheimer disease	Center-West	female	without_covid_years	2000-2024	22	3	3	2007,2012,2019	10.3974	2000-2019	12.8271	11.5480	14.1208	-0.4276
+alzheimer	Alzheimer disease	Southeast	all	main	2000-2024	25	4	2	2006,2011	7.5859	2000-2019	8.9580	8.2772	9.6431	-0.0820
+alzheimer	Alzheimer disease	Southeast	all	pre_covid	2000-2019	20	3	2	2006,2011	8.9515	2000-2019	8.9515	8.4230	9.4827	-0.1016
+alzheimer	Alzheimer disease	Southeast	all	without_covid_years	2000-2024	22	3	2	2006,2011	7.5207	2000-2019	8.9149	8.3305	9.5025	-0.1727
+alzheimer	Alzheimer disease	Southeast	male	main	2000-2024	25	4	3	2006,2011,2022	6.9722	2000-2019	8.6407	8.1103	9.1738	-0.2089
+alzheimer	Alzheimer disease	Southeast	male	pre_covid	2000-2019	20	3	2	2006,2011	8.6232	2000-2019	8.6232	8.0926	9.1565	-0.2585
+alzheimer	Alzheimer disease	Southeast	male	without_covid_years	2000-2024	22	3	2	2006,2011	7.0952	2000-2019	8.4910	7.9251	9.0598	-0.1492
+alzheimer	Alzheimer disease	Southeast	female	main	2000-2024	25	4	4	2007,2014,2018,2022	7.5948	2000-2019	8.9649	8.3029	9.6310	0.0325
+alzheimer	Alzheimer disease	Southeast	female	pre_covid	2000-2019	20	3	2	2006,2011	9.1127	2000-2019	9.1127	8.4693	9.7600	-0.0679
+alzheimer	Alzheimer disease	Southeast	female	without_covid_years	2000-2024	22	3	2	2006,2011	7.7430	2000-2019	9.1333	8.4364	9.8348	-0.1710
+alzheimer	Alzheimer disease	South	all	main	2000-2024	25	4	2	2005,2011	8.4304	2000-2019	9.6310	8.5315	10.7416	-0.2187
+alzheimer	Alzheimer disease	South	all	pre_covid	2000-2019	20	3	2	2005,2011	9.7903	2000-2019	9.7903	9.1198	10.4649	-0.5703
+alzheimer	Alzheimer disease	South	all	without_covid_years	2000-2024	22	3	2	2005,2011	8.4149	2000-2019	9.6309	8.9459	10.3202	-0.3076
+alzheimer	Alzheimer disease	South	male	main	2000-2024	25	4	1	2009	7.2591	2000-2019	8.2295	7.3932	9.0722	-0.0910
+alzheimer	Alzheimer disease	South	male	pre_covid	2000-2019	20	3	2	2004,2010	9.3142	2000-2019	9.3142	8.3959	10.2402	-0.5975
+alzheimer	Alzheimer disease	South	male	without_covid_years	2000-2024	22	3	3	2004,2009,2018	7.7165	2000-2019	9.2096	8.2922	10.1348	-0.5685
+alzheimer	Alzheimer disease	South	female	main	2000-2024	25	4	2	2005,2011	8.8788	2000-2019	10.1247	8.9380	11.3243	-0.2007
+alzheimer	Alzheimer disease	South	female	pre_covid	2000-2019	20	3	2	2005,2011	10.2072	2000-2019	10.2072	9.4544	10.9652	-0.4805
+alzheimer	Alzheimer disease	South	female	without_covid_years	2000-2024	22	3	2	2005,2011	8.8580	2000-2019	10.1210	9.4045	10.8423	-0.3605
+parkinson	Parkinson disease	Brazil	all	main	2000-2024	25	4	2	2006,2017	3.9601	2000-2019	3.9222	3.6161	4.2291	-0.1989
+parkinson	Parkinson disease	Brazil	all	pre_covid	2000-2019	20	3	2	2006,2017	4.0897	2000-2019	4.0897	3.7644	4.4161	-0.1769
+parkinson	Parkinson disease	Brazil	all	without_covid_years	2000-2024	22	3	2	2006,2016	3.9610	2000-2019	3.9857	3.7122	4.2598	-0.1966
+parkinson	Parkinson disease	Brazil	male	main	2000-2024	25	4	2	2006,2017	4.1172	2000-2019	4.0649	3.7557	4.3749	-0.1851
+parkinson	Parkinson disease	Brazil	male	pre_covid	2000-2019	20	3	2	2006,2017	4.2130	2000-2019	4.2130	3.8437	4.5836	0.0049
+parkinson	Parkinson disease	Brazil	male	without_covid_years	2000-2024	22	3	2	2006,2017	4.1139	2000-2019	4.0704	3.7429	4.3989	-0.1856
+parkinson	Parkinson disease	Brazil	female	main	2000-2024	25	4	2	2006,2017	3.8788	2000-2019	3.8911	3.4207	4.3637	-0.1115
+parkinson	Parkinson disease	Brazil	female	pre_covid	2000-2019	20	3	2	2006,2017	4.0841	2000-2019	4.0841	3.5950	4.5755	-0.2232
+parkinson	Parkinson disease	Brazil	female	without_covid_years	2000-2024	22	3	2	2006,2016	3.8924	2000-2019	3.9700	3.5727	4.3688	-0.2045
+parkinson	Parkinson disease	North	all	main	2000-2024	25	4	1	2006	6.8613	2000-2019	7.5297	5.8578	9.2281	-0.5100
+parkinson	Parkinson disease	North	all	pre_covid	2000-2019	20	3	1	2006	7.2962	2000-2019	7.2962	5.7882	8.8258	-0.3923
+parkinson	Parkinson disease	North	all	without_covid_years	2000-2024	22	3	1	2006	6.7795	2000-2019	7.4545	5.9171	9.0143	-0.3012
+parkinson	Parkinson disease	North	male	main	2000-2024	25	4	1	2005	8.7101	2000-2019	9.7775	7.2246	12.3911	-0.5718
+parkinson	Parkinson disease	North	male	pre_covid	2000-2019	20	3	1	2006	9.0443	2000-2019	9.0443	6.7173	11.4221	-0.4818
+parkinson	Parkinson disease	North	male	without_covid_years	2000-2024	22	3	1	2005	8.6540	2000-2019	9.7267	7.1407	12.3752	-0.3996
+parkinson	Parkinson disease	North	female	main	2000-2024	25	4	0		4.2924	2000-2019	4.2924	3.2839	5.3108	-0.2493
+parkinson	Parkinson disease	North	female	pre_covid	2000-2019	20	3	0		4.2601	2000-2019	4.2601	2.7473	5.7951	-0.3084
+parkinson	Parkinson disease	North	female	without_covid_years	2000-2024	22	3	0		4.2080	2000-2019	4.2080	3.1707	5.2558	-0.3390
+parkinson	Parkinson disease	Northeast	all	main	2000-2024	25	4	1	2006	6.7393	2000-2019	7.4417	6.5259	8.3653	-0.1816
+parkinson	Parkinson disease	Northeast	all	pre_covid	2000-2019	20	3	1	2007	7.0170	2000-2019	7.0170	6.2632	7.7761	-0.3041
+parkinson	Parkinson disease	Northeast	all	without_covid_years	2000-2024	22	3	1	2006	6.6292	2000-2019	7.3638	6.5050	8.2294	-0.1579
+parkinson	Parkinson disease	Northeast	male	main	2000-2024	25	4	1	2007	6.5033	2000-2019	7.1015	5.9750	8.2399	-0.3293
+parkinson	Parkinson disease	Northeast	male	pre_covid	2000-2019	20	3	1	2007	6.9014	2000-2019	6.9014	5.8801	7.9326	-0.3553
+parkinson	Parkinson disease	Northeast	male	without_covid_years	2000-2024	22	3	1	2007	6.3970	2000-2019	7.0249	5.8482	8.2147	-0.3444
+parkinson	Parkinson disease	Northeast	female	main	2000-2024	25	4	1	2006	7.1338	2000-2019	8.0168	6.9438	9.1006	-0.2283
+parkinson	Parkinson disease	Northeast	female	pre_covid	2000-2019	20	3	1	2006	7.9083	2000-2019	7.9083	6.9990	8.8254	-0.4209
+parkinson	Parkinson disease	Northeast	female	without_covid_years	2000-2024	22	3	1	2006	7.0180	2000-2019	7.9398	7.0353	8.8520	-0.3846
+parkinson	Parkinson disease	Center-West	all	main	2000-2024	25	4	1	2003	3.9812	2000-2019	4.3660	3.1811	5.5644	0.1197
+parkinson	Parkinson disease	Center-West	all	pre_covid	2000-2019	20	3	2	2003,2017	5.1136	2000-2019	5.1136	4.1879	6.0475	-0.3752
+parkinson	Parkinson disease	Center-West	all	without_covid_years	2000-2024	22	3	3	2003,2016,2019	4.0028	2000-2019	5.0654	4.1385	6.0007	-0.2089
+parkinson	Parkinson disease	Center-West	male	main	2000-2024	25	4	0		3.1123	2000-2019	3.1123	2.6456	3.5810	0.2779
+parkinson	Parkinson disease	Center-West	male	pre_covid	2000-2019	20	3	2	2002,2016	4.9077	2000-2019	4.9077	3.8727	5.9530	-0.2879
+parkinson	Parkinson disease	Center-West	male	without_covid_years	2000-2024	22	3	0		3.2758	2000-2019	3.2758	2.8321	3.7214	0.0975
+parkinson	Parkinson disease	Center-West	female	main	2000-2024	25	4	1	2004	4.1089	2000-2019	4.6500	2.7955	6.5379	-0.2813
+parkinson	Parkinson disease	Center-West	female	pre_covid	2000-2019	20	3	2	2004,2017	5.6324	2000-2019	5.6324	3.6762	7.6254	-0.4691
+parkinson	Parkinson disease	Center-West	female	without_covid_years	2000-2024	22	3	0		2.7922	2000-2019	2.7922	1.9050	3.6872	-0.0235
+parkinson	Parkinson disease	Southeast	all	main	2000-2024	25	4	2	2006,2017	2.9054	2000-2019	2.8697	2.4359	3.3054	-0.2000
+parkinson	Parkinson disease	Southeast	all	pre_covid	2000-2019	20	3	2	2006,2017	3.1841	2000-2019	3.1841	2.6843	3.6864	-0.2267
+parkinson	Parkinson disease	Southeast	all	without_covid_years	2000-2024	22	3	2	2006,2016	2.9478	2000-2019	2.9576	2.5313	3.3857	-0.1654
+parkinson	Parkinson disease	Southeast	male	main	2000-2024	25	4	2	2006,2017	3.1179	2000-2019	3.0389	2.6018	3.4778	-0.2260
+parkinson	Parkinson disease	Southeast	male	pre_covid	2000-2019	20	3	2	2006,2017	3.3955	2000-2019	3.3955	2.8711	3.9226	-0.1275
+parkinson	Parkinson disease	Southeast	male	without_covid_years	2000-2024	22	3	2	2006,2016	3.1215	2000-2019	3.1008	2.6373	3.5664	-0.1242
+parkinson	Parkinson disease	Southeast	female	main	2000-2024	25	4	2	2006,2021	2.8059	2000-2019	2.6569	2.0704	3.2467	-0.0759
+parkinson	Parkinson disease	Southeast	female	pre_covid	2000-2019	20	3	1	2005	2.8371	2000-2019	2.8371	2.2023	3.4758	-0.0591
+parkinson	Parkinson disease	Southeast	female	without_covid_years	2000-2024	22	3	1	2005	2.6614	2000-2019	2.9469	2.3087	3.5890	0.0816
+parkinson	Parkinson disease	South	all	main	2000-2024	25	4	1	2020	3.4078	2000-2019	2.4870	2.0203	2.9557	0.0853
+parkinson	Parkinson disease	South	all	pre_covid	2000-2019	20	3	0		2.4638	2000-2019	2.4638	1.9461	2.9842	0.2395
+parkinson	Parkinson disease	South	all	without_covid_years	2000-2024	22	3	2	2006,2015	3.6144	2000-2019	3.1723	2.6304	3.7171	-0.0558
+parkinson	Parkinson disease	South	male	main	2000-2024	25	4	1	2020	3.3852	2000-2019	2.4909	2.0278	2.9561	-0.0451
+parkinson	Parkinson disease	South	male	pre_covid	2000-2019	20	3	0		2.4992	2000-2019	2.4992	1.9437	3.0577	0.0104
+parkinson	Parkinson disease	South	male	without_covid_years	2000-2024	22	3	1	2015	3.1514	2000-2019	2.6544	2.1815	3.1294	-0.1201
+parkinson	Parkinson disease	South	female	main	2000-2024	25	4	2	2012,2015	3.5948	2000-2019	2.9378	2.2000	3.6809	0.0231
+parkinson	Parkinson disease	South	female	pre_covid	2000-2019	20	3	0		2.4301	2000-2019	2.4301	1.5755	3.2919	0.2516
+parkinson	Parkinson disease	South	female	without_covid_years	2000-2024	22	3	2	2012,2015	3.5567	2000-2019	2.9521	2.2484	3.6606	0.0696
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	main	2000-2024	25	4	3	2011,2017,2020	5.6407	2000-2019	5.7748	5.3282	6.2233	-0.2856
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	pre_covid	2000-2019	20	3	2	2011,2017	5.7858	2000-2019	5.7858	5.2963	6.2775	-0.1332
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	all	without_covid_years	2000-2024	22	3	2	2011,2015	5.7162	2000-2019	5.4388	4.9513	5.9286	-0.2639
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	main	2000-2024	25	4	3	2011,2017,2020	5.5025	2000-2019	5.6869	5.2800	6.0953	-0.3861
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	pre_covid	2000-2019	20	3	2	2011,2017	5.6598	2000-2019	5.6598	5.2573	6.0638	-0.1795
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	male	without_covid_years	2000-2024	22	3	3	2011,2016,2019	5.5450	2000-2019	5.5287	5.0159	6.0441	-0.3195
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	main	2000-2024	25	4	3	2010,2017,2020	5.8042	2000-2019	5.9210	5.3890	6.4557	-0.2209
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	pre_covid	2000-2019	20	3	2	2010,2017	5.9376	2000-2019	5.9376	5.3335	6.5452	-0.0955
+dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	without_covid_years	2000-2024	22	3	2	2011,2014	5.8141	2000-2019	5.6111	5.0725	6.1525	-0.2238
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	main	2000-2024	25	4	0		11.4856	2000-2019	11.4856	10.2706	12.7140	-0.0371
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	pre_covid	2000-2019	20	3	0		11.6771	2000-2019	11.6771	9.6833	13.7071	-0.1621
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	all	without_covid_years	2000-2024	22	3	0		11.3225	2000-2019	11.3225	10.1222	12.5358	-0.1631
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	male	main	2000-2024	25	4	0		10.4718	2000-2019	10.4718	8.9077	12.0584	-0.3644
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	male	pre_covid	2000-2019	20	3	0		11.3045	2000-2019	11.3045	8.6842	13.9880	-0.4193
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	male	without_covid_years	2000-2024	22	3	0		10.2946	2000-2019	10.2946	8.6626	11.9511	-0.3524
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	female	main	2000-2024	25	4	0		12.2540	2000-2019	12.2540	10.7106	13.8190	0.2619
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	female	pre_covid	2000-2019	20	3	3	2007,2011,2014	14.3306	2000-2019	14.3306	11.2549	17.4913	-0.7010
+dementia_any_mention	Non-Alzheimer dementia, any mention	North	female	without_covid_years	2000-2024	22	3	3	2007,2011,2014	13.7822	2000-2019	14.2871	11.5583	17.0827	-0.6999
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	main	2000-2024	25	4	0		9.9234	2000-2019	9.9234	9.2899	10.5605	0.2136
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	pre_covid	2000-2019	20	3	2	2011,2017	11.0758	2000-2019	11.0758	10.0873	12.0732	-0.1423
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	all	without_covid_years	2000-2024	22	3	0		9.6573	2000-2019	9.6573	9.0130	10.3055	-0.1035
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	male	main	2000-2024	25	4	0		10.2084	2000-2019	10.2084	9.4916	10.9299	0.2674
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	male	pre_covid	2000-2019	20	3	2	2008,2017	11.7586	2000-2019	11.7586	10.7398	12.7869	-0.2899
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	male	without_covid_years	2000-2024	22	3	0		9.9518	2000-2019	9.9518	9.2523	10.6559	-0.2481
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	female	main	2000-2024	25	4	0		9.6676	2000-2019	9.6676	9.0018	10.3375	0.1406
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	female	pre_covid	2000-2019	20	3	0		9.6442	2000-2019	9.6442	8.5429	10.7567	0.0616
+dementia_any_mention	Non-Alzheimer dementia, any mention	Northeast	female	without_covid_years	2000-2024	22	3	0		9.3939	2000-2019	9.3939	8.6987	10.0935	-0.0085
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	main	2000-2024	25	4	0		9.8872	2000-2019	9.8872	9.0003	10.7814	0.3080
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	pre_covid	2000-2019	20	3	1	2015	9.9942	2000-2019	9.9942	8.9601	11.0380	0.0080
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	all	without_covid_years	2000-2024	22	3	0		9.9070	2000-2019	9.9070	9.1516	10.6676	0.2315
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	male	main	2000-2024	25	4	0		9.9436	2000-2019	9.9436	8.9371	10.9593	0.1304
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	male	pre_covid	2000-2019	20	3	1	2015	9.8851	2000-2019	9.8851	8.6254	11.1594	-0.2379
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	male	without_covid_years	2000-2024	22	3	0		9.8650	2000-2019	9.8650	8.9940	10.7429	-0.0015
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	female	main	2000-2024	25	4	0		9.8279	2000-2019	9.8279	8.9013	10.7624	0.2764
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	female	pre_covid	2000-2019	20	3	1	2015	10.0537	2000-2019	10.0537	8.8347	11.2864	0.0102
+dementia_any_mention	Non-Alzheimer dementia, any mention	Center-West	female	without_covid_years	2000-2024	22	3	0		9.9222	2000-2019	9.9222	9.0899	10.7610	0.2140
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	main	2000-2024	25	4	3	2012,2017,2021	4.1356	2000-2019	4.0810	3.6255	4.5386	-0.2019
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	pre_covid	2000-2019	20	3	2	2012,2017	4.1160	2000-2019	4.1160	3.5385	4.6966	-0.1385
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	all	without_covid_years	2000-2024	22	3	2	2011,2017	4.2951	2000-2019	3.8963	3.4160	4.3789	-0.1542
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	male	main	2000-2024	25	4	3	2012,2017,2020	3.9404	2000-2019	4.1139	3.7186	4.5108	-0.1676
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	male	pre_covid	2000-2019	20	3	2	2012,2017	4.0444	2000-2019	4.0444	3.5918	4.4989	-0.0269
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	male	without_covid_years	2000-2024	22	3	2	2012,2016	3.9795	2000-2019	3.7096	3.2834	4.1375	-0.1372
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	female	main	2000-2024	25	4	3	2011,2017,2021	4.4154	2000-2019	4.3107	3.7547	4.8696	-0.1971
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	female	pre_covid	2000-2019	20	3	2	2011,2017	4.2646	2000-2019	4.2646	3.5331	5.0012	-0.1687
+dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	female	without_covid_years	2000-2024	22	3	2	2011,2017	4.4808	2000-2019	4.0338	3.4778	4.5929	-0.2649
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	main	2000-2024	25	4	3	2010,2013,2020	5.7192	2000-2019	6.1096	5.4721	6.7510	-0.3568
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	pre_covid	2000-2019	20	3	2	2010,2013	6.1786	2000-2019	6.1786	5.5914	6.7691	-0.2526
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	without_covid_years	2000-2024	22	3	3	2010,2013,2018	5.7444	2000-2019	5.8566	5.2255	6.4915	-0.3194
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	male	main	2000-2024	25	4	2	2014,2020	5.0601	2000-2019	5.0288	4.4493	5.6116	-0.1048
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	male	pre_covid	2000-2019	20	3	1	2014	4.9337	2000-2019	4.9337	4.3417	5.5291	0.0714
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	male	without_covid_years	2000-2024	22	3	2	2014,2018	5.0644	2000-2019	4.6617	4.0858	5.2407	-0.0115
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	female	main	2000-2024	25	4	3	2010,2013,2019	6.1822	2000-2019	7.0512	6.2543	7.8540	-0.2937
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	female	pre_covid	2000-2019	20	3	2	2010,2013	6.9037	2000-2019	6.9037	6.2402	7.5713	-0.4238
+dementia_any_mention	Non-Alzheimer dementia, any mention	South	female	without_covid_years	2000-2024	22	3	3	2010,2013,2019	6.0697	2000-2019	6.8585	6.0766	7.6462	-0.4011
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	main	2000-2024	25	4	4	2004,2007,2018,2021	-5.6855	2000-2019	-5.8243	-6.1370	-5.5106	0.1336
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	pre_covid	2000-2019	20	3	2	2004,2007	-6.2649	2000-2019	-6.2649	-6.6078	-5.9207	0.2996
+ill_defined	Ill-defined causes (R00-R99)	Brazil	all	without_covid_years	2000-2024	22	3	2	2004,2007	-5.5972	2000-2019	-6.1674	-6.4571	-5.8768	0.4023
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	main	2000-2024	25	4	4	2004,2007,2018,2021	-5.3009	2000-2019	-5.4517	-5.7881	-5.1142	0.1155
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	pre_covid	2000-2019	20	3	2	2004,2007	-5.8986	2000-2019	-5.8986	-6.2391	-5.5568	0.3682
+ill_defined	Ill-defined causes (R00-R99)	Brazil	male	without_covid_years	2000-2024	22	3	3	2003,2007,2014	-4.9990	2000-2019	-5.6854	-5.9665	-5.4035	-0.0267
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	main	2000-2024	25	4	4	2004,2007,2018,2021	-6.2812	2000-2019	-6.3736	-6.6696	-6.0766	0.1280
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	pre_covid	2000-2019	20	3	2	2004,2007	-6.8068	2000-2019	-6.8068	-7.1650	-6.4472	0.1813
+ill_defined	Ill-defined causes (R00-R99)	Brazil	female	without_covid_years	2000-2024	22	3	2	2004,2007	-6.1601	2000-2019	-6.7430	-7.0369	-6.4482	0.2607
+ill_defined	Ill-defined causes (R00-R99)	North	all	main	2000-2024	25	4	4	2004,2007,2017,2020	-5.9073	2000-2019	-5.4710	-5.9734	-4.9658	0.3084
+ill_defined	Ill-defined causes (R00-R99)	North	all	pre_covid	2000-2019	20	3	3	2004,2007,2017	-5.7829	2000-2019	-5.7829	-6.5134	-5.0467	0.3589
+ill_defined	Ill-defined causes (R00-R99)	North	all	without_covid_years	2000-2024	22	3	3	2004,2007,2016	-5.6624	2000-2019	-6.2666	-6.7760	-5.7543	0.2231
+ill_defined	Ill-defined causes (R00-R99)	North	male	main	2000-2024	25	4	4	2004,2007,2017,2020	-5.3795	2000-2019	-5.0299	-5.5275	-4.5297	0.2728
+ill_defined	Ill-defined causes (R00-R99)	North	male	pre_covid	2000-2019	20	3	3	2004,2007,2017	-5.4157	2000-2019	-5.4157	-6.0901	-4.7365	0.3568
+ill_defined	Ill-defined causes (R00-R99)	North	male	without_covid_years	2000-2024	22	3	3	2004,2007,2016	-5.1613	2000-2019	-5.7897	-6.2479	-5.3292	0.2269
+ill_defined	Ill-defined causes (R00-R99)	North	female	main	2000-2024	25	4	2	2017,2020	-6.9139	2000-2019	-6.3760	-6.8400	-5.9097	0.2944
+ill_defined	Ill-defined causes (R00-R99)	North	female	pre_covid	2000-2019	20	3	1	2017	-6.5305	2000-2019	-6.5305	-7.3213	-5.7330	0.3166
+ill_defined	Ill-defined causes (R00-R99)	North	female	without_covid_years	2000-2024	22	3	1	2015	-6.5919	2000-2019	-7.2222	-7.7161	-6.7256	0.2283
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	main	2000-2024	25	4	3	2004,2007,2021	-7.5771	2000-2019	-7.4571	-7.9758	-6.9354	0.1241
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	pre_covid	2000-2019	20	3	3	2004,2007,2015	-8.2300	2000-2019	-8.2300	-8.9321	-7.5225	-0.2397
+ill_defined	Ill-defined causes (R00-R99)	Northeast	all	without_covid_years	2000-2024	22	3	3	2004,2007,2015	-7.5436	2000-2019	-8.1170	-8.5428	-7.6892	-0.1917
+ill_defined	Ill-defined causes (R00-R99)	Northeast	male	main	2000-2024	25	4	3	2004,2007,2021	-6.9972	2000-2019	-6.9039	-7.4297	-6.3751	0.1344
+ill_defined	Ill-defined causes (R00-R99)	Northeast	male	pre_covid	2000-2019	20	3	3	2004,2007,2015	-7.6603	2000-2019	-7.6603	-8.3564	-6.9589	-0.1548
+ill_defined	Ill-defined causes (R00-R99)	Northeast	male	without_covid_years	2000-2024	22	3	3	2004,2007,2015	-6.9576	2000-2019	-7.5406	-7.9672	-7.1122	-0.1084
+ill_defined	Ill-defined causes (R00-R99)	Northeast	female	main	2000-2024	25	4	3	2004,2007,2022	-8.5650	2000-2019	-8.2434	-8.7435	-7.7406	0.0680
+ill_defined	Ill-defined causes (R00-R99)	Northeast	female	pre_covid	2000-2019	20	3	3	2004,2007,2015	-8.9581	2000-2019	-8.9581	-9.6936	-8.2166	-0.3330
+ill_defined	Ill-defined causes (R00-R99)	Northeast	female	without_covid_years	2000-2024	22	3	3	2004,2007,2015	-8.3389	2000-2019	-8.8639	-9.3064	-8.4192	-0.2882
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	main	2000-2024	25	4	1	2013	-5.1256	2000-2019	-6.1515	-6.6973	-5.6024	0.2998
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	pre_covid	2000-2019	20	3	1	2007	-7.0335	2000-2019	-7.0335	-7.7541	-6.3072	0.1577
+ill_defined	Ill-defined causes (R00-R99)	Center-West	all	without_covid_years	2000-2024	22	3	3	2008,2011,2014	-5.5032	2000-2019	-6.6682	-7.2063	-6.1270	-0.0148
+ill_defined	Ill-defined causes (R00-R99)	Center-West	male	main	2000-2024	25	4	1	2013	-4.5748	2000-2019	-5.5760	-6.1521	-4.9964	0.3285
+ill_defined	Ill-defined causes (R00-R99)	Center-West	male	pre_covid	2000-2019	20	3	1	2007	-6.4213	2000-2019	-6.4213	-7.1537	-5.6830	0.2152
+ill_defined	Ill-defined causes (R00-R99)	Center-West	male	without_covid_years	2000-2024	22	3	3	2007,2010,2013	-5.1237	2000-2019	-6.1521	-6.7210	-5.5798	-0.0670
+ill_defined	Ill-defined causes (R00-R99)	Center-West	female	main	2000-2024	25	4	1	2014	-5.8071	2000-2019	-7.0021	-7.5335	-6.4676	0.1727
+ill_defined	Ill-defined causes (R00-R99)	Center-West	female	pre_covid	2000-2019	20	3	1	2014	-7.2341	2000-2019	-7.2341	-8.1122	-6.3477	0.0679
+ill_defined	Ill-defined causes (R00-R99)	Center-West	female	without_covid_years	2000-2024	22	3	1	2014	-6.0635	2000-2019	-7.1744	-7.7501	-6.5951	0.0805
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	main	2000-2024	25	4	3	2015,2018,2021	-3.9692	2000-2019	-3.8298	-4.0700	-3.5890	0.0216
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	pre_covid	2000-2019	20	3	2	2010,2014	-4.0743	2000-2019	-4.0743	-4.2865	-3.8617	-0.1291
+ill_defined	Ill-defined causes (R00-R99)	Southeast	all	without_covid_years	2000-2024	22	3	3	2010,2014,2019	-3.7100	2000-2019	-4.0696	-4.2830	-3.8557	-0.1272
+ill_defined	Ill-defined causes (R00-R99)	Southeast	male	main	2000-2024	25	4	3	2015,2018,2021	-3.7824	2000-2019	-3.6395	-3.9005	-3.3777	0.0143
+ill_defined	Ill-defined causes (R00-R99)	Southeast	male	pre_covid	2000-2019	20	3	3	2005,2010,2014	-3.9515	2000-2019	-3.9515	-4.1511	-3.7515	-0.3290
+ill_defined	Ill-defined causes (R00-R99)	Southeast	male	without_covid_years	2000-2024	22	3	3	2010,2014,2019	-3.5049	2000-2019	-3.8755	-4.0740	-3.6765	-0.1055
+ill_defined	Ill-defined causes (R00-R99)	Southeast	female	main	2000-2024	25	4	3	2014,2018,2021	-4.3080	2000-2019	-4.2022	-4.4210	-3.9828	-0.0420
+ill_defined	Ill-defined causes (R00-R99)	Southeast	female	pre_covid	2000-2019	20	3	1	2015	-4.4078	2000-2019	-4.4078	-4.6650	-4.1498	0.0867
+ill_defined	Ill-defined causes (R00-R99)	Southeast	female	without_covid_years	2000-2024	22	3	1	2014	-4.0001	2000-2019	-4.6343	-4.8188	-4.4494	0.0430
+ill_defined	Ill-defined causes (R00-R99)	South	all	main	2000-2024	25	4	3	2003,2018,2021	-4.1604	2000-2019	-4.3379	-4.7289	-3.9452	-0.1892
+ill_defined	Ill-defined causes (R00-R99)	South	all	pre_covid	2000-2019	20	3	2	2003,2015	-4.4079	2000-2019	-4.4079	-4.9084	-3.9047	-0.1963
+ill_defined	Ill-defined causes (R00-R99)	South	all	without_covid_years	2000-2024	22	3	2	2003,2015	-4.0696	2000-2019	-4.4209	-4.7649	-4.0757	-0.1978
+ill_defined	Ill-defined causes (R00-R99)	South	male	main	2000-2024	25	4	3	2003,2017,2021	-3.8224	2000-2019	-3.8568	-4.2919	-3.4196	-0.0356
+ill_defined	Ill-defined causes (R00-R99)	South	male	pre_covid	2000-2019	20	3	2	2003,2015	-4.1430	2000-2019	-4.1430	-4.6860	-3.5970	-0.1377
+ill_defined	Ill-defined causes (R00-R99)	South	male	without_covid_years	2000-2024	22	3	2	2003,2015	-3.7460	2000-2019	-4.1464	-4.5254	-3.7659	-0.1424
+ill_defined	Ill-defined causes (R00-R99)	South	female	main	2000-2024	25	4	3	2003,2018,2021	-4.7229	2000-2019	-4.8113	-5.1984	-4.4226	-0.3895
+ill_defined	Ill-defined causes (R00-R99)	South	female	pre_covid	2000-2019	20	3	2	2003,2017	-4.7972	2000-2019	-4.7972	-5.3655	-4.2256	-0.2868
+ill_defined	Ill-defined causes (R00-R99)	South	female	without_covid_years	2000-2024	22	3	2	2003,2015	-4.6758	2000-2019	-4.9237	-5.2772	-4.5688	-0.3016
+all_causes	All causes	Brazil	all	main	2000-2024	25	4	2	2018,2021	-0.9616	2000-2019	-0.6136	-0.8721	-0.3545	-0.1369
+all_causes	All causes	Brazil	all	pre_covid	2000-2019	20	3	3	2003,2006,2016	-1.0022	2000-2019	-1.0022	-1.1072	-0.8971	-0.2481
+all_causes	All causes	Brazil	all	without_covid_years	2000-2024	22	3	3	2007,2016,2019	-0.8279	2000-2019	-1.0538	-1.1569	-0.9505	-0.0233
+all_causes	All causes	Brazil	male	main	2000-2024	25	4	2	2018,2021	-0.9759	2000-2019	-0.5811	-0.8415	-0.3200	-0.1037
+all_causes	All causes	Brazil	male	pre_covid	2000-2019	20	3	3	2003,2006,2016	-0.9842	2000-2019	-0.9842	-1.0923	-0.8760	-0.1951
+all_causes	All causes	Brazil	male	without_covid_years	2000-2024	22	3	3	2007,2016,2019	-0.8269	2000-2019	-1.0413	-1.1494	-0.9332	0.0448
+all_causes	All causes	Brazil	female	main	2000-2024	25	4	2	2018,2021	-0.9116	2000-2019	-0.6158	-0.8779	-0.3530	-0.1975
+all_causes	All causes	Brazil	female	pre_covid	2000-2019	20	3	1	2006	-0.9659	2000-2019	-0.9659	-1.0490	-0.8827	0.1295
+all_causes	All causes	Brazil	female	without_covid_years	2000-2024	22	3	2	2006,2019	-0.7925	2000-2019	-0.9683	-1.0570	-0.8794	0.0851
+all_causes	All causes	North	all	main	2000-2024	25	4	2	2018,2021	-0.2694	2000-2019	0.5550	0.1972	0.9140	-0.1705
+all_causes	All causes	North	all	pre_covid	2000-2019	20	3	0		0.1909	2000-2019	0.1909	0.0613	0.3207	0.2250
+all_causes	All causes	North	all	without_covid_years	2000-2024	22	3	1	2016	0.0110	2000-2019	0.1491	0.0489	0.2493	0.1066
+all_causes	All causes	North	male	main	2000-2024	25	4	2	2018,2021	-0.1508	2000-2019	0.7460	0.3839	1.1093	-0.1339
+all_causes	All causes	North	male	pre_covid	2000-2019	20	3	3	2004,2007,2010	0.3710	2000-2019	0.3710	0.2179	0.5243	-0.0171
+all_causes	All causes	North	male	without_covid_years	2000-2024	22	3	1	2016	0.1300	2000-2019	0.3287	0.2226	0.4349	0.2042
+all_causes	All causes	North	female	main	2000-2024	25	4	2	2018,2021	-0.3862	2000-2019	0.3374	-0.0348	0.7109	-0.2304
+all_causes	All causes	North	female	pre_covid	2000-2019	20	3	0		-0.0424	2000-2019	-0.0424	-0.1810	0.0964	-0.0913
+all_causes	All causes	North	female	without_covid_years	2000-2024	22	3	0		-0.0900	2000-2019	-0.0900	-0.1946	0.0147	-0.0124
+all_causes	All causes	Northeast	all	main	2000-2024	25	4	2	2018,2021	-0.2826	2000-2019	0.1824	-0.0493	0.4147	0.1490
+all_causes	All causes	Northeast	all	pre_covid	2000-2019	20	3	3	2003,2006,2016	-0.1499	2000-2019	-0.1499	-0.2911	-0.0085	-0.4744
+all_causes	All causes	Northeast	all	without_covid_years	2000-2024	22	3	3	2003,2006,2015	-0.1493	2000-2019	-0.0147	-0.1768	0.1477	0.0615
+all_causes	All causes	Northeast	male	main	2000-2024	25	4	2	2018,2021	-0.0725	2000-2019	0.4707	0.2161	0.7260	0.1162
+all_causes	All causes	Northeast	male	pre_covid	2000-2019	20	3	3	2002,2006,2016	0.1161	2000-2019	0.1161	-0.0237	0.2562	-0.3265
+all_causes	All causes	Northeast	male	without_covid_years	2000-2024	22	3	3	2007,2016,2019	0.0030	2000-2019	-0.0547	-0.2250	0.1159	0.1371
+all_causes	All causes	Northeast	female	main	2000-2024	25	4	2	2018,2021	-0.5462	2000-2019	-0.1771	-0.3905	0.0367	0.1767
+all_causes	All causes	Northeast	female	pre_covid	2000-2019	20	3	3	2003,2007,2016	-0.4278	2000-2019	-0.4278	-0.6068	-0.2485	-0.4237
+all_causes	All causes	Northeast	female	without_covid_years	2000-2024	22	3	3	2003,2007,2015	-0.3926	2000-2019	-0.3477	-0.4986	-0.1966	-0.1591
+all_causes	All causes	Center-West	all	main	2000-2024	25	4	2	2018,2021	-1.0110	2000-2019	-0.5242	-0.9213	-0.1255	-0.0878
+all_causes	All causes	Center-West	all	pre_covid	2000-2019	20	3	3	2004,2007,2012	-0.9214	2000-2019	-0.9214	-1.0506	-0.7920	-0.2811
+all_causes	All causes	Center-West	all	without_covid_years	2000-2024	22	3	3	2007,2014,2019	-0.7527	2000-2019	-1.0512	-1.2080	-0.8941	0.0142
+all_causes	All causes	Center-West	male	main	2000-2024	25	4	2	2018,2021	-0.9231	2000-2019	-0.3930	-0.7881	0.0036	-0.0461
+all_causes	All causes	Center-West	male	pre_covid	2000-2019	20	3	3	2004,2007,2012	-0.8188	2000-2019	-0.8188	-0.9730	-0.6643	-0.1805
+all_causes	All causes	Center-West	male	without_covid_years	2000-2024	22	3	3	2007,2014,2019	-0.6686	2000-2019	-0.9501	-1.1172	-0.7828	0.0372
+all_causes	All causes	Center-West	female	main	2000-2024	25	4	2	2018,2021	-1.0367	2000-2019	-0.6177	-1.0271	-0.2066	-0.1620
+all_causes	All causes	Center-West	female	pre_covid	2000-2019	20	3	3	2004,2007,2012	-0.9721	2000-2019	-0.9721	-1.1120	-0.8320	-0.3328
+all_causes	All causes	Center-West	female	without_covid_years	2000-2024	22	3	2	2014,2019	-0.7230	2000-2019	-1.0313	-1.1698	-0.8925	0.1081
+all_causes	All causes	Southeast	all	main	2000-2024	25	4	2	2018,2021	-1.3052	2000-2019	-1.0446	-1.3106	-0.7779	-0.2372
+all_causes	All causes	Southeast	all	pre_covid	2000-2019	20	3	1	2005	-1.4493	2000-2019	-1.4493	-1.5362	-1.3623	-0.1111
+all_causes	All causes	Southeast	all	without_covid_years	2000-2024	22	3	2	2005,2019	-1.1836	2000-2019	-1.4510	-1.5411	-1.3608	-0.1536
+all_causes	All causes	Southeast	male	main	2000-2024	25	4	2	2018,2021	-1.4612	2000-2019	-1.1775	-1.4380	-0.9163	-0.2285
+all_causes	All causes	Southeast	male	pre_covid	2000-2019	20	3	1	2007	-1.5504	2000-2019	-1.5504	-1.6346	-1.4660	-0.1738
+all_causes	All causes	Southeast	male	without_covid_years	2000-2024	22	3	2	2007,2019	-1.3062	2000-2019	-1.5520	-1.6383	-1.4656	-0.1857
+all_causes	All causes	Southeast	female	main	2000-2024	25	4	2	2018,2021	-1.0624	2000-2019	-0.8130	-1.0913	-0.5340	-0.2538
+all_causes	All causes	Southeast	female	pre_covid	2000-2019	20	3	1	2005	-1.2190	2000-2019	-1.2190	-1.3088	-1.1291	-0.0969
+all_causes	All causes	Southeast	female	without_covid_years	2000-2024	22	3	2	2005,2019	-0.9556	2000-2019	-1.2212	-1.3160	-1.1262	-0.1697
+all_causes	All causes	South	all	main	2000-2024	25	4	2	2018,2021	-1.3350	2000-2019	-1.1554	-1.4925	-0.8170	-0.2462
+all_causes	All causes	South	all	pre_covid	2000-2019	20	3	0		-1.4350	2000-2019	-1.4350	-1.5424	-1.3274	-0.1006
+all_causes	All causes	South	all	without_covid_years	2000-2024	22	3	1	2019	-1.1693	2000-2019	-1.4421	-1.5646	-1.3195	-0.1326
+all_causes	All causes	South	male	main	2000-2024	25	4	2	2018,2021	-1.4331	2000-2019	-1.2021	-1.5349	-0.8681	-0.2044
+all_causes	All causes	South	male	pre_covid	2000-2019	20	3	0		-1.4858	2000-2019	-1.4858	-1.6044	-1.3671	0.0174
+all_causes	All causes	South	male	without_covid_years	2000-2024	22	3	2	2016,2019	-1.2324	2000-2019	-1.5760	-1.7190	-1.4328	-0.2087
+all_causes	All causes	South	female	main	2000-2024	25	4	2	2018,2021	-1.1920	2000-2019	-1.0719	-1.4239	-0.7186	-0.2879
+all_causes	All causes	South	female	pre_covid	2000-2019	20	3	0		-1.3485	2000-2019	-1.3485	-1.4621	-1.2348	-0.1265
+all_causes	All causes	South	female	without_covid_years	2000-2024	22	3	1	2019	-1.0273	2000-2019	-1.3567	-1.4882	-1.2250	-0.2510
