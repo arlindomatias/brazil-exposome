@@ -806,10 +806,11 @@ outcomes:
   # SMR_final / SMR_initial per SD of the exposure; expected deaths from the national rates of each period (change
   # relative to Brazil, not the national growth of dementia registration). User decision 2026-12-05: only WITHOUT the
   # initial level (`baseline: [no]`). User decision 2026-12-06: only the change design (the annual-trend conditional
-  # Poisson model was removed: its results made less sense) and periods 2000-2005 -> 2015-2024 (2000-2010 overlapped
-  # too much with the final period). `annual`: years of the annual observed / expected and registration tables.
+  # Poisson model was removed: its results made less sense) and periods 2000-2005 -> 2015-2019 (2000-2010 overlapped
+  # too much with the final period; final period stops before COVID-19 as the maps). `annual`: years of the annual
+  # observed / expected and registration tables.
   change:
-    periods: [[2000, 2005], [2015, 2024]]
+    periods: [[2000, 2005], [2015, 2019]]
     annual: [2000, 2024]
     baseline: [no]          # [no, yes] to add the version adjusted for the initial level
   # Yearly age-standardised rates (scripts/outcomes/age_standardised_rates.py; user choice 2026-12-06: ASR + joinpoint
