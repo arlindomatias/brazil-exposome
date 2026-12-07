@@ -139,6 +139,7 @@ rule all:
         "results/neurodegenerative_diseases/exwas_source_concordance.tsv",
         "results/neurodegenerative_diseases/exwas_negative_controls.tsv",
         "plots/neurodegenerative_diseases/exwas_mixtures.png",
+        "plots/neurodegenerative_diseases/risk_model_map.png",
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -2285,6 +2286,55 @@ rule sih_admissions_cause_controls:
         "envs/timeseries.yaml"
     script:
         "scripts/hospital/sih_admissions_cause.py"
+
+
+rule risk_model:
+    """Person-level risk of a certified death from each disease, from age, sex and the municipal exposome: Poisson
+    models, validation (cross-validation, leave one state out, temporal) and life-table risks with competing mortality."""
+    input:
+        deaths="data/deaths_municipality_sex_age_cause.tsv.gz",
+        population="data/population_municipality_sex_age.tsv.gz",
+        exposome="results/exposome_census_mean.tsv",
+        coordinates="data/municipality_coordinates.tsv",
+        variables="scripts/exposome/map_variables.py",
+    output:
+        performance="results/neurodegenerative_diseases/risk_model_performance.tsv",
+        calibration="results/neurodegenerative_diseases/risk_model_calibration.tsv",
+        coefficients="results/neurodegenerative_diseases/risk_model_coefficients.tsv",
+        percentiles="results/neurodegenerative_diseases/risk_model_percentiles.tsv",
+        municipality="results/neurodegenerative_diseases/risk_model_municipality.tsv",
+        risks="data/neurodegenerative_diseases/risk_model_municipality.tsv.gz",
+    log:
+        "logs/neurodegenerative_diseases/risk_model.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/outcomes/risk_model.py"
+
+
+rule plot_risk_model:
+    """Figures of the risk model: performance and calibration, risks by age and sex, map of the lifetime risk."""
+    input:
+        performance="results/neurodegenerative_diseases/risk_model_performance.tsv",
+        calibration="results/neurodegenerative_diseases/risk_model_calibration.tsv",
+        percentiles="results/neurodegenerative_diseases/risk_model_percentiles.tsv",
+        municipality="results/neurodegenerative_diseases/risk_model_municipality.tsv",
+        municipalities="cache/ibge_municipalities.geojson",
+        states="cache/ibge_states.geojson",
+        mesh="scripts/geo/mesh.py",
+        outline="scripts/geo/outline.py",
+        classes="scripts/exposome/grid_classes.py",
+        style="scripts/mortality/plot_style.py",
+    output:
+        performance="plots/neurodegenerative_diseases/risk_model_performance.png",
+        risks="plots/neurodegenerative_diseases/risk_model_risks.png",
+        map="plots/neurodegenerative_diseases/risk_model_map.png",
+    log:
+        "logs/neurodegenerative_diseases/plot_risk_model.log",
+    conda:
+        "envs/report.yaml"
+    script:
+        "scripts/outcomes/plot_risk_model.py"
 
 
 rule exwas_negative_controls:

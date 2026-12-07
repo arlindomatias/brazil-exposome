@@ -1,8 +1,8 @@
 """CEAF drug treatment as an indicator of diagnosed disease, next to deaths and SUS admissions (Snakemake script).
 
 User request 2026-12-06 ("analise os novos dados"). The Specialised Component of Pharmaceutical Assistance (CEAF)
-dispenses anti-dementia drugs (Alzheimer disease, ICD-10 G30 / F00), anti-parkinsonian drugs (G20), multiple-sclerosis
-drugs (G35) and riluzole (G12) free of charge after a specialist diagnosis. Treated patients therefore measure
+dispenses anti-dementia drugs (Alzheimer disease, ICD-10 G30 / F00), anti-parkinsonian drugs (G20), and
+multiple-sclerosis drugs (G35) free of charge after a specialist diagnosis. Treated patients therefore measure
 DIAGNOSED (and treated) disease, independent of the death certificate. If poorer municipalities had fewer deaths
 attributed to dementia only because dementia is diagnosed less there, their treatment ratio should be as low as their
 death ratio.

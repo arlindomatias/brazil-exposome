@@ -706,7 +706,7 @@ there, an indicator of **diagnosed** disease that does not depend on the death c
 deficit. Two sources were added.
 
 **Drug dispensing (CEAF).** The Specialised Component of Pharmaceutical Assistance dispenses anti-dementia,
-anti-parkinsonian and multiple-sclerosis drugs and riluzole free of charge after a specialist diagnosis (SIA
+anti-parkinsonian and multiple-sclerosis drugs free of charge after a specialist diagnosis (SIA
 APAC-medication files, {int(cr.index.get_level_values('year').min())}–{int(cr.index.get_level_values('year').max())}).
 Unit: treated person-years (patient-drug-months / 12), standardised like the deaths (O/E from the national sex × age
 rates; ages {dg['ceaf_outcomes']['alzheimer']}+ for the dementias and Parkinson) in {' and '.join(CP)}. Alzheimer

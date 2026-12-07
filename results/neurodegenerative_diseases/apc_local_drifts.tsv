@@ -143,36 +143,6 @@ dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	70-74	70	4.71
 dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	75-79	75	5.0395	4.3933	5.6897
 dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	80-84	80	5.3852	4.7994	5.9743
 dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	85-89	85	6.4010	5.6258	7.1819
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	60-64	60	3.5992	3.2047	3.9952
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	65-69	65	3.8897	3.5596	4.2209
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	70-74	70	4.1878	3.8409	4.5359
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	75-79	75	4.5179	4.0887	4.9488
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	80-84	80	4.9999	4.3394	5.6647
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	85-89	85	6.7446	5.2113	8.3003
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	60-64	60	7.9714	6.9133	9.0400
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	65-69	65	8.0979	7.1704	9.0334
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	70-74	70	8.5063	7.5166	9.5051
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	75-79	75	7.9812	6.8502	9.1242
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	80-84	80	8.9250	7.0510	10.8318
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	85-89	85	8.1997	5.0504	11.4434
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	all	60-64	60	4.0717	2.4281	5.7417
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	all	65-69	65	4.1922	2.7742	5.6299
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	all	70-74	70	4.5631	3.0347	6.1140
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	all	75-79	75	5.5380	3.5080	7.6078
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	all	80-84	80	4.3484	1.7834	6.9780
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	all	85-89	85	1.6458	-2.4646	5.9294
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	60-64	60	2.7086	2.1157	3.3048
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	65-69	65	2.9716	2.4829	3.4628
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	70-74	70	3.5480	3.0374	4.0610
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	75-79	75	3.8118	3.1931	4.4341
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	80-84	80	3.9184	2.9939	4.8513
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	85-89	85	7.0483	4.3954	9.7687
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	60-64	60	2.6571	1.8508	3.4698
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	65-69	65	3.1717	2.5036	3.8442
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	70-74	70	3.0822	2.3879	3.7812
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	75-79	75	3.7640	2.8293	4.7071
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	80-84	80	4.9442	3.3347	6.5787
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	85-89	85	5.5769	2.3988	8.8538
 multiple_sclerosis	Multiple sclerosis	Brazil	all	60-64	60	-0.5655	-1.5657	0.4449
 multiple_sclerosis	Multiple sclerosis	Brazil	all	65-69	65	-0.9904	-1.8010	-0.1732
 multiple_sclerosis	Multiple sclerosis	Brazil	all	70-74	70	-1.9833	-2.7784	-1.1817
@@ -269,18 +239,6 @@ dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	70-74	70	
 dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	75-79	75	4.2758	3.9674	4.5851
 dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	80-84	80	4.3912	4.1311	4.6520
 dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	85-89	85	4.9733	4.6597	5.2878
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	60-64	60	3.7516	3.1064	4.4009
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	65-69	65	3.8251	3.2787	4.3744
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	70-74	70	4.4865	3.8903	5.0860
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	75-79	75	4.7925	4.0410	5.5495
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	80-84	80	5.4647	4.2501	6.6934
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	85-89	85	6.4439	3.8147	9.1397
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	60-64	60	3.4224	3.0081	3.8384
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	65-69	65	3.9651	3.6232	4.3082
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	70-74	70	3.9355	3.5873	4.2847
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	75-79	75	4.2769	3.8550	4.7006
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	80-84	80	4.6443	4.0201	5.2721
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	85-89	85	7.0199	5.4901	8.5718
 multiple_sclerosis	Multiple sclerosis	Brazil	male	60-64	60	-0.6098	-1.8013	0.5961
 multiple_sclerosis	Multiple sclerosis	Brazil	male	65-69	65	-1.3445	-2.3091	-0.3704
 multiple_sclerosis	Multiple sclerosis	Brazil	male	70-74	70	-2.8809	-3.8103	-1.9425

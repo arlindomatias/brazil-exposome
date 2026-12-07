@@ -11,12 +11,6 @@ period	outcome	area	admissions	ceaf	deaths
 2010-2012	dementia	Northeast	0.3185	0.5395	0.4832
 2010-2012	dementia	South	1.729	0.8644	1.292
 2010-2012	dementia	Southeast	1.219	1.446	1.298
-2010-2012	motor_neuron	Brazil	1	1	1
-2010-2012	motor_neuron	Center-West	0.5132	0.9127	1.087
-2010-2012	motor_neuron	North	0.3178	0.3822	0.5595
-2010-2012	motor_neuron	Northeast	0.9533	0.5182	0.5851
-2010-2012	motor_neuron	South	1.537	1.059	1.282
-2010-2012	motor_neuron	Southeast	1.041	1.341	1.185
 2010-2012	multiple_sclerosis	Brazil	1	1	1
 2010-2012	multiple_sclerosis	Center-West	0.6841	1.093	1.421
 2010-2012	multiple_sclerosis	North	0.5693	0.1665	0.5881
@@ -41,12 +35,6 @@ period	outcome	area	admissions	ceaf	deaths
 2015-2019	dementia	Northeast	0.458	0.5153	0.6359
 2015-2019	dementia	South	1.588	0.9037	1.419
 2015-2019	dementia	Southeast	1.247	1.451	1.131
-2015-2019	motor_neuron	Brazil	1	1	1
-2015-2019	motor_neuron	Center-West	0.765	0.9283	1.087
-2015-2019	motor_neuron	North	0.575	0.4492	0.5566
-2015-2019	motor_neuron	Northeast	0.828	0.6605	0.7468
-2015-2019	motor_neuron	South	1.43	1.066	1.085
-2015-2019	motor_neuron	Southeast	1.07	1.253	1.16
 2015-2019	multiple_sclerosis	Brazil	1	1	1
 2015-2019	multiple_sclerosis	Center-West	0.9079	0.9055	1.133
 2015-2019	multiple_sclerosis	North	0.2651	0.2023	0.9125

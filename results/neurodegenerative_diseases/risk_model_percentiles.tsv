@@ -1,0 +1,181 @@
+outcome	label	sex	start_age	percentile	rr	lifetime_risk_pct	horizon_risk_pct	horizon_years
+alzheimer	Alzheimer disease	1	40	national rates	1	1.752	0.0006117	10
+alzheimer	Alzheimer disease	1	40	P5	0.236	0.5308	0.0001451	10
+alzheimer	Alzheimer disease	1	40	P25	0.4059	0.8376	0.0002488	10
+alzheimer	Alzheimer disease	1	40	P50	0.6928	1.309	0.0004244	10
+alzheimer	Alzheimer disease	1	40	P75	1.029	1.874	0.0006292	10
+alzheimer	Alzheimer disease	1	40	P95	1.354	2.542	0.0008289	10
+alzheimer	Alzheimer disease	1	50	national rates	1	1.831	0.003746	10
+alzheimer	Alzheimer disease	1	50	P5	0.236	0.5518	0.0008948	10
+alzheimer	Alzheimer disease	1	50	P25	0.4059	0.872	0.001528	10
+alzheimer	Alzheimer disease	1	50	P50	0.6928	1.365	0.002607	10
+alzheimer	Alzheimer disease	1	50	P75	1.029	1.956	0.003858	10
+alzheimer	Alzheimer disease	1	50	P95	1.354	2.648	0.005075	10
+alzheimer	Alzheimer disease	1	60	national rates	1	2.003	0.04997	10
+alzheimer	Alzheimer disease	1	60	P5	0.236	0.5972	0.01207	10
+alzheimer	Alzheimer disease	1	60	P25	0.4059	0.9478	0.02049	10
+alzheimer	Alzheimer disease	1	60	P50	0.6928	1.489	0.03483	10
+alzheimer	Alzheimer disease	1	60	P75	1.029	2.133	0.0515	10
+alzheimer	Alzheimer disease	1	60	P95	1.354	2.878	0.06761	10
+alzheimer	Alzheimer disease	1	70	national rates	1	2.377	0.4279	10
+alzheimer	Alzheimer disease	1	70	P5	0.236	0.6914	0.1056	10
+alzheimer	Alzheimer disease	1	70	P25	0.4059	1.104	0.1779	10
+alzheimer	Alzheimer disease	1	70	P50	0.6928	1.752	0.2999	10
+alzheimer	Alzheimer disease	1	70	P75	1.029	2.525	0.4415	10
+alzheimer	Alzheimer disease	1	70	P95	1.354	3.378	0.5803	10
+alzheimer	Alzheimer disease	1	80	national rates	1	2.996	2.009	10
+alzheimer	Alzheimer disease	1	80	P5	0.236	0.8475	0.514	10
+alzheimer	Alzheimer disease	1	80	P25	0.4059	1.365	0.8531	10
+alzheimer	Alzheimer disease	1	80	P50	0.6928	2.188	1.423	10
+alzheimer	Alzheimer disease	1	80	P75	1.029	3.165	2.089	10
+alzheimer	Alzheimer disease	1	80	P95	1.354	4.202	2.739	10
+alzheimer	Alzheimer disease	2	40	national rates	1	3.314	0.0003655	10
+alzheimer	Alzheimer disease	2	40	P5	0.236	0.9783	8.645e-05	10
+alzheimer	Alzheimer disease	2	40	P25	0.4059	1.562	0.0001485	10
+alzheimer	Alzheimer disease	2	40	P50	0.6928	2.461	0.0002535	10
+alzheimer	Alzheimer disease	2	40	P75	1.029	3.528	0.0003758	10
+alzheimer	Alzheimer disease	2	40	P95	1.354	4.742	0.0004952	10
+alzheimer	Alzheimer disease	2	50	national rates	1	3.389	0.003344	10
+alzheimer	Alzheimer disease	2	50	P5	0.236	0.9968	0.0007943	10
+alzheimer	Alzheimer disease	2	50	P25	0.4059	1.591	0.001361	10
+alzheimer	Alzheimer disease	2	50	P50	0.6928	2.514	0.00232	10
+alzheimer	Alzheimer disease	2	50	P75	1.029	3.603	0.003441	10
+alzheimer	Alzheimer disease	2	50	P95	1.354	4.847	0.004531	10
+alzheimer	Alzheimer disease	2	60	national rates	1	3.557	0.04558	10
+alzheimer	Alzheimer disease	2	60	P5	0.236	1.039	0.0109	10
+alzheimer	Alzheimer disease	2	60	P25	0.4059	1.662	0.01861	10
+alzheimer	Alzheimer disease	2	60	P50	0.6928	2.631	0.03172	10
+alzheimer	Alzheimer disease	2	60	P75	1.029	3.78	0.04695	10
+alzheimer	Alzheimer disease	2	60	P95	1.354	5.068	0.0617	10
+alzheimer	Alzheimer disease	2	70	national rates	1	3.94	0.442	10
+alzheimer	Alzheimer disease	2	70	P5	0.236	1.139	0.1077	10
+alzheimer	Alzheimer disease	2	70	P25	0.4059	1.822	0.1818	10
+alzheimer	Alzheimer disease	2	70	P50	0.6928	2.899	0.3087	10
+alzheimer	Alzheimer disease	2	70	P75	1.029	4.183	0.4554	10
+alzheimer	Alzheimer disease	2	70	P95	1.354	5.578	0.598	10
+alzheimer	Alzheimer disease	2	80	national rates	1	4.65	2.817	10
+alzheimer	Alzheimer disease	2	80	P5	0.236	1.315	0.714	10
+alzheimer	Alzheimer disease	2	80	P25	0.4059	2.118	1.191	10
+alzheimer	Alzheimer disease	2	80	P50	0.6928	3.395	1.985	10
+alzheimer	Alzheimer disease	2	80	P75	1.029	4.912	2.924	10
+alzheimer	Alzheimer disease	2	80	P95	1.354	6.522	3.834	10
+dementia	Alzheimer disease and other dementias	1	40	national rates	1	2.216	0.004288	10
+dementia	Alzheimer disease and other dementias	1	40	P5	0.2268	0.6269	0.000976	10
+dementia	Alzheimer disease and other dementias	1	40	P25	0.3781	0.9974	0.001625	10
+dementia	Alzheimer disease and other dementias	1	40	P50	0.6334	1.518	0.002722	10
+dementia	Alzheimer disease and other dementias	1	40	P75	0.9406	2.163	0.004035	10
+dementia	Alzheimer disease and other dementias	1	40	P95	1.291	3.113	0.005538	10
+dementia	Alzheimer disease and other dementias	1	50	national rates	1	2.312	0.01161	10
+dementia	Alzheimer disease and other dementias	1	50	P5	0.2268	0.6508	0.002654	10
+dementia	Alzheimer disease and other dementias	1	50	P25	0.3781	1.034	0.004413	10
+dementia	Alzheimer disease and other dementias	1	50	P50	0.6334	1.577	0.00738	10
+dementia	Alzheimer disease and other dementias	1	50	P75	0.9406	2.254	0.01093	10
+dementia	Alzheimer disease and other dementias	1	50	P95	1.291	3.236	0.01499	10
+dementia	Alzheimer disease and other dementias	1	60	national rates	1	2.521	0.07434	10
+dementia	Alzheimer disease and other dementias	1	60	P5	0.2268	0.7033	0.01714	10
+dementia	Alzheimer disease and other dementias	1	60	P25	0.3781	1.117	0.0285	10
+dementia	Alzheimer disease and other dementias	1	60	P50	0.6334	1.712	0.0474	10
+dementia	Alzheimer disease and other dementias	1	60	P75	0.9406	2.46	0.07005	10
+dementia	Alzheimer disease and other dementias	1	60	P95	1.291	3.508	0.09613	10
+dementia	Alzheimer disease and other dementias	1	70	national rates	1	2.978	0.5262	10
+dementia	Alzheimer disease and other dementias	1	70	P5	0.2268	0.8104	0.1235	10
+dementia	Alzheimer disease and other dementias	1	70	P25	0.3781	1.295	0.2043	10
+dementia	Alzheimer disease and other dementias	1	70	P50	0.6334	2.001	0.3375	10
+dementia	Alzheimer disease and other dementias	1	70	P75	0.9406	2.898	0.4973	10
+dementia	Alzheimer disease and other dementias	1	70	P95	1.291	4.092	0.6828	10
+dementia	Alzheimer disease and other dementias	1	80	national rates	1	3.769	2.527	10
+dementia	Alzheimer disease and other dementias	1	80	P5	0.2268	0.9984	0.6116	10
+dementia	Alzheimer disease and other dementias	1	80	P25	0.3781	1.604	1.007	10
+dementia	Alzheimer disease and other dementias	1	80	P50	0.6334	2.511	1.634	10
+dementia	Alzheimer disease and other dementias	1	80	P75	0.9406	3.639	2.404	10
+dementia	Alzheimer disease and other dementias	1	80	P95	1.291	5.11	3.319	10
+dementia	Alzheimer disease and other dementias	2	40	national rates	1	4.118	0.001436	10
+dementia	Alzheimer disease and other dementias	2	40	P5	0.2268	1.14	0.0003262	10
+dementia	Alzheimer disease and other dementias	2	40	P25	0.3781	1.815	0.0005435	10
+dementia	Alzheimer disease and other dementias	2	40	P50	0.6334	2.788	0.0009107	10
+dementia	Alzheimer disease and other dementias	2	40	P75	0.9406	4.011	0.001352	10
+dementia	Alzheimer disease and other dementias	2	40	P95	1.291	5.691	0.001855	10
+dementia	Alzheimer disease and other dementias	2	50	national rates	1	4.209	0.00712	10
+dementia	Alzheimer disease and other dementias	2	50	P5	0.2268	1.16	0.001622	10
+dementia	Alzheimer disease and other dementias	2	50	P25	0.3781	1.852	0.0027	10
+dementia	Alzheimer disease and other dementias	2	50	P50	0.6334	2.843	0.004522	10
+dementia	Alzheimer disease and other dementias	2	50	P75	0.9406	4.1	0.006698	10
+dementia	Alzheimer disease and other dementias	2	50	P95	1.291	5.809	0.009191	10
+dementia	Alzheimer disease and other dementias	2	60	national rates	1	4.415	0.06025	10
+dementia	Alzheimer disease and other dementias	2	60	P5	0.2268	1.208	0.01381	10
+dementia	Alzheimer disease and other dementias	2	60	P25	0.3781	1.93	0.02295	10
+dementia	Alzheimer disease and other dementias	2	60	P50	0.6334	2.975	0.03834	10
+dementia	Alzheimer disease and other dementias	2	60	P75	0.9406	4.297	0.05672	10
+dementia	Alzheimer disease and other dementias	2	60	P95	1.291	6.09	0.07786	10
+dementia	Alzheimer disease and other dementias	2	70	national rates	1	4.886	0.5226	10
+dementia	Alzheimer disease and other dementias	2	70	P5	0.2268	1.322	0.1211	10
+dementia	Alzheimer disease and other dementias	2	70	P25	0.3781	2.116	0.2012	10
+dementia	Alzheimer disease and other dementias	2	70	P50	0.6334	3.272	0.334	10
+dementia	Alzheimer disease and other dementias	2	70	P75	0.9406	4.75	0.4925	10
+dementia	Alzheimer disease and other dementias	2	70	P95	1.291	6.687	0.6764	10
+dementia	Alzheimer disease and other dementias	2	80	national rates	1	5.802	3.514	10
+dementia	Alzheimer disease and other dementias	2	80	P5	0.2268	1.537	0.8434	10
+dementia	Alzheimer disease and other dementias	2	80	P25	0.3781	2.468	1.392	10
+dementia	Alzheimer disease and other dementias	2	80	P50	0.6334	3.865	2.267	10
+dementia	Alzheimer disease and other dementias	2	80	P75	0.9406	5.601	3.335	10
+dementia	Alzheimer disease and other dementias	2	80	P95	1.291	7.865	4.598	10
+parkinson	Parkinson disease	1	40	national rates	1	0.4846	0.000694	10
+parkinson	Parkinson disease	1	40	P5	0.3114	0.1844	0.0002171	10
+parkinson	Parkinson disease	1	40	P25	0.435	0.2458	0.0003027	10
+parkinson	Parkinson disease	1	40	P50	0.6454	0.3396	0.0004488	10
+parkinson	Parkinson disease	1	40	P75	0.8728	0.441	0.0006058	10
+parkinson	Parkinson disease	1	40	P95	1.193	0.6117	0.0008287	10
+parkinson	Parkinson disease	1	50	national rates	1	0.5059	0.004393	10
+parkinson	Parkinson disease	1	50	P5	0.3114	0.1918	0.00138	10
+parkinson	Parkinson disease	1	50	P25	0.435	0.2557	0.001922	10
+parkinson	Parkinson disease	1	50	P50	0.6454	0.3536	0.002844	10
+parkinson	Parkinson disease	1	50	P75	0.8728	0.4601	0.003838	10
+parkinson	Parkinson disease	1	50	P95	1.193	0.6379	0.005249	10
+parkinson	Parkinson disease	1	60	national rates	1	0.5497	0.03132	10
+parkinson	Parkinson disease	1	60	P5	0.3114	0.2067	0.009958	10
+parkinson	Parkinson disease	1	60	P25	0.435	0.2756	0.01379	10
+parkinson	Parkinson disease	1	60	P50	0.6454	0.3824	0.02037	10
+parkinson	Parkinson disease	1	60	P75	0.8728	0.4983	0.02736	10
+parkinson	Parkinson disease	1	60	P95	1.193	0.6908	0.03754	10
+parkinson	Parkinson disease	1	70	national rates	1	0.6309	0.1749	10
+parkinson	Parkinson disease	1	70	P5	0.3114	0.2341	0.05662	10
+parkinson	Parkinson disease	1	70	P25	0.435	0.3123	0.07794	10
+parkinson	Parkinson disease	1	70	P50	0.6454	0.4365	0.1146	10
+parkinson	Parkinson disease	1	70	P75	0.8728	0.5697	0.1536	10
+parkinson	Parkinson disease	1	70	P95	1.193	0.7891	0.21	10
+parkinson	Parkinson disease	1	80	national rates	1	0.701	0.4699	10
+parkinson	Parkinson disease	1	80	P5	0.3114	0.257	0.1579	10
+parkinson	Parkinson disease	1	80	P25	0.435	0.343	0.2143	10
+parkinson	Parkinson disease	1	80	P50	0.6454	0.4815	0.3113	10
+parkinson	Parkinson disease	1	80	P75	0.8728	0.6303	0.4144	10
+parkinson	Parkinson disease	1	80	P95	1.193	0.8731	0.569	10
+parkinson	Parkinson disease	2	40	national rates	1	0.4171	0.0003274	10
+parkinson	Parkinson disease	2	40	P5	0.3114	0.1568	0.0001023	10
+parkinson	Parkinson disease	2	40	P25	0.435	0.2088	0.0001426	10
+parkinson	Parkinson disease	2	40	P50	0.6454	0.29	0.0002116	10
+parkinson	Parkinson disease	2	40	P75	0.8728	0.3779	0.0002858	10
+parkinson	Parkinson disease	2	40	P95	1.193	0.5235	0.0003908	10
+parkinson	Parkinson disease	2	50	national rates	1	0.4262	0.00256	10
+parkinson	Parkinson disease	2	50	P5	0.3114	0.1599	0.0008013	10
+parkinson	Parkinson disease	2	50	P25	0.435	0.2129	0.001117	10
+parkinson	Parkinson disease	2	50	P50	0.6454	0.296	0.001656	10
+parkinson	Parkinson disease	2	50	P75	0.8728	0.3862	0.002235	10
+parkinson	Parkinson disease	2	50	P95	1.193	0.5341	0.003057	10
+parkinson	Parkinson disease	2	60	national rates	1	0.445	0.01542	10
+parkinson	Parkinson disease	2	60	P5	0.3114	0.1663	0.004858	10
+parkinson	Parkinson disease	2	60	P25	0.435	0.2212	0.00676	10
+parkinson	Parkinson disease	2	60	P50	0.6454	0.3087	0.00999	10
+parkinson	Parkinson disease	2	60	P75	0.8728	0.4026	0.01347	10
+parkinson	Parkinson disease	2	60	P95	1.193	0.5571	0.01843	10
+parkinson	Parkinson disease	2	70	national rates	1	0.4821	0.09092	10
+parkinson	Parkinson disease	2	70	P5	0.3114	0.1783	0.02908	10
+parkinson	Parkinson disease	2	70	P25	0.435	0.238	0.0402	10
+parkinson	Parkinson disease	2	70	P50	0.6454	0.3332	0.05924	10
+parkinson	Parkinson disease	2	70	P75	0.8728	0.4348	0.07955	10
+parkinson	Parkinson disease	2	70	P95	1.193	0.6021	0.109	10
+parkinson	Parkinson disease	2	80	national rates	1	0.5201	0.315	10
+parkinson	Parkinson disease	2	80	P5	0.3114	0.1907	0.105	10
+parkinson	Parkinson disease	2	80	P25	0.435	0.2544	0.1428	10
+parkinson	Parkinson disease	2	80	P50	0.6454	0.3572	0.2079	10
+parkinson	Parkinson disease	2	80	P75	0.8728	0.4676	0.2773	10
+parkinson	Parkinson disease	2	80	P95	1.193	0.6477	0.3804	10

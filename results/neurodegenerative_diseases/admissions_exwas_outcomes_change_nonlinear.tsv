@@ -155,45 +155,6 @@ dementia_any_mention	pm25	PM2.5	Air, fire and pesticides	z	2716	0.79849	3.5515	1
 dementia_any_mention	no2	NO2	Air, fire and pesticides	log1p, z	2716	0.92028	3.536	28.862	3	2.7208	0.04298	0.049301	2.1625	False
 dementia_any_mention	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	2716	1.0969	3.4115	203	3	19.835	1.0267e-12	1.001e-11	53.505	True
 dementia_any_mention	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	2716	0.99918	4.0252	153.72	3	12.73	2.9285e-08	1.4151e-07	32.189	True
-motor_neuron	altitude_mean	Mean altitude	Altitude	z	1807	1.1126	2.1201	6.2721	3	0.98615	0.39833	0.45691	-3.0415	False
-motor_neuron	temperature	Mean temperature	Climate	z	1807	1.0082	2.1019	65.718	3	10.422	8.4934e-07	8.2811e-06	25.265	True
-motor_neuron	humidity	Relative humidity	Climate	z	1807	0.87487	2.1058	24.843	3	3.9324	0.008247	0.015273	5.7971	False
-motor_neuron	radiation	Solar radiation	Climate	z	1807	1.1159	2.1121	24.716	3	3.9007	0.0086153	0.015273	5.7021	False
-motor_neuron	rainfall	Rainfall	Climate	z	1807	1.2266	2.0866	26.347	3	4.2088	0.0056248	0.011546	6.6265	False
-motor_neuron	income_per_capita	Income per capita	Socioeconomic	z	1805	1.0963	2.0788	13.944	3	2.2359	0.082212	0.12332	0.70767	False
-motor_neuron	poverty	Poverty	Socioeconomic	z	1805	0.89986	2.0977	27.577	3	4.3821	0.004422	0.010145	7.1464	False
-motor_neuron	garbage_collection	Garbage collection	Socioeconomic	z	1805	1.1871	2.0956	44.057	3	7.0078	0.00011013	0.0003304	15.023	True
-motor_neuron	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	1805	0.87139	2.0787	48.134	3	7.7185	4.0147e-05	0.00017792	17.156	True
-motor_neuron	illiteracy	Illiteracy, 15+	Education	z	1805	0.83153	2.0445	67.408	3	10.99	3.7672e-07	4.8974e-06	26.971	True
-motor_neuron	primary_education	Primary education, 25+	Education	z	1805	1.1145	2.0525	26.442	3	4.2942	0.0049963	0.010825	6.8827	False
-motor_neuron	higher_education	Higher education, 25+	Education	log1p, z	1805	1.0905	2.0694	44.897	3	7.2319	8.0149e-05	0.00028416	15.696	True
-motor_neuron	aged_65_plus	Population aged 65+	Demography	z	1807	0.95863	2.1044	48.629	3	7.7027	4.1059e-05	0.00017792	17.108	True
-motor_neuron	population_density	Population density	Demography	log1p, z	1807	1.1264	2.0269	38.501	3	6.3318	0.00028674	0.00074552	12.996	True
-motor_neuron	formal_work	Formal work	Demography	z	1805	1.2191	2.0679	61.81	3	9.9634	1.6354e-06	1.063e-05	23.89	True
-motor_neuron	urban_population	Urban population	Demography	z	1805	1.1079	2.0584	44.154	3	7.1501	9.001e-05	0.00029253	15.45	True
-motor_neuron	race_brown	Brown (parda)	Demography	z	1805	1.2632	2.1096	26.175	3	4.1359	0.006223	0.012135	6.4078	False
-motor_neuron	race_white	White	Demography	z	1805	0.8032	2.1099	36.901	3	5.8298	0.00058231	0.0014194	11.49	True
-motor_neuron	race_black	Black (preta)	Demography	log1p, z	1805	0.94662	2.1193	11.842	3	1.8625	0.13391	0.19342	-0.41239	False
-motor_neuron	race_indigenous	Indigenous	Demography	log1p, z	1805	1.1206	2.1099	9.2792	3	1.466	0.22196	0.28855	-1.602	False
-motor_neuron	race_asian	Asian (amarela)	Demography	log1p, z	1805	1.1503	2.092	8.8151	3	1.4046	0.23967	0.30153	-1.7863	False
-motor_neuron	hospital_beds	Hospital beds	Health care	log1p, z	1807	1.0589	2.1146	7.6352	3	1.2036	0.30702	0.37418	-2.3893	False
-motor_neuron	vaccination_coverage	Infant vaccination	Health care	log1p, z	1805	0.8167	2.095	2.4458	3	0.38916	0.76082	0.78085	-4.8325	False
-motor_neuron	obesity_adults	Adult obesity	Health care	z	1657	1.0706	1.9955	10.478	3	1.7502	0.1548	0.21561	-0.74942	False
-motor_neuron	pap_smear_ratio	Pap smears (SUS)	Health care	z	1807	0.85769	2.0961	3.167	3	0.50363	0.67981	0.71656	-4.4891	False
-motor_neuron	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	1807	1.0515	2.1273	23.762	3	3.7233	0.011003	0.018658	5.1698	False
-motor_neuron	doctors	Doctors	Health-care access	log1p, z	1807	1.1825	2.0436	48.354	3	7.887	3.1591e-05	0.00017601	17.661	True
-motor_neuron	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	1807	0.92528	2.0894	4.0451	3	0.64533	0.58591	0.65287	-4.064	False
-motor_neuron	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	1807	0.94362	2.1067	10.703	3	1.6936	0.1664	0.22377	-0.91928	False
-motor_neuron	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	1807	0.92891	2.0477	15.756	3	2.5647	0.053116	0.082861	1.6942	False
-motor_neuron	agriculture	Agriculture	Land use	z	1807	0.93574	2.0745	78.591	3	12.628	3.6123e-08	7.0441e-07	31.885	True
-motor_neuron	pasture	Pasture	Land use	z	1807	0.82615	2.0769	1.2929	3	0.2075	0.89125	0.89125	-5.3775	False
-motor_neuron	natural_forest	Natural forest and savanna	Land use	z	1807	0.95356	2.1147	7.3292	3	1.1553	0.32554	0.38473	-2.5342	False
-motor_neuron	urban_area	Urban area	Land use	log1p, z	1807	1.1027	2.0122	39.113	3	6.4794	0.00023275	0.00064838	13.438	True
-motor_neuron	mining_area	Mining area	Land use	log1p, z	1807	1.1505	2.0419	62.451	3	10.195	1.1744e-06	9.1604e-06	24.585	True
-motor_neuron	pm25	PM2.5	Air, fire and pesticides	z	1807	0.99489	2.0896	128.83	3	20.55	4.3297e-13	1.6886e-11	55.651	True
-motor_neuron	no2	NO2	Air, fire and pesticides	log1p, z	1807	1.1421	2.0353	16.663	3	2.729	0.042617	0.069253	2.187	False
-motor_neuron	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	1807	0.9766	2.1107	46.178	3	7.2928	7.3501e-05	0.00028416	15.878	True
-motor_neuron	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	1807	0.82551	2.1085	3.9068	3	0.61762	0.60359	0.65389	-4.1471	False
 multiple_sclerosis	altitude_mean	Mean altitude	Altitude	z	2008	1.217	2.7142	135.05	3	16.585	1.2108e-10	1.5741e-09	43.756	True
 multiple_sclerosis	temperature	Mean temperature	Climate	z	2008	0.6274	2.7819	44.868	3	5.3762	0.0010986	0.001771	10.128	True
 multiple_sclerosis	humidity	Relative humidity	Climate	z	2008	1.1298	2.8757	77.095	3	8.9366	7.0175e-06	2.488e-05	20.81	True
@@ -233,45 +194,6 @@ multiple_sclerosis	pm25	PM2.5	Air, fire and pesticides	z	2008	1.4655	2.7411	46.5
 multiple_sclerosis	no2	NO2	Air, fire and pesticides	log1p, z	2008	1.1694	2.5266	110.83	3	14.623	2.0251e-09	1.9745e-08	37.868	True
 multiple_sclerosis	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	2008	0.95111	2.897	31.843	3	3.6639	0.011921	0.016032	4.9918	False
 multiple_sclerosis	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	2008	0.94805	2.852	36.956	3	4.3192	0.0048158	0.0067078	6.9577	False
-huntington	altitude_mean	Mean altitude	Altitude	z	389	1.1394	1.4364	22.155	3	5.1414	0.0017151	0.013378	9.4242	False
-huntington	temperature	Mean temperature	Climate	z	389	0.57452	1.3912	33.804	3	8.0998	3.1117e-05	0.0012136	18.299	True
-huntington	humidity	Relative humidity	Climate	z	389	1.5314	1.454	14.494	3	3.3228	0.019924	0.059772	3.9683	False
-huntington	radiation	Solar radiation	Climate	z	389	0.48501	1.4124	7.6087	3	1.7956	0.14762	0.23989	-0.61309	False
-huntington	rainfall	Rainfall	Climate	z	389	1.6664	1.4589	3.2312	3	0.73829	0.52976	0.62793	-3.7851	False
-huntington	income_per_capita	Income per capita	Socioeconomic	z	389	1.0719	1.4578	3.9203	3	0.89641	0.44314	0.5575	-3.3108	False
-huntington	poverty	Poverty	Socioeconomic	z	389	0.89564	1.4631	5.4876	3	1.2502	0.29138	0.39186	-2.2494	False
-huntington	garbage_collection	Garbage collection	Socioeconomic	z	389	1.6332	1.4469	15.463	3	3.5624	0.014457	0.046984	4.6871	False
-huntington	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	389	0.77827	1.4482	23.218	3	5.344	0.0013032	0.012706	10.032	True
-huntington	illiteracy	Illiteracy, 15+	Education	z	389	0.79583	1.4354	11.648	3	2.7048	0.045294	0.092971	2.1144	False
-huntington	primary_education	Primary education, 25+	Education	z	389	1.0377	1.4609	2.2236	3	0.50736	0.67744	0.77706	-4.4779	False
-huntington	higher_education	Higher education, 25+	Education	log1p, z	389	1.0305	1.4657	1.0979	3	0.24967	0.86156	0.86156	-5.251	False
-huntington	aged_65_plus	Population aged 65+	Demography	z	389	0.81909	1.4662	1.1769	3	0.26755	0.84878	0.86156	-5.1974	False
-huntington	population_density	Population density	Demography	log1p, z	389	1.1358	1.4555	1.4921	3	0.34172	0.79517	0.86144	-4.9748	False
-huntington	formal_work	Formal work	Demography	z	389	1.0093	1.4681	1.7578	3	0.3991	0.75373	0.83987	-4.8027	False
-huntington	urban_population	Urban population	Demography	z	389	1.0014	1.4508	12.882	3	2.9597	0.032318	0.078775	2.8792	False
-huntington	race_brown	Brown (parda)	Demography	z	389	0.50775	1.4342	11.196	3	2.6021	0.051858	0.10112	1.8064	False
-huntington	race_white	White	Demography	z	389	1.8139	1.4306	18.535	3	4.3187	0.0052218	0.020365	6.9562	False
-huntington	race_black	Black (preta)	Demography	log1p, z	389	1.0163	1.492	13.972	3	3.1216	0.026059	0.067755	3.3647	False
-huntington	race_indigenous	Indigenous	Demography	log1p, z	389	1.2613	1.4635	7.2679	3	1.6554	0.17632	0.26448	-1.0338	False
-huntington	race_asian	Asian (amarela)	Demography	log1p, z	389	0.91695	1.4385	23.446	3	5.4329	0.0011552	0.012706	10.299	True
-huntington	hospital_beds	Hospital beds	Health care	log1p, z	389	1.2142	1.4575	6.0271	3	1.3784	0.24907	0.34691	-1.8647	False
-huntington	vaccination_coverage	Infant vaccination	Health care	log1p, z	389	1.0095	1.4816	6.9835	3	1.5712	0.19601	0.28312	-1.2864	False
-huntington	obesity_adults	Adult obesity	Health care	z	367	1.1865	1.4397	20.604	3	4.7703	0.0028575	0.01592	8.3109	False
-huntington	pap_smear_ratio	Pap smears (SUS)	Health care	z	389	0.82882	1.4827	19.857	3	4.4642	0.0042902	0.018591	7.3925	False
-huntington	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	389	1.3699	1.4483	11.105	3	2.5558	0.055114	0.10236	1.6675	False
-huntington	doctors	Doctors	Health-care access	log1p, z	389	1.1782	1.4333	13.997	3	3.2551	0.021809	0.060754	3.7653	False
-huntington	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	389	1.0704	1.4549	7.8604	3	1.8009	0.14663	0.23989	-0.59728	False
-huntington	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	389	1.0784	1.4789	9.6193	3	2.1682	0.091449	0.16211	0.50454	False
-huntington	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	389	0.85566	1.4453	4.0129	3	0.92549	0.42853	0.55709	-3.2235	False
-huntington	agriculture	Agriculture	Land use	z	389	0.84986	1.4382	23.411	3	5.4262	0.0011657	0.012706	10.279	True
-huntington	pasture	Pasture	Land use	z	389	0.89572	1.4545	19.778	3	4.5327	0.0039107	0.018591	7.5981	False
-huntington	natural_forest	Natural forest and savanna	Land use	z	389	1.2889	1.4514	20.997	3	4.822	0.0026437	0.01592	8.4661	False
-huntington	urban_area	Urban area	Land use	log1p, z	389	1.0672	1.4566	1.0999	3	0.25172	0.8601	0.86156	-5.2448	False
-huntington	mining_area	Mining area	Land use	log1p, z	389	0.94908	1.4334	11.686	3	2.7176	0.044534	0.092971	2.1529	False
-huntington	pm25	PM2.5	Air, fire and pesticides	z	389	1.4224	1.4657	12.788	3	2.9085	0.034594	0.079363	2.7254	False
-huntington	no2	NO2	Air, fire and pesticides	log1p, z	389	1.1194	1.4444	16.871	3	3.8933	0.009267	0.032856	5.68	False
-huntington	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	389	0.81211	1.45	3.1999	3	0.73563	0.53132	0.62793	-3.7931	False
-huntington	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	389	1.3418	1.4391	7.5446	3	1.7475	0.15694	0.24482	-0.75754	False
 vascular_dementia	altitude_mean	Mean altitude	Altitude	z	679	1.1992	2.5151	123.81	3	16.409	2.7455e-10	5.3537e-09	43.228	True
 vascular_dementia	temperature	Mean temperature	Climate	z	679	0.59687	2.3649	204.29	3	28.795	1.7409e-17	6.7896e-16	80.386	True
 vascular_dementia	humidity	Relative humidity	Climate	z	679	1.151	2.3451	35.616	3	5.0625	0.0017966	0.0031665	9.1875	False

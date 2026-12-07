@@ -53,15 +53,6 @@ year	group	variable	value	deaths	pct
 1996	epilepsy	place	3	480	35.9
 1996	epilepsy	place	4	52	3.889
 1996	epilepsy	place	5	68	5.086
-1996	huntington	assisted	1	14	70
-1996	huntington	assisted	9	6	30
-1996	huntington	autopsy		11	55
-1996	huntington	autopsy	1	2	10
-1996	huntington	autopsy	2	7	35
-1996	huntington	certifier	na	20	100
-1996	huntington	place	1	10	50
-1996	huntington	place	3	9	45
-1996	huntington	place	5	1	5
 1996	ill_defined	assisted		3	0.002189
 1996	ill_defined	assisted	1	14933	10.9
 1996	ill_defined	assisted	2	58589	42.75
@@ -77,19 +68,6 @@ year	group	variable	value	deaths	pct
 1996	ill_defined	place	4	5842	4.263
 1996	ill_defined	place	5	4816	3.514
 1996	ill_defined	place	9	321	0.2342
-1996	motor_neuron	assisted	1	316	78.8
-1996	motor_neuron	assisted	2	8	1.995
-1996	motor_neuron	assisted	9	77	19.2
-1996	motor_neuron	autopsy		144	35.91
-1996	motor_neuron	autopsy	1	12	2.993
-1996	motor_neuron	autopsy	2	242	60.35
-1996	motor_neuron	autopsy	9	3	0.7481
-1996	motor_neuron	certifier	na	401	100
-1996	motor_neuron	place		2	0.4988
-1996	motor_neuron	place	1	285	71.07
-1996	motor_neuron	place	3	109	27.18
-1996	motor_neuron	place	4	3	0.7481
-1996	motor_neuron	place	5	2	0.4988
 1996	multiple_sclerosis	assisted	1	185	80.43
 1996	multiple_sclerosis	assisted	2	10	4.348
 1996	multiple_sclerosis	assisted	9	35	15.22
@@ -223,13 +201,6 @@ year	group	variable	value	deaths	pct
 1997	epilepsy	place	4	61	4.284
 1997	epilepsy	place	5	83	5.829
 1997	epilepsy	place	9	1	0.07022
-1997	huntington	assisted		1	6.667
-1997	huntington	assisted	1	14	93.33
-1997	huntington	autopsy		6	40
-1997	huntington	autopsy	2	9	60
-1997	huntington	certifier	na	15	100
-1997	huntington	place	1	10	66.67
-1997	huntington	place	3	5	33.33
 1997	ill_defined	assisted		58287	43.85
 1997	ill_defined	assisted	1	14789	11.13
 1997	ill_defined	assisted	2	53905	40.55
@@ -245,20 +216,6 @@ year	group	variable	value	deaths	pct
 1997	ill_defined	place	4	5220	3.927
 1997	ill_defined	place	5	4662	3.507
 1997	ill_defined	place	9	123	0.09253
-1997	motor_neuron	assisted		75	17.73
-1997	motor_neuron	assisted	1	323	76.36
-1997	motor_neuron	assisted	2	16	3.783
-1997	motor_neuron	assisted	9	9	2.128
-1997	motor_neuron	autopsy		150	35.46
-1997	motor_neuron	autopsy	1	13	3.073
-1997	motor_neuron	autopsy	2	254	60.05
-1997	motor_neuron	autopsy	9	6	1.418
-1997	motor_neuron	certifier	na	423	100
-1997	motor_neuron	place		2	0.4728
-1997	motor_neuron	place	1	317	74.94
-1997	motor_neuron	place	3	97	22.93
-1997	motor_neuron	place	4	2	0.4728
-1997	motor_neuron	place	5	5	1.182
 1997	multiple_sclerosis	assisted		34	13.77
 1997	multiple_sclerosis	assisted	1	203	82.19
 1997	multiple_sclerosis	assisted	2	7	2.834
@@ -395,15 +352,6 @@ year	group	variable	value	deaths	pct
 1998	epilepsy	place	3	542	38.01
 1998	epilepsy	place	4	43	3.015
 1998	epilepsy	place	5	97	6.802
-1998	huntington	assisted		1	5
-1998	huntington	assisted	1	18	90
-1998	huntington	assisted	2	1	5
-1998	huntington	autopsy		6	30
-1998	huntington	autopsy	2	14	70
-1998	huntington	certifier	na	20	100
-1998	huntington	place	1	10	50
-1998	huntington	place	3	9	45
-1998	huntington	place	5	1	5
 1998	ill_defined	assisted		64991	46.12
 1998	ill_defined	assisted	1	17006	12.07
 1998	ill_defined	assisted	2	49189	34.9
@@ -422,20 +370,6 @@ year	group	variable	value	deaths	pct
 1998	ill_defined	place	4	5528	3.923
 1998	ill_defined	place	5	5757	4.085
 1998	ill_defined	place	9	175	0.1242
-1998	motor_neuron	assisted		70	17.2
-1998	motor_neuron	assisted	1	321	78.87
-1998	motor_neuron	assisted	2	11	2.703
-1998	motor_neuron	assisted	9	5	1.229
-1998	motor_neuron	autopsy		133	32.68
-1998	motor_neuron	autopsy	1	13	3.194
-1998	motor_neuron	autopsy	2	259	63.64
-1998	motor_neuron	autopsy	9	2	0.4914
-1998	motor_neuron	certifier	na	407	100
-1998	motor_neuron	place		1	0.2457
-1998	motor_neuron	place	1	299	73.46
-1998	motor_neuron	place	3	98	24.08
-1998	motor_neuron	place	4	4	0.9828
-1998	motor_neuron	place	5	5	1.229
 1998	multiple_sclerosis	assisted		33	13.41
 1998	multiple_sclerosis	assisted	1	193	78.46
 1998	multiple_sclerosis	assisted	2	9	3.659
@@ -586,15 +520,6 @@ year	group	variable	value	deaths	pct
 1999	epilepsy	place	4	56	4.049
 1999	epilepsy	place	5	77	5.568
 1999	epilepsy	place	9	129	9.328
-1999	huntington	assisted		2	18.18
-1999	huntington	assisted	1	6	54.55
-1999	huntington	assisted	9	3	27.27
-1999	huntington	autopsy		4	36.36
-1999	huntington	autopsy	2	4	36.36
-1999	huntington	autopsy	9	3	27.27
-1999	huntington	certifier	na	11	100
-1999	huntington	place	1	9	81.82
-1999	huntington	place	3	2	18.18
 1999	ill_defined	assisted		69651	49.17
 1999	ill_defined	assisted	0	9	0.006354
 1999	ill_defined	assisted	1	13984	9.872
@@ -614,20 +539,6 @@ year	group	variable	value	deaths	pct
 1999	ill_defined	place	4	4754	3.356
 1999	ill_defined	place	5	5193	3.666
 1999	ill_defined	place	9	4157	2.935
-1999	motor_neuron	assisted		61	15.44
-1999	motor_neuron	assisted	1	264	66.84
-1999	motor_neuron	assisted	2	9	2.278
-1999	motor_neuron	assisted	9	61	15.44
-1999	motor_neuron	autopsy		74	18.73
-1999	motor_neuron	autopsy	1	6	1.519
-1999	motor_neuron	autopsy	2	260	65.82
-1999	motor_neuron	autopsy	9	55	13.92
-1999	motor_neuron	certifier	na	395	100
-1999	motor_neuron	place		1	0.2532
-1999	motor_neuron	place	1	261	66.08
-1999	motor_neuron	place	3	103	26.08
-1999	motor_neuron	place	5	8	2.025
-1999	motor_neuron	place	9	22	5.57
 1999	multiple_sclerosis	assisted		42	15.91
 1999	multiple_sclerosis	assisted	1	180	68.18
 1999	multiple_sclerosis	assisted	2	11	4.167
@@ -779,15 +690,6 @@ year	group	variable	value	deaths	pct
 2000	epilepsy	place	4	50	3.307
 2000	epilepsy	place	5	71	4.696
 2000	epilepsy	place	9	13	0.8598
-2000	huntington	assisted		3	20
-2000	huntington	assisted	1	5	33.33
-2000	huntington	assisted	9	7	46.67
-2000	huntington	autopsy		1	6.667
-2000	huntington	autopsy	2	12	80
-2000	huntington	autopsy	9	2	13.33
-2000	huntington	certifier	na	15	100
-2000	huntington	place	1	9	60
-2000	huntington	place	3	6	40
 2000	ill_defined	assisted		81265	59.86
 2000	ill_defined	assisted	1	8631	6.358
 2000	ill_defined	assisted	2	24819	18.28
@@ -804,21 +706,6 @@ year	group	variable	value	deaths	pct
 2000	ill_defined	place	4	4243	3.126
 2000	ill_defined	place	5	4746	3.496
 2000	ill_defined	place	9	3192	2.351
-2000	motor_neuron	assisted		109	23.44
-2000	motor_neuron	assisted	1	256	55.05
-2000	motor_neuron	assisted	2	5	1.075
-2000	motor_neuron	assisted	9	95	20.43
-2000	motor_neuron	autopsy		70	15.05
-2000	motor_neuron	autopsy	1	5	1.075
-2000	motor_neuron	autopsy	2	334	71.83
-2000	motor_neuron	autopsy	9	56	12.04
-2000	motor_neuron	certifier	na	465	100
-2000	motor_neuron	place	1	352	75.7
-2000	motor_neuron	place	2	3	0.6452
-2000	motor_neuron	place	3	101	21.72
-2000	motor_neuron	place	4	1	0.2151
-2000	motor_neuron	place	5	7	1.505
-2000	motor_neuron	place	9	1	0.2151
 2000	multiple_sclerosis	assisted		94	33.33
 2000	multiple_sclerosis	assisted	1	126	44.68
 2000	multiple_sclerosis	assisted	2	9	3.191
@@ -983,20 +870,6 @@ year	group	variable	value	deaths	pct
 2001	epilepsy	place	4	39	2.669
 2001	epilepsy	place	5	68	4.654
 2001	epilepsy	place	9	12	0.8214
-2001	huntington	assisted		3	20
-2001	huntington	assisted	1	7	46.67
-2001	huntington	assisted	9	5	33.33
-2001	huntington	autopsy		2	13.33
-2001	huntington	autopsy	1	1	6.667
-2001	huntington	autopsy	2	8	53.33
-2001	huntington	autopsy	9	4	26.67
-2001	huntington	certifier		3	20
-2001	huntington	certifier	1	7	46.67
-2001	huntington	certifier	2	2	13.33
-2001	huntington	certifier	5	3	20
-2001	huntington	place	1	6	40
-2001	huntington	place	3	8	53.33
-2001	huntington	place	5	1	6.667
 2001	ill_defined	assisted		85092	62.68
 2001	ill_defined	assisted	1	8491	6.254
 2001	ill_defined	assisted	2	21595	15.91
@@ -1017,26 +890,6 @@ year	group	variable	value	deaths	pct
 2001	ill_defined	place	4	4135	3.046
 2001	ill_defined	place	5	4748	3.497
 2001	ill_defined	place	9	1965	1.447
-2001	motor_neuron	assisted		137	27.51
-2001	motor_neuron	assisted	1	260	52.21
-2001	motor_neuron	assisted	2	2	0.4016
-2001	motor_neuron	assisted	9	99	19.88
-2001	motor_neuron	autopsy		71	14.26
-2001	motor_neuron	autopsy	1	6	1.205
-2001	motor_neuron	autopsy	2	368	73.9
-2001	motor_neuron	autopsy	9	53	10.64
-2001	motor_neuron	certifier		39	7.831
-2001	motor_neuron	certifier	1	309	62.05
-2001	motor_neuron	certifier	2	109	21.89
-2001	motor_neuron	certifier	3	2	0.4016
-2001	motor_neuron	certifier	4	8	1.606
-2001	motor_neuron	certifier	5	31	6.225
-2001	motor_neuron	place	1	363	72.89
-2001	motor_neuron	place	2	1	0.2008
-2001	motor_neuron	place	3	124	24.9
-2001	motor_neuron	place	4	4	0.8032
-2001	motor_neuron	place	5	5	1.004
-2001	motor_neuron	place	9	1	0.2008
 2001	multiple_sclerosis	assisted		84	32.43
 2001	multiple_sclerosis	assisted	1	127	49.03
 2001	multiple_sclerosis	assisted	2	5	1.931
@@ -1233,19 +1086,6 @@ year	group	variable	value	deaths	pct
 2002	epilepsy	place	4	43	2.838
 2002	epilepsy	place	5	90	5.941
 2002	epilepsy	place	9	8	0.5281
-2002	huntington	assisted		1	7.692
-2002	huntington	assisted	1	8	61.54
-2002	huntington	assisted	9	4	30.77
-2002	huntington	autopsy		1	7.692
-2002	huntington	autopsy	2	11	84.62
-2002	huntington	autopsy	9	1	7.692
-2002	huntington	certifier		1	7.692
-2002	huntington	certifier	1	6	46.15
-2002	huntington	certifier	2	4	30.77
-2002	huntington	certifier	5	2	15.38
-2002	huntington	place	1	7	53.85
-2002	huntington	place	3	5	38.46
-2002	huntington	place	4	1	7.692
 2002	ill_defined	assisted		84760	63.17
 2002	ill_defined	assisted	0	1	0.0007453
 2002	ill_defined	assisted	1	9612	7.164
@@ -1268,25 +1108,6 @@ year	group	variable	value	deaths	pct
 2002	ill_defined	place	4	4204	3.133
 2002	ill_defined	place	5	5513	4.109
 2002	ill_defined	place	9	1410	1.051
-2002	motor_neuron	assisted		119	23.94
-2002	motor_neuron	assisted	1	289	58.15
-2002	motor_neuron	assisted	2	9	1.811
-2002	motor_neuron	assisted	9	80	16.1
-2002	motor_neuron	autopsy		81	16.3
-2002	motor_neuron	autopsy	1	12	2.414
-2002	motor_neuron	autopsy	2	350	70.42
-2002	motor_neuron	autopsy	9	54	10.87
-2002	motor_neuron	certifier		23	4.628
-2002	motor_neuron	certifier	1	318	63.98
-2002	motor_neuron	certifier	2	103	20.72
-2002	motor_neuron	certifier	3	4	0.8048
-2002	motor_neuron	certifier	4	7	1.408
-2002	motor_neuron	certifier	5	42	8.451
-2002	motor_neuron	place	1	371	74.65
-2002	motor_neuron	place	2	4	0.8048
-2002	motor_neuron	place	3	115	23.14
-2002	motor_neuron	place	5	5	1.006
-2002	motor_neuron	place	9	2	0.4024
 2002	multiple_sclerosis	assisted		85	30.47
 2002	multiple_sclerosis	assisted	1	145	51.97
 2002	multiple_sclerosis	assisted	2	7	2.509
@@ -1484,19 +1305,6 @@ year	group	variable	value	deaths	pct
 2003	epilepsy	place	4	54	3.405
 2003	epilepsy	place	5	91	5.738
 2003	epilepsy	place	9	7	0.4414
-2003	huntington	assisted		15	60
-2003	huntington	assisted	1	10	40
-2003	huntington	autopsy		7	28
-2003	huntington	autopsy	1	2	8
-2003	huntington	autopsy	2	16	64
-2003	huntington	certifier		4	16
-2003	huntington	certifier	1	12	48
-2003	huntington	certifier	2	6	24
-2003	huntington	certifier	4	2	8
-2003	huntington	certifier	5	1	4
-2003	huntington	place	1	16	64
-2003	huntington	place	2	1	4
-2003	huntington	place	3	8	32
 2003	ill_defined	assisted		94920	71.14
 2003	ill_defined	assisted	1	10287	7.709
 2003	ill_defined	assisted	2	20128	15.08
@@ -1518,26 +1326,6 @@ year	group	variable	value	deaths	pct
 2003	ill_defined	place	4	3980	2.983
 2003	ill_defined	place	5	5900	4.422
 2003	ill_defined	place	9	1278	0.9578
-2003	motor_neuron	assisted		197	35.82
-2003	motor_neuron	assisted	1	320	58.18
-2003	motor_neuron	assisted	2	4	0.7273
-2003	motor_neuron	assisted	9	29	5.273
-2003	motor_neuron	autopsy		108	19.64
-2003	motor_neuron	autopsy	1	8	1.455
-2003	motor_neuron	autopsy	2	406	73.82
-2003	motor_neuron	autopsy	9	28	5.091
-2003	motor_neuron	certifier		31	5.636
-2003	motor_neuron	certifier	1	314	57.09
-2003	motor_neuron	certifier	2	144	26.18
-2003	motor_neuron	certifier	3	1	0.1818
-2003	motor_neuron	certifier	4	8	1.455
-2003	motor_neuron	certifier	5	52	9.455
-2003	motor_neuron	place	1	402	73.09
-2003	motor_neuron	place	2	11	2
-2003	motor_neuron	place	3	127	23.09
-2003	motor_neuron	place	4	1	0.1818
-2003	motor_neuron	place	5	8	1.455
-2003	motor_neuron	place	9	1	0.1818
 2003	multiple_sclerosis	assisted		110	38.33
 2003	multiple_sclerosis	assisted	1	160	55.75
 2003	multiple_sclerosis	assisted	2	5	1.742
@@ -1734,16 +1522,6 @@ year	group	variable	value	deaths	pct
 2004	epilepsy	place	4	52	3.19
 2004	epilepsy	place	5	99	6.074
 2004	epilepsy	place	9	9	0.5521
-2004	huntington	assisted		5	23.81
-2004	huntington	assisted	1	16	76.19
-2004	huntington	autopsy		5	23.81
-2004	huntington	autopsy	2	16	76.19
-2004	huntington	certifier		2	9.524
-2004	huntington	certifier	1	13	61.9
-2004	huntington	certifier	2	5	23.81
-2004	huntington	certifier	5	1	4.762
-2004	huntington	place	1	14	66.67
-2004	huntington	place	3	7	33.33
 2004	ill_defined	assisted		88263	69.54
 2004	ill_defined	assisted	1	10706	8.435
 2004	ill_defined	assisted	2	19298	15.2
@@ -1764,24 +1542,6 @@ year	group	variable	value	deaths	pct
 2004	ill_defined	place	4	4108	3.237
 2004	ill_defined	place	5	4728	3.725
 2004	ill_defined	place	9	2786	2.195
-2004	motor_neuron	assisted		225	37.31
-2004	motor_neuron	assisted	1	353	58.54
-2004	motor_neuron	assisted	2	4	0.6633
-2004	motor_neuron	assisted	9	21	3.483
-2004	motor_neuron	autopsy		134	22.22
-2004	motor_neuron	autopsy	1	10	1.658
-2004	motor_neuron	autopsy	2	437	72.47
-2004	motor_neuron	autopsy	9	22	3.648
-2004	motor_neuron	certifier		32	5.307
-2004	motor_neuron	certifier	1	344	57.05
-2004	motor_neuron	certifier	2	156	25.87
-2004	motor_neuron	certifier	4	19	3.151
-2004	motor_neuron	certifier	5	52	8.624
-2004	motor_neuron	place	1	442	73.3
-2004	motor_neuron	place	2	14	2.322
-2004	motor_neuron	place	3	138	22.89
-2004	motor_neuron	place	4	2	0.3317
-2004	motor_neuron	place	5	7	1.161
 2004	multiple_sclerosis	assisted		111	36.51
 2004	multiple_sclerosis	assisted	1	172	56.58
 2004	multiple_sclerosis	assisted	2	7	2.303
@@ -1981,18 +1741,6 @@ year	group	variable	value	deaths	pct
 2005	epilepsy	place	4	47	2.739
 2005	epilepsy	place	5	94	5.478
 2005	epilepsy	place	9	5	0.2914
-2005	huntington	assisted		11	42.31
-2005	huntington	assisted	1	14	53.85
-2005	huntington	assisted	2	1	3.846
-2005	huntington	autopsy		6	23.08
-2005	huntington	autopsy	1	1	3.846
-2005	huntington	autopsy	2	19	73.08
-2005	huntington	certifier		4	15.38
-2005	huntington	certifier	1	16	61.54
-2005	huntington	certifier	2	5	19.23
-2005	huntington	certifier	4	1	3.846
-2005	huntington	place	1	15	57.69
-2005	huntington	place	3	11	42.31
 2005	ill_defined	assisted		72283	69.2
 2005	ill_defined	assisted	1	9392	8.991
 2005	ill_defined	assisted	2	14705	14.08
@@ -2015,25 +1763,6 @@ year	group	variable	value	deaths	pct
 2005	ill_defined	place	4	3496	3.347
 2005	ill_defined	place	5	4677	4.478
 2005	ill_defined	place	9	896	0.8578
-2005	motor_neuron	assisted		220	33.9
-2005	motor_neuron	assisted	1	389	59.94
-2005	motor_neuron	assisted	2	11	1.695
-2005	motor_neuron	assisted	9	29	4.468
-2005	motor_neuron	autopsy		142	21.88
-2005	motor_neuron	autopsy	1	13	2.003
-2005	motor_neuron	autopsy	2	466	71.8
-2005	motor_neuron	autopsy	9	28	4.314
-2005	motor_neuron	certifier		69	10.63
-2005	motor_neuron	certifier	1	348	53.62
-2005	motor_neuron	certifier	2	162	24.96
-2005	motor_neuron	certifier	3	3	0.4622
-2005	motor_neuron	certifier	4	14	2.157
-2005	motor_neuron	certifier	5	53	8.166
-2005	motor_neuron	place	1	447	68.88
-2005	motor_neuron	place	2	23	3.544
-2005	motor_neuron	place	3	174	26.81
-2005	motor_neuron	place	4	2	0.3082
-2005	motor_neuron	place	5	3	0.4622
 2005	multiple_sclerosis	assisted		137	44.63
 2005	multiple_sclerosis	assisted	1	150	48.86
 2005	multiple_sclerosis	assisted	2	4	1.303
@@ -2230,23 +1959,6 @@ year	group	variable	value	deaths	pct
 2006	epilepsy	place	4	44	2.415
 2006	epilepsy	place	5	96	5.269
 2006	epilepsy	place	9	11	0.6037
-2006	huntington	assisted		11	26.19
-2006	huntington	assisted	1	24	57.14
-2006	huntington	assisted	2	3	7.143
-2006	huntington	assisted	9	4	9.524
-2006	huntington	autopsy		3	7.143
-2006	huntington	autopsy	1	1	2.381
-2006	huntington	autopsy	2	38	90.48
-2006	huntington	certifier		1	2.381
-2006	huntington	certifier	1	22	52.38
-2006	huntington	certifier	2	13	30.95
-2006	huntington	certifier	4	1	2.381
-2006	huntington	certifier	5	5	11.9
-2006	huntington	place	1	23	54.76
-2006	huntington	place	2	1	2.381
-2006	huntington	place	3	14	33.33
-2006	huntington	place	4	1	2.381
-2006	huntington	place	5	3	7.143
 2006	ill_defined	assisted		47285	55.28
 2006	ill_defined	assisted	1	11252	13.15
 2006	ill_defined	assisted	2	16011	18.72
@@ -2267,25 +1979,6 @@ year	group	variable	value	deaths	pct
 2006	ill_defined	place	4	3207	3.749
 2006	ill_defined	place	5	4340	5.073
 2006	ill_defined	place	9	1081	1.264
-2006	motor_neuron	assisted		203	28.88
-2006	motor_neuron	assisted	1	456	64.86
-2006	motor_neuron	assisted	2	9	1.28
-2006	motor_neuron	assisted	9	35	4.979
-2006	motor_neuron	autopsy		113	16.07
-2006	motor_neuron	autopsy	1	10	1.422
-2006	motor_neuron	autopsy	2	558	79.37
-2006	motor_neuron	autopsy	9	22	3.129
-2006	motor_neuron	certifier		30	4.267
-2006	motor_neuron	certifier	1	395	56.19
-2006	motor_neuron	certifier	2	185	26.32
-2006	motor_neuron	certifier	3	3	0.4267
-2006	motor_neuron	certifier	4	18	2.56
-2006	motor_neuron	certifier	5	72	10.24
-2006	motor_neuron	place	1	512	72.83
-2006	motor_neuron	place	2	4	0.569
-2006	motor_neuron	place	3	171	24.32
-2006	motor_neuron	place	4	2	0.2845
-2006	motor_neuron	place	5	14	1.991
 2006	multiple_sclerosis	assisted		110	33.43
 2006	multiple_sclerosis	assisted	1	180	54.71
 2006	multiple_sclerosis	assisted	2	20	6.079
@@ -2480,22 +2173,6 @@ year	group	variable	value	deaths	pct
 2007	epilepsy	place	4	50	2.672
 2007	epilepsy	place	5	65	3.474
 2007	epilepsy	place	9	7	0.3741
-2007	huntington	assisted		13	33.33
-2007	huntington	assisted	1	23	58.97
-2007	huntington	assisted	2	1	2.564
-2007	huntington	assisted	9	2	5.128
-2007	huntington	autopsy		11	28.21
-2007	huntington	autopsy	1	3	7.692
-2007	huntington	autopsy	2	25	64.1
-2007	huntington	certifier		3	7.692
-2007	huntington	certifier	1	16	41.03
-2007	huntington	certifier	2	8	20.51
-2007	huntington	certifier	3	2	5.128
-2007	huntington	certifier	4	2	5.128
-2007	huntington	certifier	5	8	20.51
-2007	huntington	place	1	23	58.97
-2007	huntington	place	3	15	38.46
-2007	huntington	place	5	1	2.564
 2007	ill_defined	assisted		42822	53.36
 2007	ill_defined	assisted	1	11675	14.55
 2007	ill_defined	assisted	2	14869	18.53
@@ -2516,25 +2193,6 @@ year	group	variable	value	deaths	pct
 2007	ill_defined	place	4	2962	3.691
 2007	ill_defined	place	5	4461	5.559
 2007	ill_defined	place	9	785	0.9783
-2007	motor_neuron	assisted		206	27.39
-2007	motor_neuron	assisted	1	499	66.36
-2007	motor_neuron	assisted	2	16	2.128
-2007	motor_neuron	assisted	9	31	4.122
-2007	motor_neuron	autopsy		125	16.62
-2007	motor_neuron	autopsy	1	16	2.128
-2007	motor_neuron	autopsy	2	592	78.72
-2007	motor_neuron	autopsy	9	19	2.527
-2007	motor_neuron	certifier		35	4.654
-2007	motor_neuron	certifier	1	435	57.85
-2007	motor_neuron	certifier	2	198	26.33
-2007	motor_neuron	certifier	3	5	0.6649
-2007	motor_neuron	certifier	4	17	2.261
-2007	motor_neuron	certifier	5	62	8.245
-2007	motor_neuron	place	1	554	73.67
-2007	motor_neuron	place	2	15	1.995
-2007	motor_neuron	place	3	168	22.34
-2007	motor_neuron	place	4	4	0.5319
-2007	motor_neuron	place	5	11	1.463
 2007	multiple_sclerosis	assisted		96	31.48
 2007	multiple_sclerosis	assisted	1	177	58.03
 2007	multiple_sclerosis	assisted	2	15	4.918
@@ -2731,22 +2389,6 @@ year	group	variable	value	deaths	pct
 2008	epilepsy	place	4	36	1.858
 2008	epilepsy	place	5	90	4.644
 2008	epilepsy	place	9	6	0.3096
-2008	huntington	assisted		8	19.51
-2008	huntington	assisted	1	30	73.17
-2008	huntington	assisted	2	2	4.878
-2008	huntington	assisted	9	1	2.439
-2008	huntington	autopsy		7	17.07
-2008	huntington	autopsy	1	4	9.756
-2008	huntington	autopsy	2	30	73.17
-2008	huntington	certifier		5	12.2
-2008	huntington	certifier	1	16	39.02
-2008	huntington	certifier	2	13	31.71
-2008	huntington	certifier	4	3	7.317
-2008	huntington	certifier	5	4	9.756
-2008	huntington	place	1	21	51.22
-2008	huntington	place	2	1	2.439
-2008	huntington	place	3	18	43.9
-2008	huntington	place	4	1	2.439
 2008	ill_defined	assisted		41455	52.37
 2008	ill_defined	assisted	1	11518	14.55
 2008	ill_defined	assisted	2	14719	18.59
@@ -2767,25 +2409,6 @@ year	group	variable	value	deaths	pct
 2008	ill_defined	place	4	2976	3.759
 2008	ill_defined	place	5	4420	5.584
 2008	ill_defined	place	9	689	0.8704
-2008	motor_neuron	assisted		233	29.09
-2008	motor_neuron	assisted	1	518	64.67
-2008	motor_neuron	assisted	2	16	1.998
-2008	motor_neuron	assisted	9	34	4.245
-2008	motor_neuron	autopsy		154	19.23
-2008	motor_neuron	autopsy	1	11	1.373
-2008	motor_neuron	autopsy	2	615	76.78
-2008	motor_neuron	autopsy	9	21	2.622
-2008	motor_neuron	certifier		26	3.246
-2008	motor_neuron	certifier	1	445	55.56
-2008	motor_neuron	certifier	2	238	29.71
-2008	motor_neuron	certifier	3	2	0.2497
-2008	motor_neuron	certifier	4	17	2.122
-2008	motor_neuron	certifier	5	73	9.114
-2008	motor_neuron	place	1	599	74.78
-2008	motor_neuron	place	2	16	1.998
-2008	motor_neuron	place	3	178	22.22
-2008	motor_neuron	place	4	1	0.1248
-2008	motor_neuron	place	5	7	0.8739
 2008	multiple_sclerosis	assisted		95	29.05
 2008	multiple_sclerosis	assisted	1	199	60.86
 2008	multiple_sclerosis	assisted	2	14	4.281
@@ -2981,24 +2604,6 @@ year	group	variable	value	deaths	pct
 2009	epilepsy	place	4	51	2.545
 2009	epilepsy	place	5	98	4.89
 2009	epilepsy	place	9	8	0.3992
-2009	huntington	assisted		19	33.33
-2009	huntington	assisted	1	31	54.39
-2009	huntington	assisted	2	2	3.509
-2009	huntington	assisted	9	5	8.772
-2009	huntington	autopsy		13	22.81
-2009	huntington	autopsy	1	1	1.754
-2009	huntington	autopsy	2	40	70.18
-2009	huntington	autopsy	9	3	5.263
-2009	huntington	certifier		7	12.28
-2009	huntington	certifier	1	31	54.39
-2009	huntington	certifier	2	9	15.79
-2009	huntington	certifier	4	2	3.509
-2009	huntington	certifier	5	8	14.04
-2009	huntington	place	1	23	40.35
-2009	huntington	place	2	1	1.754
-2009	huntington	place	3	31	54.39
-2009	huntington	place	4	1	1.754
-2009	huntington	place	5	1	1.754
 2009	ill_defined	assisted		37939	48.03
 2009	ill_defined	assisted	1	12267	15.53
 2009	ill_defined	assisted	2	16532	20.93
@@ -3019,26 +2624,6 @@ year	group	variable	value	deaths	pct
 2009	ill_defined	place	4	3217	4.072
 2009	ill_defined	place	5	4311	5.457
 2009	ill_defined	place	9	686	0.8684
-2009	motor_neuron	assisted		239	25.92
-2009	motor_neuron	assisted	1	629	68.22
-2009	motor_neuron	assisted	2	13	1.41
-2009	motor_neuron	assisted	9	41	4.447
-2009	motor_neuron	autopsy		160	17.35
-2009	motor_neuron	autopsy	1	12	1.302
-2009	motor_neuron	autopsy	2	725	78.63
-2009	motor_neuron	autopsy	9	25	2.711
-2009	motor_neuron	certifier		39	4.23
-2009	motor_neuron	certifier	1	500	54.23
-2009	motor_neuron	certifier	2	273	29.61
-2009	motor_neuron	certifier	3	1	0.1085
-2009	motor_neuron	certifier	4	22	2.386
-2009	motor_neuron	certifier	5	87	9.436
-2009	motor_neuron	place	1	684	74.19
-2009	motor_neuron	place	2	14	1.518
-2009	motor_neuron	place	3	211	22.89
-2009	motor_neuron	place	4	1	0.1085
-2009	motor_neuron	place	5	11	1.193
-2009	motor_neuron	place	9	1	0.1085
 2009	multiple_sclerosis	assisted		77	26.46
 2009	multiple_sclerosis	assisted	1	169	58.08
 2009	multiple_sclerosis	assisted	2	23	7.904
@@ -3234,25 +2819,6 @@ year	group	variable	value	deaths	pct
 2010	epilepsy	place	4	38	1.865
 2010	epilepsy	place	5	80	3.927
 2010	epilepsy	place	9	7	0.3436
-2010	huntington	assisted		16	32
-2010	huntington	assisted	1	27	54
-2010	huntington	assisted	2	3	6
-2010	huntington	assisted	9	4	8
-2010	huntington	autopsy		11	22
-2010	huntington	autopsy	1	3	6
-2010	huntington	autopsy	2	35	70
-2010	huntington	autopsy	9	1	2
-2010	huntington	certifier		4	8
-2010	huntington	certifier	1	20	40
-2010	huntington	certifier	2	9	18
-2010	huntington	certifier	3	2	4
-2010	huntington	certifier	4	2	4
-2010	huntington	certifier	5	13	26
-2010	huntington	place	1	22	44
-2010	huntington	place	2	4	8
-2010	huntington	place	3	20	40
-2010	huntington	place	4	1	2
-2010	huntington	place	5	3	6
 2010	ill_defined	assisted		35348	44.39
 2010	ill_defined	assisted	1	14082	17.69
 2010	ill_defined	assisted	2	17394	21.85
@@ -3273,26 +2839,6 @@ year	group	variable	value	deaths	pct
 2010	ill_defined	place	4	3117	3.915
 2010	ill_defined	place	5	4463	5.605
 2010	ill_defined	place	9	716	0.8992
-2010	motor_neuron	assisted		206	23.62
-2010	motor_neuron	assisted	1	611	70.07
-2010	motor_neuron	assisted	2	20	2.294
-2010	motor_neuron	assisted	9	35	4.014
-2010	motor_neuron	autopsy		158	18.12
-2010	motor_neuron	autopsy	1	20	2.294
-2010	motor_neuron	autopsy	2	675	77.41
-2010	motor_neuron	autopsy	9	19	2.179
-2010	motor_neuron	certifier		31	3.555
-2010	motor_neuron	certifier	1	453	51.95
-2010	motor_neuron	certifier	2	235	26.95
-2010	motor_neuron	certifier	3	6	0.6881
-2010	motor_neuron	certifier	4	38	4.358
-2010	motor_neuron	certifier	5	109	12.5
-2010	motor_neuron	place	1	631	72.36
-2010	motor_neuron	place	2	27	3.096
-2010	motor_neuron	place	3	199	22.82
-2010	motor_neuron	place	4	3	0.344
-2010	motor_neuron	place	5	11	1.261
-2010	motor_neuron	place	9	1	0.1147
 2010	multiple_sclerosis	assisted		74	22.42
 2010	multiple_sclerosis	assisted	1	210	63.64
 2010	multiple_sclerosis	assisted	2	12	3.636
@@ -3487,23 +3033,6 @@ year	group	variable	value	deaths	pct
 2011	epilepsy	place	4	49	2.333
 2011	epilepsy	place	5	92	4.381
 2011	epilepsy	place	9	8	0.381
-2011	huntington	assisted		6	11.32
-2011	huntington	assisted	1	35	66.04
-2011	huntington	assisted	2	6	11.32
-2011	huntington	assisted	9	6	11.32
-2011	huntington	autopsy		8	15.09
-2011	huntington	autopsy	1	2	3.774
-2011	huntington	autopsy	2	40	75.47
-2011	huntington	autopsy	9	3	5.66
-2011	huntington	certifier		3	5.66
-2011	huntington	certifier	1	19	35.85
-2011	huntington	certifier	2	18	33.96
-2011	huntington	certifier	4	3	5.66
-2011	huntington	certifier	5	10	18.87
-2011	huntington	place	1	27	50.94
-2011	huntington	place	2	2	3.774
-2011	huntington	place	3	21	39.62
-2011	huntington	place	5	3	5.66
 2011	ill_defined	assisted		34089	43.5
 2011	ill_defined	assisted	1	14587	18.61
 2011	ill_defined	assisted	2	17193	21.94
@@ -3524,26 +3053,6 @@ year	group	variable	value	deaths	pct
 2011	ill_defined	place	4	3102	3.959
 2011	ill_defined	place	5	4431	5.654
 2011	ill_defined	place	9	456	0.5819
-2011	motor_neuron	assisted		216	21.41
-2011	motor_neuron	assisted	1	705	69.87
-2011	motor_neuron	assisted	2	35	3.469
-2011	motor_neuron	assisted	9	53	5.253
-2011	motor_neuron	autopsy		196	19.43
-2011	motor_neuron	autopsy	1	15	1.487
-2011	motor_neuron	autopsy	2	761	75.42
-2011	motor_neuron	autopsy	9	37	3.667
-2011	motor_neuron	certifier		72	7.136
-2011	motor_neuron	certifier	1	446	44.2
-2011	motor_neuron	certifier	2	324	32.11
-2011	motor_neuron	certifier	3	1	0.09911
-2011	motor_neuron	certifier	4	34	3.37
-2011	motor_neuron	certifier	5	132	13.08
-2011	motor_neuron	place	1	737	73.04
-2011	motor_neuron	place	2	28	2.775
-2011	motor_neuron	place	3	224	22.2
-2011	motor_neuron	place	4	3	0.2973
-2011	motor_neuron	place	5	15	1.487
-2011	motor_neuron	place	9	2	0.1982
 2011	multiple_sclerosis	assisted		78	22.29
 2011	multiple_sclerosis	assisted	1	223	63.71
 2011	multiple_sclerosis	assisted	2	20	5.714
@@ -3740,23 +3249,6 @@ year	group	variable	value	deaths	pct
 2012	epilepsy	place	4	55	2.453
 2012	epilepsy	place	5	91	4.059
 2012	epilepsy	place	9	5	0.223
-2012	huntington	assisted		18	27.69
-2012	huntington	assisted	1	40	61.54
-2012	huntington	assisted	2	3	4.615
-2012	huntington	assisted	9	4	6.154
-2012	huntington	autopsy		18	27.69
-2012	huntington	autopsy	1	1	1.538
-2012	huntington	autopsy	2	44	67.69
-2012	huntington	autopsy	9	2	3.077
-2012	huntington	certifier		10	15.38
-2012	huntington	certifier	1	23	35.38
-2012	huntington	certifier	2	17	26.15
-2012	huntington	certifier	4	5	7.692
-2012	huntington	certifier	5	10	15.38
-2012	huntington	place	1	31	47.69
-2012	huntington	place	2	5	7.692
-2012	huntington	place	3	24	36.92
-2012	huntington	place	5	5	7.692
 2012	ill_defined	assisted		32853	43.84
 2012	ill_defined	assisted	1	14660	19.56
 2012	ill_defined	assisted	2	15948	21.28
@@ -3777,26 +3269,6 @@ year	group	variable	value	deaths	pct
 2012	ill_defined	place	4	3067	4.093
 2012	ill_defined	place	5	4176	5.573
 2012	ill_defined	place	9	435	0.5805
-2012	motor_neuron	assisted		267	24.86
-2012	motor_neuron	assisted	1	738	68.72
-2012	motor_neuron	assisted	2	27	2.514
-2012	motor_neuron	assisted	9	42	3.911
-2012	motor_neuron	autopsy		273	25.42
-2012	motor_neuron	autopsy	1	20	1.862
-2012	motor_neuron	autopsy	2	751	69.93
-2012	motor_neuron	autopsy	9	30	2.793
-2012	motor_neuron	certifier		102	9.497
-2012	motor_neuron	certifier	1	400	37.24
-2012	motor_neuron	certifier	2	338	31.47
-2012	motor_neuron	certifier	3	4	0.3724
-2012	motor_neuron	certifier	4	42	3.911
-2012	motor_neuron	certifier	5	188	17.5
-2012	motor_neuron	place	1	777	72.35
-2012	motor_neuron	place	2	31	2.886
-2012	motor_neuron	place	3	251	23.37
-2012	motor_neuron	place	4	2	0.1862
-2012	motor_neuron	place	5	12	1.117
-2012	motor_neuron	place	9	1	0.09311
 2012	multiple_sclerosis	assisted		105	28.69
 2012	multiple_sclerosis	assisted	1	226	61.75
 2012	multiple_sclerosis	assisted	2	20	5.464
@@ -3992,23 +3464,6 @@ year	group	variable	value	deaths	pct
 2013	epilepsy	place	4	48	2.014
 2013	epilepsy	place	5	104	4.364
 2013	epilepsy	place	9	3	0.1259
-2013	huntington	assisted		32	35.56
-2013	huntington	assisted	1	51	56.67
-2013	huntington	assisted	2	4	4.444
-2013	huntington	assisted	9	3	3.333
-2013	huntington	autopsy		30	33.33
-2013	huntington	autopsy	1	6	6.667
-2013	huntington	autopsy	2	52	57.78
-2013	huntington	autopsy	9	2	2.222
-2013	huntington	certifier		19	21.11
-2013	huntington	certifier	1	25	27.78
-2013	huntington	certifier	2	16	17.78
-2013	huntington	certifier	4	11	12.22
-2013	huntington	certifier	5	19	21.11
-2013	huntington	place	1	42	46.67
-2013	huntington	place	2	4	4.444
-2013	huntington	place	3	39	43.33
-2013	huntington	place	5	5	5.556
 2013	ill_defined	assisted		30918	43.06
 2013	ill_defined	assisted	1	13766	19.17
 2013	ill_defined	assisted	2	16168	22.52
@@ -4029,26 +3484,6 @@ year	group	variable	value	deaths	pct
 2013	ill_defined	place	4	2915	4.06
 2013	ill_defined	place	5	4428	6.167
 2013	ill_defined	place	9	481	0.6699
-2013	motor_neuron	assisted		309	27.25
-2013	motor_neuron	assisted	1	735	64.81
-2013	motor_neuron	assisted	2	32	2.822
-2013	motor_neuron	assisted	9	58	5.115
-2013	motor_neuron	autopsy		303	26.72
-2013	motor_neuron	autopsy	1	35	3.086
-2013	motor_neuron	autopsy	2	753	66.4
-2013	motor_neuron	autopsy	9	43	3.792
-2013	motor_neuron	certifier		102	8.995
-2013	motor_neuron	certifier	1	409	36.07
-2013	motor_neuron	certifier	2	353	31.13
-2013	motor_neuron	certifier	3	6	0.5291
-2013	motor_neuron	certifier	4	50	4.409
-2013	motor_neuron	certifier	5	214	18.87
-2013	motor_neuron	place	1	772	68.08
-2013	motor_neuron	place	2	44	3.88
-2013	motor_neuron	place	3	290	25.57
-2013	motor_neuron	place	4	4	0.3527
-2013	motor_neuron	place	5	22	1.94
-2013	motor_neuron	place	9	2	0.1764
 2013	multiple_sclerosis	assisted		73	23.03
 2013	multiple_sclerosis	assisted	1	221	69.72
 2013	multiple_sclerosis	assisted	2	10	3.155
@@ -4247,23 +3682,6 @@ year	group	variable	value	deaths	pct
 2014	epilepsy	place	4	44	1.906
 2014	epilepsy	place	5	77	3.335
 2014	epilepsy	place	9	5	0.2165
-2014	huntington	assisted		25	28.74
-2014	huntington	assisted	1	50	57.47
-2014	huntington	assisted	2	4	4.598
-2014	huntington	assisted	9	8	9.195
-2014	huntington	autopsy		22	25.29
-2014	huntington	autopsy	1	7	8.046
-2014	huntington	autopsy	2	54	62.07
-2014	huntington	autopsy	9	4	4.598
-2014	huntington	certifier		7	8.046
-2014	huntington	certifier	1	25	28.74
-2014	huntington	certifier	2	22	25.29
-2014	huntington	certifier	3	1	1.149
-2014	huntington	certifier	4	10	11.49
-2014	huntington	certifier	5	22	25.29
-2014	huntington	place	1	48	55.17
-2014	huntington	place	2	2	2.299
-2014	huntington	place	3	37	42.53
 2014	ill_defined	assisted		30187	42.4
 2014	ill_defined	assisted	1	13802	19.39
 2014	ill_defined	assisted	2	16869	23.7
@@ -4286,26 +3704,6 @@ year	group	variable	value	deaths	pct
 2014	ill_defined	place	5	4327	6.078
 2014	ill_defined	place	6	3	0.004214
 2014	ill_defined	place	9	436	0.6124
-2014	motor_neuron	assisted		321	27.48
-2014	motor_neuron	assisted	1	746	63.87
-2014	motor_neuron	assisted	2	28	2.397
-2014	motor_neuron	assisted	9	73	6.25
-2014	motor_neuron	autopsy		323	27.65
-2014	motor_neuron	autopsy	1	34	2.911
-2014	motor_neuron	autopsy	2	756	64.73
-2014	motor_neuron	autopsy	9	55	4.709
-2014	motor_neuron	certifier		95	8.134
-2014	motor_neuron	certifier	1	426	36.47
-2014	motor_neuron	certifier	2	364	31.16
-2014	motor_neuron	certifier	3	3	0.2568
-2014	motor_neuron	certifier	4	46	3.938
-2014	motor_neuron	certifier	5	234	20.03
-2014	motor_neuron	place	1	823	70.46
-2014	motor_neuron	place	2	45	3.853
-2014	motor_neuron	place	3	280	23.97
-2014	motor_neuron	place	4	3	0.2568
-2014	motor_neuron	place	5	15	1.284
-2014	motor_neuron	place	9	2	0.1712
 2014	multiple_sclerosis	assisted		90	27.52
 2014	multiple_sclerosis	assisted	1	212	64.83
 2014	multiple_sclerosis	assisted	2	16	4.893
@@ -4503,24 +3901,6 @@ year	group	variable	value	deaths	pct
 2015	epilepsy	place	4	46	1.853
 2015	epilepsy	place	5	82	3.304
 2015	epilepsy	place	9	1	0.04029
-2015	huntington	assisted		29	30.21
-2015	huntington	assisted	1	56	58.33
-2015	huntington	assisted	2	6	6.25
-2015	huntington	assisted	9	5	5.208
-2015	huntington	autopsy		31	32.29
-2015	huntington	autopsy	1	4	4.167
-2015	huntington	autopsy	2	59	61.46
-2015	huntington	autopsy	9	2	2.083
-2015	huntington	certifier		10	10.42
-2015	huntington	certifier	1	32	33.33
-2015	huntington	certifier	2	20	20.83
-2015	huntington	certifier	3	4	4.167
-2015	huntington	certifier	4	7	7.292
-2015	huntington	certifier	5	23	23.96
-2015	huntington	place	1	47	48.96
-2015	huntington	place	2	7	7.292
-2015	huntington	place	3	38	39.58
-2015	huntington	place	5	4	4.167
 2015	ill_defined	assisted		29577	41.24
 2015	ill_defined	assisted	1	14453	20.15
 2015	ill_defined	assisted	2	17300	24.12
@@ -4542,26 +3922,6 @@ year	group	variable	value	deaths	pct
 2015	ill_defined	place	5	4243	5.917
 2015	ill_defined	place	6	24	0.03347
 2015	ill_defined	place	9	381	0.5313
-2015	motor_neuron	assisted		364	28.91
-2015	motor_neuron	assisted	1	782	62.11
-2015	motor_neuron	assisted	2	44	3.495
-2015	motor_neuron	assisted	9	69	5.481
-2015	motor_neuron	autopsy		364	28.91
-2015	motor_neuron	autopsy	1	42	3.336
-2015	motor_neuron	autopsy	2	816	64.81
-2015	motor_neuron	autopsy	9	37	2.939
-2015	motor_neuron	certifier		151	11.99
-2015	motor_neuron	certifier	1	442	35.11
-2015	motor_neuron	certifier	2	338	26.85
-2015	motor_neuron	certifier	3	12	0.9531
-2015	motor_neuron	certifier	4	58	4.607
-2015	motor_neuron	certifier	5	258	20.49
-2015	motor_neuron	place	1	876	69.58
-2015	motor_neuron	place	2	74	5.878
-2015	motor_neuron	place	3	292	23.19
-2015	motor_neuron	place	5	15	1.191
-2015	motor_neuron	place	6	1	0.07943
-2015	motor_neuron	place	9	1	0.07943
 2015	multiple_sclerosis	assisted		79	25.24
 2015	multiple_sclerosis	assisted	1	194	61.98
 2015	multiple_sclerosis	assisted	2	17	5.431
@@ -4760,24 +4120,6 @@ year	group	variable	value	deaths	pct
 2016	epilepsy	place	4	25	0.959
 2016	epilepsy	place	5	72	2.762
 2016	epilepsy	place	9	1	0.03836
-2016	huntington	assisted		38	30.16
-2016	huntington	assisted	1	76	60.32
-2016	huntington	assisted	2	5	3.968
-2016	huntington	assisted	9	7	5.556
-2016	huntington	autopsy		37	29.37
-2016	huntington	autopsy	1	9	7.143
-2016	huntington	autopsy	2	78	61.9
-2016	huntington	autopsy	9	2	1.587
-2016	huntington	certifier		11	8.73
-2016	huntington	certifier	1	45	35.71
-2016	huntington	certifier	2	21	16.67
-2016	huntington	certifier	3	2	1.587
-2016	huntington	certifier	4	20	15.87
-2016	huntington	certifier	5	27	21.43
-2016	huntington	place	1	66	52.38
-2016	huntington	place	2	7	5.556
-2016	huntington	place	3	47	37.3
-2016	huntington	place	5	6	4.762
 2016	ill_defined	assisted		31856	41.99
 2016	ill_defined	assisted	1	15950	21.02
 2016	ill_defined	assisted	2	17116	22.56
@@ -4799,26 +4141,6 @@ year	group	variable	value	deaths	pct
 2016	ill_defined	place	5	4535	5.977
 2016	ill_defined	place	6	26	0.03427
 2016	ill_defined	place	9	291	0.3836
-2016	motor_neuron	assisted		361	26.76
-2016	motor_neuron	assisted	1	873	64.71
-2016	motor_neuron	assisted	2	36	2.669
-2016	motor_neuron	assisted	9	79	5.856
-2016	motor_neuron	autopsy		369	27.35
-2016	motor_neuron	autopsy	1	33	2.446
-2016	motor_neuron	autopsy	2	897	66.49
-2016	motor_neuron	autopsy	9	50	3.706
-2016	motor_neuron	certifier		109	8.08
-2016	motor_neuron	certifier	1	442	32.77
-2016	motor_neuron	certifier	2	403	29.87
-2016	motor_neuron	certifier	3	5	0.3706
-2016	motor_neuron	certifier	4	58	4.299
-2016	motor_neuron	certifier	5	332	24.61
-2016	motor_neuron	place	1	944	69.98
-2016	motor_neuron	place	2	67	4.967
-2016	motor_neuron	place	3	318	23.57
-2016	motor_neuron	place	4	1	0.07413
-2016	motor_neuron	place	5	18	1.334
-2016	motor_neuron	place	9	1	0.07413
 2016	multiple_sclerosis	assisted		92	30.46
 2016	multiple_sclerosis	assisted	1	176	58.28
 2016	multiple_sclerosis	assisted	2	18	5.96
@@ -5017,23 +4339,6 @@ year	group	variable	value	deaths	pct
 2017	epilepsy	place	4	45	1.557
 2017	epilepsy	place	5	97	3.355
 2017	epilepsy	place	9	2	0.06918
-2017	huntington	assisted		29	26.61
-2017	huntington	assisted	1	59	54.13
-2017	huntington	assisted	2	7	6.422
-2017	huntington	assisted	9	14	12.84
-2017	huntington	autopsy		29	26.61
-2017	huntington	autopsy	1	8	7.339
-2017	huntington	autopsy	2	66	60.55
-2017	huntington	autopsy	9	6	5.505
-2017	huntington	certifier		7	6.422
-2017	huntington	certifier	1	38	34.86
-2017	huntington	certifier	2	17	15.6
-2017	huntington	certifier	4	15	13.76
-2017	huntington	certifier	5	32	29.36
-2017	huntington	place	1	55	50.46
-2017	huntington	place	2	7	6.422
-2017	huntington	place	3	43	39.45
-2017	huntington	place	5	4	3.67
 2017	ill_defined	assisted		30591	42.59
 2017	ill_defined	assisted	1	14520	20.22
 2017	ill_defined	assisted	2	16213	22.57
@@ -5055,26 +4360,6 @@ year	group	variable	value	deaths	pct
 2017	ill_defined	place	5	4325	6.022
 2017	ill_defined	place	6	24	0.03342
 2017	ill_defined	place	9	193	0.2687
-2017	motor_neuron	assisted		376	26.72
-2017	motor_neuron	assisted	1	903	64.18
-2017	motor_neuron	assisted	2	57	4.051
-2017	motor_neuron	assisted	9	71	5.046
-2017	motor_neuron	autopsy		382	27.15
-2017	motor_neuron	autopsy	1	40	2.843
-2017	motor_neuron	autopsy	2	953	67.73
-2017	motor_neuron	autopsy	9	32	2.274
-2017	motor_neuron	certifier		119	8.458
-2017	motor_neuron	certifier	1	493	35.04
-2017	motor_neuron	certifier	2	380	27.01
-2017	motor_neuron	certifier	3	7	0.4975
-2017	motor_neuron	certifier	4	70	4.975
-2017	motor_neuron	certifier	5	338	24.02
-2017	motor_neuron	place	1	958	68.09
-2017	motor_neuron	place	2	74	5.259
-2017	motor_neuron	place	3	359	25.52
-2017	motor_neuron	place	4	1	0.07107
-2017	motor_neuron	place	5	14	0.995
-2017	motor_neuron	place	9	1	0.07107
 2017	multiple_sclerosis	assisted		93	30.69
 2017	multiple_sclerosis	assisted	1	170	56.11
 2017	multiple_sclerosis	assisted	2	18	5.941
@@ -5271,24 +4556,6 @@ year	group	variable	value	deaths	pct
 2018	epilepsy	place	4	47	1.528
 2018	epilepsy	place	5	105	3.415
 2018	epilepsy	place	9	4	0.1301
-2018	huntington	assisted		43	35.54
-2018	huntington	assisted	1	65	53.72
-2018	huntington	assisted	2	9	7.438
-2018	huntington	assisted	9	4	3.306
-2018	huntington	autopsy		40	33.06
-2018	huntington	autopsy	1	5	4.132
-2018	huntington	autopsy	2	75	61.98
-2018	huntington	autopsy	9	1	0.8264
-2018	huntington	certifier		4	3.306
-2018	huntington	certifier	1	40	33.06
-2018	huntington	certifier	2	24	19.83
-2018	huntington	certifier	4	8	6.612
-2018	huntington	certifier	5	45	37.19
-2018	huntington	place	1	67	55.37
-2018	huntington	place	2	6	4.959
-2018	huntington	place	3	45	37.19
-2018	huntington	place	4	1	0.8264
-2018	huntington	place	5	2	1.653
 2018	ill_defined	assisted		30141	42.75
 2018	ill_defined	assisted	1	14201	20.14
 2018	ill_defined	assisted	2	15874	22.51
@@ -5310,25 +4577,6 @@ year	group	variable	value	deaths	pct
 2018	ill_defined	place	5	4315	6.12
 2018	ill_defined	place	6	19	0.02695
 2018	ill_defined	place	9	190	0.2695
-2018	motor_neuron	assisted		424	28.06
-2018	motor_neuron	assisted	1	974	64.46
-2018	motor_neuron	assisted	2	48	3.177
-2018	motor_neuron	assisted	9	65	4.302
-2018	motor_neuron	autopsy		431	28.52
-2018	motor_neuron	autopsy	1	46	3.044
-2018	motor_neuron	autopsy	2	990	65.52
-2018	motor_neuron	autopsy	9	44	2.912
-2018	motor_neuron	certifier		111	7.346
-2018	motor_neuron	certifier	1	493	32.63
-2018	motor_neuron	certifier	2	444	29.38
-2018	motor_neuron	certifier	3	6	0.3971
-2018	motor_neuron	certifier	4	88	5.824
-2018	motor_neuron	certifier	5	369	24.42
-2018	motor_neuron	place	1	1021	67.57
-2018	motor_neuron	place	2	82	5.427
-2018	motor_neuron	place	3	383	25.35
-2018	motor_neuron	place	4	4	0.2647
-2018	motor_neuron	place	5	21	1.39
 2018	multiple_sclerosis	assisted		98	29.43
 2018	multiple_sclerosis	assisted	1	183	54.95
 2018	multiple_sclerosis	assisted	2	28	8.408
@@ -5526,24 +4774,6 @@ year	group	variable	value	deaths	pct
 2019	epilepsy	place	4	39	1.193
 2019	epilepsy	place	5	114	3.488
 2019	epilepsy	place	9	2	0.0612
-2019	huntington	assisted		49	32.89
-2019	huntington	assisted	1	78	52.35
-2019	huntington	assisted	2	11	7.383
-2019	huntington	assisted	9	11	7.383
-2019	huntington	autopsy		48	32.21
-2019	huntington	autopsy	1	7	4.698
-2019	huntington	autopsy	2	90	60.4
-2019	huntington	autopsy	9	4	2.685
-2019	huntington	certifier		7	4.698
-2019	huntington	certifier	1	39	26.17
-2019	huntington	certifier	2	39	26.17
-2019	huntington	certifier	3	2	1.342
-2019	huntington	certifier	4	12	8.054
-2019	huntington	certifier	5	50	33.56
-2019	huntington	place	1	80	53.69
-2019	huntington	place	2	12	8.054
-2019	huntington	place	3	51	34.23
-2019	huntington	place	5	6	4.027
 2019	ill_defined	assisted		32858	43.83
 2019	ill_defined	assisted	1	15678	20.91
 2019	ill_defined	assisted	2	16025	21.37
@@ -5565,25 +4795,6 @@ year	group	variable	value	deaths	pct
 2019	ill_defined	place	5	4616	6.157
 2019	ill_defined	place	6	41	0.05469
 2019	ill_defined	place	9	183	0.2441
-2019	motor_neuron	assisted		486	30.06
-2019	motor_neuron	assisted	1	1011	62.52
-2019	motor_neuron	assisted	2	55	3.401
-2019	motor_neuron	assisted	9	65	4.02
-2019	motor_neuron	autopsy		479	29.62
-2019	motor_neuron	autopsy	1	52	3.216
-2019	motor_neuron	autopsy	2	1050	64.94
-2019	motor_neuron	autopsy	9	36	2.226
-2019	motor_neuron	certifier		105	6.494
-2019	motor_neuron	certifier	1	582	35.99
-2019	motor_neuron	certifier	2	421	26.04
-2019	motor_neuron	certifier	3	3	0.1855
-2019	motor_neuron	certifier	4	95	5.875
-2019	motor_neuron	certifier	5	411	25.42
-2019	motor_neuron	place	1	1067	65.99
-2019	motor_neuron	place	2	74	4.576
-2019	motor_neuron	place	3	447	27.64
-2019	motor_neuron	place	4	1	0.06184
-2019	motor_neuron	place	5	28	1.732
 2019	multiple_sclerosis	assisted		90	32.26
 2019	multiple_sclerosis	assisted	1	162	58.06
 2019	multiple_sclerosis	assisted	2	8	2.867
@@ -5781,23 +4992,6 @@ year	group	variable	value	deaths	pct
 2020	epilepsy	place	4	63	1.635
 2020	epilepsy	place	5	137	3.555
 2020	epilepsy	place	9	4	0.1038
-2020	huntington	assisted		50	32.68
-2020	huntington	assisted	1	84	54.9
-2020	huntington	assisted	2	12	7.843
-2020	huntington	assisted	9	7	4.575
-2020	huntington	autopsy		46	30.07
-2020	huntington	autopsy	1	8	5.229
-2020	huntington	autopsy	2	99	64.71
-2020	huntington	certifier		10	6.536
-2020	huntington	certifier	1	51	33.33
-2020	huntington	certifier	2	32	20.92
-2020	huntington	certifier	3	1	0.6536
-2020	huntington	certifier	4	15	9.804
-2020	huntington	certifier	5	44	28.76
-2020	huntington	place	1	71	46.41
-2020	huntington	place	2	13	8.497
-2020	huntington	place	3	62	40.52
-2020	huntington	place	5	7	4.575
 2020	ill_defined	assisted		38934	43.09
 2020	ill_defined	assisted	1	18168	20.11
 2020	ill_defined	assisted	2	21304	23.58
@@ -5819,25 +5013,6 @@ year	group	variable	value	deaths	pct
 2020	ill_defined	place	5	5059	5.6
 2020	ill_defined	place	6	50	0.05534
 2020	ill_defined	place	9	253	0.28
-2020	motor_neuron	assisted		486	29.35
-2020	motor_neuron	assisted	1	1027	62.02
-2020	motor_neuron	assisted	2	76	4.589
-2020	motor_neuron	assisted	9	67	4.046
-2020	motor_neuron	autopsy		482	29.11
-2020	motor_neuron	autopsy	1	24	1.449
-2020	motor_neuron	autopsy	2	1095	66.12
-2020	motor_neuron	autopsy	9	55	3.321
-2020	motor_neuron	certifier		131	7.911
-2020	motor_neuron	certifier	1	551	33.27
-2020	motor_neuron	certifier	2	423	25.54
-2020	motor_neuron	certifier	3	3	0.1812
-2020	motor_neuron	certifier	4	87	5.254
-2020	motor_neuron	certifier	5	461	27.84
-2020	motor_neuron	place	1	1001	60.45
-2020	motor_neuron	place	2	88	5.314
-2020	motor_neuron	place	3	538	32.49
-2020	motor_neuron	place	4	3	0.1812
-2020	motor_neuron	place	5	26	1.57
 2020	multiple_sclerosis	assisted		97	32.23
 2020	multiple_sclerosis	assisted	1	167	55.48
 2020	multiple_sclerosis	assisted	2	26	8.638
@@ -6036,24 +5211,6 @@ year	group	variable	value	deaths	pct
 2021	epilepsy	place	4	53	1.272
 2021	epilepsy	place	5	129	3.095
 2021	epilepsy	place	9	7	0.1679
-2021	huntington	assisted		56	29.63
-2021	huntington	assisted	1	103	54.5
-2021	huntington	assisted	2	18	9.524
-2021	huntington	assisted	9	12	6.349
-2021	huntington	autopsy		47	24.87
-2021	huntington	autopsy	1	7	3.704
-2021	huntington	autopsy	2	129	68.25
-2021	huntington	autopsy	9	6	3.175
-2021	huntington	certifier		18	9.524
-2021	huntington	certifier	1	48	25.4
-2021	huntington	certifier	2	48	25.4
-2021	huntington	certifier	3	1	0.5291
-2021	huntington	certifier	4	21	11.11
-2021	huntington	certifier	5	53	28.04
-2021	huntington	place	1	88	46.56
-2021	huntington	place	2	14	7.407
-2021	huntington	place	3	78	41.27
-2021	huntington	place	5	9	4.762
 2021	ill_defined	assisted		41112	43.67
 2021	ill_defined	assisted	1	18980	20.16
 2021	ill_defined	assisted	2	21983	23.35
@@ -6075,25 +5232,6 @@ year	group	variable	value	deaths	pct
 2021	ill_defined	place	5	5373	5.708
 2021	ill_defined	place	6	17	0.01806
 2021	ill_defined	place	9	266	0.2826
-2021	motor_neuron	assisted		590	32.94
-2021	motor_neuron	assisted	1	1048	58.51
-2021	motor_neuron	assisted	2	74	4.132
-2021	motor_neuron	assisted	9	79	4.411
-2021	motor_neuron	autopsy		575	32.1
-2021	motor_neuron	autopsy	1	20	1.117
-2021	motor_neuron	autopsy	2	1147	64.04
-2021	motor_neuron	autopsy	9	49	2.736
-2021	motor_neuron	certifier		146	8.152
-2021	motor_neuron	certifier	1	599	33.45
-2021	motor_neuron	certifier	2	435	24.29
-2021	motor_neuron	certifier	3	5	0.2792
-2021	motor_neuron	certifier	4	93	5.193
-2021	motor_neuron	certifier	5	513	28.64
-2021	motor_neuron	place	1	1040	58.07
-2021	motor_neuron	place	2	133	7.426
-2021	motor_neuron	place	3	590	32.94
-2021	motor_neuron	place	4	3	0.1675
-2021	motor_neuron	place	5	25	1.396
 2021	multiple_sclerosis	assisted		102	32.48
 2021	multiple_sclerosis	assisted	1	175	55.73
 2021	multiple_sclerosis	assisted	2	20	6.369
@@ -6291,25 +5429,6 @@ year	group	variable	value	deaths	pct
 2022	epilepsy	place	4	50	1.096
 2022	epilepsy	place	5	152	3.332
 2022	epilepsy	place	9	4	0.08768
-2022	huntington	assisted		59	31.05
-2022	huntington	assisted	1	104	54.74
-2022	huntington	assisted	2	18	9.474
-2022	huntington	assisted	9	9	4.737
-2022	huntington	autopsy		56	29.47
-2022	huntington	autopsy	1	8	4.211
-2022	huntington	autopsy	2	123	64.74
-2022	huntington	autopsy	9	3	1.579
-2022	huntington	certifier		14	7.368
-2022	huntington	certifier	1	64	33.68
-2022	huntington	certifier	2	35	18.42
-2022	huntington	certifier	3	2	1.053
-2022	huntington	certifier	4	19	10
-2022	huntington	certifier	5	56	29.47
-2022	huntington	place	1	99	52.11
-2022	huntington	place	2	10	5.263
-2022	huntington	place	3	70	36.84
-2022	huntington	place	4	1	0.5263
-2022	huntington	place	5	10	5.263
 2022	ill_defined	assisted		35021	42.4
 2022	ill_defined	assisted	1	17348	21
 2022	ill_defined	assisted	2	19557	23.68
@@ -6331,26 +5450,6 @@ year	group	variable	value	deaths	pct
 2022	ill_defined	place	5	5301	6.418
 2022	ill_defined	place	6	14	0.01695
 2022	ill_defined	place	9	209	0.253
-2022	motor_neuron	assisted		604	32.39
-2022	motor_neuron	assisted	1	1099	58.93
-2022	motor_neuron	assisted	2	84	4.504
-2022	motor_neuron	assisted	9	78	4.182
-2022	motor_neuron	autopsy		579	31.05
-2022	motor_neuron	autopsy	1	45	2.413
-2022	motor_neuron	autopsy	2	1191	63.86
-2022	motor_neuron	autopsy	9	50	2.681
-2022	motor_neuron	certifier		142	7.614
-2022	motor_neuron	certifier	1	666	35.71
-2022	motor_neuron	certifier	2	425	22.79
-2022	motor_neuron	certifier	3	8	0.429
-2022	motor_neuron	certifier	4	87	4.665
-2022	motor_neuron	certifier	5	537	28.79
-2022	motor_neuron	place	1	1142	61.23
-2022	motor_neuron	place	2	130	6.971
-2022	motor_neuron	place	3	558	29.92
-2022	motor_neuron	place	4	5	0.2681
-2022	motor_neuron	place	5	27	1.448
-2022	motor_neuron	place	9	3	0.1609
 2022	multiple_sclerosis	assisted		98	30.15
 2022	multiple_sclerosis	assisted	1	186	57.23
 2022	multiple_sclerosis	assisted	2	22	6.769
@@ -6549,24 +5648,6 @@ year	group	variable	value	deaths	pct
 2023	epilepsy	place	4	61	1.283
 2023	epilepsy	place	5	144	3.03
 2023	epilepsy	place	9	2	0.04208
-2023	huntington	assisted		65	32.18
-2023	huntington	assisted	1	107	52.97
-2023	huntington	assisted	2	15	7.426
-2023	huntington	assisted	9	15	7.426
-2023	huntington	autopsy		58	28.71
-2023	huntington	autopsy	1	10	4.95
-2023	huntington	autopsy	2	125	61.88
-2023	huntington	autopsy	9	9	4.455
-2023	huntington	certifier		11	5.446
-2023	huntington	certifier	1	70	34.65
-2023	huntington	certifier	2	33	16.34
-2023	huntington	certifier	3	2	0.9901
-2023	huntington	certifier	4	24	11.88
-2023	huntington	certifier	5	62	30.69
-2023	huntington	place	1	95	47.03
-2023	huntington	place	2	13	6.436
-2023	huntington	place	3	84	41.58
-2023	huntington	place	5	10	4.95
 2023	ill_defined	assisted		29916	42.06
 2023	ill_defined	assisted	1	15139	21.28
 2023	ill_defined	assisted	2	17254	24.26
@@ -6588,25 +5669,6 @@ year	group	variable	value	deaths	pct
 2023	ill_defined	place	5	5157	7.25
 2023	ill_defined	place	6	29	0.04077
 2023	ill_defined	place	9	245	0.3444
-2023	motor_neuron	assisted		564	29.5
-2023	motor_neuron	assisted	1	1175	61.45
-2023	motor_neuron	assisted	2	87	4.55
-2023	motor_neuron	assisted	9	86	4.498
-2023	motor_neuron	autopsy		554	28.97
-2023	motor_neuron	autopsy	1	48	2.51
-2023	motor_neuron	autopsy	2	1248	65.27
-2023	motor_neuron	autopsy	9	62	3.243
-2023	motor_neuron	certifier		114	5.962
-2023	motor_neuron	certifier	1	668	34.94
-2023	motor_neuron	certifier	2	498	26.05
-2023	motor_neuron	certifier	3	6	0.3138
-2023	motor_neuron	certifier	4	118	6.172
-2023	motor_neuron	certifier	5	508	26.57
-2023	motor_neuron	place	1	1243	65.01
-2023	motor_neuron	place	2	112	5.858
-2023	motor_neuron	place	3	530	27.72
-2023	motor_neuron	place	4	1	0.0523
-2023	motor_neuron	place	5	26	1.36
 2023	multiple_sclerosis	assisted		99	30.46
 2023	multiple_sclerosis	assisted	1	180	55.38
 2023	multiple_sclerosis	assisted	2	23	7.077
@@ -6804,24 +5866,6 @@ year	group	variable	value	deaths	pct
 2024	epilepsy	place	3	1820	36.11
 2024	epilepsy	place	4	66	1.31
 2024	epilepsy	place	5	160	3.175
-2024	huntington	assisted		61	29.05
-2024	huntington	assisted	1	123	58.57
-2024	huntington	assisted	2	14	6.667
-2024	huntington	assisted	9	12	5.714
-2024	huntington	autopsy		59	28.1
-2024	huntington	autopsy	1	10	4.762
-2024	huntington	autopsy	2	134	63.81
-2024	huntington	autopsy	9	7	3.333
-2024	huntington	certifier		19	9.048
-2024	huntington	certifier	1	89	42.38
-2024	huntington	certifier	2	34	16.19
-2024	huntington	certifier	3	2	0.9524
-2024	huntington	certifier	4	19	9.048
-2024	huntington	certifier	5	47	22.38
-2024	huntington	place	1	98	46.67
-2024	huntington	place	2	24	11.43
-2024	huntington	place	3	82	39.05
-2024	huntington	place	5	6	2.857
 2024	ill_defined	assisted		28140	40.73
 2024	ill_defined	assisted	1	15030	21.75
 2024	ill_defined	assisted	2	16983	24.58
@@ -6843,26 +5887,6 @@ year	group	variable	value	deaths	pct
 2024	ill_defined	place	5	5281	7.644
 2024	ill_defined	place	6	7	0.01013
 2024	ill_defined	place	9	225	0.3257
-2024	motor_neuron	assisted		587	29.42
-2024	motor_neuron	assisted	1	1234	61.85
-2024	motor_neuron	assisted	2	79	3.96
-2024	motor_neuron	assisted	9	95	4.762
-2024	motor_neuron	autopsy		578	28.97
-2024	motor_neuron	autopsy	1	45	2.256
-2024	motor_neuron	autopsy	2	1324	66.37
-2024	motor_neuron	autopsy	9	48	2.406
-2024	motor_neuron	certifier		99	4.962
-2024	motor_neuron	certifier	1	780	39.1
-2024	motor_neuron	certifier	2	461	23.11
-2024	motor_neuron	certifier	3	7	0.3509
-2024	motor_neuron	certifier	4	108	5.414
-2024	motor_neuron	certifier	5	540	27.07
-2024	motor_neuron	place	1	1323	66.32
-2024	motor_neuron	place	2	131	6.566
-2024	motor_neuron	place	3	507	25.41
-2024	motor_neuron	place	4	4	0.2005
-2024	motor_neuron	place	5	29	1.454
-2024	motor_neuron	place	9	1	0.05013
 2024	multiple_sclerosis	assisted		103	30.93
 2024	multiple_sclerosis	assisted	1	189	56.76
 2024	multiple_sclerosis	assisted	2	20	6.006

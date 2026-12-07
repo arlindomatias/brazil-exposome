@@ -215,60 +215,6 @@ dementia_any_mention	Non-Alzheimer dementia, any mention	South	male	without_covi
 dementia_any_mention	Non-Alzheimer dementia, any mention	South	female	main	2000-2024	25	4	3	2010,2013,2019	6.1822	2000-2019	7.0512	6.2543	7.8540	-0.2937
 dementia_any_mention	Non-Alzheimer dementia, any mention	South	female	pre_covid	2000-2019	20	3	2	2010,2013	6.9037	2000-2019	6.9037	6.2402	7.5713	-0.4238
 dementia_any_mention	Non-Alzheimer dementia, any mention	South	female	without_covid_years	2000-2024	22	3	3	2010,2013,2019	6.0697	2000-2019	6.8585	6.0766	7.6462	-0.4011
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	main	2000-2024	25	4	2	2009,2022	3.3515	2000-2019	3.8045	3.5641	4.0454	-0.3954
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	pre_covid	2000-2019	20	3	1	2009	3.8472	2000-2019	3.8472	3.5824	4.1127	-0.3817
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	without_covid_years	2000-2024	22	3	1	2012	3.3760	2000-2019	3.6523	3.4060	3.8992	-0.1973
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	main	2000-2024	25	4	2	2002,2008	3.1882	2000-2019	3.2769	2.6837	3.8735	-0.2111
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	pre_covid	2000-2019	20	3	2	2002,2008	3.2677	2000-2019	3.2677	2.6655	3.8734	-0.4016
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	without_covid_years	2000-2024	22	3	2	2002,2008	3.0869	2000-2019	3.1983	2.6467	3.7528	-0.4095
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	main	2000-2024	25	4	1	2013	3.2894	2000-2019	3.6488	3.3293	3.9694	-0.4228
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	pre_covid	2000-2019	20	3	1	2006	4.0669	2000-2019	4.0669	3.6211	4.5145	-0.4621
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	without_covid_years	2000-2024	22	3	1	2013	3.3344	2000-2019	3.6801	3.3356	4.0257	-0.3419
-motor_neuron	Motor neuron disease and spinal muscular atrophy	North	all	main	2000-2024	25	4	1	2012	6.5074	2000-2019	7.2506	5.4618	9.0697	-0.2600
-motor_neuron	Motor neuron disease and spinal muscular atrophy	North	all	pre_covid	2000-2019	20	3	0		6.6634	2000-2019	6.6634	4.6377	8.7283	-0.1223
-motor_neuron	Motor neuron disease and spinal muscular atrophy	North	all	without_covid_years	2000-2024	22	3	1	2012	6.2697	2000-2019	7.0995	5.2453	8.9863	-0.2422
-motor_neuron	Motor neuron disease and spinal muscular atrophy	North	male	main	2000-2024	25	4	0		5.3014	2000-2019	5.3014	3.9332	6.6877	-0.0975
-motor_neuron	Motor neuron disease and spinal muscular atrophy	North	male	pre_covid	2000-2019	20	3	0		6.2803	2000-2019	6.2803	4.0178	8.5920	-0.1403
-motor_neuron	Motor neuron disease and spinal muscular atrophy	North	male	without_covid_years	2000-2024	22	3	0		5.3485	2000-2019	5.3485	3.7487	6.9731	-0.0969
-motor_neuron	Motor neuron disease and spinal muscular atrophy	North	female	main	2000-2024	25	4	0		5.7547	2000-2019	5.7547	3.8257	7.7197	-0.1067
-motor_neuron	Motor neuron disease and spinal muscular atrophy	North	female	pre_covid	2000-2019	20	3	0		6.6482	2000-2019	6.6482	3.4420	9.9537	-0.0885
-motor_neuron	Motor neuron disease and spinal muscular atrophy	North	female	without_covid_years	2000-2024	22	3	1	2012	6.7042	2000-2019	7.9759	4.9692	11.0687	-0.2399
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	main	2000-2024	25	4	2	2008,2019	7.1907	2000-2019	8.6744	7.8152	9.5405	-0.1319
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	pre_covid	2000-2019	20	3	1	2008	8.6899	2000-2019	8.6899	7.7706	9.6171	-0.1051
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	without_covid_years	2000-2024	22	3	2	2008,2019	7.1631	2000-2019	8.7002	7.7628	9.6456	-0.0635
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	male	main	2000-2024	25	4	1	2009	7.7709	2000-2019	8.5369	7.4414	9.6435	0.0062
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	male	pre_covid	2000-2019	20	3	2	2009,2017	9.4421	2000-2019	9.4421	8.2726	10.6242	-0.2117
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	male	without_covid_years	2000-2024	22	3	1	2009	7.6997	2000-2019	8.4816	7.3113	9.6646	-0.0586
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	female	main	2000-2024	25	4	1	2017	6.3201	2000-2019	7.6423	6.7837	8.5079	0.0184
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	female	pre_covid	2000-2019	20	3	0		8.0321	2000-2019	8.0321	7.0451	9.0283	0.0240
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	female	without_covid_years	2000-2024	22	3	1	2018	6.2122	2000-2019	7.7990	6.8802	8.7256	-0.0043
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	all	main	2000-2024	25	4	1	2021	1.9459	2000-2019	3.3502	2.6732	4.0316	-0.3250
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	all	pre_covid	2000-2019	20	3	0		3.0806	2000-2019	3.0806	2.2585	3.9093	-0.3069
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	all	without_covid_years	2000-2024	22	3	1	2017	2.1333	2000-2019	2.9259	2.1182	3.7400	-0.4031
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	male	main	2000-2024	25	4	1	2020	1.8794	2000-2019	3.1909	2.1040	4.2895	-0.0654
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	male	pre_covid	2000-2019	20	3	0		2.8290	2000-2019	2.8290	1.6260	4.0462	-0.0313
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	male	without_covid_years	2000-2024	22	3	0		2.1601	2000-2019	2.1601	1.1416	3.1888	0.0181
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	female	main	2000-2024	25	4	0		2.8274	2000-2019	2.8274	1.6382	4.0306	0.3081
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	female	pre_covid	2000-2019	20	3	3	2002,2010,2013	4.6730	2000-2019	4.6730	1.8248	7.6010	-0.3133
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	female	without_covid_years	2000-2024	22	3	3	2002,2009,2012	3.9457	2000-2019	5.2381	2.3979	8.1570	-0.1283
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	main	2000-2024	25	4	2	2006,2017	2.8233	2000-2019	3.3552	2.9533	3.7587	-0.2220
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	pre_covid	2000-2019	20	3	1	2006	3.5037	2000-2019	3.5037	3.0485	3.9609	-0.1816
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	without_covid_years	2000-2024	22	3	2	2006,2017	2.8226	2000-2019	3.3572	2.9195	3.7967	-0.1833
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	male	main	2000-2024	25	4	1	2016	2.6784	2000-2019	3.0845	2.6406	3.5302	-0.0661
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	male	pre_covid	2000-2019	20	3	0		3.1428	2000-2019	3.1428	2.5744	3.7145	0.0583
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	male	without_covid_years	2000-2024	22	3	1	2016	2.5732	2000-2019	3.0211	2.5396	3.5048	-0.0802
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	female	main	2000-2024	25	4	1	2017	2.3570	2000-2019	2.9502	2.3949	3.5085	-0.3062
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	female	pre_covid	2000-2019	20	3	0		3.1844	2000-2019	3.1844	2.5670	3.8054	-0.2335
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	female	without_covid_years	2000-2024	22	3	1	2018	2.4478	2000-2019	3.1057	2.4987	3.7162	-0.2970
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	main	2000-2024	25	4	1	2020	2.4655	2000-2019	1.5401	0.8544	2.2306	-0.2358
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	pre_covid	2000-2019	20	3	0		1.5786	2000-2019	1.5786	0.7909	2.3724	-0.1791
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	without_covid_years	2000-2024	22	3	1	2017	2.2746	2000-2019	1.7102	0.9869	2.4387	-0.1959
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	male	main	2000-2024	25	4	0		2.4979	2000-2019	2.4979	1.6733	3.3292	0.0667
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	male	pre_covid	2000-2019	20	3	0		1.6434	2000-2019	1.6434	0.5778	2.7203	-0.1527
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	male	without_covid_years	2000-2024	22	3	0		2.2811	2000-2019	2.2811	1.4638	3.1049	-0.0599
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	female	main	2000-2024	25	4	1	2022	2.4219	2000-2019	1.4431	0.7413	2.1499	0.0113
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	female	pre_covid	2000-2019	20	3	0		1.6171	2000-2019	1.6171	0.6421	2.6017	0.0235
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	female	without_covid_years	2000-2024	22	3	0		2.1479	2000-2019	2.1479	1.3780	2.9235	0.0855
 multiple_sclerosis	Multiple sclerosis	Brazil	all	main	2000-2024	25	4	2	2012,2019	-1.5508	2000-2019	-2.1073	-2.5333	-1.6794	-0.2221
 multiple_sclerosis	Multiple sclerosis	Brazil	all	pre_covid	2000-2019	20	3	1	2012	-2.1368	2000-2019	-2.1368	-2.6339	-1.6372	-0.2158
 multiple_sclerosis	Multiple sclerosis	Brazil	all	without_covid_years	2000-2024	22	3	2	2012,2019	-1.6041	2000-2019	-2.1407	-2.6373	-1.6416	-0.2049
@@ -323,30 +269,6 @@ multiple_sclerosis	Multiple sclerosis	South	male	without_covid_years	2000-2024	2
 multiple_sclerosis	Multiple sclerosis	South	female	main	2000-2024	25	4	0		-2.6924	2000-2019	-2.6924	-3.5401	-1.8373	-0.1483
 multiple_sclerosis	Multiple sclerosis	South	female	pre_covid	2000-2019	20	3	0		-2.7942	2000-2019	-2.7942	-4.1249	-1.4450	-0.1305
 multiple_sclerosis	Multiple sclerosis	South	female	without_covid_years	2000-2024	22	3	0		-2.6040	2000-2019	-2.6040	-3.6133	-1.5841	-0.1444
-huntington	Huntington disease	Brazil	all	main	2000-2024	25	4	1	2016	9.1560	2000-2019	9.9780	8.8602	11.1073	-0.1038
-huntington	Huntington disease	Brazil	all	pre_covid	2000-2019	20	3	0		9.8199	2000-2019	9.8199	8.4727	11.1839	0.0374
-huntington	Huntington disease	Brazil	all	without_covid_years	2000-2024	22	3	1	2016	9.0133	2000-2019	9.8824	8.7440	11.0327	-0.1034
-huntington	Huntington disease	Brazil	male	main	2000-2024	25	4	0		9.0280	2000-2019	9.0280	8.1213	9.9424	-0.2006
-huntington	Huntington disease	Brazil	male	pre_covid	2000-2019	20	3	0		9.3398	2000-2019	9.3398	8.0315	10.6640	0.0358
-huntington	Huntington disease	Brazil	male	without_covid_years	2000-2024	22	3	0		8.8677	2000-2019	8.8677	7.9836	9.7591	-0.0664
-huntington	Huntington disease	Brazil	female	main	2000-2024	25	4	1	2016	9.1588	2000-2019	10.6214	8.8021	12.4712	-0.0366
-huntington	Huntington disease	Brazil	female	pre_covid	2000-2019	20	3	1	2016	9.8902	2000-2019	9.8902	7.8527	11.9662	-0.0462
-huntington	Huntington disease	Brazil	female	without_covid_years	2000-2024	22	3	1	2016	8.9673	2000-2019	10.4331	8.4990	12.4016	-0.0536
-huntington	Huntington disease	Southeast	all	main	2000-2024	25	4	0		7.6959	2000-2019	7.6959	6.7637	8.6363	0.0101
-huntington	Huntington disease	Southeast	all	pre_covid	2000-2019	20	3	0		7.7964	2000-2019	7.7964	6.3317	9.2813	-0.0533
-huntington	Huntington disease	Southeast	all	without_covid_years	2000-2024	22	3	0		7.4338	2000-2019	7.4338	6.4599	8.4166	-0.0004
-huntington	Huntington disease	Southeast	male	main	2000-2024	25	4	0		7.5576	2000-2019	7.5576	6.6157	8.5079	-0.2524
-huntington	Huntington disease	Southeast	male	pre_covid	2000-2019	20	3	0		7.1129	2000-2019	7.1129	5.6398	8.6065	-0.2564
-huntington	Huntington disease	Southeast	male	without_covid_years	2000-2024	22	3	0		7.4451	2000-2019	7.4451	6.4480	8.4516	-0.2728
-huntington	Huntington disease	Southeast	female	main	2000-2024	25	4	0		7.5722	2000-2019	7.5722	5.7944	9.3800	0.1365
-huntington	Huntington disease	Southeast	female	pre_covid	2000-2019	20	3	0		8.0585	2000-2019	8.0585	5.3277	10.8601	0.0662
-huntington	Huntington disease	Southeast	female	without_covid_years	2000-2024	22	3	0		7.0730	2000-2019	7.0730	5.2373	8.9408	0.1409
-huntington	Huntington disease	South	all	main	2000-2024	25	4	1	2008	10.5970	2000-2019	12.0007	9.0978	14.9808	-0.2629
-huntington	Huntington disease	South	all	pre_covid	2000-2019	20	3	1	2008	12.1571	2000-2019	12.1571	9.1192	15.2795	-0.2905
-huntington	Huntington disease	South	all	without_covid_years	2000-2024	22	3	1	2008	10.8161	2000-2019	12.1692	9.2671	15.1484	-0.2974
-huntington	Huntington disease	South	female	main	2000-2024	25	4	0		6.8654	2000-2019	6.8654	4.6452	9.1326	-0.2849
-huntington	Huntington disease	South	female	pre_covid	2000-2019	20	3	0		8.8192	2000-2019	8.8192	5.5568	12.1825	-0.4547
-huntington	Huntington disease	South	female	without_covid_years	2000-2024	22	3	0		7.6718	2000-2019	7.6718	5.2612	10.1375	-0.4531
 vascular_dementia	Vascular dementia	Brazil	all	main	2000-2024	25	4	2	2006,2021	5.3090	2000-2019	5.5012	3.8617	7.1667	-0.1012
 vascular_dementia	Vascular dementia	Brazil	all	pre_covid	2000-2019	20	3	1	2006	5.6178	2000-2019	5.6178	4.1918	7.0633	0.0203
 vascular_dementia	Vascular dementia	Brazil	all	without_covid_years	2000-2024	22	3	1	2006	4.7306	2000-2019	5.8453	4.3447	7.3676	0.2115

@@ -17,24 +17,12 @@ period	2008-2010	North	parkinson	Parkinson disease	85	3	3.529	7.929	2.353	388
 period	2008-2010	Northeast	parkinson	Parkinson disease	395	18	4.557	12.13	2.025	767.1
 period	2008-2010	South	parkinson	Parkinson disease	731	27	3.694	6.995	1.642	476.5
 period	2008-2010	Southeast	parkinson	Parkinson disease	949	47	4.953	9.809	5.058	1082
-period	2008-2010	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	3864	174	4.503	11.8	5.849	1237
-period	2008-2010	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	194	13	6.701	22.86	13.92	2106
-period	2008-2010	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	72	3	4.167	16.17	16.67	3424
-period	2008-2010	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	683	34	4.978	13.77	6.296	1120
-period	2008-2010	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	1129	33	2.923	8.78	3.986	962.1
-period	2008-2010	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	1786	91	5.095	11.57	5.543	1273
 period	2008-2010	Brazil	multiple_sclerosis	Multiple sclerosis	5045	106	2.101	8.239	1.526	607
 period	2008-2010	Center-West	multiple_sclerosis	Multiple sclerosis	371	7	1.887	8.42	2.426	622
 period	2008-2010	North	multiple_sclerosis	Multiple sclerosis	110	7	6.364	9.045	2.727	654.2
 period	2008-2010	Northeast	multiple_sclerosis	Multiple sclerosis	486	15	3.086	15.07	2.263	794.7
 period	2008-2010	South	multiple_sclerosis	Multiple sclerosis	1526	25	1.638	7.195	1.311	556.6
 period	2008-2010	Southeast	multiple_sclerosis	Multiple sclerosis	2552	52	2.038	7.501	1.332	597.2
-period	2008-2010	Brazil	huntington	Huntington disease	446	15	3.363	10.72	4.709	753.6
-period	2008-2010	Center-West	huntington	Huntington disease	24	0	0	9.125	0	443.7
-period	2008-2010	North	huntington	Huntington disease	10	0	0	12	10	1351
-period	2008-2010	Northeast	huntington	Huntington disease	123	2	1.626	12.67	6.504	1044
-period	2008-2010	South	huntington	Huntington disease	103	3	2.913	7.485	7.767	710.9
-period	2008-2010	Southeast	huntington	Huntington disease	186	10	5.376	11.36	2.151	592.8
 period	2008-2010	Brazil	vascular_dementia	Vascular dementia	1457	66	4.53	16.01	0.06863	752.4
 period	2008-2010	Center-West	vascular_dementia	Vascular dementia	225	1	0.4444	16.26	0	676
 period	2008-2010	North	vascular_dementia	Vascular dementia	65	0	0	14.31	0	547.5
@@ -83,24 +71,12 @@ period	2015-2019	North	parkinson	Parkinson disease	203	14	6.897	7.404	3.941	1713
 period	2015-2019	Northeast	parkinson	Parkinson disease	852	44	5.164	9.238	5.047	1421
 period	2015-2019	South	parkinson	Parkinson disease	1368	52	3.801	6.616	6.725	3434
 period	2015-2019	Southeast	parkinson	Parkinson disease	2350	119	5.064	8.654	9.617	4007
-period	2015-2019	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	6287	406	6.458	16.37	14.2	2908
-period	2015-2019	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	391	20	5.115	17.59	17.14	3008
-period	2015-2019	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	275	5	1.818	19.09	25.09	4273
-period	2015-2019	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	1364	62	4.545	18.12	14.59	2701
-period	2015-2019	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	1344	79	5.878	12.69	13.39	2379
-period	2015-2019	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	2913	240	8.239	16.82	12.98	3108
 period	2015-2019	Brazil	multiple_sclerosis	Multiple sclerosis	1.872e+04	157	0.8388	3.807	1.117	570.4
 period	2015-2019	Center-West	multiple_sclerosis	Multiple sclerosis	1943	12	0.6176	2.037	1.029	394.2
 period	2015-2019	North	multiple_sclerosis	Multiple sclerosis	389	9	2.314	12.43	6.941	1920
 period	2015-2019	Northeast	multiple_sclerosis	Multiple sclerosis	1218	25	2.053	10.3	1.724	861.5
 period	2015-2019	South	multiple_sclerosis	Multiple sclerosis	2649	41	1.548	6.151	1.435	765.2
 period	2015-2019	Southeast	multiple_sclerosis	Multiple sclerosis	1.252e+04	70	0.5592	2.686	0.8228	486.3
-period	2015-2019	Brazil	huntington	Huntington disease	481	26	5.405	13.97	5.198	1347
-period	2015-2019	Center-West	huntington	Huntington disease	33	3	9.091	9.879	9.091	605.9
-period	2015-2019	North	huntington	Huntington disease	26	2	7.692	14.23	3.846	1281
-period	2015-2019	Northeast	huntington	Huntington disease	105	5	4.762	14.86	7.619	2186
-period	2015-2019	South	huntington	Huntington disease	84	8	9.524	10.38	1.19	938.6
-period	2015-2019	Southeast	huntington	Huntington disease	233	8	3.433	15.42	5.15	1229
 period	2015-2019	Brazil	vascular_dementia	Vascular dementia	2040	233	11.42	13.98	0.2451	900.9
 period	2015-2019	Center-West	vascular_dementia	Vascular dementia	236	116	49.15	11.63	0.4237	949.8
 period	2015-2019	North	vascular_dementia	Vascular dementia	48	1	2.083	10.15	0	471.9
@@ -149,24 +125,12 @@ year	2008	North	parkinson	Parkinson disease	23	0	0	7.478	4.348	387.7
 year	2008	Northeast	parkinson	Parkinson disease	118	4	3.39	10.19	1.695	516.2
 year	2008	South	parkinson	Parkinson disease	243	6	2.469	7.276	1.646	422.4
 year	2008	Southeast	parkinson	Parkinson disease	338	18	5.325	10.8	1.775	589.2
-year	2008	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1338	54	4.036	11.26	4.783	860.9
-year	2008	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	53	6	11.32	16.72	7.547	1249
-year	2008	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	17	1	5.882	7.412	0	373.9
-year	2008	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	158	5	3.165	14.44	5.063	672.4
-year	2008	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	470	11	2.34	8.374	3.191	518.6
-year	2008	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	640	31	4.844	12.25	5.781	1140
 year	2008	Brazil	multiple_sclerosis	Multiple sclerosis	1682	51	3.032	9.158	1.189	551.8
 year	2008	Center-West	multiple_sclerosis	Multiple sclerosis	117	2	1.709	8.615	3.419	483.9
 year	2008	North	multiple_sclerosis	Multiple sclerosis	22	2	9.091	12.59	0	516.6
 year	2008	Northeast	multiple_sclerosis	Multiple sclerosis	160	5	3.125	17.12	1.875	685.8
 year	2008	South	multiple_sclerosis	Multiple sclerosis	549	17	3.097	7.658	0.9107	473.7
 year	2008	Southeast	multiple_sclerosis	Multiple sclerosis	834	25	2.998	8.603	0.9592	588
-year	2008	Brazil	huntington	Huntington disease	180	11	6.111	10.5	3.889	625.8
-year	2008	Center-West	huntington	Huntington disease	4	0	0	8.5	0	459.5
-year	2008	North	huntington	Huntington disease	5	0	0	12.2	20	2252
-year	2008	Northeast	huntington	Huntington disease	29	2	6.897	12.86	3.448	456.3
-year	2008	South	huntington	Huntington disease	40	2	5	8	5	632.6
-year	2008	Southeast	huntington	Huntington disease	102	7	6.863	10.8	2.941	598.2
 year	2008	Brazil	vascular_dementia	Vascular dementia	610	23	3.77	17	0	725.6
 year	2008	Center-West	vascular_dementia	Vascular dementia	19	0	0	8.421	0	272
 year	2008	North	vascular_dementia	Vascular dementia	33	0	0	19.21	0	652
@@ -215,24 +179,12 @@ year	2009	North	parkinson	Parkinson disease	35	2	5.714	8.857	0	388.6
 year	2009	Northeast	parkinson	Parkinson disease	137	5	3.65	12.8	3.65	1025
 year	2009	South	parkinson	Parkinson disease	277	11	3.971	6.498	1.805	478.3
 year	2009	Southeast	parkinson	Parkinson disease	294	14	4.762	9.289	2.041	833.9
-year	2009	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1258	67	5.326	11.24	6.121	1163
-year	2009	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	81	4	4.938	25.86	17.28	2575
-year	2009	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	22	1	4.545	13	13.64	1999
-year	2009	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	233	19	8.155	13.68	6.867	1120
-year	2009	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	363	13	3.581	8.044	3.857	866
-year	2009	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	559	30	5.367	10.1	5.367	1137
 year	2009	Brazil	multiple_sclerosis	Multiple sclerosis	1697	24	1.414	7.829	1.591	599.2
 year	2009	Center-West	multiple_sclerosis	Multiple sclerosis	140	0	0	8.779	2.143	700.4
 year	2009	North	multiple_sclerosis	Multiple sclerosis	39	1	2.564	7.282	0	369.9
 year	2009	Northeast	multiple_sclerosis	Multiple sclerosis	174	5	2.874	14.65	2.299	803.8
 year	2009	South	multiple_sclerosis	Multiple sclerosis	473	5	1.057	6.484	1.057	506.1
 year	2009	Southeast	multiple_sclerosis	Multiple sclerosis	871	13	1.493	7.068	1.722	602.9
-year	2009	Brazil	huntington	Huntington disease	147	0	0	9.973	4.082	584.5
-year	2009	Center-West	huntington	Huntington disease	11	0	0	8.455	0	416.9
-year	2009	North	huntington	Huntington disease	1	0	0	4	0	179.5
-year	2009	Northeast	huntington	Huntington disease	52	0	0	11.06	3.846	500.2
-year	2009	South	huntington	Huntington disease	36	0	0	7.417	11.11	845.5
-year	2009	Southeast	huntington	Huntington disease	47	0	0	11.21	0	525.7
 year	2009	Brazil	vascular_dementia	Vascular dementia	462	18	3.896	16.04	0	771.3
 year	2009	Center-West	vascular_dementia	Vascular dementia	116	1	0.8621	16.52	0	676.4
 year	2009	North	vascular_dementia	Vascular dementia	14	0	0	11.64	0	530.3
@@ -281,24 +233,12 @@ year	2010	North	parkinson	Parkinson disease	27	1	3.704	7.111	3.704	387.5
 year	2010	Northeast	parkinson	Parkinson disease	140	9	6.429	13.1	0.7143	726.2
 year	2010	South	parkinson	Parkinson disease	211	10	4.739	7.322	1.422	536.3
 year	2010	Southeast	parkinson	Parkinson disease	317	15	4.732	9.24	11.36	1836
-year	2010	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1268	53	4.18	12.92	6.703	1707
-year	2010	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	60	3	5	24.22	15	2231
-year	2010	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	33	1	3.03	22.79	27.27	5946
-year	2010	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	292	10	3.425	13.49	6.507	1362
-year	2010	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	296	9	3.041	10.33	5.405	1784
-year	2010	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	587	30	5.111	12.23	5.451	1548
 year	2010	Brazil	multiple_sclerosis	Multiple sclerosis	1666	31	1.861	7.728	1.801	670.7
 year	2010	Center-West	multiple_sclerosis	Multiple sclerosis	114	5	4.386	7.781	1.754	667.5
 year	2010	North	multiple_sclerosis	Multiple sclerosis	49	4	8.163	8.857	6.122	942.2
 year	2010	Northeast	multiple_sclerosis	Multiple sclerosis	152	5	3.289	13.38	2.632	899.1
 year	2010	South	multiple_sclerosis	Multiple sclerosis	504	3	0.5952	7.359	1.984	694.4
 year	2010	Southeast	multiple_sclerosis	Multiple sclerosis	847	14	1.653	6.861	1.299	600.3
-year	2010	Brazil	huntington	Huntington disease	119	4	3.361	11.98	6.723	1156
-year	2010	Center-West	huntington	Huntington disease	9	0	0	10.22	0	469.6
-year	2010	North	huntington	Huntington disease	4	0	0	13.75	0	517.7
-year	2010	Northeast	huntington	Huntington disease	42	0	0	14.55	11.9	2124
-year	2010	South	huntington	Huntington disease	27	1	3.704	6.815	7.407	647.3
-year	2010	Southeast	huntington	Huntington disease	37	3	8.108	13.08	2.703	663.1
 year	2010	Brazil	vascular_dementia	Vascular dementia	385	25	6.494	14.41	0.2597	772.4
 year	2010	Center-West	vascular_dementia	Vascular dementia	90	0	0	17.59	0	760.8
 year	2010	North	vascular_dementia	Vascular dementia	18	0	0	7.389	0	369.3
@@ -347,24 +287,12 @@ year	2011	North	parkinson	Parkinson disease	32	2	6.25	8.594	3.125	672
 year	2011	Northeast	parkinson	Parkinson disease	159	5	3.145	18.09	1.887	938.3
 year	2011	South	parkinson	Parkinson disease	227	8	3.524	6.498	0.8811	484.8
 year	2011	Southeast	parkinson	Parkinson disease	356	23	6.461	8.677	3.933	1338
-year	2011	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1307	56	4.285	14.02	8.416	1952
-year	2011	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	56	3	5.357	20.45	19.64	2976
-year	2011	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	35	0	0	12.57	11.43	3168
-year	2011	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	411	17	4.136	17.07	12.41	2496
-year	2011	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	256	10	3.906	9.605	5.859	1332
-year	2011	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	549	26	4.736	13.23	5.282	1652
 year	2011	Brazil	multiple_sclerosis	Multiple sclerosis	1793	28	1.562	7.822	1.84	672.7
 year	2011	Center-West	multiple_sclerosis	Multiple sclerosis	152	3	1.974	8.592	2.632	550.4
 year	2011	North	multiple_sclerosis	Multiple sclerosis	100	2	2	6.9	3	570.9
 year	2011	Northeast	multiple_sclerosis	Multiple sclerosis	163	4	2.454	12.4	4.908	851.1
 year	2011	South	multiple_sclerosis	Multiple sclerosis	478	5	1.046	6.833	0.8368	556.1
 year	2011	Southeast	multiple_sclerosis	Multiple sclerosis	900	14	1.556	7.49	1.556	734.3
-year	2011	Brazil	huntington	Huntington disease	127	6	4.724	11.93	8.661	1390
-year	2011	Center-West	huntington	Huntington disease	9	0	0	7.778	22.22	2054
-year	2011	North	huntington	Huntington disease	3	0	0	9	0	409.6
-year	2011	Northeast	huntington	Huntington disease	35	3	8.571	13.34	2.857	620.7
-year	2011	South	huntington	Huntington disease	28	1	3.571	7.893	3.571	688.8
-year	2011	Southeast	huntington	Huntington disease	52	2	3.846	14.04	13.46	2226
 year	2011	Brazil	vascular_dementia	Vascular dementia	276	15	5.435	12.86	0	799.3
 year	2011	Center-West	vascular_dementia	Vascular dementia	5	0	0	15.8	0	334.3
 year	2011	North	vascular_dementia	Vascular dementia	7	0	0	15.86	0	937.2
@@ -413,24 +341,12 @@ year	2012	North	parkinson	Parkinson disease	26	2	7.692	8.192	0	463.1
 year	2012	Northeast	parkinson	Parkinson disease	180	6	3.333	13.44	1.667	676.1
 year	2012	South	parkinson	Parkinson disease	156	6	3.846	7.59	1.282	581.3
 year	2012	Southeast	parkinson	Parkinson disease	312	22	7.051	9.772	4.808	1008
-year	2012	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1232	66	5.357	14.02	12.5	2525
-year	2012	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	69	6	8.696	24.39	24.64	3650
-year	2012	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	21	0	0	17.86	38.1	5389
-year	2012	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	252	18	7.143	16.94	28.57	4543
-year	2012	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	312	11	3.526	10.54	6.09	1760
-year	2012	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	578	31	5.363	13.25	6.574	1819
 year	2012	Brazil	multiple_sclerosis	Multiple sclerosis	1806	21	1.163	7.736	2.049	713.1
 year	2012	Center-West	multiple_sclerosis	Multiple sclerosis	91	1	1.099	8.121	4.396	563.2
 year	2012	North	multiple_sclerosis	Multiple sclerosis	71	4	5.634	12.76	4.225	797.5
 year	2012	Northeast	multiple_sclerosis	Multiple sclerosis	158	4	2.532	12.62	6.962	911.9
 year	2012	South	multiple_sclerosis	Multiple sclerosis	522	6	1.149	6.828	0.7663	637.8
 year	2012	Southeast	multiple_sclerosis	Multiple sclerosis	964	6	0.6224	7.022	1.556	729.3
-year	2012	Brazil	huntington	Huntington disease	153	5	3.268	12.1	11.11	2080
-year	2012	Center-West	huntington	Huntington disease	5	0	0	27.6	0	928.7
-year	2012	North	huntington	Huntington disease	6	0	0	5	16.67	705.6
-year	2012	Northeast	huntington	Huntington disease	45	1	2.222	10.69	8.889	1465
-year	2012	South	huntington	Huntington disease	31	1	3.226	10.1	6.452	737.1
-year	2012	Southeast	huntington	Huntington disease	66	3	4.545	13.47	15.15	3341
 year	2012	Brazil	vascular_dementia	Vascular dementia	246	9	3.659	14.98	0	795.3
 year	2012	Center-West	vascular_dementia	Vascular dementia	7	0	0	19	0	523.9
 year	2012	North	vascular_dementia	Vascular dementia	10	0	0	7.5	0	228.5
@@ -479,24 +395,12 @@ year	2013	North	parkinson	Parkinson disease	42	4	9.524	10.1	2.381	905.9
 year	2013	Northeast	parkinson	Parkinson disease	233	5	2.146	7.906	3.004	721.3
 year	2013	South	parkinson	Parkinson disease	198	10	5.051	7.768	3.03	1253
 year	2013	Southeast	parkinson	Parkinson disease	311	14	4.502	8.267	2.894	1576
-year	2013	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1131	40	3.537	14.71	12.2	2473
-year	2013	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	58	3	5.172	20.78	25.86	5249
-year	2013	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	24	1	4.167	17.17	33.33	4919
-year	2013	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	216	8	3.704	17.76	16.67	3011
-year	2013	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	295	8	2.712	11.37	9.492	1876
-year	2013	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	538	20	3.717	14.55	9.48	2176
 year	2013	Brazil	multiple_sclerosis	Multiple sclerosis	1793	20	1.115	7.302	1.896	730.2
 year	2013	Center-West	multiple_sclerosis	Multiple sclerosis	93	0	0	6.323	4.301	445.1
 year	2013	North	multiple_sclerosis	Multiple sclerosis	51	1	1.961	9.588	5.882	1409
 year	2013	Northeast	multiple_sclerosis	Multiple sclerosis	157	3	1.911	14.22	3.822	1130
 year	2013	South	multiple_sclerosis	Multiple sclerosis	583	6	1.029	6.851	1.887	638.6
 year	2013	Southeast	multiple_sclerosis	Multiple sclerosis	909	10	1.1	6.37	1.1	710.9
-year	2013	Brazil	huntington	Huntington disease	131	3	2.29	8.405	2.29	553.8
-year	2013	Center-West	huntington	Huntington disease	10	1	10	8.9	10	763.3
-year	2013	North	huntington	Huntington disease	10	0	0	7.7	0	238.5
-year	2013	Northeast	huntington	Huntington disease	41	0	0	9.293	2.439	535.2
-year	2013	South	huntington	Huntington disease	22	1	4.545	6.636	0	717
-year	2013	Southeast	huntington	Huntington disease	48	1	2.083	8.5	2.083	516.9
 year	2013	Brazil	vascular_dementia	Vascular dementia	404	12	2.97	16.41	0	909.1
 year	2013	Center-West	vascular_dementia	Vascular dementia	5	0	0	6.6	0	323.5
 year	2013	North	vascular_dementia	Vascular dementia	4	0	0	7	0	440.3
@@ -545,24 +449,12 @@ year	2014	North	parkinson	Parkinson disease	46	1	2.174	7.826	2.174	818.3
 year	2014	Northeast	parkinson	Parkinson disease	281	8	2.847	9.434	4.27	960.5
 year	2014	South	parkinson	Parkinson disease	327	12	3.67	6.128	2.141	2917
 year	2014	Southeast	parkinson	Parkinson disease	429	8	1.865	8.478	10.49	1851
-year	2014	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1165	56	4.807	15.48	12.02	2648
-year	2014	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	45	3	6.667	26.6	26.67	4598
-year	2014	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	47	2	4.255	21.55	29.79	4336
-year	2014	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	252	12	4.762	22.2	16.67	3320
-year	2014	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	328	15	4.573	9.555	6.707	1524
-year	2014	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	493	24	4.868	14.39	10.14	2713
 year	2014	Brazil	multiple_sclerosis	Multiple sclerosis	2021	35	1.732	7.443	2.474	800.9
 year	2014	Center-West	multiple_sclerosis	Multiple sclerosis	74	0	0	7.946	2.703	553
 year	2014	North	multiple_sclerosis	Multiple sclerosis	60	0	0	10.43	5	959.2
 year	2014	Northeast	multiple_sclerosis	Multiple sclerosis	236	4	1.695	11.28	3.814	841.8
 year	2014	South	multiple_sclerosis	Multiple sclerosis	578	9	1.557	6.948	1.557	838.2
 year	2014	Southeast	multiple_sclerosis	Multiple sclerosis	1073	22	2.05	6.664	2.516	780.1
-year	2014	Brazil	huntington	Huntington disease	66	2	3.03	9.818	4.545	645.6
-year	2014	Center-West	huntington	Huntington disease	5	0	0	11.4	0	504.6
-year	2014	North	huntington	Huntington disease	3	0	0	19	0	1070
-year	2014	Northeast	huntington	Huntington disease	13	0	0	13.23	7.692	716
-year	2014	South	huntington	Huntington disease	13	1	7.692	5.692	0	548.9
-year	2014	Southeast	huntington	Huntington disease	32	1	3.125	9	6.25	638.4
 year	2014	Brazil	vascular_dementia	Vascular dementia	431	16	3.712	13.6	0.464	832.9
 year	2014	Center-West	vascular_dementia	Vascular dementia	5	0	0	4.4	0	171.8
 year	2014	North	vascular_dementia	Vascular dementia	11	0	0	14.91	0	770.4
@@ -611,24 +503,12 @@ year	2015	North	parkinson	Parkinson disease	51	3	5.882	7.882	5.882	1480
 year	2015	Northeast	parkinson	Parkinson disease	289	9	3.114	8.059	3.114	919.6
 year	2015	South	parkinson	Parkinson disease	284	10	3.521	5.856	2.817	2049
 year	2015	Southeast	parkinson	Parkinson disease	450	21	4.667	11.62	8	2327
-year	2015	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1251	70	5.596	17.08	10.39	2720
-year	2015	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	75	4	5.333	25.84	20	5273
-year	2015	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	34	0	0	21.97	35.29	5902
-year	2015	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	321	9	2.804	18.32	9.657	2281
-year	2015	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	292	14	4.795	10.83	4.795	1399
-year	2015	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	529	43	8.129	18.22	10.96	3149
 year	2015	Brazil	multiple_sclerosis	Multiple sclerosis	2078	25	1.203	7.08	1.973	773.5
 year	2015	Center-West	multiple_sclerosis	Multiple sclerosis	121	1	0.8264	7.777	1.653	547.2
 year	2015	North	multiple_sclerosis	Multiple sclerosis	69	1	1.449	11.35	10.14	2094
 year	2015	Northeast	multiple_sclerosis	Multiple sclerosis	232	7	3.017	10.69	1.724	815.1
 year	2015	South	multiple_sclerosis	Multiple sclerosis	604	9	1.49	7.252	1.656	819.6
 year	2015	Southeast	multiple_sclerosis	Multiple sclerosis	1052	7	0.6654	5.827	1.711	677.3
-year	2015	Brazil	huntington	Huntington disease	68	2	2.941	11.47	2.941	1058
-year	2015	Center-West	huntington	Huntington disease	4	0	0	7.5	25	601.3
-year	2015	North	huntington	Huntington disease	1	0	0	31	0	2620
-year	2015	Northeast	huntington	Huntington disease	16	0	0	15.56	6.25	2685
-year	2015	South	huntington	Huntington disease	11	2	18.18	9.364	0	469.1
-year	2015	Southeast	huntington	Huntington disease	36	0	0	10.19	0	522.2
 year	2015	Brazil	vascular_dementia	Vascular dementia	341	16	4.692	14.1	0.2933	790.6
 year	2015	Center-West	vascular_dementia	Vascular dementia	11	1	9.091	11.18	0	821.2
 year	2015	North	vascular_dementia	Vascular dementia	9	0	0	12.67	0	721.5
@@ -677,24 +557,12 @@ year	2016	North	parkinson	Parkinson disease	44	2	4.545	9.023	0	2306
 year	2016	Northeast	parkinson	Parkinson disease	194	9	4.639	8.995	6.186	1566
 year	2016	South	parkinson	Parkinson disease	300	13	4.333	6.17	4.333	2919
 year	2016	Southeast	parkinson	Parkinson disease	548	31	5.657	8.662	10.95	3675
-year	2016	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1223	85	6.95	17.1	12.92	3026
-year	2016	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	66	6	9.091	20.08	24.24	4374
-year	2016	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	44	1	2.273	23.66	22.73	4525
-year	2016	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	291	11	3.78	17.75	9.966	2146
-year	2016	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	263	18	6.844	10.42	11.79	2147
-year	2016	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	559	49	8.766	19.04	12.88	3621
 year	2016	Brazil	multiple_sclerosis	Multiple sclerosis	3168	34	1.073	4.337	1.263	591.5
 year	2016	Center-West	multiple_sclerosis	Multiple sclerosis	246	4	1.626	3.541	3.252	517.6
 year	2016	North	multiple_sclerosis	Multiple sclerosis	76	0	0	12.51	9.211	2485
 year	2016	Northeast	multiple_sclerosis	Multiple sclerosis	225	2	0.8889	11.08	0.8889	859
 year	2016	South	multiple_sclerosis	Multiple sclerosis	476	10	2.101	5.868	1.471	717.8
 year	2016	Southeast	multiple_sclerosis	Multiple sclerosis	2145	18	0.8392	3.092	0.7459	476.8
-year	2016	Brazil	huntington	Huntington disease	103	9	8.738	14.84	2.913	1118
-year	2016	Center-West	huntington	Huntington disease	11	1	9.091	11.73	9.091	658
-year	2016	North	huntington	Huntington disease	8	0	0	17.25	0	1019
-year	2016	Northeast	huntington	Huntington disease	21	1	4.762	17.81	0	1241
-year	2016	South	huntington	Huntington disease	20	2	10	13.95	5	1346
-year	2016	Southeast	huntington	Huntington disease	43	5	11.63	14.16	2.326	1089
 year	2016	Brazil	vascular_dementia	Vascular dementia	354	41	11.58	15.78	0	860.8
 year	2016	Center-West	vascular_dementia	Vascular dementia	36	17	47.22	10.11	0	842.4
 year	2016	North	vascular_dementia	Vascular dementia	11	1	9.091	14.09	0	589.8
@@ -743,24 +611,12 @@ year	2017	North	parkinson	Parkinson disease	28	1	3.571	5.214	0	356
 year	2017	Northeast	parkinson	Parkinson disease	129	5	3.876	11.31	5.426	1154
 year	2017	South	parkinson	Parkinson disease	274	6	2.19	7.401	7.664	3076
 year	2017	Southeast	parkinson	Parkinson disease	455	27	5.934	7.453	9.231	4534
-year	2017	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1187	76	6.403	17.02	16.09	3296
-year	2017	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	83	2	2.41	15.61	16.87	1919
-year	2017	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	53	1	1.887	18.96	26.42	4733
-year	2017	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	237	18	7.595	20.05	15.19	3134
-year	2017	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	208	10	4.808	14.73	22.12	3843
-year	2017	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	606	45	7.426	16.64	13.37	3235
 year	2017	Brazil	multiple_sclerosis	Multiple sclerosis	4134	29	0.7015	3.318	1.161	559.6
 year	2017	Center-West	multiple_sclerosis	Multiple sclerosis	663	3	0.4525	1.255	0.6033	331.4
 year	2017	North	multiple_sclerosis	Multiple sclerosis	82	3	3.659	14.41	8.537	2464
 year	2017	Northeast	multiple_sclerosis	Multiple sclerosis	217	5	2.304	10.55	3.687	979.1
 year	2017	South	multiple_sclerosis	Multiple sclerosis	479	5	1.044	6.244	1.461	752.7
 year	2017	Southeast	multiple_sclerosis	Multiple sclerosis	2693	13	0.4827	2.385	0.8169	489.6
-year	2017	Brazil	huntington	Huntington disease	95	3	3.158	12.87	7.368	1613
-year	2017	Center-West	huntington	Huntington disease	4	1	25	12.5	0	469.1
-year	2017	North	huntington	Huntington disease	8	0	0	9.625	0	627.4
-year	2017	Northeast	huntington	Huntington disease	17	0	0	11.82	5.882	974
-year	2017	South	huntington	Huntington disease	20	2	10	9.3	0	1053
-year	2017	Southeast	huntington	Huntington disease	46	0	0	15.41	13.04	2363
 year	2017	Brazil	vascular_dementia	Vascular dementia	418	55	13.16	12.73	0.2392	862.1
 year	2017	Center-West	vascular_dementia	Vascular dementia	56	34	60.71	12.21	0	1136
 year	2017	North	vascular_dementia	Vascular dementia	6	0	0	4.5	0	167.2
@@ -809,24 +665,12 @@ year	2018	North	parkinson	Parkinson disease	32	4	12.5	9.375	9.375	1719
 year	2018	Northeast	parkinson	Parkinson disease	111	7	6.306	10.5	3.604	1688
 year	2018	South	parkinson	Parkinson disease	247	13	5.263	6.903	9.312	4645
 year	2018	Southeast	parkinson	Parkinson disease	456	20	4.386	7.5	8.991	4810
-year	2018	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1289	85	6.594	16.8	14.12	2830
-year	2018	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	77	3	3.896	14.1	7.792	1510
-year	2018	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	76	3	3.947	19.46	25	4123
-year	2018	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	232	11	4.741	19.53	15.09	3050
-year	2018	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	283	18	6.36	14.25	15.55	2401
-year	2018	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	621	50	8.052	16.94	12.56	2949
 year	2018	Brazil	multiple_sclerosis	Multiple sclerosis	4963	22	0.4433	2.906	0.7052	508
 year	2018	Center-West	multiple_sclerosis	Multiple sclerosis	821	0	0	0.8343	0	342.4
 year	2018	North	multiple_sclerosis	Multiple sclerosis	83	2	2.41	11.94	3.614	1517
 year	2018	Northeast	multiple_sclerosis	Multiple sclerosis	234	3	1.282	11.53	1.282	895.7
 year	2018	South	multiple_sclerosis	Multiple sclerosis	554	7	1.264	5.769	1.444	779.7
 year	2018	Southeast	multiple_sclerosis	Multiple sclerosis	3271	10	0.3057	2.095	0.642	450.2
-year	2018	Brazil	huntington	Huntington disease	109	6	5.505	12.05	2.752	947.7
-year	2018	Center-West	huntington	Huntington disease	6	1	16.67	12.83	0	784.2
-year	2018	North	huntington	Huntington disease	5	1	20	10.4	0	282.5
-year	2018	Northeast	huntington	Huntington disease	24	1	4.167	10.67	4.167	1679
-year	2018	South	huntington	Huntington disease	17	1	5.882	5.235	0	627.4
-year	2018	Southeast	huntington	Huntington disease	57	2	3.509	14.72	3.509	810.9
 year	2018	Brazil	vascular_dementia	Vascular dementia	477	61	12.79	13.15	0.2096	899.2
 year	2018	Center-West	vascular_dementia	Vascular dementia	73	37	50.68	12.38	1.37	1008
 year	2018	North	vascular_dementia	Vascular dementia	7	0	0	5.143	0	178.4
@@ -875,24 +719,12 @@ year	2019	North	parkinson	Parkinson disease	48	4	8.333	5.375	4.167	2204
 year	2019	Northeast	parkinson	Parkinson disease	129	14	10.85	9.085	8.527	2360
 year	2019	South	parkinson	Parkinson disease	263	10	3.802	6.859	10.27	4751
 year	2019	Southeast	parkinson	Parkinson disease	441	20	4.535	8.052	10.66	4762
-year	2019	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1337	90	6.731	14.04	17.35	2708
-year	2019	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	90	5	5.556	13.71	17.78	2404
-year	2019	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	68	0	0	14.37	20.59	3105
-year	2019	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	283	13	4.594	15.5	24.03	3099
-year	2019	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	298	19	6.376	13.59	15.1	2500
-year	2019	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	598	53	8.863	13.59	14.88	2627
 year	2019	Brazil	multiple_sclerosis	Multiple sclerosis	4374	47	1.075	3.351	1.029	539.7
 year	2019	Center-West	multiple_sclerosis	Multiple sclerosis	92	4	4.348	6.837	6.522	777.4
 year	2019	North	multiple_sclerosis	Multiple sclerosis	79	3	3.797	11.75	3.797	1085
 year	2019	Northeast	multiple_sclerosis	Multiple sclerosis	310	8	2.581	8.329	1.29	789.7
 year	2019	South	multiple_sclerosis	Multiple sclerosis	536	10	1.866	5.476	1.119	742.1
 year	2019	Southeast	multiple_sclerosis	Multiple sclerosis	3357	22	0.6553	2.259	0.7745	465
-year	2019	Brazil	huntington	Huntington disease	106	6	5.66	17.69	9.434	1929
-year	2019	Center-West	huntington	Huntington disease	8	0	0	5	12.5	471.3
-year	2019	North	huntington	Huntington disease	4	1	25	18	25	4024
-year	2019	Northeast	huntington	Huntington disease	27	3	11.11	17.78	18.52	3840
-year	2019	South	huntington	Huntington disease	16	1	6.25	13.44	0	940
-year	2019	Southeast	huntington	Huntington disease	51	1	1.961	20.94	5.882	1292
 year	2019	Brazil	vascular_dementia	Vascular dementia	450	60	13.33	14.54	0.4444	1054
 year	2019	Center-West	vascular_dementia	Vascular dementia	60	27	45	11.17	0	792.7
 year	2019	North	vascular_dementia	Vascular dementia	15	0	0	10.33	0	494.7
@@ -941,24 +773,12 @@ year	2020	North	parkinson	Parkinson disease	26	1	3.846	7.154	26.92	4041
 year	2020	Northeast	parkinson	Parkinson disease	101	7	6.931	10.15	2.97	1356
 year	2020	South	parkinson	Parkinson disease	208	13	6.25	7.245	3.365	3565
 year	2020	Southeast	parkinson	Parkinson disease	309	16	5.178	8.01	9.709	4817
-year	2020	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1352	91	6.731	12.7	17.83	2793
-year	2020	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	133	10	7.519	8.241	18.8	2545
-year	2020	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	82	3	3.659	17.13	32.93	4488
-year	2020	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	320	15	4.688	13.55	18.44	2579
-year	2020	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	304	22	7.237	9.5	6.579	1485
-year	2020	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	513	41	7.992	14.51	21.44	3494
 year	2020	Brazil	multiple_sclerosis	Multiple sclerosis	3972	23	0.5791	2.799	1.007	539.8
 year	2020	Center-West	multiple_sclerosis	Multiple sclerosis	92	0	0	6.793	3.261	715.2
 year	2020	North	multiple_sclerosis	Multiple sclerosis	67	7	10.45	7.597	7.463	1043
 year	2020	Northeast	multiple_sclerosis	Multiple sclerosis	249	2	0.8032	7.55	2.41	840
 year	2020	South	multiple_sclerosis	Multiple sclerosis	528	3	0.5682	4.958	0.947	764
 year	2020	Southeast	multiple_sclerosis	Multiple sclerosis	3036	11	0.3623	1.807	0.6917	459.8
-year	2020	Brazil	huntington	Huntington disease	106	5	4.717	12.82	6.604	1652
-year	2020	Center-West	huntington	Huntington disease	12	1	8.333	6.917	8.333	559.7
-year	2020	North	huntington	Huntington disease	1	0	0	8	0	360.8
-year	2020	Northeast	huntington	Huntington disease	33	0	0	15.61	12.12	3004
-year	2020	South	huntington	Huntington disease	19	1	5.263	5.474	5.263	896
-year	2020	Southeast	huntington	Huntington disease	41	3	7.317	15.83	2.439	1265
 year	2020	Brazil	vascular_dementia	Vascular dementia	364	46	12.64	13.88	0.2747	1045
 year	2020	Center-West	vascular_dementia	Vascular dementia	56	26	46.43	9.732	0	967.6
 year	2020	North	vascular_dementia	Vascular dementia	6	0	0	5	0	137.4
@@ -1007,24 +827,12 @@ year	2021	North	parkinson	Parkinson disease	35	4	11.43	10.77	0	560.2
 year	2021	Northeast	parkinson	Parkinson disease	112	5	4.464	8.446	9.821	2481
 year	2021	South	parkinson	Parkinson disease	217	17	7.834	8.244	1.382	3377
 year	2021	Southeast	parkinson	Parkinson disease	345	22	6.377	7.101	6.377	5320
-year	2021	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	1529	93	6.082	12.31	16.42	2685
-year	2021	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	128	6	4.688	6.047	15.62	948
-year	2021	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	125	7	5.6	18.85	30.4	4278
-year	2021	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	424	17	4.009	11.24	14.86	2684
-year	2021	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	294	19	6.463	9.537	7.143	1512
-year	2021	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	558	44	7.885	14.56	19.53	3345
 year	2021	Brazil	multiple_sclerosis	Multiple sclerosis	5456	26	0.4765	2.294	0.7881	478.2
 year	2021	Center-West	multiple_sclerosis	Multiple sclerosis	306	2	0.6536	2.013	0.9804	247
 year	2021	North	multiple_sclerosis	Multiple sclerosis	66	0	0	11.36	6.061	1232
 year	2021	Northeast	multiple_sclerosis	Multiple sclerosis	464	7	1.509	5.233	1.078	628.5
 year	2021	South	multiple_sclerosis	Multiple sclerosis	503	10	1.988	5.998	1.193	790.4
 year	2021	Southeast	multiple_sclerosis	Multiple sclerosis	4117	7	0.17	1.385	0.6072	428.2
-year	2021	Brazil	huntington	Huntington disease	116	9	7.759	11.57	5.172	1252
-year	2021	Center-West	huntington	Huntington disease	14	1	7.143	8.571	7.143	636
-year	2021	North	huntington	Huntington disease	1	0	0	13	0	609.5
-year	2021	Northeast	huntington	Huntington disease	41	2	4.878	10.1	12.2	2012
-year	2021	South	huntington	Huntington disease	9	1	11.11	13.56	0	2502
-year	2021	Southeast	huntington	Huntington disease	51	5	9.804	13.2	0	601.5
 year	2021	Brazil	vascular_dementia	Vascular dementia	367	46	12.53	11.79	0.8174	953.2
 year	2021	Center-West	vascular_dementia	Vascular dementia	52	19	36.54	10.94	1.923	1252
 year	2021	North	vascular_dementia	Vascular dementia	9	0	0	10.44	11.11	807.3
@@ -1073,24 +881,12 @@ year	2022	North	parkinson	Parkinson disease	33	4	12.12	9.455	6.061	1187
 year	2022	Northeast	parkinson	Parkinson disease	148	13	8.784	9.851	11.49	2451
 year	2022	South	parkinson	Parkinson disease	284	18	6.338	6.884	3.521	3744
 year	2022	Southeast	parkinson	Parkinson disease	404	29	7.178	8.54	5.941	4740
-year	2022	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	2038	93	4.563	9.624	14.33	2543
-year	2022	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	185	9	4.865	4.151	5.946	676.3
-year	2022	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	120	4	3.333	18.32	27.5	4693
-year	2022	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	767	11	1.434	6.284	10.69	1752
-year	2022	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	299	21	7.023	7	8.696	1680
-year	2022	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	667	48	7.196	14.59	20.99	3972
 year	2022	Brazil	multiple_sclerosis	Multiple sclerosis	7299	31	0.4247	2.046	0.7398	470.8
 year	2022	Center-West	multiple_sclerosis	Multiple sclerosis	603	1	0.1658	1.7	0.8292	250.5
 year	2022	North	multiple_sclerosis	Multiple sclerosis	67	1	1.493	10.28	2.985	690.4
 year	2022	Northeast	multiple_sclerosis	Multiple sclerosis	555	9	1.622	4.953	0.9009	646.2
 year	2022	South	multiple_sclerosis	Multiple sclerosis	615	9	1.463	6.122	2.276	966.7
 year	2022	Southeast	multiple_sclerosis	Multiple sclerosis	5459	11	0.2015	1.228	0.5129	418.7
-year	2022	Brazil	huntington	Huntington disease	141	3	2.128	11.45	7.092	1353
-year	2022	Center-West	huntington	Huntington disease	20	0	0	13.9	15	1217
-year	2022	North	huntington	Huntington disease	2	0	0	15	0	339.1
-year	2022	Northeast	huntington	Huntington disease	51	0	0	8.667	7.843	2028
-year	2022	South	huntington	Huntington disease	20	3	15	11.5	5	1336
-year	2022	Southeast	huntington	Huntington disease	48	0	0	13.23	4.167	741.4
 year	2022	Brazil	vascular_dementia	Vascular dementia	407	65	15.97	13.25	0.4914	1033
 year	2022	Center-West	vascular_dementia	Vascular dementia	52	24	46.15	11.19	0	1001
 year	2022	North	vascular_dementia	Vascular dementia	6	0	0	8.5	0	326.7
@@ -1139,24 +935,12 @@ year	2023	North	parkinson	Parkinson disease	47	5	10.64	7.532	12.77	2812
 year	2023	Northeast	parkinson	Parkinson disease	166	12	7.229	8.5	13.25	2733
 year	2023	South	parkinson	Parkinson disease	321	25	7.788	8.097	3.115	4528
 year	2023	Southeast	parkinson	Parkinson disease	507	37	7.298	8.227	9.665	4636
-year	2023	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	2603	123	4.725	9.073	12.29	2456
-year	2023	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	206	3	1.456	5.689	8.738	1213
-year	2023	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	120	4	3.333	19.96	42.5	7121
-year	2023	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	1210	17	1.405	4.955	5.868	1256
-year	2023	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	370	29	7.838	10.16	14.32	2956
-year	2023	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	697	70	10.04	14.77	18.22	3838
 year	2023	Brazil	multiple_sclerosis	Multiple sclerosis	6485	35	0.5397	2.652	1.264	553.4
 year	2023	Center-West	multiple_sclerosis	Multiple sclerosis	150	2	1.333	7.967	2.667	996.4
 year	2023	North	multiple_sclerosis	Multiple sclerosis	99	2	2.02	9.707	4.04	985.1
 year	2023	Northeast	multiple_sclerosis	Multiple sclerosis	868	4	0.4608	3.909	1.498	546.6
 year	2023	South	multiple_sclerosis	Multiple sclerosis	615	10	1.626	5.675	4.065	1076
 year	2023	Southeast	multiple_sclerosis	Multiple sclerosis	4753	17	0.3577	1.717	0.7574	464
-year	2023	Brazil	huntington	Huntington disease	152	15	9.868	15.33	10.53	2068
-year	2023	Center-West	huntington	Huntington disease	13	1	7.692	11.69	0	591.5
-year	2023	North	huntington	Huntington disease	3	1	33.33	11.67	0	314.4
-year	2023	Northeast	huntington	Huntington disease	43	4	9.302	9.651	13.95	2950
-year	2023	South	huntington	Huntington disease	23	2	8.696	16.87	0	751.3
-year	2023	Southeast	huntington	Huntington disease	70	7	10	19.14	14.29	2307
 year	2023	Brazil	vascular_dementia	Vascular dementia	436	57	13.07	12.78	0.9174	951
 year	2023	Center-West	vascular_dementia	Vascular dementia	40	23	57.5	12.6	0	913.8
 year	2023	North	vascular_dementia	Vascular dementia	10	1	10	4.8	0	166.8
@@ -1205,24 +989,12 @@ year	2024	North	parkinson	Parkinson disease	44	2	4.545	5.636	29.55	6124
 year	2024	Northeast	parkinson	Parkinson disease	203	16	7.882	9.675	17.24	4349
 year	2024	South	parkinson	Parkinson disease	338	17	5.03	7.618	7.988	5061
 year	2024	Southeast	parkinson	Parkinson disease	578	36	6.228	7.344	6.92	4833
-year	2024	Brazil	motor_neuron	Motor neuron disease and spinal muscular atrophy	2345	111	4.733	11.19	13.86	2815
-year	2024	Center-West	motor_neuron	Motor neuron disease and spinal muscular atrophy	183	9	4.918	4.552	3.825	939.9
-year	2024	North	motor_neuron	Motor neuron disease and spinal muscular atrophy	177	7	3.955	20.24	33.33	6050
-year	2024	Northeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	839	16	1.907	7.754	8.224	1795
-year	2024	South	motor_neuron	Motor neuron disease and spinal muscular atrophy	359	23	6.407	10.85	13.93	2535
-year	2024	Southeast	motor_neuron	Motor neuron disease and spinal muscular atrophy	787	56	7.116	14.51	17.79	3740
 year	2024	Brazil	multiple_sclerosis	Multiple sclerosis	8375	36	0.4299	2.178	1.003	512
 year	2024	Center-West	multiple_sclerosis	Multiple sclerosis	138	1	0.7246	7.717	7.246	1370
 year	2024	North	multiple_sclerosis	Multiple sclerosis	90	5	5.556	10.93	4.444	1921
 year	2024	Northeast	multiple_sclerosis	Multiple sclerosis	1377	10	0.7262	3.203	0.9441	486.9
 year	2024	South	multiple_sclerosis	Multiple sclerosis	719	9	1.252	4.992	2.503	854.5
 year	2024	Southeast	multiple_sclerosis	Multiple sclerosis	6051	11	0.1818	1.354	0.6445	436.5
-year	2024	Brazil	huntington	Huntington disease	159	11	6.918	11.77	5.66	1091
-year	2024	Center-West	huntington	Huntington disease	11	3	27.27	8.273	0	589.5
-year	2024	North	huntington	Huntington disease	4	0	0	9.5	0	560.5
-year	2024	Northeast	huntington	Huntington disease	48	3	6.25	6.479	14.58	1405
-year	2024	South	huntington	Huntington disease	42	0	0	12.64	2.381	1150
-year	2024	Southeast	huntington	Huntington disease	54	5	9.259	16.69	1.852	907.2
 year	2024	Brazil	vascular_dementia	Vascular dementia	576	81	14.06	13.88	0.8681	1033
 year	2024	Center-West	vascular_dementia	Vascular dementia	61	20	32.79	14.16	0	1406
 year	2024	North	vascular_dementia	Vascular dementia	6	0	0	6	0	35.87

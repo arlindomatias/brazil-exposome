@@ -1,0 +1,73 @@
+outcome	label	model	scheme	deaths	auc	auc_within	deviance_explained	oe	calibration_slope
+dementia	Alzheimer disease and other dementias	age_sex	in_sample	124769	0.95022	0.5	2.2204e-16	1	
+dementia	Alzheimer disease and other dementias	age_sex	cv	124769	0.95022	0.5	2.2204e-16	1	
+dementia	Alzheimer disease and other dementias	age_sex	leave_one_state_out	124769	0.95022	0.5	2.2204e-16	1	
+dementia	Alzheimer disease and other dementias	age_sex	temporal	124769	0.95022	0.5	2.2204e-16	1	
+dementia	Alzheimer disease and other dementias	state	in_sample	124769	0.95408	0.59424	0.3752	1	1
+dementia	Alzheimer disease and other dementias	state	cv	124769	0.95305	0.5776	0.22484	1.0332	0.74693
+dementia	Alzheimer disease and other dementias	state	temporal	124769	0.9533	0.58165	0.30257	0.99687	0.74708
+dementia	Alzheimer disease and other dementias	exposome	in_sample	124769	0.95542	0.62203	0.61909	1	1
+dementia	Alzheimer disease and other dementias	exposome	cv	124769	0.95471	0.60698	0.52033	0.99628	0.90832
+dementia	Alzheimer disease and other dementias	exposome	leave_one_state_out	124769	0.95377	0.59117	0.37134	0.98151	0.75446
+dementia	Alzheimer disease and other dementias	exposome	temporal	124769	0.95465	0.61436	0.53643	0.99539	0.7602
+dementia	Alzheimer disease and other dementias	exposome_state	in_sample	124769	0.95582	0.6288	0.6865	1	1
+dementia	Alzheimer disease and other dementias	exposome_state	cv	124769	0.9554	0.62052	0.62741	0.99809	0.96405
+dementia	Alzheimer disease and other dementias	exposome_state	temporal	124769	0.95504	0.62217	0.58698	0.99513	0.76991
+dementia	Alzheimer disease and other dementias	exposome_interactions	in_sample	124769	0.9557	0.62354	0.62105	1	1.0018
+dementia	Alzheimer disease and other dementias	exposome_interactions	cv	124769	0.95493	0.6083	0.52257	0.99651	0.91078
+dementia	Alzheimer disease and other dementias	exposome_interactions	leave_one_state_out	124769	0.95399	0.59226	0.37388	0.98417	0.75847
+dementia	Alzheimer disease and other dementias	exposome_interactions	temporal	124769	0.95506	0.61662	0.53429	0.99498	0.75241
+alzheimer	Alzheimer disease	age_sex	in_sample	99279	0.95457	0.5	0	1	
+alzheimer	Alzheimer disease	age_sex	cv	99279	0.95457	0.5	0	1	
+alzheimer	Alzheimer disease	age_sex	leave_one_state_out	99279	0.95457	0.5	0	1	
+alzheimer	Alzheimer disease	age_sex	temporal	99279	0.95457	0.5	0	1	
+alzheimer	Alzheimer disease	state	in_sample	99279	0.95786	0.58163	0.32266	1	1
+alzheimer	Alzheimer disease	state	cv	99279	0.9572	0.57258	0.20801	1.0205	0.74611
+alzheimer	Alzheimer disease	state	temporal	99279	0.95743	0.57589	0.2624	0.99618	0.7022
+alzheimer	Alzheimer disease	exposome	in_sample	99279	0.95906	0.60505	0.55469	1	1
+alzheimer	Alzheimer disease	exposome	cv	99279	0.95876	0.59762	0.51747	0.99344	0.95275
+alzheimer	Alzheimer disease	exposome	leave_one_state_out	99279	0.95832	0.58906	0.44931	0.97751	0.87517
+alzheimer	Alzheimer disease	exposome	temporal	99279	0.95856	0.60104	0.48	0.99393	0.73031
+alzheimer	Alzheimer disease	exposome_state	in_sample	99279	0.9593	0.61008	0.59382	1	1
+alzheimer	Alzheimer disease	exposome_state	cv	99279	0.95905	0.6057	0.55442	0.99126	0.94144
+alzheimer	Alzheimer disease	exposome_state	temporal	99279	0.95879	0.60628	0.50819	0.99372	0.72921
+alzheimer	Alzheimer disease	exposome_interactions	in_sample	99279	0.95932	0.60851	0.55609	1	1.0015
+alzheimer	Alzheimer disease	exposome_interactions	cv	99279	0.95895	0.6006	0.5193	0.99361	0.95467
+alzheimer	Alzheimer disease	exposome_interactions	leave_one_state_out	99279	0.9585	0.59169	0.4519	0.97995	0.87973
+alzheimer	Alzheimer disease	exposome_interactions	temporal	99279	0.95885	0.60392	0.47692	0.99336	0.72287
+parkinson	Parkinson disease	age_sex	in_sample	19477	0.92973	0.5	-2.2204e-16	1	
+parkinson	Parkinson disease	age_sex	cv	19477	0.92973	0.5	-2.2204e-16	1	
+parkinson	Parkinson disease	age_sex	leave_one_state_out	19477	0.92973	0.5	-2.2204e-16	1	
+parkinson	Parkinson disease	age_sex	temporal	19477	0.92973	0.5	-2.2204e-16	1	
+parkinson	Parkinson disease	state	in_sample	19477	0.93209	0.56687	0.13266	1	1
+parkinson	Parkinson disease	state	cv	19477	0.93076	0.54768	0.037408	1.0373	0.61541
+parkinson	Parkinson disease	state	temporal	19477	0.9317	0.56272	0.1117	0.99767	0.79193
+parkinson	Parkinson disease	exposome	in_sample	19477	0.93429	0.60688	0.33397	1	1
+parkinson	Parkinson disease	exposome	cv	19477	0.93391	0.60047	0.30124	0.99465	0.93685
+parkinson	Parkinson disease	exposome	leave_one_state_out	19477	0.93314	0.58984	0.24176	0.97294	0.81897
+parkinson	Parkinson disease	exposome	temporal	19477	0.93382	0.60231	0.30795	0.99625	0.86877
+parkinson	Parkinson disease	exposome_state	in_sample	19477	0.93458	0.61065	0.35688	1	1
+parkinson	Parkinson disease	exposome_state	cv	19477	0.93413	0.60399	0.32088	0.9965	0.94055
+parkinson	Parkinson disease	exposome_state	temporal	19477	0.93399	0.60584	0.3196	0.99614	0.85209
+parkinson	Parkinson disease	exposome_interactions	in_sample	19477	0.93471	0.61032	0.33483	1	1.0012
+parkinson	Parkinson disease	exposome_interactions	cv	19477	0.93404	0.59995	0.30324	0.99541	0.94145
+parkinson	Parkinson disease	exposome_interactions	leave_one_state_out	19477	0.93328	0.58912	0.24518	0.97404	0.82638
+parkinson	Parkinson disease	exposome_interactions	temporal	19477	0.93407	0.6026	0.30722	0.99536	0.85969
+all_causes	All causes	age_sex	in_sample	5603032	0.80089	0.5	3.3307e-16	1	
+all_causes	All causes	age_sex	cv	5603032	0.80089	0.5	3.3307e-16	1	
+all_causes	All causes	age_sex	leave_one_state_out	5603032	0.80089	0.5	3.3307e-16	1	
+all_causes	All causes	age_sex	temporal	5603032	0.80089	0.5	3.3307e-16	1	
+all_causes	All causes	state	in_sample	5603032	0.80175	0.51821	0.25764	1	1
+all_causes	All causes	state	cv	5603032	0.80148	0.5145	0.12979	0.99673	0.70377
+all_causes	All causes	state	temporal	5603032	0.80158	0.51688	0.1885	1.0005	0.7284
+all_causes	All causes	exposome	in_sample	5603032	0.8024	0.52818	0.55839	1	1
+all_causes	All causes	exposome	cv	5603032	0.80232	0.52697	0.52121	0.99986	0.96712
+all_causes	All causes	exposome	leave_one_state_out	5603032	0.80203	0.52289	0.35646	0.99532	0.82675
+all_causes	All causes	exposome	temporal	5603032	0.80213	0.52526	0.47176	0.99934	0.78759
+all_causes	All causes	exposome_state	in_sample	5603032	0.80256	0.53042	0.63876	1	1
+all_causes	All causes	exposome_state	cv	5603032	0.80245	0.52888	0.58366	1.0011	0.93699
+all_causes	All causes	exposome_state	temporal	5603032	0.80228	0.52765	0.54144	0.99941	0.79531
+all_causes	All causes	exposome_interactions	in_sample	5603032	0.80255	0.53028	0.5622	1	1.0029
+all_causes	All causes	exposome_interactions	cv	5603032	0.80244	0.52869	0.52373	0.99996	0.96904
+all_causes	All causes	exposome_interactions	leave_one_state_out	5603032	0.80207	0.52429	0.36062	0.99553	0.83009
+all_causes	All causes	exposome_interactions	temporal	5603032	0.80227	0.5276	0.47282	0.99897	0.79083

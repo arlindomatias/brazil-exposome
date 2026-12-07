@@ -151,38 +151,6 @@ dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	1945	1.0000	1
 dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	1950	1.2551	1.1080	1.4216	False
 dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	1955	1.7376	1.4802	2.0398	False
 dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	1960	1.8422	1.4883	2.2803	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	1925	1.4180	0.6091	3.3010	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	1930	1.4558	0.8466	2.5036	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	1935	1.3480	0.9426	1.9276	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	1940	1.0971	0.8320	1.4468	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	1945	1.0000	1.0000	1.0000	True
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	1950	1.0024	0.7873	1.2763	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	1955	1.0609	0.7955	1.4150	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	1960	0.8974	0.6124	1.3150	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	1925	0.7758	0.1211	4.9718	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	1930	0.6796	0.1814	2.5466	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	1935	0.7120	0.3254	1.5576	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	1940	0.8646	0.4860	1.5383	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	1945	1.0000	1.0000	1.0000	True
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	1950	1.1756	0.7249	1.9065	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	1955	1.3918	0.7962	2.4330	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	1960	1.0869	0.5163	2.2882	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	1925	1.2221	0.4406	3.3899	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	1930	1.3956	0.7285	2.6735	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	1935	1.4466	0.9288	2.2532	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	1940	1.0568	0.7480	1.4930	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	1945	1.0000	1.0000	1.0000	True
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	1950	0.9829	0.7277	1.3277	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	1955	0.9805	0.6787	1.4165	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	1960	0.8815	0.5413	1.4353	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	1925	3.8153	1.5390	9.4587	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	1930	2.7195	1.5142	4.8844	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	1935	1.9715	1.3335	2.9148	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	1940	1.5630	1.1626	2.1014	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	1945	1.0000	1.0000	1.0000	True
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	1950	0.8751	0.6733	1.1373	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	1955	0.8756	0.6449	1.1886	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	1960	0.5960	0.3896	0.9118	False
 multiple_sclerosis	Multiple sclerosis	Brazil	all	1925	3.0832	0.5830	16.3054	False
 multiple_sclerosis	Multiple sclerosis	Brazil	all	1930	1.7772	0.5121	6.1680	False
 multiple_sclerosis	Multiple sclerosis	Brazil	all	1935	1.4255	0.6199	3.2781	False
@@ -311,22 +279,6 @@ dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	1945	1.00
 dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	1950	1.1482	1.0295	1.2805	False
 dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	1955	1.2049	1.0382	1.3983	False
 dementia_any_mention	Non-Alzheimer dementia, any mention	Brazil	female	1960	1.2431	1.0114	1.5278	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	1925	1.3027	0.4540	3.7378	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	1930	1.4054	0.7348	2.6881	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	1935	1.2107	0.7855	1.8662	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	1940	1.0616	0.7662	1.4710	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	1945	1.0000	1.0000	1.0000	True
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	1950	0.9824	0.7444	1.2965	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	1955	1.0806	0.7803	1.4964	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	1960	0.8645	0.5614	1.3313	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	1925	1.5387	0.6709	3.5288	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	1930	1.5080	0.8692	2.6165	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	1935	1.4826	1.0335	2.1269	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	1940	1.1291	0.8489	1.5016	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	1945	1.0000	1.0000	1.0000	True
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	1950	1.0238	0.7932	1.3215	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	1955	1.0427	0.7650	1.4210	False
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	1960	0.9353	0.6197	1.4115	False
 multiple_sclerosis	Multiple sclerosis	Brazil	male	1925	4.2088	0.7983	22.1892	False
 multiple_sclerosis	Multiple sclerosis	Brazil	male	1930	1.9411	0.5749	6.5542	False
 multiple_sclerosis	Multiple sclerosis	Brazil	male	1935	1.4716	0.6740	3.2132	False

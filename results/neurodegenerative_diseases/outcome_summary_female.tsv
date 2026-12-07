@@ -3,9 +3,7 @@ period	outcome	label	source	codes	deaths_total	excluded_unknown_sex_or_age	exclu
 2000-2010	alzheimer	Alzheimer disease	underlying	G30	37073	10	14	37049	2735	2.089	77.72	0	0.1166	2.075	0.6143	0.3462	1.506	0.4409	0.9394	0.3011	0.4043	1.401	1.308	
 2000-2010	parkinson	Parkinson disease	underlying	G20	9214	2	7	9205	3821	0.52	95.89	0	0	3.283	0.3598	0.8172	1.181	0.06306	1.082	0.4928	0.5065	1.408	1.204	
 2000-2010	dementia_any_mention	Non-Alzheimer dementia, any mention	any_mention	F01,F02,F03,G310,G311,G318; excluding any G30,F00	24793	16	24	24753	3730	1.39	86.09	0	0	1.872	0.9455	0.2064	1.403	0.554	0.5665	0.1443	0.3088	1.098	1.52	47.97
-2000-2010	motor_neuron	Motor neuron disease and spinal muscular atrophy	underlying	G12	3304	0	1	3303	4639	0.1865	98.6	0	0	3.355	3.162e-05	1	1	1.865e-10	1.125	0.3991	0.4895	1.331	1.235	
 2000-2010	multiple_sclerosis	Multiple sclerosis	underlying	G35	1964	2	0	1962	4740	0.1078	99.26	0	0	5.494	0.258	0.9678	1.06	0.007123	1.064	0.568	0.6483	1.489	1.078	
-2000-2010	huntington	Huntington disease	underlying	G10	177	0	0	177	5437	0.009455	99.96	0	0	0	3.162e-05	1	1	9.455e-12	1.307	0.1969	0.2189	1.842	1.207	
 2000-2010	vascular_dementia	Vascular dementia	underlying	F01	1106	0	0	1106	5279	0.06214	99.68	0	0	0.5291	3.162e-05	1	1	6.214e-11	0.5421	0.09899	0.3521	1.068	1.508	
 2000-2010	unspecified_dementia	Unspecified dementia	underlying	F03	9757	2	8	9747	4494	0.5481	95.57	0	0	2.082	0.9199	0.3575	1.414	0.3169	0.5132	0.1344	0.2871	0.7512	1.652	
 2000-2010	other_degenerative	Other degenerative diseases of the nervous system	underlying	G31	3089	2	0	3087	4691	0.1746	98.85	0	0	4.374	1.779	0.3011	2.605	0.3559	0.933	0.2596	0.3086	2.748	0.9377	
@@ -15,9 +13,7 @@ period	outcome	label	source	codes	deaths_total	excluded_unknown_sex_or_age	exclu
 2015-2019	alzheimer	Alzheimer disease	underlying	G30	64163	2	3	64158	1421	3.474	62.6	0	0.5726	1.994	0.4257	0.5045	1.398	0.3864	1.083	0.5263	0.6609	1.328	1.12	
 2015-2019	parkinson	Parkinson disease	underlying	G20	8773	0	1	8772	3737	0.4781	95.8	0	0	3.449	0.17	0.958	1.045	0.01362	1.166	0.6467	0.6817	1.341	1.081	
 2015-2019	dementia_any_mention	Non-Alzheimer dementia, any mention	any_mention	F01,F02,F03,G310,G311,G318; excluding any G30,F00	30492	3	4	30485	3160	1.647	83.09	0	0	1.778	0.9081	0.2343	1.4	0.5759	0.936	0.3013	0.5172	1.339	1.235	45.9
-2015-2019	motor_neuron	Motor neuron disease and spinal muscular atrophy	underlying	G12	3325	0	0	3325	4483	0.177	98.53	0	0	4.136	3.162e-05	1	1	1.77e-10	1.105	0.5472	0.7581	1.042	1.16	
 2015-2019	multiple_sclerosis	Multiple sclerosis	underlying	G35	924	0	0	924	5058	0.04864	99.73	0	0	4.108	0.1824	0.9908	1.029	0.001616	1.339	0.7638	0.7347	1.342	1.012	
-2015-2019	huntington	Huntington disease	underlying	G10	333	0	0	333	5366	0.01729	99.96	0	0	0	3.162e-05	1	1	1.729e-11	1.45	0.5304	0.6236	1.66	0.9802	
 2015-2019	vascular_dementia	Vascular dementia	underlying	F01	1023	0	0	1023	5292	0.05528	99.69	0	0	0	3.162e-05	1	1	5.528e-11	1.512	0.3212	0.6022	0.4302	1.414	
 2015-2019	unspecified_dementia	Unspecified dementia	underlying	F03	8102	0	2	8100	4586	0.4381	96.25	0	0	2.272	1.326	0.2293	1.69	0.4352	0.9146	0.2914	0.6613	0.193	1.525	
 2015-2019	other_degenerative	Other degenerative diseases of the nervous system	underlying	G31	6608	0	3	6605	4470	0.3579	97.04	0	0	3.664	2.198	0.1279	2.688	0.6336	0.3938	0.4272	0.3013	3.941	0.5653	

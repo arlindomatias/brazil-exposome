@@ -155,45 +155,6 @@ change	False	dementia_any_mention	2000-2010	pm25	PM2.5	Air, fire and pesticides	
 change	False	dementia_any_mention	2000-2010	no2	NO2	Air, fire and pesticides	log1p, z	1817	29774	0.89668	0.77046	1.0436	0.15884	0.32603	False		True
 change	False	dementia_any_mention	2000-2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	1817	29774	1.128	0.77503	1.6416	0.52939	0.71194	False		True
 change	False	dementia_any_mention	2000-2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	1817	29774	1.067	0.83626	1.3614	0.6019	0.78247	False		True
-change	False	motor_neuron	2000-2010	altitude_mean	Mean altitude	Altitude	z	1221	7846	1.0341	0.9184	1.1643	0.57985	0.66512	False		True
-change	False	motor_neuron	2000-2010	temperature	Mean temperature	Climate	z	1221	7846	1.2008	1.0128	1.4236	0.03513	0.10227	False		True
-change	False	motor_neuron	2000-2010	humidity	Relative humidity	Climate	z	1221	7846	0.81774	0.61121	1.0941	0.17552	0.27381	False		True
-change	False	motor_neuron	2000-2010	radiation	Solar radiation	Climate	z	1221	7846	1.1564	0.95604	1.3987	0.13444	0.22796	False		True
-change	False	motor_neuron	2000-2010	rainfall	Rainfall	Climate	z	1221	7846	1.4229	1.1273	1.7959	0.0029926	0.029178	True		True
-change	False	motor_neuron	2000-2010	income_per_capita	Income per capita	Socioeconomic	z	1221	7846	1.1351	0.97668	1.3193	0.098459	0.18285	False		True
-change	False	motor_neuron	2000-2010	poverty	Poverty	Socioeconomic	z	1221	7846	0.73477	0.57731	0.93517	0.012254	0.059739	False		True
-change	False	motor_neuron	2000-2010	garbage_collection	Garbage collection	Socioeconomic	z	1221	7846	1.4778	1.0061	2.1706	0.04648	0.10663	False		True
-change	False	motor_neuron	2000-2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	1221	7846	0.75963	0.58469	0.98691	0.03953	0.10278	False		True
-change	False	motor_neuron	2000-2010	illiteracy	Illiteracy, 15+	Education	z	1221	7846	0.72627	0.57332	0.92003	0.0080301	0.044739	True		True
-change	False	motor_neuron	2000-2010	primary_education	Primary education, 25+	Education	z	1221	7846	1.1757	1.0303	1.3415	0.016215	0.070263	False		True
-change	False	motor_neuron	2000-2010	higher_education	Higher education, 25+	Education	log1p, z	1221	7846	1.1731	1.0099	1.3626	0.036713	0.10227	False		True
-change	False	motor_neuron	2000-2010	aged_65_plus	Population aged 65+	Demography	z	1221	7846	0.98093	0.70144	1.3718	0.91041	0.91041	False		True
-change	False	motor_neuron	2000-2010	population_density	Population density	Demography	log1p, z	1221	7846	1.1768	1.0151	1.3643	0.030878	0.10035	False		True
-change	False	motor_neuron	2000-2010	formal_work	Formal work	Demography	z	1221	7846	1.3545	1.1022	1.6647	0.0039192	0.03057	True		True
-change	False	motor_neuron	2000-2010	urban_population	Urban population	Demography	z	1221	7846	1.2092	1.0586	1.3811	0.0051062	0.03319	True		True
-change	False	motor_neuron	2000-2010	race_brown	Brown (parda)	Demography	z	1221	7846	1.2917	0.42542	3.9218	0.6515	0.70579	False		True
-change	False	motor_neuron	2000-2010	race_white	White	Demography	z	1221	7846	0.81098	0.2982	2.2055	0.68148	0.71832	False		True
-change	False	motor_neuron	2000-2010	race_black	Black (preta)	Demography	log1p, z	1221	7846	0.91903	0.8096	1.0433	0.19177	0.28765	False		True
-change	False	motor_neuron	2000-2010	race_indigenous	Indigenous	Demography	log1p, z	1221	7846	1.1469	0.81417	1.6155	0.4331	0.52211	False		True
-change	False	motor_neuron	2000-2010	race_asian	Asian (amarela)	Demography	log1p, z	1221	7846	1.1883	0.98123	1.4392	0.077377	0.15121	False		True
-change	False	motor_neuron	2000-2010	hospital_beds	Hospital beds	Health care	log1p, z	1221	7846	1.1123	0.85081	1.4542	0.43626	0.52211	False		True
-change	False	motor_neuron	2000-2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	1221	7846	0.68658	0.54577	0.86371	0.0013219	0.025777	True		True
-change	False	motor_neuron	2000-2010	obesity_adults	Adult obesity	Health care	z	1121	6629	1.0566	0.91835	1.2156	0.44179	0.52211	False		True
-change	False	motor_neuron	2000-2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	1221	7846	0.80767	0.5793	1.1261	0.20778	0.30013	False		True
-change	False	motor_neuron	2000-2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	1221	7846	1.1544	0.94581	1.409	0.15791	0.2566	False		True
-change	False	motor_neuron	2000-2010	doctors	Doctors	Health-care access	log1p, z	1221	7846	1.2818	1.0297	1.5956	0.0263	0.093247	False		True
-change	False	motor_neuron	2000-2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	1221	7846	0.84971	0.78254	0.92266	0.0001063	0.0041457	True		True
-change	False	motor_neuron	2000-2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	1221	7846	0.86959	0.79314	0.95341	0.002919	0.029178	True		True
-change	False	motor_neuron	2000-2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	1221	7846	0.9169	0.83269	1.0096	0.077544	0.15121	False		True
-change	False	motor_neuron	2000-2010	agriculture	Agriculture	Land use	z	1221	7846	0.90834	0.81782	1.0089	0.072655	0.15121	False		True
-change	False	motor_neuron	2000-2010	pasture	Pasture	Land use	z	1221	7846	0.81686	0.52928	1.2607	0.36089	0.46916	False		True
-change	False	motor_neuron	2000-2010	natural_forest	Natural forest and savanna	Land use	z	1221	7846	0.86269	0.67074	1.1096	0.25004	0.3456	False		True
-change	False	motor_neuron	2000-2010	urban_area	Urban area	Land use	log1p, z	1221	7846	1.1343	1.0196	1.2618	0.020485	0.079892	False		True
-change	False	motor_neuron	2000-2010	mining_area	Mining area	Land use	log1p, z	1221	7846	1.1969	0.95255	1.504	0.12288	0.21783	False		True
-change	False	motor_neuron	2000-2010	pm25	PM2.5	Air, fire and pesticides	z	1221	7846	0.94024	0.66117	1.3371	0.73162	0.75087	False		True
-change	False	motor_neuron	2000-2010	no2	NO2	Air, fire and pesticides	log1p, z	1221	7846	1.186	1.0045	1.4002	0.044067	0.10663	False		True
-change	False	motor_neuron	2000-2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	1221	7846	0.92148	0.79999	1.0614	0.25699	0.3456	False		True
-change	False	motor_neuron	2000-2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	1221	7846	0.94661	0.7694	1.1646	0.60389	0.6729	False		True
 change	False	multiple_sclerosis	2000-2010	altitude_mean	Mean altitude	Altitude	z	1367	18920	1.1882	0.90277	1.5639	0.21858	0.42624	False		True
 change	False	multiple_sclerosis	2000-2010	temperature	Mean temperature	Climate	z	1367	18920	0.64099	0.35715	1.1504	0.13611	0.34753	False		True
 change	False	multiple_sclerosis	2000-2010	humidity	Relative humidity	Climate	z	1367	18920	1.0441	0.55163	1.9762	0.89456	0.94292	False		True
@@ -233,45 +194,6 @@ change	False	multiple_sclerosis	2000-2010	pm25	PM2.5	Air, fire and pesticides	z	
 change	False	multiple_sclerosis	2000-2010	no2	NO2	Air, fire and pesticides	log1p, z	1367	18920	1.1649	0.98976	1.371	0.066326	0.25867	False		True
 change	False	multiple_sclerosis	2000-2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	1367	18920	0.98867	0.63542	1.5383	0.95972	0.95972	False		True
 change	False	multiple_sclerosis	2000-2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	1367	18920	0.95934	0.80942	1.137	0.63206	0.77477	False		True
-change	False	huntington	2000-2010	altitude_mean	Mean altitude	Altitude	z	293	721	1.0428	0.66441	1.6368	0.85534	0.97025	False		True
-change	False	huntington	2000-2010	temperature	Mean temperature	Climate	z	293	721	0.69321	0.31729	1.5145	0.35811	0.92235	False		True
-change	False	huntington	2000-2010	humidity	Relative humidity	Climate	z	293	721	1.5252	0.82867	2.8071	0.17504	0.83042	False		True
-change	False	huntington	2000-2010	radiation	Solar radiation	Climate	z	293	721	0.58878	0.2984	1.1617	0.1266	0.83042	False		True
-change	False	huntington	2000-2010	rainfall	Rainfall	Climate	z	293	721	1.3505	0.84825	2.15	0.20539	0.83042	False		True
-change	False	huntington	2000-2010	income_per_capita	Income per capita	Socioeconomic	z	293	721	0.99933	0.87657	1.1393	0.99198	0.99198	False		True
-change	False	huntington	2000-2010	poverty	Poverty	Socioeconomic	z	293	721	1.169	0.64602	2.1155	0.60577	0.97025	False		True
-change	False	huntington	2000-2010	garbage_collection	Garbage collection	Socioeconomic	z	293	721	1.4175	0.81635	2.4614	0.21524	0.83042	False		True
-change	False	huntington	2000-2010	inadequate_water_sewage	Inadequate water and sewage	Socioeconomic	z	293	721	0.97546	0.57843	1.645	0.92576	0.97025	False		True
-change	False	huntington	2000-2010	illiteracy	Illiteracy, 15+	Education	z	293	721	0.93726	0.53536	1.6409	0.82059	0.97025	False		True
-change	False	huntington	2000-2010	primary_education	Primary education, 25+	Education	z	293	721	0.98976	0.83594	1.1719	0.9049	0.97025	False		True
-change	False	huntington	2000-2010	higher_education	Higher education, 25+	Education	log1p, z	293	721	1.0318	0.89333	1.1918	0.67002	0.97025	False		True
-change	False	huntington	2000-2010	aged_65_plus	Population aged 65+	Demography	z	293	721	0.88608	0.61954	1.2673	0.50763	0.97025	False		True
-change	False	huntington	2000-2010	population_density	Population density	Demography	log1p, z	293	721	0.99302	0.81425	1.211	0.94487	0.97025	False		True
-change	False	huntington	2000-2010	formal_work	Formal work	Demography	z	293	721	0.91321	0.65845	1.2665	0.5864	0.97025	False		True
-change	False	huntington	2000-2010	urban_population	Urban population	Demography	z	293	721	0.85054	0.63652	1.1365	0.27369	0.83042	False		True
-change	False	huntington	2000-2010	race_brown	Brown (parda)	Demography	z	293	721	0.31439	0.096171	1.0278	0.055538	0.83042	False		True
-change	False	huntington	2000-2010	race_white	White	Demography	z	293	721	2.9588	0.86587	10.111	0.08358	0.83042	False		True
-change	False	huntington	2000-2010	race_black	Black (preta)	Demography	log1p, z	293	721	0.87572	0.53902	1.4227	0.59195	0.97025	False		True
-change	False	huntington	2000-2010	race_indigenous	Indigenous	Demography	log1p, z	293	721	1.4317	0.85681	2.3925	0.17067	0.83042	False		True
-change	False	huntington	2000-2010	race_asian	Asian (amarela)	Demography	log1p, z	293	721	0.83797	0.60065	1.1691	0.2981	0.83042	False		True
-change	False	huntington	2000-2010	hospital_beds	Hospital beds	Health care	log1p, z	293	721	1.234	0.89358	1.704	0.20172	0.83042	False		True
-change	False	huntington	2000-2010	vaccination_coverage	Infant vaccination	Health care	log1p, z	293	721	1.0257	0.67392	1.5611	0.90574	0.97025	False		True
-change	False	huntington	2000-2010	obesity_adults	Adult obesity	Health care	z	276	646	1.197	0.77194	1.8562	0.42169	0.92235	False		True
-change	False	huntington	2000-2010	pap_smear_ratio	Pap smears (SUS)	Health care	z	293	721	1.0273	0.6362	1.6589	0.91226	0.97025	False		True
-change	False	huntington	2000-2010	mammography_ratio	Mammograms (SUS)	Health care	log1p, z	293	721	0.92459	0.59577	1.4349	0.72659	0.97025	False		True
-change	False	huntington	2000-2010	doctors	Doctors	Health-care access	log1p, z	293	721	1.0886	0.8871	1.3359	0.4163	0.92235	False		True
-change	False	huntington	2000-2010	distance_icu_km	Distance to ICU beds	Health-care access	log1p, z	293	721	1.0207	0.84848	1.228	0.8277	0.97025	False		True
-change	False	huntington	2000-2010	distance_ct_km	Distance to a CT scanner	Health-care access	log1p, z	293	721	1.0074	0.81515	1.2451	0.94537	0.97025	False		True
-change	False	huntington	2000-2010	distance_oncology_km	Distance to an oncology centre	Health-care access	log1p, z	293	721	0.89913	0.77952	1.0371	0.14436	0.83042	False		True
-change	False	huntington	2000-2010	agriculture	Agriculture	Land use	z	293	721	0.92185	0.75458	1.1262	0.4257	0.92235	False		True
-change	False	huntington	2000-2010	pasture	Pasture	Land use	z	293	721	1.068	0.70415	1.6198	0.75698	0.97025	False		True
-change	False	huntington	2000-2010	natural_forest	Natural forest and savanna	Land use	z	293	721	1.2996	0.82321	2.0518	0.2606	0.83042	False		True
-change	False	huntington	2000-2010	urban_area	Urban area	Land use	log1p, z	293	721	0.97073	0.83634	1.1267	0.69605	0.97025	False		True
-change	False	huntington	2000-2010	mining_area	Mining area	Land use	log1p, z	293	721	0.86366	0.70354	1.0602	0.16119	0.83042	False		True
-change	False	huntington	2000-2010	pm25	PM2.5	Air, fire and pesticides	z	293	721	0.88963	0.55155	1.4349	0.63161	0.97025	False		True
-change	False	huntington	2000-2010	no2	NO2	Air, fire and pesticides	log1p, z	293	721	0.96073	0.773	1.1941	0.71802	0.97025	False		True
-change	False	huntington	2000-2010	fire_hotspots	Fire hotspots	Air, fire and pesticides	log1p, z	293	721	1.0594	0.86902	1.2915	0.56812	0.97025	False		True
-change	False	huntington	2000-2010	pesticide_poisoning	Pesticide poisoning	Air, fire and pesticides	log1p, z	293	721	1.325	0.78881	2.2256	0.28756	0.83042	False		True
 change	False	vascular_dementia	2000-2010	altitude_mean	Mean altitude	Altitude	z	494	2869	1.1282	0.71589	1.7779	0.60329	0.78427	False		True
 change	False	vascular_dementia	2000-2010	temperature	Mean temperature	Climate	z	494	2869	0.6354	0.289	1.397	0.25921	0.65584	False		True
 change	False	vascular_dementia	2000-2010	humidity	Relative humidity	Climate	z	494	2869	1.3196	0.97246	1.7908	0.07496	0.48724	False		True

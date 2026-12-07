@@ -71,24 +71,6 @@ dementia_any_mention	Non-Alzheimer dementia, any mention	Southeast	female	3.0000
 dementia_any_mention	Non-Alzheimer dementia, any mention	South	all	3.0000	2010,2013,2020	2000.0000	2024.0000	5.7192	5.1917	6.2494	0.0000	17.0000	-0.3568	2000-2019	6.1096	5.4721	6.7510	
 dementia_any_mention	Non-Alzheimer dementia, any mention	South	male	2.0000	2014,2020	2000.0000	2024.0000	5.0601	4.5609	5.5617	0.0000	19.0000	-0.1048	2000-2019	5.0288	4.4493	5.6116	
 dementia_any_mention	Non-Alzheimer dementia, any mention	South	female	3.0000	2010,2013,2019	2000.0000	2024.0000	6.1822	5.5551	6.8130	0.0000	17.0000	-0.2937	2000-2019	7.0512	6.2543	7.8540	
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	all	2.0000	2009,2022	2000.0000	2024.0000	3.3515	3.1143	3.5892	0.0000	19.0000	-0.3954	2000-2019	3.8045	3.5641	4.0454	
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	male	2.0000	2002,2008	2000.0000	2024.0000	3.1882	2.7065	3.6722	0.0000	19.0000	-0.2111	2000-2019	3.2769	2.6837	3.8735	
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Brazil	female	1.0000	2013	2000.0000	2024.0000	3.2894	3.0361	3.5433	0.0000	21.0000	-0.4228	2000-2019	3.6488	3.3293	3.9694	
-motor_neuron	Motor neuron disease and spinal muscular atrophy	North	all	1.0000	2012	2000.0000	2024.0000	6.5074	5.1240	7.9090	0.0000	21.0000	-0.2600	2000-2019	7.2506	5.4618	9.0697	
-motor_neuron	Motor neuron disease and spinal muscular atrophy	North	male	0.0000		2000.0000	2024.0000	5.3014	3.9332	6.6877	0.0000	23.0000	-0.0975	2000-2019	5.3014	3.9332	6.6877	
-motor_neuron	Motor neuron disease and spinal muscular atrophy	North	female	0.0000		2000.0000	2024.0000	5.7547	3.8257	7.7197	0.0000	23.0000	-0.1067	2000-2019	5.7547	3.8257	7.7197	
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	all	2.0000	2008,2019	2000.0000	2024.0000	7.1907	6.4683	7.9179	0.0000	19.0000	-0.1319	2000-2019	8.6744	7.8152	9.5405	
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	male	1.0000	2009	2000.0000	2024.0000	7.7709	6.9188	8.6298	0.0000	21.0000	0.0062	2000-2019	8.5369	7.4414	9.6435	
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Northeast	female	1.0000	2017	2000.0000	2024.0000	6.3201	5.6786	6.9655	0.0000	21.0000	0.0184	2000-2019	7.6423	6.7837	8.5079	
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	all	1.0000	2021	2000.0000	2024.0000	1.9459	1.3185	2.5772	0.0000	21.0000	-0.3250	2000-2019	3.3502	2.6732	4.0316	
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	male	1.0000	2020	2000.0000	2024.0000	1.8794	0.9716	2.7954	0.0003	21.0000	-0.0654	2000-2019	3.1909	2.1040	4.2895	
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Center-West	female	0.0000		2000.0000	2024.0000	2.8274	1.6382	4.0306	0.0001	23.0000	0.3081	2000-2019	2.8274	1.6382	4.0306	
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	all	2.0000	2006,2017	2000.0000	2024.0000	2.8233	2.4690	3.1788	0.0000	19.0000	-0.2220	2000-2019	3.3552	2.9533	3.7587	
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	male	1.0000	2016	2000.0000	2024.0000	2.6784	2.3253	3.0327	0.0000	21.0000	-0.0661	2000-2019	3.0845	2.6406	3.5302	
-motor_neuron	Motor neuron disease and spinal muscular atrophy	Southeast	female	1.0000	2017	2000.0000	2024.0000	2.3570	1.9168	2.7990	0.0000	21.0000	-0.3062	2000-2019	2.9502	2.3949	3.5085	
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	all	1.0000	2020	2000.0000	2024.0000	2.4655	1.9128	3.0212	0.0000	21.0000	-0.2358	2000-2019	1.5401	0.8544	2.2306	
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	male	0.0000		2000.0000	2024.0000	2.4979	1.6733	3.3292	0.0000	23.0000	0.0667	2000-2019	2.4979	1.6733	3.3292	
-motor_neuron	Motor neuron disease and spinal muscular atrophy	South	female	1.0000	2022	2000.0000	2024.0000	2.4219	1.7046	3.1443	0.0000	21.0000	0.0113	2000-2019	1.4431	0.7413	2.1499	
 multiple_sclerosis	Multiple sclerosis	Brazil	all	2.0000	2012,2019	2000.0000	2024.0000	-1.5508	-1.9649	-1.1349	0.0000	19.0000	-0.2221	2000-2019	-2.1073	-2.5333	-1.6794	
 multiple_sclerosis	Multiple sclerosis	Brazil	male	0.0000		2000.0000	2024.0000	-2.0836	-2.6685	-1.4953	0.0000	23.0000	0.0577	2000-2019	-2.0836	-2.6685	-1.4953	
 multiple_sclerosis	Multiple sclerosis	Brazil	female	4.0000	2005,2009,2012,2016	2000.0000	2024.0000	-1.4234	-1.7906	-1.0548	0.0000	15.0000	-0.4786	2000-2019	-1.4480	-1.8467	-1.0476	
@@ -107,24 +89,6 @@ multiple_sclerosis	Multiple sclerosis	Southeast	female	0.0000		2000.0000	2024.00
 multiple_sclerosis	Multiple sclerosis	South	all	0.0000		2000.0000	2024.0000	-2.6841	-3.4072	-1.9557	0.0000	23.0000	-0.0499	2000-2019	-2.6841	-3.4072	-1.9557	
 multiple_sclerosis	Multiple sclerosis	South	male	0.0000		2000.0000	2024.0000	-2.5982	-3.4910	-1.6971	0.0000	23.0000	0.1579	2000-2019	-2.5982	-3.4910	-1.6971	
 multiple_sclerosis	Multiple sclerosis	South	female	0.0000		2000.0000	2024.0000	-2.6924	-3.5401	-1.8373	0.0000	23.0000	-0.1483	2000-2019	-2.6924	-3.5401	-1.8373	
-huntington	Huntington disease	Brazil	all	1.0000	2016	2000.0000	2024.0000	9.1560	8.3315	9.9868	0.0000	21.0000	-0.1038	2000-2019	9.9780	8.8602	11.1073	
-huntington	Huntington disease	Brazil	male	0.0000		2000.0000	2024.0000	9.0280	8.1213	9.9424	0.0000	23.0000	-0.2006	2000-2019	9.0280	8.1213	9.9424	
-huntington	Huntington disease	Brazil	female	1.0000	2016	2000.0000	2024.0000	9.1588	7.8116	10.5228	0.0000	21.0000	-0.0366	2000-2019	10.6214	8.8021	12.4712	
-huntington	Huntington disease	North	all															no deaths in 2000,2002,2004,2005,2006,2008,2009
-huntington	Huntington disease	North	male															no deaths in 2000,2002,2004,2005,2006,2008,2009,2010,2014,2016
-huntington	Huntington disease	North	female															no deaths in 2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2011,2021
-huntington	Huntington disease	Northeast	all															no deaths in 2000,2002,2004
-huntington	Huntington disease	Northeast	male															no deaths in 2000,2002,2004,2007
-huntington	Huntington disease	Northeast	female															no deaths in 2000,2001,2002,2004,2010,2011
-huntington	Huntington disease	Center-West	all															no deaths in 2000,2002
-huntington	Huntington disease	Center-West	male															no deaths in 2000,2001,2002,2003,2004
-huntington	Huntington disease	Center-West	female															no deaths in 2000,2002,2008
-huntington	Huntington disease	Southeast	all	0.0000		2000.0000	2024.0000	7.6959	6.7637	8.6363	0.0000	23.0000	0.0101	2000-2019	7.6959	6.7637	8.6363	
-huntington	Huntington disease	Southeast	male	0.0000		2000.0000	2024.0000	7.5576	6.6157	8.5079	0.0000	23.0000	-0.2524	2000-2019	7.5576	6.6157	8.5079	
-huntington	Huntington disease	Southeast	female	0.0000		2000.0000	2024.0000	7.5722	5.7944	9.3800	0.0000	23.0000	0.1365	2000-2019	7.5722	5.7944	9.3800	
-huntington	Huntington disease	South	all	1.0000	2008	2000.0000	2024.0000	10.5970	8.3516	12.8890	0.0000	21.0000	-0.2629	2000-2019	12.0007	9.0978	14.9808	
-huntington	Huntington disease	South	male															no deaths in 2000
-huntington	Huntington disease	South	female	0.0000		2000.0000	2024.0000	6.8654	4.6452	9.1326	0.0000	23.0000	-0.2849	2000-2019	6.8654	4.6452	9.1326	
 vascular_dementia	Vascular dementia	Brazil	all	2.0000	2006,2021	2000.0000	2024.0000	5.3090	3.8658	6.7723	0.0000	19.0000	-0.1012	2000-2019	5.5012	3.8617	7.1667	
 vascular_dementia	Vascular dementia	Brazil	male	1.0000	2006	2000.0000	2024.0000	3.9204	2.2969	5.5695	0.0000	21.0000	-0.0333	2000-2019	4.7286	2.6675	6.8311	
 vascular_dementia	Vascular dementia	Brazil	female	2.0000	2006,2021	2000.0000	2024.0000	6.0415	4.5847	7.5187	0.0000	19.0000	-0.0066	2000-2019	6.4815	4.8099	8.1798	
