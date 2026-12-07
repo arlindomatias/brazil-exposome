@@ -67,8 +67,10 @@ def figure(groups, output, title, subtitle):
             axes[i, j].axhline(1, color=ps.REFERENCE, linewidth=0.9, zorder=1)
             log_axis(axes[i, j])
         log_axis(axes[i, 3])
+        # out of the layout: a long outcome label would otherwise widen its column (wide gaps between the panels);
+        # its height is reserved by h_pad in tight_layout below
         axes[i, 0].text(0, 1.16, labels[s], transform=axes[i, 0].transAxes, fontsize=10.5, fontweight="bold",
-                        color=ps.TEXT, va="bottom")
+                        color=ps.TEXT, va="bottom").set_in_layout(False)
         for j, ax in enumerate(axes[i]):
             ax.set_title(cols[j], fontsize=9, color=ps.TEXT2, loc="left", fontweight="normal", pad=4)
             ax.tick_params(length=0, labelsize=8)
@@ -87,7 +89,7 @@ def figure(groups, output, title, subtitle):
                bbox_to_anchor=(0.005, 0.974))
     fig.suptitle(title, x=0.01, y=0.997, ha="left", fontsize=13, fontweight="bold", color=ps.TEXT)
     fig.text(0.01, 0.978, subtitle, fontsize=9, color=ps.TEXT2)
-    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.tight_layout(rect=(0, 0, 1, 0.95 - 0.25 / fig.get_figheight()), h_pad=3.6, w_pad=1.2)
     fig.savefig(output, dpi=ps.DPI)
     plt.close(fig)
 
