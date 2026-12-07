@@ -43,7 +43,6 @@ dcfg = sm.config["outcomes"]["diagnosis"]
 defs = sm.config["outcomes"]["definitions"]
 OUT = dict(dcfg["ceaf_outcomes"])
 periods = [(int(a), int(b)) for a, b in dcfg["ceaf_periods"]]
-y0, y1 = min(p[0] for p in periods), max(p[1] for p in periods)
 mesh = pd.read_csv(sm.input.coordinates, sep="\t", dtype={"mun": str})["mun"]
 regions = pd.read_csv(sm.input.regions, sep="\t", dtype={"uf": str}).set_index("uf")["region"]
 REG = list(ps.REGION_COLOURS)
@@ -51,7 +50,8 @@ REG = list(ps.REGION_COLOURS)
 c = pd.read_csv(sm.input.ceaf, sep="\t", dtype={"mun": str, "icd": str, "drug": str, "tpapac": str})
 c = c[c["icd"] != "*"]
 pop = pd.read_csv(sm.input.population, sep="\t", dtype={"mun": str})
-pop = pop[pop["year"].between(2008, y1)]
+# every year with dispensing records (the annual rates run to the last CEAF year, not only to the last period)
+pop = pop[pop["year"].between(int(c["cmp_year"].min()), int(c["cmp_year"].max()))]
 
 
 def eb(o, e):
