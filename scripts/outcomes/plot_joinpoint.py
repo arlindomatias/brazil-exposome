@@ -64,15 +64,19 @@ for i, s_name in enumerate(series):
         ax.set_title(sex_label, fontsize=9, color=ps.TEXT2, loc="left", fontweight="normal", pad=4)
         if j == 0:
             ax.set_ylabel("ASR per 100,000", fontsize=8.5)
+            # out of the layout: a long outcome label would otherwise widen the first column (wide gaps between the
+            # panels); its height is reserved by h_pad in tight_layout below
             ax.text(0, 1.16, labels[s_name], transform=ax.transAxes, fontsize=10.5, fontweight="bold",
-                    color=ps.TEXT, va="bottom")
+                    color=ps.TEXT, va="bottom").set_in_layout(False)
 handles = [Line2D([], [], color=c, marker="o", markersize=4, linewidth=2, label=a) for a, c in AREAS.items()]
-fig.legend(handles=handles, loc="upper left", ncol=6, frameon=False, fontsize=9, bbox_to_anchor=(0.005, 0.958))
+H = fig.get_figheight()   # header placed in inches from the top (figure fractions left large gaps on a tall figure)
+fig.legend(handles=handles, loc="upper left", ncol=6, frameon=False, fontsize=9,
+           bbox_to_anchor=(0.005, 1 - 0.62 / H))
 fig.suptitle(f"Age-standardised {T['rate']}s ({T['system']}) and joinpoint trends, Brazil and regions, {first}–{last}",
-             x=0.01, ha="left", fontsize=13, fontweight="bold", color=ps.TEXT)
-fig.text(0.01, 0.965, "Segi–Doll world standard · points: observed, lines: joinpoint fit, ticks: joinpoints · "
+             x=0.01, y=1 - 0.12 / H, ha="left", va="top", fontsize=13, fontweight="bold", color=ps.TEXT)
+fig.text(0.01, 1 - 0.52 / H, "Segi–Doll world standard · points: observed, lines: joinpoint fit, ticks: joinpoints · "
          "log scale shared along each row", fontsize=9, color=ps.TEXT2)
-fig.tight_layout(rect=(0, 0, 1, 0.94))
+fig.tight_layout(rect=(0, 0, 1, 1 - 1.35 / H), h_pad=3.6, w_pad=1.2)
 fig.savefig(sm.output.trends, dpi=ps.DPI)
 plt.close(fig)
 # </figure>
