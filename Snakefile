@@ -2430,7 +2430,8 @@ REPORT_FIGURES = (
         "smr_by_fifth", "smr_fifth_ratio_regions", "admissions_smr_by_fifth", "exwas_sex_comparison",
         "exwas_outcomes_change", "admissions_exwas_outcomes_change", "exwas_outcomes_change_restricted_10",
         "exwas_source_concordance", "exwas_negative_controls", "exwas_mixtures", "exwas_outcomes_change_nonlinear",
-        "exwas_outcomes_change_variance", "ceaf_treatment", "certificate_indicators", "exwas_change_diagnosis")]
+        "exwas_outcomes_change_variance", "ceaf_treatment", "certificate_indicators", "exwas_change_diagnosis",
+        "risk_model_performance", "risk_model_risks", "risk_model_map")]
 )
 
 
@@ -2475,7 +2476,8 @@ rule report:
             "exwas_outcomes_change_nonlinear_curves", "exwas_outcomes_change_variance",
             "admissions_exwas_outcomes_change_variance", "admissions_hospital_outcomes", "ceaf_fifths",
             "ceaf_correlation", "ceaf_rates", "exwas_change_diagnosis_summary", "exwas_change_diagnosis_covariates",
-            "certificate_fifths", "certificate_lines")],
+            "certificate_fifths", "certificate_lines", "risk_model_performance", "risk_model_percentiles",
+            "risk_model_coefficients")],
         session="reports/sessionInfo.txt",
         config="config.yaml",
         envs=sorted(str(p) for p in Path("envs").glob("*.yaml")),
@@ -2500,6 +2502,7 @@ rule report:
             "scripts/outcomes/ceaf_treatment.py",
             "scripts/mortality/certificate_analysis.py",
             "scripts/outcomes/exwas_change_diagnosis.py",
+            "scripts/outcomes/plot_risk_model.py",
         ],
     output:
         "reports/report.html",

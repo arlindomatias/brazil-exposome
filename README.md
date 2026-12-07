@@ -311,6 +311,30 @@ associated with mortality above the level expected for the municipality's age an
   barely varies between regions and has no marked exposure; epilepsy deaths rise faster in richer, more urban
   municipalities (illiteracy and poverty RR ~0.8).
 
+### Person-level risk model
+
+Rules `risk_model` and `plot_risk_model` (`scripts/outcomes/risk_model.py`, config `outcomes.prediction`) estimate a
+person's probability of dying with dementia, Alzheimer disease or Parkinson disease as certified cause from age, sex
+and the exposome of the municipality of residence. With only these three things known per person, the person-level
+model equals a Poisson model on municipality × sex × age cells (deaths 2015–2019, ages 40+; offset = national sex ×
+age rate × person-years; 39 mapped exposome variables, mean of the 2000 and 2010 censuses). Validation: 10-fold
+cross-validation by municipality, leave one state out, and temporal (relative risks from 2010–2014 applied to
+2015–2019). Predicted relative risks of the disease and of all-cause mortality (competing risk) enter a period life
+table that gives lifetime and 10-year risks.
+
+- Discrimination is almost all age: overall AUC 0.950 → 0.955 for dementia when the exposome is added. Among people
+  of the same age and sex the exposome AUC is 0.61 / 0.60 / 0.60 (dementia / Alzheimer / Parkinson; 0.59 leaving one
+  state out), and it explains 52 / 52 / 30% of the municipal deviance (state alone 22 / 21 / 4%).
+- Calibration slope 0.91 / 0.95 / 0.94 cross-validated, 0.76 / 0.73 / 0.87 in the temporal test (municipal
+  differences are narrowing).
+- Lifetime risk at 60, women: dementia 4.4% at the national rates, 1.2 / 3.0 / 6.1% in municipalities at the 5th /
+  50th / 95th percentile; Alzheimer 3.6% (1.0 / 2.6 / 5.1%). Parkinson, men: 0.55% (0.21 / 0.38 / 0.69%).
+- The model predicts **certified** death, so it carries the diagnosis and registration gradient; predictors are
+  municipal (same risk for everyone of the same age and sex in a municipality) and the coefficients are collinear.
+
+Outputs: `results/neurodegenerative_diseases/risk_model_{performance,calibration,coefficients,percentiles,municipality}.tsv`,
+`plots/neurodegenerative_diseases/risk_model_{performance,risks,map}.png`.
+
 ### SUS hospital admissions (SIH)
 
 SUS-financed admissions (AIH type 1, competence year 2008–2024) by municipality of residence × sex × 5-year age ×

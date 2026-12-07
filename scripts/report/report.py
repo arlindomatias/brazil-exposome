@@ -756,6 +756,65 @@ change associations (median log RR), not all of them.""")
 nfig("exwas_change_diagnosis", "Change ExWAS of the deaths (largest marked associations): published model and the "
                                "models adjusted for certificate and CEAF treatment covariates.")
 
+# -- Person-level risk model
+pc = outcomes["prediction"]
+PO = list(pc["outcomes"])
+FITP, TRNP = "–".join(map(str, pc["fit_period"])), "–".join(map(str, pc["train_period"]))
+pf = T("risk_model_performance").set_index(["outcome", "model", "scheme"])
+pp = T("risk_model_percentiles")
+pp = pp[pp["start_age"] == pc["map_age"]].set_index(["outcome", "sex", "percentile"])
+pco = T("risk_model_coefficients")
+plab = {o: outcomes["definitions"][o]["label"] for o in PO}
+RM = pc["risk_model"]
+
+
+def per(col, model, scheme, f=lambda x: x):
+    return " / ".join(num(f(pf.loc[(o, model, scheme), col])) for o in PO)
+
+
+def life(o, sex):
+    q = pp.loc[(o, sex)]["lifetime_risk_pct"]
+    return (f"{num(q['national rates'])}% at the national rates; {num(q['P5'])}%, {num(q['P50'])}% and "
+            f"{num(q['P95'])}% in the municipalities at the 5th, 50th and 95th percentile")
+
+
+r.h3("Person-level risk model")
+r.md(f"""Can the exposome of the municipality of residence give a person's probability of dying from each disease?
+With only age, sex and municipality known for each person, a person-level model is the same as a Poisson model on
+the municipality × sex × age cells: deaths of {FITP} at ages {pc['min_age']}+, offset = national sex × age rate ×
+person-years, predictors = the {pco['variable'].nunique()} mapped exposome variables (mean of the 2000 and 2010
+censuses). It was fitted for {', '.join(plab[o] for o in PO)} and for all causes (the competing risk), and compared
+with models holding only the state, the exposome plus the state, and exposome × sex and × age 80+ interactions.
+Validation: {pc['folds']}-fold cross-validation by municipality, leaving one state out, and temporal (relative
+risks estimated in {TRNP} applied to {FITP}).
+
+**Discrimination is almost all age.** The overall AUC goes from
+{per('auc', 'age_sex', 'cv')} (age and sex) to {per('auc', RM, 'cv')} with the exposome
+({' / '.join(plab[o] for o in PO)}; cross-validated). Among people of the same age and sex the exposome AUC is
+{per('auc_within', RM, 'cv')} (leaving one state out {per('auc_within', RM, 'leave_one_state_out')}; state alone
+{per('auc_within', 'state', 'cv')}). The exposome explains {per('deviance_explained', RM, 'cv', lambda x: 100 * x)}%
+of the municipal deviance left by the national age-sex rates (state alone
+{per('deviance_explained', 'state', 'cv', lambda x: 100 * x)}%). Calibration slope: {per('calibration_slope', RM, 'cv')}
+cross-validated, {per('calibration_slope', RM, 'temporal')} in the temporal test: differences between municipalities
+are narrowing, so relative risks from an earlier period overstate them.""")
+nfig("risk_model_performance", "Risk model: AUC within sex × age strata, municipal deviance explained and "
+                               "cross-validated calibration by tenths of the predicted relative risk.")
+r.table(T("risk_model_performance").drop(columns="outcome"),
+        "Performance of each predictor set and validation scheme (`risk_model_performance.tsv`).", digits=3,
+        collapsed=True)
+r.md(f"""**Absolute risks.** The predicted relative risks of the disease and of all-cause mortality enter a period
+life table ({FITP} rates, 80+ open), which gives the risk of dying with the disease as certified cause over the rest
+of life and over the next {pc['horizon']} years. Lifetime risk at age {pc['map_age']}, women: """
+     + "; ".join(f"{plab[o]} {life(o, 2)}" for o in PO[:2]) + f". Men, {plab[PO[-1]]}: {life(PO[-1], 1)}." + """
+
+**Reading.** The model predicts **certified** death: its map repeats the South / Southeast vs North / Northeast
+gradient that the analyses above trace largely to diagnosis and registration. The predictors describe the
+municipality, not the person, so everyone of the same age and sex in a municipality gets the same risk; and the
+coefficients are collinear (e.g. the colour-or-race shares), not interpretable one by one.""")
+nfig("risk_model_risks", f"Predicted lifetime and {pc['horizon']}-year risk by age and sex: municipalities at the "
+                         "5th, 50th and 95th percentile of the predicted relative risk.")
+nfig("risk_model_map", f"Predicted lifetime risk at age {pc['map_age']} per municipality (quintiles of each map).")
+
 # -- In-hospital
 hosp = T("admissions_hospital_outcomes")
 hb = hosp[(hosp["scale"] == "period") & (hosp["area"] == "Brazil")].set_index(["outcome", "period"])
@@ -802,6 +861,7 @@ outputs = [
      "Change ExWAS and its restricted, sex, control, non-linear, variance and mixture versions"),
     (f"results/{NEURO}/exwas_source_concordance*.tsv, exwas_negative_controls*.tsv", "Concordance and control outcomes"),
     (f"results/{NEURO}/admissions_hospital_outcomes.tsv", "In-hospital outcomes of the SUS admissions"),
+    (f"results/{NEURO}/risk_model_*.tsv", "Person-level risk model: performance, calibration, coefficients, risks"),
     (f"plots/{NEURO}/*.png", "Outcome figures"),
 ]
 r.appendix(outputs, env_files=sorted(inp.envs), config_files=[inp.config], session_file=inp.session)
