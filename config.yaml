@@ -80,6 +80,18 @@ sih:
   file: "RD{uf}{yy}{mm}.dbc"
   years: [2008, 2024]
 
+sia_am:
+  # DATASUS SIA/SUS APAC files of the Specialised Component of Pharmaceutical Assistance (CEAF; AM<UF><yy><mm>, one per
+  # state and competence month; user request 2026-12-06: drug dispensing as an indicator of diagnosis independent of the
+  # death certificate). Kept in $DATA. Each record = one patient's authorisation of one drug in one month (the
+  # quantity dispensed is not in the file). Years 2008-2024 (as the SIH). Some state-months are missing on the FTP: the
+  # download writes a manifest. Read: competence, drug (AP_PRIPAL), ICD-10 (AP_CIDPRI), municipality of residence,
+  # sex, age, amount; the personal fields (CNS, postcode, authorisation number) are never read.
+  dataset: datasus_sia_am
+  ftp_dir: "ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados"
+  prefix: AM
+  years: [2008, 2024]
+
 socioeconomic:
   # Socioeconomic, urbanisation, housing and occupation layer (user decisions 2026-12-05, see CLAUDE.md):
   # 2000 and 2010 from the Atlas do Desenvolvimento Humano (Ipeadata API, one series per code; `atlas_ratio` =
@@ -862,6 +874,22 @@ outcomes:
     groups: 5
     variables: [income_per_capita, illiteracy]
     pairs: {"2000-2010": 2000, "2015-2019": 2010}
+  # Diagnosis and certification indicators (user request 2026-12-06: "busque os novos dados" / "analise os novos
+  # dados"): CEAF drug dispensing (rule ceaf_dispensing) and death-certificate circumstances and lines (rule
+  # sim_certificate). My choices: CEAF outcomes with the minimum age of their rates (60+ for the dementias and
+  # Parkinson, all ages for multiple sclerosis and motor neuron disease); periods 2010-2012 (CEAF created in 2009-2010;
+  # 2008-2009 were the former "exceptional drugs" programme) and 2015-2019 (= the final change period); death and
+  # admission O/E of the same years from the annual tables; income fifths of the 2010 census; certificate indicators
+  # among deaths at ages >= certificate_min_age. adjust_outcomes: death change ExWAS refitted with the diagnosis
+  # covariates (scripts/outcomes/exwas_change_diagnosis.py).
+  diagnosis:
+    ceaf_outcomes: {alzheimer: 60, dementia: 60, parkinson: 60, multiple_sclerosis: 0, motor_neuron: 0}
+    ceaf_periods: [[2010, 2012], [2015, 2019]]
+    fifth_variable: income_per_capita
+    fifth_year: 2010
+    certificate_min_age: 60
+    certificate_outcomes: [dementia, alzheimer, parkinson]
+    adjust_outcomes: [dementia, alzheimer, parkinson]
   ill_defined_prefix: R   # R00-R99: % of all deaths of the municipality in the period = registration quality (adjuster)
   exwas:
     # Settings shared by the change and trend ExWAS (scripts/outcomes/exwas_outcomes_change.py): exposure z-score

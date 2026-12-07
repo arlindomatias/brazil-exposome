@@ -1,0 +1,469 @@
+outcome	model	exposure	label	n	rr	rr_lo	rr_hi	p	q_bh	marked
+dementia	base	altitude_mean	Mean altitude	5086	1.0547	1.0014	1.1109	0.044235	0.08215	False
+dementia	base	temperature	Mean temperature	5086	0.93832	0.86778	1.0146	0.11035	0.17932	False
+dementia	base	humidity	Relative humidity	5086	0.97971	0.90627	1.0591	0.60607	0.6952	False
+dementia	base	radiation	Solar radiation	5086	0.99753	0.92331	1.0777	0.95009	0.95009	False
+dementia	base	rainfall	Rainfall	5086	0.9868	0.89146	1.0923	0.79779	0.84091	False
+dementia	base	income_per_capita	Income per capita	5085	0.93942	0.88979	0.99182	0.02404	0.046878	False
+dementia	base	poverty	Poverty	5085	1.3795	1.2041	1.5804	3.519e-06	5.4401e-05	True
+dementia	base	garbage_collection	Garbage collection	5085	0.73066	0.61348	0.87021	0.00043322	0.001408	True
+dementia	base	inadequate_water_sewage	Inadequate water and sewage	5085	1.3507	1.1687	1.5611	4.7002e-05	0.00023688	True
+dementia	base	illiteracy	Illiteracy, 15+	5085	1.3257	1.1812	1.4878	1.6745e-06	5.4401e-05	True
+dementia	base	primary_education	Primary education, 25+	5085	0.9079	0.85519	0.96386	0.0015432	0.0042989	True
+dementia	base	higher_education	Higher education, 25+	5085	0.88865	0.83458	0.94622	0.00022777	0.0008883	True
+dementia	base	aged_65_plus	Population aged 65+	5086	0.945	0.8754	1.0201	0.14729	0.21276	False
+dementia	base	population_density	Population density	5086	0.95609	0.90346	1.0118	0.12001	0.18001	False
+dementia	base	formal_work	Formal work	5085	0.82906	0.74491	0.92272	0.00059746	0.0017924	True
+dementia	base	urban_population	Urban population	5085	0.87291	0.81329	0.9369	0.0001661	0.00071977	True
+dementia	base	race_brown	Brown (parda)	5086	1.1623	1.0902	1.2391	4.1847e-06	5.4401e-05	True
+dementia	base	race_white	White	5086	0.87771	0.81713	0.94278	0.00035023	0.0012417	True
+dementia	base	race_black	Black (preta)	5086	1.0083	0.95669	1.0627	0.75743	0.83864	False
+dementia	base	race_indigenous	Indigenous	5086	0.99804	0.94381	1.0554	0.94512	0.95009	False
+dementia	base	race_asian	Asian (amarela)	5086	0.9713	0.93897	1.0048	0.091884	0.1558	False
+dementia	base	hospital_beds	Hospital beds	5086	0.89657	0.85171	0.94378	3.0494e-05	0.00019821	True
+dementia	base	vaccination_coverage	Infant vaccination	5086	1.0597	1.0131	1.1084	0.011491	0.025173	False
+dementia	base	obesity_adults	Adult obesity	4699	0.9224	0.86162	0.98747	0.020195	0.041453	False
+dementia	base	pap_smear_ratio	Pap smears (SUS)	5086	1.0767	1.0006	1.1586	0.048295	0.085613	False
+dementia	base	mammography_ratio	Mammograms (SUS)	5086	0.96695	0.88441	1.0572	0.4603	0.57909	False
+dementia	base	doctors	Doctors	5086	0.92752	0.88492	0.97218	0.0017117	0.0044505	False
+dementia	base	distance_icu_km	Distance to ICU beds	5086	1.0769	1.0423	1.1127	8.6792e-06	8.4622e-05	False
+dementia	base	distance_ct_km	Distance to a CT scanner	5086	1.0765	1.0412	1.113	1.4897e-05	0.00011619	False
+dementia	base	distance_oncology_km	Distance to an oncology centre	5086	1.059	1.0157	1.1041	0.0070434	0.017168	False
+dementia	base	agriculture	Agriculture	5085	0.99589	0.96828	1.0243	0.77413	0.83864	False
+dementia	base	pasture	Pasture	5085	1.0558	0.93219	1.1958	0.39281	0.51066	False
+dementia	base	natural_forest	Natural forest and savanna	5085	1.0646	1.0141	1.1176	0.011618	0.025173	False
+dementia	base	urban_area	Urban area	5085	0.9689	0.93135	1.008	0.11719	0.18001	False
+dementia	base	mining_area	Mining area	5085	1.0053	0.98585	1.0251	0.59756	0.6952	False
+dementia	base	pm25	PM2.5	5086	0.94354	0.79888	1.1144	0.49368	0.60168	False
+dementia	base	no2	NO2	5086	0.96577	0.91436	1.0201	0.21207	0.29539	False
+dementia	base	fire_hotspots	Fire hotspots	5086	1.0269	0.97386	1.0828	0.32647	0.43905	False
+dementia	base	pesticide_poisoning	Pesticide poisoning	5086	0.95397	0.93252	0.97591	4.8592e-05	0.00023688	False
+dementia	certificate	altitude_mean	Mean altitude	5086	1.0526	1.0095	1.0975	0.016292	0.030257	False
+dementia	certificate	temperature	Mean temperature	5086	0.93454	0.86841	1.0057	0.070568	0.11966	False
+dementia	certificate	humidity	Relative humidity	5086	0.99116	0.90456	1.0861	0.84911	0.87146	False
+dementia	certificate	radiation	Solar radiation	5086	0.9783	0.89762	1.0662	0.61733	0.66878	False
+dementia	certificate	rainfall	Rainfall	5086	0.99485	0.89997	1.0997	0.91954	0.91954	False
+dementia	certificate	income_per_capita	Income per capita	5085	0.94106	0.89579	0.98862	0.015739	0.030257	False
+dementia	certificate	poverty	Poverty	5085	1.4005	1.2518	1.5668	4.0746e-09	3.9727e-08	True
+dementia	certificate	garbage_collection	Garbage collection	5085	0.73688	0.62987	0.86208	0.00013697	0.00044012	True
+dementia	certificate	inadequate_water_sewage	Inadequate water and sewage	5085	1.3445	1.1743	1.5394	1.815e-05	0.00010112	True
+dementia	certificate	illiteracy	Illiteracy, 15+	5085	1.3578	1.2291	1.4999	1.7221e-09	2.2387e-08	True
+dementia	certificate	primary_education	Primary education, 25+	5085	0.90291	0.85621	0.95215	0.00016356	0.00045564	True
+dementia	certificate	higher_education	Higher education, 25+	5085	0.88825	0.84088	0.93829	2.2522e-05	0.0001098	True
+dementia	certificate	aged_65_plus	Population aged 65+	5086	0.93518	0.86128	1.0154	0.11054	0.16581	False
+dementia	certificate	population_density	Population density	5086	0.95819	0.90925	1.0098	0.11036	0.16581	False
+dementia	certificate	formal_work	Formal work	5085	0.82059	0.7472	0.9012	3.5312e-05	0.00015302	True
+dementia	certificate	urban_population	Urban population	5085	0.86728	0.8166	0.9211	3.5599e-06	2.7768e-05	True
+dementia	certificate	race_brown	Brown (parda)	5086	1.1824	1.085	1.2885	0.00013323	0.00044012	True
+dementia	certificate	race_white	White	5086	0.85896	0.77698	0.94958	0.0029689	0.006811	True
+dementia	certificate	race_black	Black (preta)	5086	1.0192	0.95847	1.0837	0.54471	0.62481	False
+dementia	certificate	race_indigenous	Indigenous	5086	1.0049	0.95616	1.0562	0.84586	0.87146	False
+dementia	certificate	race_asian	Asian (amarela)	5086	0.97802	0.94819	1.0088	0.15975	0.23075	False
+dementia	certificate	hospital_beds	Hospital beds	5086	0.89724	0.85448	0.94214	1.3469e-05	8.7549e-05	True
+dementia	certificate	vaccination_coverage	Infant vaccination	5086	1.0482	1.0094	1.0884	0.014346	0.029448	False
+dementia	certificate	obesity_adults	Adult obesity	4699	0.92771	0.87757	0.98073	0.0081371	0.01763	False
+dementia	certificate	pap_smear_ratio	Pap smears (SUS)	5086	1.067	1.0085	1.1289	0.024097	0.042718	False
+dementia	certificate	mammography_ratio	Mammograms (SUS)	5086	0.96577	0.88986	1.0482	0.40434	0.50868	False
+dementia	certificate	doctors	Doctors	5086	0.92985	0.89559	0.96543	0.00014671	0.00044012	False
+dementia	certificate	distance_icu_km	Distance to ICU beds	5086	1.0792	1.0556	1.1034	1.5366e-11	4.7652e-10	False
+dementia	certificate	distance_ct_km	Distance to a CT scanner	5086	1.0774	1.0541	1.1012	2.4437e-11	4.7652e-10	False
+dementia	certificate	distance_oncology_km	Distance to an oncology centre	5086	1.0593	1.0207	1.0994	0.0023692	0.0061598	False
+dementia	certificate	agriculture	Agriculture	5085	0.98435	0.95957	1.0098	0.22527	0.30294	False
+dementia	certificate	pasture	Pasture	5085	1.0455	0.93262	1.1721	0.4451	0.54247	False
+dementia	certificate	natural_forest	Natural forest and savanna	5085	1.0665	1.0227	1.1121	0.0026067	0.0063538	False
+dementia	certificate	urban_area	Urban area	5085	0.97052	0.9358	1.0065	0.10745	0.16581	False
+dementia	certificate	mining_area	Mining area	5085	1.0083	0.99059	1.0263	0.36122	0.46958	False
+dementia	certificate	pm25	PM2.5	5086	0.96178	0.8308	1.1134	0.60181	0.66878	False
+dementia	certificate	no2	NO2	5086	0.97101	0.92601	1.0182	0.22425	0.30294	False
+dementia	certificate	fire_hotspots	Fire hotspots	5086	1.0195	0.96638	1.0755	0.47983	0.56707	False
+dementia	certificate	pesticide_poisoning	Pesticide poisoning	5086	0.95065	0.92704	0.97486	8.0241e-05	0.00031294	False
+dementia	treatment	altitude_mean	Mean altitude	5086	1.0301	0.98621	1.0759	0.18207	0.29587	False
+dementia	treatment	temperature	Mean temperature	5086	0.9852	0.92155	1.0532	0.6617	0.75901	False
+dementia	treatment	humidity	Relative humidity	5086	0.97305	0.91663	1.0329	0.36987	0.48143	False
+dementia	treatment	radiation	Solar radiation	5086	1.0162	0.95586	1.0803	0.60745	0.7179	False
+dementia	treatment	rainfall	Rainfall	5086	1.0106	0.93703	1.0899	0.78524	0.85068	False
+dementia	treatment	income_per_capita	Income per capita	5085	0.95179	0.90066	1.0058	0.079461	0.15495	False
+dementia	treatment	poverty	Poverty	5085	1.3134	1.1507	1.4992	5.3631e-05	0.0010458	True
+dementia	treatment	garbage_collection	Garbage collection	5085	0.79847	0.66897	0.95304	0.012678	0.039535	True
+dementia	treatment	inadequate_water_sewage	Inadequate water and sewage	5085	1.2344	1.0698	1.4244	0.0039305	0.017032	True
+dementia	treatment	illiteracy	Illiteracy, 15+	5085	1.2676	1.1262	1.4268	8.4843e-05	0.001103	True
+dementia	treatment	primary_education	Primary education, 25+	5085	0.92185	0.86441	0.98311	0.013178	0.039535	False
+dementia	treatment	higher_education	Higher education, 25+	5085	0.90001	0.83965	0.9647	0.0029322	0.014294	True
+dementia	treatment	aged_65_plus	Population aged 65+	5086	0.95265	0.88124	1.0298	0.22238	0.34692	False
+dementia	treatment	population_density	Population density	5086	0.97093	0.92323	1.0211	0.25089	0.36654	False
+dementia	treatment	formal_work	Formal work	5085	0.86619	0.7828	0.95846	0.0054109	0.021103	True
+dementia	treatment	urban_population	Urban population	5085	0.90954	0.86563	0.95568	0.00017295	0.0015689	False
+dementia	treatment	race_brown	Brown (parda)	5086	1.1064	1.0409	1.1761	0.0011636	0.0064826	True
+dementia	treatment	race_white	White	5086	0.91797	0.85349	0.98732	0.021248	0.055246	False
+dementia	treatment	race_black	Black (preta)	5086	1.0035	0.95111	1.0587	0.89967	0.92335	False
+dementia	treatment	race_indigenous	Indigenous	5086	0.99331	0.93766	1.0523	0.81949	0.86379	False
+dementia	treatment	race_asian	Asian (amarela)	5086	0.9768	0.95596	0.99808	0.032808	0.07997	False
+dementia	treatment	hospital_beds	Hospital beds	5086	0.92738	0.89012	0.96621	0.00031498	0.0020474	False
+dementia	treatment	vaccination_coverage	Infant vaccination	5086	1.0339	1.0011	1.0678	0.042438	0.097359	False
+dementia	treatment	obesity_adults	Adult obesity	4699	0.94078	0.88504	1	0.050135	0.10291	False
+dementia	treatment	pap_smear_ratio	Pap smears (SUS)	5086	1.0524	0.98609	1.1231	0.12405	0.21991	False
+dementia	treatment	mammography_ratio	Mammograms (SUS)	5086	0.99771	0.91378	1.0894	0.95924	0.95924	False
+dementia	treatment	doctors	Doctors	5086	0.95109	0.91226	0.99158	0.018392	0.051234	False
+dementia	treatment	distance_icu_km	Distance to ICU beds	5086	1.0532	1.029	1.0779	1.2375e-05	0.00048263	False
+dementia	treatment	distance_ct_km	Distance to a CT scanner	5086	1.0504	1.0235	1.0781	0.00020114	0.0015689	False
+dementia	treatment	distance_oncology_km	Distance to an oncology centre	5086	1.0448	1.0009	1.0905	0.045185	0.097902	False
+dementia	treatment	agriculture	Agriculture	5085	1.0049	0.97674	1.034	0.73424	0.81815	False
+dementia	treatment	pasture	Pasture	5085	1.0486	0.93808	1.1721	0.40363	0.49192	False
+dementia	treatment	natural_forest	Natural forest and savanna	5085	1.0241	0.99056	1.0587	0.16117	0.27329	False
+dementia	treatment	urban_area	Urban area	5085	0.97963	0.9456	1.0149	0.25376	0.36654	False
+dementia	treatment	mining_area	Mining area	5085	1.0109	0.99815	1.0238	0.094066	0.17469	False
+dementia	treatment	pm25	PM2.5	5086	0.94307	0.82276	1.081	0.39996	0.49192	False
+dementia	treatment	no2	NO2	5086	0.97967	0.93662	1.0247	0.37033	0.48143	False
+dementia	treatment	fire_hotspots	Fire hotspots	5086	1.0164	0.98104	1.0531	0.3673	0.48143	False
+dementia	treatment	pesticide_poisoning	Pesticide poisoning	5086	0.96904	0.94682	0.99179	0.0078889	0.02797	False
+dementia	both	altitude_mean	Mean altitude	5086	1.0312	0.99631	1.0672	0.08028	0.14231	False
+dementia	both	temperature	Mean temperature	5086	0.97824	0.91987	1.0403	0.48344	0.6082	False
+dementia	both	humidity	Relative humidity	5086	0.98022	0.91259	1.0529	0.58401	0.71176	False
+dementia	both	radiation	Solar radiation	5086	1.0025	0.93687	1.0728	0.94197	0.94197	False
+dementia	both	rainfall	Rainfall	5086	1.0129	0.93567	1.0965	0.75112	0.84867	False
+dementia	both	income_per_capita	Income per capita	5085	0.95303	0.90525	1.0033	0.066781	0.12402	False
+dementia	both	poverty	Poverty	5085	1.3357	1.1928	1.4958	5.3904e-07	5.2557e-06	True
+dementia	both	garbage_collection	Garbage collection	5085	0.80022	0.6777	0.94489	0.0085748	0.023887	True
+dementia	both	inadequate_water_sewage	Inadequate water and sewage	5085	1.2358	1.0759	1.4196	0.0027544	0.011936	True
+dementia	both	illiteracy	Illiteracy, 15+	5085	1.2986	1.1633	1.4496	3.2309e-06	2.5201e-05	True
+dementia	both	primary_education	Primary education, 25+	5085	0.91732	0.86609	0.97157	0.0032433	0.012649	False
+dementia	both	higher_education	Higher education, 25+	5085	0.89987	0.84525	0.95801	0.00095769	0.0046688	True
+dementia	both	aged_65_plus	Population aged 65+	5086	0.94737	0.86988	1.0318	0.21432	0.33434	False
+dementia	both	population_density	Population density	5086	0.97238	0.92821	1.0187	0.23773	0.34339	False
+dementia	both	formal_work	Formal work	5085	0.85646	0.78306	0.93674	0.00070035	0.0039019	True
+dementia	both	urban_population	Urban population	5085	0.90188	0.86691	0.93826	3.0762e-07	3.9991e-06	True
+dementia	both	race_brown	Brown (parda)	5086	1.1243	1.0368	1.2193	0.0045959	0.014937	True
+dementia	both	race_white	White	5086	0.90097	0.816	0.99478	0.039058	0.084626	False
+dementia	both	race_black	Black (preta)	5086	1.0095	0.94675	1.0763	0.77367	0.84867	False
+dementia	both	race_indigenous	Indigenous	5086	0.99572	0.94539	1.0487	0.87122	0.91305	False
+dementia	both	race_asian	Asian (amarela)	5086	0.98309	0.96023	1.0065	0.15536	0.25246	False
+dementia	both	hospital_beds	Hospital beds	5086	0.92654	0.88706	0.96777	0.00059258	0.0038518	False
+dementia	both	vaccination_coverage	Infant vaccination	5086	1.0273	0.99232	1.0636	0.12741	0.21604	False
+dementia	both	obesity_adults	Adult obesity	4699	0.94249	0.8944	0.99316	0.026633	0.064918	False
+dementia	both	pap_smear_ratio	Pap smears (SUS)	5086	1.05	0.99774	1.1049	0.061033	0.11901	False
+dementia	both	mammography_ratio	Mammograms (SUS)	5086	0.99427	0.91683	1.0783	0.88963	0.91305	False
+dementia	both	doctors	Doctors	5086	0.95202	0.91909	0.98613	0.0061861	0.018558	False
+dementia	both	distance_icu_km	Distance to ICU beds	5086	1.0561	1.0419	1.0705	2.8005e-15	1.0922e-13	False
+dementia	both	distance_ct_km	Distance to a CT scanner	5086	1.0524	1.035	1.0701	1.9061e-09	3.7168e-08	False
+dementia	both	distance_oncology_km	Distance to an oncology centre	5086	1.0449	1.0051	1.0862	0.026577	0.064918	False
+dementia	both	agriculture	Agriculture	5085	0.9963	0.97032	1.023	0.78339	0.84867	False
+dementia	both	pasture	Pasture	5085	1.0441	0.93995	1.1599	0.42062	0.56566	False
+dementia	both	natural_forest	Natural forest and savanna	5085	1.0293	1.0004	1.059	0.046931	0.096333	False
+dementia	both	urban_area	Urban area	5085	0.98049	0.94955	1.0124	0.22829	0.34244	False
+dementia	both	mining_area	Mining area	5085	1.0116	1.001	1.0223	0.032241	0.073964	False
+dementia	both	pm25	PM2.5	5086	0.95293	0.84072	1.0801	0.45065	0.58584	False
+dementia	both	no2	NO2	5086	0.98352	0.94558	1.023	0.40766	0.56566	False
+dementia	both	fire_hotspots	Fire hotspots	5086	1.01	0.96857	1.0533	0.64052	0.75698	False
+dementia	both	pesticide_poisoning	Pesticide poisoning	5086	0.96444	0.94079	0.98869	0.0042577	0.014937	False
+alzheimer	base	altitude_mean	Mean altitude	4941	1.0355	1.0035	1.0685	0.029483	0.045994	False
+alzheimer	base	temperature	Mean temperature	4941	0.96522	0.92956	1.0022	0.065274	0.087783	False
+alzheimer	base	humidity	Relative humidity	4941	0.9566	0.89553	1.0218	0.18736	0.21334	False
+alzheimer	base	radiation	Solar radiation	4941	1.0453	0.97573	1.1199	0.20728	0.22455	False
+alzheimer	base	rainfall	Rainfall	4941	0.94001	0.86638	1.0199	0.13709	0.16708	False
+alzheimer	base	income_per_capita	Income per capita	4940	0.91119	0.88795	0.93504	1.7147e-12	1.1146e-11	False
+alzheimer	base	poverty	Poverty	4940	1.5069	1.3765	1.6496	6.5551e-19	8.5216e-18	True
+alzheimer	base	garbage_collection	Garbage collection	4940	0.6887	0.60877	0.77913	3.1237e-09	1.0152e-08	True
+alzheimer	base	inadequate_water_sewage	Inadequate water and sewage	4940	1.4183	1.2599	1.5965	7.2206e-09	2.0114e-08	True
+alzheimer	base	illiteracy	Illiteracy, 15+	4940	1.4304	1.3374	1.5299	1.7575e-25	6.8543e-24	True
+alzheimer	base	primary_education	Primary education, 25+	4940	0.87685	0.84937	0.90522	5.9881e-16	5.8384e-15	True
+alzheimer	base	higher_education	Higher education, 25+	4940	0.85674	0.83193	0.88228	6.047e-25	1.1792e-23	True
+alzheimer	base	aged_65_plus	Population aged 65+	4941	0.9497	0.89962	1.0026	0.061827	0.086117	False
+alzheimer	base	population_density	Population density	4941	0.93039	0.89645	0.96561	0.00014132	0.00029008	False
+alzheimer	base	formal_work	Formal work	4940	0.78715	0.73457	0.8435	1.1649e-11	6.4899e-11	True
+alzheimer	base	urban_population	Urban population	4940	0.83218	0.79152	0.87493	6.6052e-13	5.152e-12	True
+alzheimer	base	race_brown	Brown (parda)	4941	1.1678	1.0825	1.2598	6.0792e-05	0.00013947	True
+alzheimer	base	race_white	White	4941	0.87953	0.81481	0.94939	0.00099523	0.0017643	True
+alzheimer	base	race_black	Black (preta)	4941	0.98865	0.94652	1.0327	0.60755	0.62354	False
+alzheimer	base	race_indigenous	Indigenous	4941	0.98245	0.93993	1.0269	0.43278	0.45617	False
+alzheimer	base	race_asian	Asian (amarela)	4941	0.9483	0.91961	0.97788	0.0007063	0.0013117	False
+alzheimer	base	hospital_beds	Hospital beds	4941	0.87685	0.83839	0.91708	9.3547e-09	2.4322e-08	True
+alzheimer	base	vaccination_coverage	Infant vaccination	4941	1.0946	1.0625	1.1278	2.7877e-09	9.8837e-09	False
+alzheimer	base	obesity_adults	Adult obesity	4563	0.9126	0.87271	0.95431	6.0441e-05	0.00013947	False
+alzheimer	base	pap_smear_ratio	Pap smears (SUS)	4941	1.1051	1.0466	1.1668	0.00031574	0.0006157	True
+alzheimer	base	mammography_ratio	Mammograms (SUS)	4941	0.9435	0.88643	1.0042	0.067662	0.087961	False
+alzheimer	base	doctors	Doctors	4941	0.88869	0.85508	0.92362	1.9833e-09	7.735e-09	True
+alzheimer	base	distance_icu_km	Distance to ICU beds	4941	1.0969	1.0654	1.1292	4.525e-10	2.2059e-09	False
+alzheimer	base	distance_ct_km	Distance to a CT scanner	4941	1.0976	1.0654	1.1308	9.0035e-10	3.9015e-09	False
+alzheimer	base	distance_oncology_km	Distance to an oncology centre	4941	1.0762	1.05	1.1031	5.2978e-09	1.5893e-08	False
+alzheimer	base	agriculture	Agriculture	4940	1.037	1.0002	1.0752	0.048501	0.070057	False
+alzheimer	base	pasture	Pasture	4940	1.0683	0.97495	1.1706	0.15671	0.1852	False
+alzheimer	base	natural_forest	Natural forest and savanna	4940	1.0514	0.97523	1.1335	0.19146	0.21334	False
+alzheimer	base	urban_area	Urban area	4940	0.9499	0.92541	0.97504	0.00011511	0.00024941	False
+alzheimer	base	mining_area	Mining area	4940	1.0036	0.98189	1.0257	0.74944	0.74944	False
+alzheimer	base	pm25	PM2.5	4941	0.91199	0.81524	1.0202	0.10739	0.13511	False
+alzheimer	base	no2	NO2	4941	0.93975	0.90547	0.97533	0.001046	0.0017736	False
+alzheimer	base	fire_hotspots	Fire hotspots	4941	1.044	1.0089	1.0803	0.013566	0.022046	False
+alzheimer	base	pesticide_poisoning	Pesticide poisoning	4941	0.96536	0.93255	0.99933	0.045723	0.068585	False
+alzheimer	certificate	altitude_mean	Mean altitude	4941	1.032	1.0038	1.061	0.025848	0.038772	False
+alzheimer	certificate	temperature	Mean temperature	4941	0.96348	0.91994	1.0091	0.1149	0.15452	False
+alzheimer	certificate	humidity	Relative humidity	4941	0.96652	0.89842	1.0398	0.36106	0.40232	False
+alzheimer	certificate	radiation	Solar radiation	4941	1.0296	0.95506	1.11	0.44668	0.48391	False
+alzheimer	certificate	rainfall	Rainfall	4941	0.94645	0.87909	1.019	0.14405	0.17557	False
+alzheimer	certificate	income_per_capita	Income per capita	4940	0.91052	0.88884	0.93272	2.431e-14	1.3544e-13	False
+alzheimer	certificate	poverty	Poverty	4940	1.5426	1.4165	1.6799	2.1895e-23	2.8464e-22	True
+alzheimer	certificate	garbage_collection	Garbage collection	4940	0.6945	0.61576	0.78331	2.8856e-09	8.6567e-09	True
+alzheimer	certificate	inadequate_water_sewage	Inadequate water and sewage	4940	1.4129	1.2408	1.6089	1.845e-07	4.797e-07	True
+alzheimer	certificate	illiteracy	Illiteracy, 15+	4940	1.4867	1.3799	1.6017	1.788e-25	3.4867e-24	True
+alzheimer	certificate	primary_education	Primary education, 25+	4940	0.86583	0.83965	0.89282	3.6565e-20	3.5651e-19	True
+alzheimer	certificate	higher_education	Higher education, 25+	4940	0.85354	0.83128	0.87641	7.742e-32	3.0194e-30	True
+alzheimer	certificate	aged_65_plus	Population aged 65+	4941	0.93987	0.89624	0.98564	0.010573	0.017182	False
+alzheimer	certificate	population_density	Population density	4941	0.92577	0.89027	0.96269	0.0001108	0.00022743	False
+alzheimer	certificate	formal_work	Formal work	4940	0.77365	0.72294	0.82793	1.1834e-13	5.1282e-13	True
+alzheimer	certificate	urban_population	Urban population	4940	0.82034	0.78148	0.86114	1.2638e-15	9.8575e-15	True
+alzheimer	certificate	race_brown	Brown (parda)	4941	1.1872	1.089	1.2942	9.8385e-05	0.00021527	True
+alzheimer	certificate	race_white	White	4941	0.86175	0.78718	0.94338	0.0012724	0.0022557	True
+alzheimer	certificate	race_black	Black (preta)	4941	0.99889	0.95062	1.0496	0.96508	0.96508	False
+alzheimer	certificate	race_indigenous	Indigenous	4941	0.9894	0.94928	1.0312	0.61383	0.62999	False
+alzheimer	certificate	race_asian	Asian (amarela)	4941	0.95206	0.92224	0.98284	0.0024734	0.004194	False
+alzheimer	certificate	hospital_beds	Hospital beds	4941	0.8774	0.84077	0.91563	1.838e-09	5.9734e-09	True
+alzheimer	certificate	vaccination_coverage	Infant vaccination	4941	1.0844	1.054	1.1156	2.2813e-08	6.3552e-08	False
+alzheimer	certificate	obesity_adults	Adult obesity	4563	0.91722	0.88301	0.95276	8.365e-06	2.039e-05	False
+alzheimer	certificate	pap_smear_ratio	Pap smears (SUS)	4941	1.0971	1.0448	1.152	0.00019987	0.00038975	False
+alzheimer	certificate	mammography_ratio	Mammograms (SUS)	4941	0.94291	0.89301	0.99558	0.034042	0.049171	False
+alzheimer	certificate	doctors	Doctors	4941	0.88841	0.85704	0.92094	1.12e-10	4.368e-10	True
+alzheimer	certificate	distance_icu_km	Distance to ICU beds	4941	1.1029	1.0761	1.1304	6.7244e-15	4.3708e-14	True
+alzheimer	certificate	distance_ct_km	Distance to a CT scanner	4941	1.1021	1.0746	1.1303	5.1274e-14	2.4996e-13	True
+alzheimer	certificate	distance_oncology_km	Distance to an oncology centre	4941	1.0791	1.0534	1.1054	5.8631e-10	2.0787e-09	False
+alzheimer	certificate	agriculture	Agriculture	4940	1.0292	0.99163	1.0682	0.1292	0.16796	False
+alzheimer	certificate	pasture	Pasture	4940	1.0592	0.96733	1.1598	0.21408	0.24557	False
+alzheimer	certificate	natural_forest	Natural forest and savanna	4940	1.0516	0.98359	1.1244	0.14019	0.17557	False
+alzheimer	certificate	urban_area	Urban area	4940	0.94675	0.92101	0.9732	9.9357e-05	0.00021527	False
+alzheimer	certificate	mining_area	Mining area	4940	1.0069	0.98432	1.0299	0.5537	0.58363	False
+alzheimer	certificate	pm25	PM2.5	4941	0.92531	0.831	1.0303	0.15702	0.18557	False
+alzheimer	certificate	no2	NO2	4941	0.94039	0.90725	0.97474	0.00078652	0.0014607	False
+alzheimer	certificate	fire_hotspots	Fire hotspots	4941	1.0376	0.9998	1.0769	0.051245	0.071377	False
+alzheimer	certificate	pesticide_poisoning	Pesticide poisoning	4941	0.96307	0.93227	0.9949	0.023318	0.036375	False
+alzheimer	treatment	altitude_mean	Mean altitude	4941	1.0059	0.98056	1.0318	0.65277	0.66995	False
+alzheimer	treatment	temperature	Mean temperature	4941	1.0242	0.99134	1.0581	0.15073	0.18371	False
+alzheimer	treatment	humidity	Relative humidity	4941	0.94961	0.91328	0.98739	0.0093833	0.015248	False
+alzheimer	treatment	radiation	Solar radiation	4941	1.0697	1.0186	1.1234	0.0069855	0.012383	False
+alzheimer	treatment	rainfall	Rainfall	4941	0.96613	0.91814	1.0166	0.18498	0.21861	False
+alzheimer	treatment	income_per_capita	Income per capita	4940	0.92384	0.89996	0.94836	3.0542e-09	1.9852e-08	False
+alzheimer	treatment	poverty	Poverty	4940	1.433	1.2987	1.5811	7.6724e-13	7.4806e-12	True
+alzheimer	treatment	garbage_collection	Garbage collection	4940	0.76772	0.66696	0.8837	0.00023099	0.00056305	True
+alzheimer	treatment	inadequate_water_sewage	Inadequate water and sewage	4940	1.2697	1.1172	1.443	0.00025536	0.00058582	True
+alzheimer	treatment	illiteracy	Illiteracy, 15+	4940	1.3637	1.2631	1.4723	2.1101e-15	4.1148e-14	True
+alzheimer	treatment	primary_education	Primary education, 25+	4940	0.88917	0.85813	0.92132	9.1205e-11	7.114e-10	True
+alzheimer	treatment	higher_education	Higher education, 25+	4940	0.8669	0.84021	0.89443	3.4246e-19	1.3356e-17	True
+alzheimer	treatment	aged_65_plus	Population aged 65+	4941	0.95717	0.91438	1.002	0.060707	0.084556	False
+alzheimer	treatment	population_density	Population density	4941	0.94627	0.9167	0.9768	0.00065085	0.0014102	False
+alzheimer	treatment	formal_work	Formal work	4940	0.82563	0.76842	0.88711	1.7062e-07	8.3177e-07	True
+alzheimer	treatment	urban_population	Urban population	4940	0.87015	0.83835	0.90316	2.4546e-13	3.191e-12	True
+alzheimer	treatment	race_brown	Brown (parda)	4941	1.1037	1.0127	1.2028	0.024536	0.035441	True
+alzheimer	treatment	race_white	White	4941	0.92533	0.845	1.0133	0.093995	0.12641	False
+alzheimer	treatment	race_black	Black (preta)	4941	0.98399	0.92961	1.0415	0.57785	0.60909	False
+alzheimer	treatment	race_indigenous	Indigenous	4941	0.97762	0.9309	1.0267	0.36492	0.40662	False
+alzheimer	treatment	race_asian	Asian (amarela)	4941	0.95571	0.93836	0.97338	1.2514e-06	5.4229e-06	False
+alzheimer	treatment	hospital_beds	Hospital beds	4941	0.91175	0.87663	0.94829	4.0421e-06	1.4331e-05	False
+alzheimer	treatment	vaccination_coverage	Infant vaccination	4941	1.0648	1.0344	1.0962	2.2501e-05	6.2682e-05	False
+alzheimer	treatment	obesity_adults	Adult obesity	4563	0.93387	0.90167	0.96722	0.00013274	0.00034512	False
+alzheimer	treatment	pap_smear_ratio	Pap smears (SUS)	4941	1.0756	1.0184	1.1361	0.0089534	0.015182	False
+alzheimer	treatment	mammography_ratio	Mammograms (SUS)	4941	0.97721	0.92642	1.0308	0.39733	0.43044	False
+alzheimer	treatment	doctors	Doctors	4941	0.91048	0.87517	0.94721	3.3487e-06	1.306e-05	False
+alzheimer	treatment	distance_icu_km	Distance to ICU beds	4941	1.0697	1.0434	1.0967	1.1088e-07	6.1773e-07	False
+alzheimer	treatment	distance_ct_km	Distance to a CT scanner	4941	1.0681	1.038	1.0991	6.2458e-06	2.0299e-05	False
+alzheimer	treatment	distance_oncology_km	Distance to an oncology centre	4941	1.0603	1.0331	1.0883	1.0316e-05	3.0947e-05	False
+alzheimer	treatment	agriculture	Agriculture	4940	1.0488	1.011	1.0881	0.010995	0.017153	False
+alzheimer	treatment	pasture	Pasture	4940	1.0599	0.98293	1.143	0.13037	0.16949	False
+alzheimer	treatment	natural_forest	Natural forest and savanna	4940	0.99996	0.95322	1.049	0.9987	0.9987	False
+alzheimer	treatment	urban_area	Urban area	4940	0.96146	0.93983	0.98358	0.00070657	0.0014503	False
+alzheimer	treatment	mining_area	Mining area	4940	1.0103	0.99672	1.024	0.138	0.17361	False
+alzheimer	treatment	pm25	PM2.5	4941	0.91142	0.84408	0.98414	0.017873	0.02681	False
+alzheimer	treatment	no2	NO2	4941	0.95551	0.92971	0.98202	0.0011178	0.0021797	False
+alzheimer	treatment	fire_hotspots	Fire hotspots	4941	1.0314	1.0103	1.053	0.0033288	0.006182	False
+alzheimer	treatment	pesticide_poisoning	Pesticide poisoning	4941	0.98359	0.95528	1.0127	0.26701	0.30627	False
+alzheimer	both	altitude_mean	Mean altitude	4941	1.0063	0.98357	1.0295	0.59052	0.62244	False
+alzheimer	both	temperature	Mean temperature	4941	1.0192	0.98509	1.0546	0.27306	0.31322	False
+alzheimer	both	humidity	Relative humidity	4941	0.95412	0.91177	0.99845	0.042673	0.059437	False
+alzheimer	both	radiation	Solar radiation	4941	1.0624	1.007	1.1208	0.026724	0.045314	False
+alzheimer	both	rainfall	Rainfall	4941	0.96634	0.91784	1.0174	0.19251	0.22752	False
+alzheimer	both	income_per_capita	Income per capita	4940	0.92282	0.89971	0.94652	5.3669e-10	2.9901e-09	False
+alzheimer	both	poverty	Poverty	4940	1.4694	1.3359	1.6162	2.4151e-15	4.7094e-14	True
+alzheimer	both	garbage_collection	Garbage collection	4940	0.76861	0.66927	0.8827	0.00019383	0.00050397	True
+alzheimer	both	inadequate_water_sewage	Inadequate water and sewage	4940	1.2734	1.1109	1.4596	0.00052157	0.0010706	True
+alzheimer	both	illiteracy	Illiteracy, 15+	4940	1.4183	1.2994	1.5482	5.2476e-15	5.9935e-14	True
+alzheimer	both	primary_education	Primary education, 25+	4940	0.87845	0.84851	0.90946	2.4249e-13	1.8914e-12	True
+alzheimer	both	higher_education	Higher education, 25+	4940	0.86415	0.83967	0.88935	2.3539e-23	9.1804e-22	True
+alzheimer	both	aged_65_plus	Population aged 65+	4941	0.95293	0.91164	0.99609	0.032907	0.048523	False
+alzheimer	both	population_density	Population density	4941	0.94092	0.90918	0.97378	0.00050612	0.0010706	False
+alzheimer	both	formal_work	Formal work	4940	0.81062	0.75322	0.8724	2.1039e-08	1.0256e-07	True
+alzheimer	both	urban_population	Urban population	4940	0.85618	0.82342	0.89024	6.1472e-15	5.9935e-14	True
+alzheimer	both	race_brown	Brown (parda)	4941	1.1192	1.022	1.2258	0.015159	0.026874	True
+alzheimer	both	race_white	White	4941	0.91085	0.82638	1.0039	0.060011	0.080704	False
+alzheimer	both	race_black	Black (preta)	4941	0.98829	0.92918	1.0511	0.70799	0.72662	False
+alzheimer	both	race_indigenous	Indigenous	4941	0.97926	0.93462	1.026	0.3785	0.41005	False
+alzheimer	both	race_asian	Asian (amarela)	4941	0.95869	0.93838	0.97943	0.00011212	0.00031233	False
+alzheimer	both	hospital_beds	Hospital beds	4941	0.91093	0.87509	0.94823	5.2225e-06	1.6973e-05	False
+alzheimer	both	vaccination_coverage	Infant vaccination	4941	1.0604	1.027	1.095	0.00032847	0.00080066	False
+alzheimer	both	obesity_adults	Adult obesity	4563	0.9347	0.90373	0.96672	8.5245e-05	0.00025574	False
+alzheimer	both	pap_smear_ratio	Pap smears (SUS)	4941	1.0761	1.0224	1.1326	0.004964	0.0092188	False
+alzheimer	both	mammography_ratio	Mammograms (SUS)	4941	0.9744	0.92757	1.0236	0.30195	0.33646	False
+alzheimer	both	doctors	Doctors	4941	0.90915	0.8741	0.9456	2.0468e-06	7.9825e-06	False
+alzheimer	both	distance_icu_km	Distance to ICU beds	4941	1.0763	1.0532	1.1	3.2279e-11	2.0981e-10	False
+alzheimer	both	distance_ct_km	Distance to a CT scanner	4941	1.0737	1.0455	1.1027	1.6742e-07	7.2547e-07	False
+alzheimer	both	distance_oncology_km	Distance to an oncology centre	4941	1.063	1.0359	1.0909	3.6643e-06	1.2991e-05	False
+alzheimer	both	agriculture	Agriculture	4940	1.0452	1.0045	1.0875	0.029043	0.04583	False
+alzheimer	both	pasture	Pasture	4940	1.058	0.97753	1.1452	0.16237	0.20297	False
+alzheimer	both	natural_forest	Natural forest and savanna	4940	1.0037	0.9603	1.0491	0.86981	0.86981	False
+alzheimer	both	urban_area	Urban area	4940	0.95755	0.93476	0.9809	0.00041715	0.000957	False
+alzheimer	both	mining_area	Mining area	4940	1.0109	0.99645	1.0255	0.1401	0.18213	False
+alzheimer	both	pm25	PM2.5	4941	0.91467	0.84413	0.9911	0.029378	0.04583	False
+alzheimer	both	no2	NO2	4941	0.9547	0.92853	0.98162	0.0010828	0.0021114	False
+alzheimer	both	fire_hotspots	Fire hotspots	4941	1.0267	1.002	1.0519	0.033593	0.048523	False
+alzheimer	both	pesticide_poisoning	Pesticide poisoning	4941	0.97993	0.95219	1.0085	0.16654	0.20297	False
+parkinson	base	altitude_mean	Mean altitude	3726	0.99076	0.94368	1.0402	0.70872	0.98373	False
+parkinson	base	temperature	Mean temperature	3726	1.031	0.92862	1.1446	0.56746	0.98373	False
+parkinson	base	humidity	Relative humidity	3726	1.0054	0.93706	1.0786	0.8817	0.98373	False
+parkinson	base	radiation	Solar radiation	3726	1.027	0.92266	1.1431	0.62614	0.98373	False
+parkinson	base	rainfall	Rainfall	3726	1.0117	0.96976	1.0555	0.58954	0.98373	False
+parkinson	base	income_per_capita	Income per capita	3726	0.99169	0.95915	1.0253	0.62409	0.98373	False
+parkinson	base	poverty	Poverty	3726	0.99895	0.91155	1.0947	0.98208	0.98373	False
+parkinson	base	garbage_collection	Garbage collection	3726	0.90389	0.83483	0.97867	0.012715	0.24795	False
+parkinson	base	inadequate_water_sewage	Inadequate water and sewage	3726	1.0572	0.96412	1.1592	0.23685	0.98373	False
+parkinson	base	illiteracy	Illiteracy, 15+	3726	1.0067	0.94482	1.0726	0.83659	0.98373	False
+parkinson	base	primary_education	Primary education, 25+	3726	0.99853	0.96395	1.0343	0.93474	0.98373	False
+parkinson	base	higher_education	Higher education, 25+	3726	0.98622	0.95471	1.0188	0.40244	0.98373	False
+parkinson	base	aged_65_plus	Population aged 65+	3726	0.93959	0.88325	0.99951	0.048219	0.47013	False
+parkinson	base	population_density	Population density	3726	0.99961	0.96238	1.0383	0.98373	0.98373	False
+parkinson	base	formal_work	Formal work	3726	1.0305	0.97569	1.0884	0.28119	0.98373	False
+parkinson	base	urban_population	Urban population	3726	1.0235	0.98788	1.0603	0.19893	0.96979	False
+parkinson	base	race_brown	Brown (parda)	3726	1.0571	0.92449	1.2088	0.41676	0.98373	False
+parkinson	base	race_white	White	3726	0.95544	0.83926	1.0877	0.49079	0.98373	False
+parkinson	base	race_black	Black (preta)	3726	0.99917	0.9673	1.0321	0.95983	0.98373	False
+parkinson	base	race_indigenous	Indigenous	3726	0.99818	0.94449	1.0549	0.9484	0.98373	False
+parkinson	base	race_asian	Asian (amarela)	3726	1.0009	0.95922	1.0444	0.96722	0.98373	False
+parkinson	base	hospital_beds	Hospital beds	3726	0.97489	0.94181	1.0091	0.14882	0.87798	False
+parkinson	base	vaccination_coverage	Infant vaccination	3726	0.9948	0.94991	1.0418	0.82474	0.98373	False
+parkinson	base	obesity_adults	Adult obesity	3432	0.98996	0.94504	1.037	0.67027	0.98373	False
+parkinson	base	pap_smear_ratio	Pap smears (SUS)	3726	0.96645	0.92622	1.0084	0.11562	0.87798	False
+parkinson	base	mammography_ratio	Mammograms (SUS)	3726	1.0121	0.94573	1.0831	0.7281	0.98373	False
+parkinson	base	doctors	Doctors	3726	1.0109	0.97614	1.0468	0.54455	0.98373	False
+parkinson	base	distance_icu_km	Distance to ICU beds	3726	0.99037	0.96822	1.013	0.40184	0.98373	False
+parkinson	base	distance_ct_km	Distance to a CT scanner	3726	1.0022	0.97869	1.0262	0.85755	0.98373	False
+parkinson	base	distance_oncology_km	Distance to an oncology centre	3726	0.99787	0.97799	1.0182	0.83524	0.98373	False
+parkinson	base	agriculture	Agriculture	3726	1.0114	0.94814	1.0789	0.731	0.98373	False
+parkinson	base	pasture	Pasture	3726	1.0115	0.95311	1.0735	0.70627	0.98373	False
+parkinson	base	natural_forest	Natural forest and savanna	3726	0.99915	0.94364	1.0579	0.97671	0.98373	False
+parkinson	base	urban_area	Urban area	3726	1.0018	0.97545	1.0289	0.89373	0.98373	False
+parkinson	base	mining_area	Mining area	3726	1.0209	1.0049	1.0371	0.0101	0.24795	False
+parkinson	base	pm25	PM2.5	3726	0.92493	0.85871	0.99625	0.039476	0.47013	False
+parkinson	base	no2	NO2	3726	0.98957	0.95151	1.0292	0.60032	0.98373	False
+parkinson	base	fire_hotspots	Fire hotspots	3726	1.0277	0.98948	1.0674	0.15759	0.87798	False
+parkinson	base	pesticide_poisoning	Pesticide poisoning	3726	1.006	0.97819	1.0346	0.67657	0.98373	False
+parkinson	certificate	altitude_mean	Mean altitude	3726	0.99871	0.96732	1.0311	0.93701	0.99693	False
+parkinson	certificate	temperature	Mean temperature	3726	1.0165	0.94529	1.0931	0.65832	0.99693	False
+parkinson	certificate	humidity	Relative humidity	3726	1.0082	0.95874	1.0603	0.74937	0.99693	False
+parkinson	certificate	radiation	Solar radiation	3726	1.0149	0.94559	1.0893	0.6817	0.99693	False
+parkinson	certificate	rainfall	Rainfall	3726	0.99611	0.95096	1.0434	0.86901	0.99693	False
+parkinson	certificate	income_per_capita	Income per capita	3726	0.99247	0.97002	1.0155	0.51762	0.99693	False
+parkinson	certificate	poverty	Poverty	3726	1.0324	0.94406	1.129	0.48494	0.99693	False
+parkinson	certificate	garbage_collection	Garbage collection	3726	0.8899	0.83139	0.95254	0.00077642	0.03028	True
+parkinson	certificate	inadequate_water_sewage	Inadequate water and sewage	3726	1.0822	1.0008	1.1702	0.04762	0.37144	False
+parkinson	certificate	illiteracy	Illiteracy, 15+	3726	1.04	0.98357	1.0996	0.16834	0.64793	False
+parkinson	certificate	primary_education	Primary education, 25+	3726	0.9917	0.9679	1.0161	0.50139	0.99693	False
+parkinson	certificate	higher_education	Higher education, 25+	3726	0.98045	0.95999	1.0013	0.066525	0.43241	False
+parkinson	certificate	aged_65_plus	Population aged 65+	3726	0.94593	0.89679	0.99776	0.041101	0.37144	False
+parkinson	certificate	population_density	Population density	3726	0.99892	0.97282	1.0257	0.93615	0.99693	False
+parkinson	certificate	formal_work	Formal work	3726	1.0105	0.96369	1.0595	0.66687	0.99693	False
+parkinson	certificate	urban_population	Urban population	3726	1.0056	0.97386	1.0383	0.73396	0.99693	False
+parkinson	certificate	race_brown	Brown (parda)	3726	1.0775	0.96216	1.2067	0.19621	0.64793	False
+parkinson	certificate	race_white	White	3726	0.93758	0.84337	1.0423	0.23291	0.64882	False
+parkinson	certificate	race_black	Black (preta)	3726	0.997	0.97448	1.02	0.7967	0.99693	False
+parkinson	certificate	race_indigenous	Indigenous	3726	0.99266	0.94074	1.0474	0.78803	0.99693	False
+parkinson	certificate	race_asian	Asian (amarela)	3726	1.0167	0.99039	1.0436	0.21598	0.64793	False
+parkinson	certificate	hospital_beds	Hospital beds	3726	0.97193	0.93791	1.0072	0.11725	0.57159	False
+parkinson	certificate	vaccination_coverage	Infant vaccination	3726	0.99576	0.96099	1.0318	0.81472	0.99693	False
+parkinson	certificate	obesity_adults	Adult obesity	3432	0.98342	0.94504	1.0234	0.41033	0.99693	False
+parkinson	certificate	pap_smear_ratio	Pap smears (SUS)	3726	0.97271	0.94086	1.0056	0.10321	0.57159	False
+parkinson	certificate	mammography_ratio	Mammograms (SUS)	3726	1.0006	0.9362	1.0695	0.98552	0.99693	False
+parkinson	certificate	doctors	Doctors	3726	1.005	0.97591	1.035	0.73787	0.99693	False
+parkinson	certificate	distance_icu_km	Distance to ICU beds	3726	0.99907	0.97834	1.0202	0.93095	0.99693	False
+parkinson	certificate	distance_ct_km	Distance to a CT scanner	3726	1.0136	0.99262	1.0351	0.20509	0.64793	False
+parkinson	certificate	distance_oncology_km	Distance to an oncology centre	3726	1	0.98574	1.0145	0.99693	0.99693	False
+parkinson	certificate	agriculture	Agriculture	3726	1.0009	0.95192	1.0523	0.97317	0.99693	False
+parkinson	certificate	pasture	Pasture	3726	1.0109	0.96557	1.0584	0.64304	0.99693	False
+parkinson	certificate	natural_forest	Natural forest and savanna	3726	1.0159	0.96498	1.0695	0.54792	0.99693	False
+parkinson	certificate	urban_area	Urban area	3726	1.0006	0.9821	1.0194	0.95031	0.99693	False
+parkinson	certificate	mining_area	Mining area	3726	1.0167	1.0026	1.031	0.019921	0.37144	False
+parkinson	certificate	pm25	PM2.5	3726	0.92892	0.86374	0.99901	0.046952	0.37144	False
+parkinson	certificate	no2	NO2	3726	0.9896	0.96269	1.0173	0.45762	0.99693	False
+parkinson	certificate	fire_hotspots	Fire hotspots	3726	1.018	0.99351	1.043	0.15125	0.64793	False
+parkinson	certificate	pesticide_poisoning	Pesticide poisoning	3726	0.99448	0.97026	1.0193	0.66025	0.99693	False
+parkinson	treatment	altitude_mean	Mean altitude	3726	0.9926	0.94845	1.0388	0.74902	0.99219	False
+parkinson	treatment	temperature	Mean temperature	3726	1.0277	0.93123	1.1341	0.58715	0.99219	False
+parkinson	treatment	humidity	Relative humidity	3726	1.0025	0.93669	1.073	0.94221	0.99219	False
+parkinson	treatment	radiation	Solar radiation	3726	1.0255	0.9264	1.1353	0.627	0.99219	False
+parkinson	treatment	rainfall	Rainfall	3726	1.0029	0.96298	1.0445	0.88816	0.99219	False
+parkinson	treatment	income_per_capita	Income per capita	3726	0.98702	0.94944	1.0261	0.50951	0.99219	False
+parkinson	treatment	poverty	Poverty	3726	1.038	0.90253	1.1939	0.60093	0.99219	False
+parkinson	treatment	garbage_collection	Garbage collection	3726	0.86803	0.77793	0.96856	0.011365	0.43907	False
+parkinson	treatment	inadequate_water_sewage	Inadequate water and sewage	3726	1.0995	0.98195	1.2311	0.10012	0.55781	False
+parkinson	treatment	illiteracy	Illiteracy, 15+	3726	1.0399	0.94459	1.1449	0.42479	0.99219	False
+parkinson	treatment	primary_education	Primary education, 25+	3726	0.99022	0.94509	1.0375	0.67967	0.99219	False
+parkinson	treatment	higher_education	Higher education, 25+	3726	0.97311	0.92879	1.0195	0.25159	0.89199	False
+parkinson	treatment	aged_65_plus	Population aged 65+	3726	0.93831	0.88651	0.99314	0.027984	0.43907	False
+parkinson	treatment	population_density	Population density	3726	0.99631	0.95673	1.0375	0.85817	0.99219	False
+parkinson	treatment	formal_work	Formal work	3726	1.0168	0.93789	1.1024	0.68592	0.99219	False
+parkinson	treatment	urban_population	Urban population	3726	1.0139	0.96745	1.0625	0.56476	0.99219	False
+parkinson	treatment	race_brown	Brown (parda)	3726	1.0869	0.96089	1.2295	0.18498	0.80158	False
+parkinson	treatment	race_white	White	3726	0.93214	0.82886	1.0483	0.24088	0.89199	False
+parkinson	treatment	race_black	Black (preta)	3726	1.0032	0.97344	1.0338	0.83667	0.99219	False
+parkinson	treatment	race_indigenous	Indigenous	3726	1.0011	0.94814	1.057	0.96871	0.99219	False
+parkinson	treatment	race_asian	Asian (amarela)	3726	1.0002	0.96043	1.0416	0.99219	0.99219	False
+parkinson	treatment	hospital_beds	Hospital beds	3726	0.96178	0.92402	1.0011	0.056455	0.44035	False
+parkinson	treatment	vaccination_coverage	Infant vaccination	3726	0.99763	0.94937	1.0484	0.92543	0.99219	False
+parkinson	treatment	obesity_adults	Adult obesity	3432	0.98495	0.93624	1.0362	0.55781	0.99219	False
+parkinson	treatment	pap_smear_ratio	Pap smears (SUS)	3726	0.96926	0.92699	1.0134	0.16985	0.80158	False
+parkinson	treatment	mammography_ratio	Mammograms (SUS)	3726	1.0033	0.93725	1.0739	0.92549	0.99219	False
+parkinson	treatment	doctors	Doctors	3726	1.0043	0.95861	1.0521	0.85785	0.99219	False
+parkinson	treatment	distance_icu_km	Distance to ICU beds	3726	0.99701	0.96692	1.028	0.84817	0.99219	False
+parkinson	treatment	distance_ct_km	Distance to a CT scanner	3726	1.0109	0.97943	1.0433	0.50218	0.99219	False
+parkinson	treatment	distance_oncology_km	Distance to an oncology centre	3726	1.0038	0.977	1.0313	0.78341	0.99219	False
+parkinson	treatment	agriculture	Agriculture	3726	1.0091	0.94652	1.0757	0.78223	0.99219	False
+parkinson	treatment	pasture	Pasture	3726	1.011	0.95464	1.0706	0.70912	0.99219	False
+parkinson	treatment	natural_forest	Natural forest and savanna	3726	1.0079	0.9542	1.0646	0.77801	0.99219	False
+parkinson	treatment	urban_area	Urban area	3726	0.99975	0.97186	1.0284	0.9864	0.99219	False
+parkinson	treatment	mining_area	Mining area	3726	1.0193	1.0004	1.0386	0.045033	0.43907	False
+parkinson	treatment	pm25	PM2.5	3726	0.92787	0.86408	0.99637	0.039404	0.43907	False
+parkinson	treatment	no2	NO2	3726	0.98701	0.94794	1.0277	0.52574	0.99219	False
+parkinson	treatment	fire_hotspots	Fire hotspots	3726	1.0308	0.99476	1.0681	0.094867	0.55781	False
+parkinson	treatment	pesticide_poisoning	Pesticide poisoning	3726	1.001	0.97635	1.0262	0.93913	0.99219	False
+parkinson	both	altitude_mean	Mean altitude	3726	0.99909	0.96844	1.0307	0.95459	0.99852	False
+parkinson	both	temperature	Mean temperature	3726	1.0159	0.94616	1.0907	0.66405	0.99852	False
+parkinson	both	humidity	Relative humidity	3726	1.0064	0.95709	1.0582	0.80386	0.99852	False
+parkinson	both	radiation	Solar radiation	3726	1.0151	0.94682	1.0883	0.67336	0.99852	False
+parkinson	both	rainfall	Rainfall	3726	0.99241	0.95348	1.0329	0.70908	0.99852	False
+parkinson	both	income_per_capita	Income per capita	3726	0.98975	0.96165	1.0187	0.48359	0.91577	False
+parkinson	both	poverty	Poverty	3726	1.0636	0.93276	1.2127	0.3573	0.91577	False
+parkinson	both	garbage_collection	Garbage collection	3726	0.86605	0.78998	0.94945	0.0021704	0.084646	False
+parkinson	both	inadequate_water_sewage	Inadequate water and sewage	3726	1.1118	1.0094	1.2246	0.0315	0.36836	False
+parkinson	both	illiteracy	Illiteracy, 15+	3726	1.0684	0.98701	1.1565	0.10169	0.37507	False
+parkinson	both	primary_education	Primary education, 25+	3726	0.98599	0.95262	1.0205	0.42184	0.91577	False
+parkinson	both	higher_education	Higher education, 25+	3726	0.97127	0.94052	1.003	0.075697	0.37507	False
+parkinson	both	aged_65_plus	Population aged 65+	3726	0.94473	0.89775	0.99417	0.028911	0.36836	False
+parkinson	both	population_density	Population density	3726	0.99706	0.96725	1.0278	0.84895	0.99852	False
+parkinson	both	formal_work	Formal work	3726	1.0022	0.93735	1.0715	0.94939	0.99852	False
+parkinson	both	urban_population	Urban population	3726	0.99996	0.96278	1.0386	0.99852	0.99852	False
+parkinson	both	race_brown	Brown (parda)	3726	1.0978	0.98458	1.2239	0.092931	0.37507	False
+parkinson	both	race_white	White	3726	0.92235	0.83406	1.02	0.1154	0.37507	False
+parkinson	both	race_black	Black (preta)	3726	0.99885	0.97532	1.0229	0.92438	0.99852	False
+parkinson	both	race_indigenous	Indigenous	3726	0.99466	0.94286	1.0493	0.84446	0.99852	False
+parkinson	both	race_asian	Asian (amarela)	3726	1.0156	0.98908	1.0428	0.25169	0.70114	False
+parkinson	both	hospital_beds	Hospital beds	3726	0.96429	0.92718	1.0029	0.069294	0.37507	False
+parkinson	both	vaccination_coverage	Infant vaccination	3726	0.99703	0.96101	1.0344	0.87435	0.99852	False
+parkinson	both	obesity_adults	Adult obesity	3432	0.98058	0.93837	1.0247	0.38255	0.91577	False
+parkinson	both	pap_smear_ratio	Pap smears (SUS)	3726	0.97447	0.94082	1.0093	0.14918	0.44755	False
+parkinson	both	mammography_ratio	Mammograms (SUS)	3726	0.99614	0.93396	1.0625	0.90649	0.99852	False
+parkinson	both	doctors	Doctors	3726	1.0018	0.96588	1.0391	0.92195	0.99852	False
+parkinson	both	distance_icu_km	Distance to ICU beds	3726	1.0035	0.98079	1.0267	0.76652	0.99852	False
+parkinson	both	distance_ct_km	Distance to a CT scanner	3726	1.0198	0.99582	1.0444	0.10623	0.37507	False
+parkinson	both	distance_oncology_km	Distance to an oncology centre	3726	1.0037	0.98537	1.0224	0.69298	0.99852	False
+parkinson	both	agriculture	Agriculture	3726	0.99985	0.95085	1.0514	0.99521	0.99852	False
+parkinson	both	pasture	Pasture	3726	1.0101	0.96562	1.0567	0.66095	0.99852	False
+parkinson	both	natural_forest	Natural forest and savanna	3726	1.0206	0.97067	1.073	0.42614	0.91577	False
+parkinson	both	urban_area	Urban area	3726	0.99953	0.97889	1.0206	0.96475	0.99852	False
+parkinson	both	mining_area	Mining area	3726	1.0159	1.0002	1.0318	0.04654	0.36836	False
+parkinson	both	pm25	PM2.5	3726	0.93077	0.8671	0.99912	0.047226	0.36836	False
+parkinson	both	no2	NO2	3726	0.98836	0.9588	1.0188	0.44958	0.91577	False
+parkinson	both	fire_hotspots	Fire hotspots	3726	1.0199	0.99604	1.0443	0.1029	0.37507	False
+parkinson	both	pesticide_poisoning	Pesticide poisoning	3726	0.9924	0.97097	1.0143	0.49311	0.91577	False

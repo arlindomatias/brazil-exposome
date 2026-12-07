@@ -1,0 +1,13 @@
+outcome	model	n	marked	base_marked	median_log_rr_ratio	poverty_rr	illiteracy_rr
+alzheimer	base	4941	13	13	1	1.507	1.43
+alzheimer	certificate	4941	14	13	1.057	1.543	1.487
+alzheimer	treatment	4941	9	13	0.7571	1.433	1.364
+alzheimer	both	4941	9	13	0.8071	1.469	1.418
+dementia	base	5086	11	11	1	1.38	1.326
+dementia	certificate	5086	11	11	1.048	1.4	1.358
+dementia	treatment	5086	7	11	0.7172	1.313	1.268
+dementia	both	5086	8	11	0.7995	1.336	1.299
+parkinson	base	3726	0	0		0.999	1.007
+parkinson	certificate	3726	1	0		1.032	1.04
+parkinson	treatment	3726	0	0		1.038	1.04
+parkinson	both	3726	0	0		1.064	1.068

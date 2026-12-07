@@ -1,0 +1,11 @@
+period	outcome	municipalities	rho_ceaf_deaths	rho_ceaf_admissions	rho_deaths_admissions
+2010-2012	alzheimer	1236	0.5835	0.08018	0.2405
+2010-2012	dementia	1685	0.567	0.2942	0.4417
+2010-2012	motor_neuron	67	0.4373	0.1696	0.3023
+2010-2012	multiple_sclerosis	15	0.5464	0.4107	0.3179
+2010-2012	parkinson	210	0.2576	0.03568	0.1288
+2015-2019	alzheimer	3122	0.53	0.1808	0.3163
+2015-2019	dementia	3617	0.5208	0.2231	0.3953
+2015-2019	motor_neuron	192	0.501	0.1328	0.1504
+2015-2019	multiple_sclerosis	31	0.4044	0.5617	0.1504
+2015-2019	parkinson	601	0.3844	0.1852	0.2225

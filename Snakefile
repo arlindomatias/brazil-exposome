@@ -1090,6 +1090,61 @@ rule download_sih:
         "scripts/development/download_datasus_ftp_dir.py"
 
 
+SIA_AM = config["sia_am"]
+SIA_AM_YEARS = list(range(SIA_AM["years"][0], SIA_AM["years"][1] + 1))
+SIA_AM_DIR = DATA / SIA_AM["dataset"]
+
+
+rule download_sia_am:
+    """SIA APAC-medication (CEAF) files of one year, every state-month on the FTP; manifest lists missing ones."""
+    output:
+        str(SIA_AM_DIR / "manifest_{year}.tsv"),
+    params:
+        directory=SIA_AM["ftp_dir"],
+        pattern=lambda w: rf"{SIA_AM['prefix']}[A-Z]{{2}}{int(w.year) % 100:02d}\d{{2}}\.dbc",
+        expected=lambda w: [f"{SIA_AM['prefix']}{uf}{int(w.year) % 100:02d}{m:02d}.DBC" for uf in UFS
+                            for m in range(1, 13)],
+        dest=str(SIA_AM_DIR),
+    log:
+        "logs/download_sia_am/{year}.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/development/download_datasus_ftp_listing.py"
+
+
+rule ceaf_dispensing_year:
+    """CEAF drug authorisations of one processing year by competence x municipality x sex x age x ICD-10 x drug."""
+    input:
+        manifest=str(SIA_AM_DIR / "manifest_{year}.tsv"),
+        reader="scripts/development/dbc_reader.py",
+    output:
+        temp("data/ceaf_dispensing/{year}.tsv.gz"),
+    log:
+        "logs/ceaf_dispensing/{year}.log",
+    conda:
+        "envs/dbc.yaml"
+    script:
+        "scripts/pharmacy/ceaf_by_municipality.py"
+
+
+rule ceaf_dispensing:
+    """All CEAF years summed by competence year; national summary per outcome."""
+    input:
+        years=expand("data/ceaf_dispensing/{year}.tsv.gz", year=SIA_AM_YEARS),
+    output:
+        table="data/neurodegenerative_diseases/ceaf_dispensing.tsv.gz",
+        summary="results/neurodegenerative_diseases/ceaf_summary.tsv",
+    params:
+        years=SIA_AM["years"],
+    log:
+        "logs/neurodegenerative_diseases/ceaf_dispensing.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/pharmacy/ceaf_merge.py"
+
+
 rule sinasc_births_year:
     """Live births of one year by municipality of residence x mother's age group (weight, gestation, Apgar, anomaly
     counts) and births per 3-character Q code of the congenital anomalies."""
@@ -1713,6 +1768,116 @@ rule sim_multiple_cause_year:
         "envs/dbc.yaml"
     script:
         "scripts/mortality/sim_multiple_cause_by_municipality.py"
+
+
+rule sim_certificate_year:
+    """Death-certificate circumstances (place, certifier, medical assistance, autopsy) by municipality and the codes
+    on the certificate lines of the outcome deaths, one SIM year."""
+    input:
+        dbc=str(DATA / SIM["dataset"] / SIM["file"].replace("{year}", "{year}")),
+        reader="scripts/development/dbc_reader.py",
+    output:
+        circumstances=temp("data/sim_certificate/{year}.tsv.gz"),
+        lines=temp("data/sim_certificate_lines/{year}.tsv.gz"),
+    log:
+        "logs/sim_certificate/{year}.log",
+    conda:
+        "envs/dbc.yaml"
+    script:
+        "scripts/mortality/sim_certificate_by_municipality.py"
+
+
+rule sim_certificate:
+    """All years of the death-certificate tables and a national summary."""
+    input:
+        circumstances=expand("data/sim_certificate/{year}.tsv.gz", year=SIM_YEARS),
+        lines=expand("data/sim_certificate_lines/{year}.tsv.gz", year=SIM_YEARS),
+    output:
+        circumstances="data/neurodegenerative_diseases/sim_certificate.tsv.gz",
+        lines="data/neurodegenerative_diseases/sim_certificate_lines.tsv.gz",
+        summary="results/neurodegenerative_diseases/sim_certificate_summary.tsv",
+    log:
+        "logs/neurodegenerative_diseases/sim_certificate.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/mortality/sim_certificate_merge.py"
+
+
+rule certificate_analysis:
+    """Place of death, certifier, assistance and certificate lines of the neurodegenerative deaths (ages 60+)."""
+    input:
+        circumstances="data/neurodegenerative_diseases/sim_certificate.tsv.gz",
+        lines="data/neurodegenerative_diseases/sim_certificate_lines.tsv.gz",
+        regions="data/uf_regions.tsv",
+        population="data/population_municipality_sex_age.tsv.gz",
+        exposome="results/exposome_long.tsv",
+        style="scripts/mortality/plot_style.py",
+    output:
+        indicators="results/neurodegenerative_diseases/certificate_indicators.tsv",
+        fifths="results/neurodegenerative_diseases/certificate_fifths.tsv",
+        lines="results/neurodegenerative_diseases/certificate_lines.tsv",
+        municipality="data/neurodegenerative_diseases/certificate_municipality.tsv",
+        figure="plots/neurodegenerative_diseases/certificate_indicators.png",
+    log:
+        "logs/neurodegenerative_diseases/certificate_analysis.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/mortality/certificate_analysis.py"
+
+
+rule ceaf_treatment:
+    """CEAF treated person-years: rates, O/E next to deaths and admissions, income fifths, correlations."""
+    input:
+        ceaf="data/neurodegenerative_diseases/ceaf_dispensing.tsv.gz",
+        population="data/population_municipality_sex_age.tsv.gz",
+        coordinates="data/municipality_coordinates.tsv",
+        regions="data/uf_regions.tsv",
+        exposome="results/exposome_long.tsv",
+        deaths_annual="data/neurodegenerative_diseases/outcome_observed_expected_annual.tsv.gz",
+        admissions_annual="data/neurodegenerative_diseases/admissions_observed_expected_annual.tsv.gz",
+        style="scripts/mortality/plot_style.py",
+    output:
+        observed_expected="data/neurodegenerative_diseases/ceaf_observed_expected.tsv",
+        rates="results/neurodegenerative_diseases/ceaf_rates.tsv",
+        regions="results/neurodegenerative_diseases/ceaf_regions.tsv",
+        fifths="results/neurodegenerative_diseases/ceaf_fifths.tsv",
+        correlation="results/neurodegenerative_diseases/ceaf_correlation.tsv",
+        figure="plots/neurodegenerative_diseases/ceaf_treatment.png",
+    log:
+        "logs/neurodegenerative_diseases/ceaf_treatment.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/outcomes/ceaf_treatment.py"
+
+
+rule exwas_change_diagnosis:
+    """Death change ExWAS refitted with certificate and CEAF treatment covariates."""
+    input:
+        observed_expected="data/neurodegenerative_diseases/outcome_observed_expected.tsv",
+        registry="data/neurodegenerative_diseases/outcome_ill_defined_annual.tsv.gz",
+        exposome="results/exposome_census_mean.tsv",
+        coordinates="data/municipality_coordinates.tsv",
+        variables="scripts/exposome/map_variables.py",
+        design="scripts/outcomes/change_design.py",
+        certificate="data/neurodegenerative_diseases/certificate_municipality.tsv",
+        ceaf="data/neurodegenerative_diseases/ceaf_observed_expected.tsv",
+        style="scripts/mortality/plot_style.py",
+    output:
+        table="results/neurodegenerative_diseases/exwas_change_diagnosis.tsv",
+        covariates="results/neurodegenerative_diseases/exwas_change_diagnosis_covariates.tsv",
+        summary="results/neurodegenerative_diseases/exwas_change_diagnosis_summary.tsv",
+        figure="plots/neurodegenerative_diseases/exwas_change_diagnosis.png",
+    params:
+        source="deaths",
+    log:
+        "logs/neurodegenerative_diseases/exwas_change_diagnosis.log",
+    conda:
+        "envs/timeseries.yaml"
+    script:
+        "scripts/outcomes/exwas_change_diagnosis.py"
 
 
 rule sim_multiple_cause:
