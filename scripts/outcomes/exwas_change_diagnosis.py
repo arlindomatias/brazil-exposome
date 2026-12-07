@@ -127,7 +127,12 @@ MLAB = {"base": "Published model", "certificate": "+ certificate (hospital, assi
         "treatment": "+ CEAF treatment ratio", "both": "+ both"}
 sel = res[(res["model"] == "base") & res["marked"]].groupby("exposure")["rr"].apply(lambda r: np.abs(np.log(r)).max())
 sel = list(sel.sort_values(ascending=False).head(12).index)
-fig, axes = plt.subplots(1, len(outs), figsize=(4.6 * len(outs), 0.42 * len(sel) + 2.2), sharey=True, squeeze=False)
+XTICKS = [0.5, 0.6, 0.7, 0.8, 1, 1.25, 1.5, 1.75, 2]
+shown = res[res["exposure"].isin(sel) & res["outcome"].isin(outs) & res["model"].isin(MODELS)]
+XLIM = (shown["rr_lo"].min() / 1.04, shown["rr_hi"].max() * 1.04)   # same range on every panel, from the plotted CIs
+XTICKS = [v for v in XTICKS if XLIM[0] <= v <= XLIM[1]]
+fig, axes = plt.subplots(1, len(outs), figsize=(4.6 * len(outs) + 2.4, 0.42 * len(sel) + 2.2), sharex=True, sharey=True,
+                         squeeze=False)
 for ax, o in zip(axes[0], outs):
     for k, m in enumerate(MODELS):
         t = res[(res["outcome"] == o) & (res["model"] == m)].set_index("exposure").reindex(sel)
@@ -136,12 +141,17 @@ for ax, o in zip(axes[0], outs):
                     color=MCOL[m], lw=1, label=MLAB[m])
     ax.axvline(1, color=ps.REFERENCE, lw=1)
     ax.set_xscale("log")
+    ax.set_xticks(XTICKS, [f"{v:g}" for v in XTICKS])
+    ax.set_xticks([], minor=True)
+    ax.set_xlim(*XLIM)
     ax.set_yticks(range(len(sel)), [short.get(e, e) for e in sel])
     ax.invert_yaxis()
     ax.grid(axis="x", color=ps.GRID)
     ax.set_title(lab.get(o, o))
     ax.set_xlabel("RR of the change per SD")
-axes[0, 0].legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.5 * len(outs), 1.16), ncol=4)
-fig.tight_layout()
+# figure legend: a legend anchored outside an axes enters tight_layout and squeezed the panels to slivers
+handles, labels = axes[0, 0].get_legend_handles_labels()
+fig.legend(handles, labels, frameon=False, fontsize=9, loc="upper center", ncol=4)
+fig.tight_layout(rect=(0, 0, 1, 0.94))
 fig.savefig(sm.output.figure, dpi=ps.DPI, bbox_inches="tight")
 # </figure>
