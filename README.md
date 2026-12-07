@@ -139,9 +139,9 @@ agriculture, mining, poisoning) get their own zero class. There is also an altit
 1. Neurodegenerative diseases, analyses adapted from the cancer project. Done (2026-12-06): age-standardised rates
    and joinpoint trends, age–period–cohort models, SMR by income and illiteracy fifths, sex-stratified analyses.
    Next:
-   - non-linear, variance-explained and replication versions of the change ExWAS;
-   - seasonality and immediate cause of death (new SIM extracts);
-   - SUS dispensing of Alzheimer and Parkinson drugs (SIA/APAC, CEAF).
+   - seasonality of the deaths (new SIM extract with the month).
+   Done (2026-12-06/07): non-linear, variance-explained and mixture versions of the change ExWAS, immediate cause of death and certificate fields, SUS dispensing of Alzheimer and
+   Parkinson drugs (SIA/APAC, CEAF), diagnosis-adjusted change ExWAS, person-level risk model.
 2. More outcome groups: all-cause and cause-group mortality, SINAN; robustness (sex, non-linear) of the SIH
    ExWAS. Done (2026-12-06): more neurological causes of death and SUS admissions (SIH), with maps, trends and
    ExWAS. The live-birth outcomes (SINASC), motor neuron disease (G12) and
@@ -311,6 +311,47 @@ associated with mortality above the level expected for the municipality's age an
   barely varies between regions and has no marked exposure; epilepsy deaths rise faster in richer, more urban
   municipalities (illiteracy and poverty RR ~0.8).
 
+### Diagnosis and certification
+
+If poorer municipalities had fewer dementia deaths only because dementia is diagnosed and certified less there, an
+indicator of **diagnosed** disease that does not depend on the death certificate should show the same deficit. Two
+sources were added (config `outcomes.diagnosis`).
+
+- **Drug dispensing (CEAF)** (rules `download_sia_am`, `ceaf_dispensing_year`, `ceaf_dispensing`, `ceaf_treatment`;
+  `scripts/pharmacy/`, `scripts/outcomes/ceaf_treatment.py`). The Specialised Component of Pharmaceutical Assistance
+  dispenses anti-dementia, anti-parkinsonian and multiple-sclerosis drugs free of charge after a specialist diagnosis
+  (SIA APAC-medication files, 2008–2024). Unit: treated person-years (patient-drug-months / 12), standardised like
+  the deaths (O/E from the national sex × age rates; ages 60+ for the dementias and Parkinson) in 2010–2012 and
+  2015–2019. Alzheimer treatment peaked at 361 per 100,000 aged 60+ in 2012 and fell to 218 in 2024 (the number
+  treated is flat while the older population grows). In 2015–2019 the treatment ratio has the **same income gradient
+  as the deaths**, only steeper: Alzheimer O/E in the poorest fifth 0.18 (treatment) vs 0.42 (deaths), in the richest
+  1.35 vs 1.29; deaths per treated person 2.3 in the poorest fifth and 0.96 in the richest. Across municipalities the
+  treatment ratio follows the death ratio (Spearman 0.53 for Alzheimer, 0.52 for dementia) much more than the
+  admission ratio (0.18 / 0.22). Outputs: `results/neurodegenerative_diseases/ceaf_{summary,rates,regions,fifths,correlation}.tsv`,
+  `plots/neurodegenerative_diseases/ceaf_treatment.png`.
+- **Death certificates** (rules `sim_certificate_year`, `sim_certificate`, `certificate_analysis`;
+  `scripts/mortality/certificate_analysis.py`). Place of death, medical assistance, autopsy and certifier by
+  municipality, and the codes written on each certificate line (by state). Among deaths with Alzheimer disease as
+  underlying cause in 2015–2019, 57% happened at home in the poorest income fifth and 22% in the richest. The
+  immediate cause (line A) is most often sepsis (A41, 22%) or respiratory failure (J96, 19%). Outputs:
+  `results/neurodegenerative_diseases/certificate_{indicators,fifths,lines}.tsv`,
+  `plots/neurodegenerative_diseases/certificate_indicators.png`.
+- **Change ExWAS adjusted for diagnosis** (rule `exwas_change_diagnosis`,
+  `scripts/outcomes/exwas_change_diagnosis.py`). The death change model was refitted with the change in hospital
+  deaths and in medically assisted deaths (certificate), with the CEAF treatment ratio of both periods, and with
+  both. The certificate covariates barely move the results (Alzheimer marked exposures 13 → 14). Adjusting for
+  treatment shrinks the log RRs to 76% (Alzheimer) and 72% (dementia) of the published ones (median): poverty RR
+  1.51 → 1.43 and 1.38 → 1.31, marked exposures 13 → 9 and 11 → 7. Municipalities with more treated patients in
+  2010–2012 had a smaller later rise in deaths (RR per SD of the initial treatment ratio 0.86 for Alzheimer, 0.89
+  for dementia): where diagnosis was already in place, there was less to catch up. Outputs:
+  `results/neurodegenerative_diseases/exwas_change_diagnosis{,_summary,_covariates}.tsv`,
+  `plots/neurodegenerative_diseases/exwas_change_diagnosis.png`.
+
+Reading: diagnosed-and-treated disease is distributed like certified deaths, so a good part of the socioeconomic
+gradient is access to diagnosis; it accounts for 24–28% of the change associations (median log RR), not all of them.
+Limits: CEAF covers only SUS-dispensed drugs after a specialist protocol, a few state-months are missing on the
+DATASUS FTP each year, and a patient on two drugs counts twice.
+
 ### Person-level risk model
 
 Rules `risk_model` and `plot_risk_model` (`scripts/outcomes/risk_model.py`, config `outcomes.prediction`) estimate a
@@ -384,6 +425,8 @@ project (cancer SQLite database, Painel-Oncologia, INMET stations) are listed in
 | **IBGE Projeções da População**, revision 2024 (`ftp.ibge.gov.br/Projecao_da_Populacao/Projecao_da_Populacao_2024/projecoes_2024_tab1_idade_simples.xlsx`) | Resident population by sex and single year of age (0–89, 90+) | 2000–2070 → 2000–2024 | Brazil, regions, states (states used) | Rule `download_population_projection`; states, men and women kept; 5-year groups up to 90+ → `data/population_uf_sex_age_projection.tsv`; the states add up to the Brazil rows; ages 60+ identical to POPSVS (ratio 1.000 in every state × year) | Used only for the age-period-cohort models of the outcomes, which need closed age groups above 80 (POPSVS stops at 80+; ~75% of dementia deaths happen at 80+) |
 | **DATASUS SIM**, same files, outcome series by state | Deaths of each outcome and reference series (ill-defined causes, all causes) by year × state of residence × sex × 5-year age group up to 90+ | 1996–2024 → 2000–2024 | State | Rules `sim_outcomes_state_age_year` + `sim_outcomes_state_age` → `data/neurodegenerative_diseases/deaths_state_sex_age.tsv.gz` (git-ignored); same definitions as the municipal outcome counts | For the age–period–cohort models (the municipal table stops at 80+). In 2019, 30% of the dementia deaths were at 90+ |
 | **DATASUS SIH/SUS**, reduced AIH files `RD<UF><yy><mm>.dbc` | SUS admissions (AIH type 1, competence year) by year × municipality of residence × sex × 5-year age group × main diagnosis (3-character ICD-10): admissions, in-hospital deaths, days, ICU admissions, cost | 2008–2026 → 2008–2024 | Municipality | Rules `download_sih`, `sih_admissions_year` → `data/sih_admissions/<year>.tsv.gz` (git-ignored, kept per year), summary `results/sih_admissions_summary.tsv`; `sih_outcomes_year` re-reads the files for the outcome series (secondary diagnoses for any mention; state × age to 90+ for APC); personal fields never read; long-stay continuations (type 5) left out; Federal District regions → 530010 | 197,914,729 admissions 2008–2024 (~20 GB of raw files in `$DATA/datasus_sih/`); covers only SUS-financed admissions |
+| **DATASUS SIA/SUS**, APAC-medication files `AM<UF><yy><mm>.dbc` | CEAF drug dispensing (anti-dementia, anti-parkinsonian, multiple-sclerosis drugs) by year × municipality of residence × sex × 5-year age group × outcome: patient-drug-months | 2008–2024 | Municipality | Rules `download_sia_am` (with manifest), `ceaf_dispensing_year`, `ceaf_dispensing` → `data/neurodegenerative_diseases/ceaf_dispensing.tsv.gz` (git-ignored), summary `results/neurodegenerative_diseases/ceaf_summary.tsv`; aggregates only, personal fields never written | 16 GB of raw files; 2–6 state-months missing per year on the FTP; SUS-dispensed drugs only; a patient on two drugs counts twice |
+| **DATASUS SIM**, same files, certificate fields | Place of death, medical assistance, autopsy and certifier by year × municipality × cause group; ICD-10 codes on certificate lines A–D and part II by state | 1996–2024 (lines blank in 1996–1997) | Municipality (circumstances), state (lines) | Rules `sim_certificate_year` + `sim_certificate` → `data/neurodegenerative_diseases/sim_certificate{,_lines}.tsv.gz` (git-ignored), summary `results/neurodegenerative_diseases/sim_certificate_summary.tsv` | Used for the certification indicators and the diagnosis-adjusted change ExWAS |
 | **Segi–Doll world standard population** | Age weights for direct standardisation | Fixed | — | 85+ merged into 80+ (POPSVS stops at 80+) | `data/standard_population_segi.tsv`; kept from the cancer project; used for the age-standardised rates of the outcomes |
 | **Atlas do Desenvolvimento Humano** (PNUD/IPEA/FJP), via **Ipeadata** API | Income per capita, Gini, poverty, illiteracy, primary and higher education, formal work, urban population, inadequate water/sewage, crowding, garbage collection, employment in agriculture/manufacturing/mining, life expectancy | Census years 1991, 2000, 2010 → 2000 and 2010 (socioeconomic layer, 15 series; life expectancy 2000/2010 kept in `data/life_expectancy_municipality.tsv`) | Municipality | JSON series parsed; ratios computed where needed (urban population = urban / total) | 6 municipalities created after 2000 have no value. No municipal update from the 2022 census: 2022 comes from the Census 2022 SIDRA tables (next row). Life expectancy is not part of the exposome (an outcome) |
 | **DATASUS CNES** (Cadastro Nacional de Estabelecimentos de Saúde), public FTP `dissemin/publicos/CNES/200508_/Dados/` | Hospital and SUS beds (LT), ICU beds (LT), doctors and nurses (PF), Family Health Strategy teams (EP), CT/MRI scanners and mammographs (EQ), CACON/UNACON oncology habilitations (HB) | August 2005 → July 2010 and July 2022 (census reference month; 2000 empty) | Establishment → municipality where it is located (5,570; DF administrative regions merged into Brasília) | .dbc per type × state read with pyreaddbc; active teams and habilitations of the month; distinct professionals per municipality; rates on the POPSVS population of the year; ESF coverage = teams × 3,450 / population (capped at 100%); great-circle distance between centroids to the nearest municipality with ICU beds, a CT scanner, an oncology centre | Only aggregate counts are kept (the PF files hold names and registration numbers and stay in `$DATA`). Supply where the service is, not where residents use it |
