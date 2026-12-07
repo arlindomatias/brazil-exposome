@@ -673,6 +673,76 @@ independent system, is 2–4 times stronger than in other causes of old-age deat
 certification of dementia in particular (rather than ill-defined causes in general) and competing mortality remain
 possible explanations; these data cannot separate them from risk.""")
 
+# -- Diagnosis and certification
+dg = outcomes["diagnosis"]
+CP = [f"{a}-{b}" for a, b in dg["ceaf_periods"]]
+cf = T("ceaf_fifths").set_index(["period", "outcome", "fifth"])
+cco = T("ceaf_correlation").set_index(["period", "outcome"])
+cr = T("ceaf_rates")
+cr = cr[cr["area"] == "Brazil"].set_index(["outcome", "year"])["rate"]
+alz = cr.loc["alzheimer"]
+ds = T("exwas_change_diagnosis_summary").set_index(["outcome", "model"])
+dc = T("exwas_change_diagnosis_covariates").set_index(["outcome", "model", "covariate"])
+cfi = T("certificate_fifths").set_index(["period", "group", "fifth"])
+cl = T("certificate_lines")
+cl = cl[(cl["period"] == CP[-1]) & (cl["outcome"] == "alzheimer") & (cl["role"] == "underlying") & (cl["line"] == "A")]
+cl = cl.sort_values("pct", ascending=False).head(3)
+r.h3("Diagnosis and certification")
+r.md(f"""If poorer municipalities had fewer dementia deaths only because dementia is diagnosed and certified less
+there, an indicator of **diagnosed** disease that does not depend on the death certificate should show the same
+deficit. Two sources were added.
+
+**Drug dispensing (CEAF).** The Specialised Component of Pharmaceutical Assistance dispenses anti-dementia,
+anti-parkinsonian and multiple-sclerosis drugs and riluzole free of charge after a specialist diagnosis (SIA
+APAC-medication files, {int(cr.index.get_level_values('year').min())}–{int(cr.index.get_level_values('year').max())}).
+Unit: treated person-years (patient-drug-months / 12), standardised like the deaths (O/E from the national sex × age
+rates; ages {dg['ceaf_outcomes']['alzheimer']}+ for the dementias and Parkinson) in {' and '.join(CP)}. Alzheimer
+treatment peaked at {num(alz.max())} per 100,000 aged {dg['ceaf_outcomes']['alzheimer']}+ in {int(alz.idxmax())} and
+fell to {num(alz.iloc[-1])} in {int(alz.index[-1])} (the number treated is flat while the older population grows).
+
+In {CP[-1]} the treatment ratio has the **same income gradient as the deaths**, only steeper: Alzheimer O/E in the
+poorest fifth {num(cf.loc[(CP[-1], 'alzheimer', 1), 'ceaf'])} (treatment) vs
+{num(cf.loc[(CP[-1], 'alzheimer', 1), 'deaths'])} (deaths), in the richest
+{num(cf.loc[(CP[-1], 'alzheimer', 5), 'ceaf'])} vs {num(cf.loc[(CP[-1], 'alzheimer', 5), 'deaths'])}; deaths per
+treated person {num(cf.loc[(CP[-1], 'alzheimer', 1), 'deaths_per_treated'])} in the poorest fifth and
+{num(cf.loc[(CP[-1], 'alzheimer', 5), 'deaths_per_treated'])} in the richest. Across municipalities the treatment
+ratio follows the death ratio (Spearman {num(cco.loc[(CP[-1], 'alzheimer'), 'rho_ceaf_deaths'])} for Alzheimer,
+{num(cco.loc[(CP[-1], 'dementia'), 'rho_ceaf_deaths'])} for dementia) much more than the admission ratio
+({num(cco.loc[(CP[-1], 'alzheimer'), 'rho_ceaf_admissions'])} / {num(cco.loc[(CP[-1], 'dementia'), 'rho_ceaf_admissions'])}).""")
+nfig("ceaf_treatment", f"CEAF treated person-years per 100,000 (Brazil and regions) and observed / expected by "
+                       f"income fifth in {CP[-1]}: treatment, deaths and SUS admissions.")
+r.table(T("ceaf_fifths"), "O/E by income fifth (1 = poorest; census 2010) of CEAF treatment, deaths and SUS "
+        "admissions, and deaths per treated person (`ceaf_fifths.tsv`).", digits=3, collapsed=True)
+r.md(f"""**Death certificates.** Place of death, medical assistance, autopsy and certifier by municipality, and the
+codes written on each certificate line. Among deaths with Alzheimer disease as underlying cause in {CP[-1]},
+{num(cfi.loc[(CP[-1], 'alzheimer', 1), 'home'])}% happened at home in the poorest income fifth and
+{num(cfi.loc[(CP[-1], 'alzheimer', 5), 'home'])}% in the richest. The immediate cause (line A) is most often
+{', '.join(f"{c} ({num(p_)}%)" for c, p_ in zip(cl['code'], cl['pct']))}.""")
+nfig("certificate_indicators", "Death-certificate indicators per year: place of death, medical assistance, autopsy "
+                               "and certifier, by cause group.")
+r.md(f"""**Change ExWAS adjusted for diagnosis.** The death change model was refitted with the change in hospital
+deaths and in medically assisted deaths (certificate), with the CEAF treatment ratio of both periods, and with both.
+The certificate covariates barely move the results (Alzheimer marked exposures {int(ds.loc[('alzheimer', 'base'), 'marked'])} →
+{int(ds.loc[('alzheimer', 'certificate'), 'marked'])}). Adjusting for treatment shrinks the log RRs to
+{num(100 * ds.loc[('alzheimer', 'treatment'), 'median_log_rr_ratio'])}% (Alzheimer) and
+{num(100 * ds.loc[('dementia', 'treatment'), 'median_log_rr_ratio'])}% (dementia) of the published ones (median):
+poverty RR {num(ds.loc[('alzheimer', 'base'), 'poverty_rr'])} → {num(ds.loc[('alzheimer', 'treatment'), 'poverty_rr'])}
+for Alzheimer and {num(ds.loc[('dementia', 'base'), 'poverty_rr'])} → {num(ds.loc[('dementia', 'treatment'), 'poverty_rr'])}
+for dementia, marked exposures {int(ds.loc[('alzheimer', 'base'), 'marked'])} →
+{int(ds.loc[('alzheimer', 'treatment'), 'marked'])} and {int(ds.loc[('dementia', 'base'), 'marked'])} →
+{int(ds.loc[('dementia', 'treatment'), 'marked'])}. Municipalities with more treated patients in {CP[0]} had a
+smaller later rise in deaths (RR per SD of the initial treatment ratio
+{num(dc.loc[('alzheimer', 'treatment', 'ceaf_initial'), 'rr'])} for Alzheimer,
+{num(dc.loc[('dementia', 'treatment', 'ceaf_initial'), 'rr'])} for dementia): where diagnosis was already in place,
+there was less to catch up.
+
+**Reading.** Diagnosed-and-treated disease is distributed like certified deaths, so a good part of the socioeconomic
+gradient is access to diagnosis; it accounts for
+{num(100 * (1 - ds.loc[('alzheimer', 'treatment'), 'median_log_rr_ratio']), 2)}–{num(100 * (1 - ds.loc[('dementia', 'treatment'), 'median_log_rr_ratio']), 2)}% of the
+change associations (median log RR), not all of them.""")
+nfig("exwas_change_diagnosis", "Change ExWAS of the deaths (largest marked associations): published model and the "
+                               "models adjusted for certificate and CEAF treatment covariates.")
+
 # -- In-hospital
 hosp = T("admissions_hospital_outcomes")
 hb = hosp[(hosp["scale"] == "period") & (hosp["area"] == "Brazil")].set_index(["outcome", "period"])
@@ -723,8 +793,9 @@ r.md("""- **Ecological design.** Every association is between places, not people
   the gap between ascertainment and risk.
 - **Changing definitions.** Some 2022 variables come from different census tables than 2000 and 2010; the
   dictionary notes each difference. Preterm birth and anomaly registration have series breaks.
-- **Next analyses**: drug dispensing (CEAF: anti-dementia and anti-parkinsonian drugs) as an independent indicator of
-  diagnosis, certificate lines and place of death (SIM), and further outcome groups (all causes, SINAN).""")
+- **Drug dispensing.** CEAF covers only SUS-dispensed drugs after a specialist protocol; a few state-months are
+  missing on the DATASUS FTP each year, and a patient on two drugs counts twice.
+- **Next analyses**: seasonality of the deaths (month of death) and further outcome groups (all causes, SINAN).""")
 
 # ---- Appendix -----------------------------------------------------------------------------------------------------
 outputs = [

@@ -2597,7 +2597,7 @@ REPORT_FIGURES = (
         "smr_by_fifth", "smr_fifth_ratio_regions", "admissions_smr_by_fifth", "exwas_sex_comparison",
         "exwas_outcomes_change", "admissions_exwas_outcomes_change", "exwas_outcomes_change_restricted_10",
         "exwas_source_concordance", "exwas_negative_controls", "exwas_mixtures", "exwas_outcomes_change_nonlinear",
-        "exwas_outcomes_change_variance")]
+        "exwas_outcomes_change_variance", "ceaf_treatment", "certificate_indicators", "exwas_change_diagnosis")]
     + ["plots/births/birth_indicators_trend.png", "plots/births/birth_outcome_map.png",
        "plots/births/birth_outcome_map_more.png", "plots/births/births_exwas_change.png"]
 )
@@ -2642,7 +2642,9 @@ rule report:
             "exwas_negative_controls_rr", "exwas_outcomes_change_mixtures", "admissions_exwas_outcomes_change_mixtures",
             "exwas_outcomes_change_mixtures_controls", "exwas_outcomes_change_nonlinear",
             "exwas_outcomes_change_nonlinear_curves", "exwas_outcomes_change_variance",
-            "admissions_exwas_outcomes_change_variance", "admissions_hospital_outcomes")]
+            "admissions_exwas_outcomes_change_variance", "admissions_hospital_outcomes", "ceaf_fifths",
+            "ceaf_correlation", "ceaf_rates", "exwas_change_diagnosis_summary", "exwas_change_diagnosis_covariates",
+            "certificate_fifths", "certificate_lines")]
         + ["results/births/birth_outcome_summary.tsv", "results/births/births_exwas_change.tsv",
            "results/births/birth_indicators_by_year.tsv"],
         session="reports/sessionInfo.txt",
@@ -2666,6 +2668,9 @@ rule report:
             "scripts/outcomes/negative_controls.py",
             "scripts/outcomes/plot_exwas_mixtures.py",
             "scripts/outcomes/plot_exwas_change_followup.py",
+            "scripts/outcomes/ceaf_treatment.py",
+            "scripts/mortality/certificate_analysis.py",
+            "scripts/outcomes/exwas_change_diagnosis.py",
             "scripts/births/plot_birth_outcomes.py",
         ],
     output:
