@@ -1,10 +1,12 @@
-"""Spearman correlation between the variables drawn on the municipal maps per census year, with effect sizes and tests
+"""Spearman correlation between the variables drawn on the municipal maps per period, with effect sizes and tests
 (Snakemake script). User decision 2026-12-05: analyses use only the mapped variables (scripts/exposome/map_variables.py),
 not the whole exposome.
 
 Input: results/exposome_long.tsv (mun, year, variable, value), results/exposome_dictionary.tsv (variable order,
-domain) and data/municipality_coordinates.tsv (centroids). For each census year: the mapped variables with values in
-that year (time-invariant ones included in every year), in dictionary order grouped by domain (domains in order of
+domain) and data/municipality_coordinates.tsv (centroids). Periods (params.periods = config
+`maps.correlation.periods`, user decision 2026-12-07): the initial and the final period of the outcome analyses instead
+of one matrix per census year; label -> census years, municipal value = mean of the years present. For each period:
+the mapped variables with values in it (time-invariant ones included in every period), in dictionary order grouped by domain (domains in order of
 first appearance); Spearman correlation across municipalities with pairwise-complete observations (at least config
 `exposome.correlation_min_n` municipalities, otherwise empty).
 
@@ -21,7 +23,7 @@ Effect size: rho itself, r^2 and Cohen's class of |rho| (< 0.1 negligible, 0.1-0
 95% confidence interval of rho: Fisher z with the Bonett-Wright standard error for Spearman,
 sqrt((1 + rho^2 / 2) / (n_eff - 3)), using n_eff (so it matches the spatial test).
 
-Output results/maps_correlation_matrix.tsv: year, var1, var2 (lower triangle, var1 after var2 in the order),
+Output results/maps_correlation_matrix.tsv: year (= period label), var1, var2 (lower triangle, var1 after var2 in the order),
 domain1, domain2, rho, ci_low, ci_high, r2, effect_size, n, p_naive, q_naive, n_eff, p_spatial, q_spatial.
 """
 import sys
@@ -85,8 +87,12 @@ def effect(r):
 
 
 rows = []
-for y in [int(v) for v in sm.params.years]:
-    w = long[long["year"] == y].pivot(index="mun", columns="variable", values="value").reindex(muns)
+# One matrix per period of config maps.correlation.periods (user decision 2026-12-07): label -> census years; the
+# value of a municipality is the mean of the years present (one year = that year), as in scripts/exposome/census_mean.py.
+for y, census in sm.params.periods.items():
+    census = [int(v) for v in census]
+    w = (long[long["year"].isin(census)].dropna(subset=["value"]).groupby(["mun", "variable"])["value"].mean()
+         .unstack("variable").reindex(muns))
     vs = [v for v in order if v in w.columns and w[v].nunique() > 1]
     w = w[vs]
     r = w.corr(method="spearman", min_periods=min_n)           # pairwise complete, ranked per pair

@@ -11,7 +11,9 @@ Marked = q < alpha and RR beyond the threshold, as in each ExWAS.
 
 Inputs: input.deaths / input.admissions (lists in the same order as params.versions). Outputs:
 results/neurodegenerative_diseases/exwas_source_concordance.tsv (version x outcome: exposures, Pearson correlation
-of the log RR, % same sign, counts per class, replicated exposures with both RRs),
+of the log RR with its two-sided p value (p_corr) and the Benjamini-Hochberg adjusted p over the outcomes of the
+version (q_corr; user request 2026-12-07: written next to r in the panels; the exposures are correlated with each
+other, so these p values are optimistic), % same sign, counts per class, replicated exposures with both RRs),
 exwas_source_concordance_pairs.tsv (version, outcome, exposure, rr / q / marked of both sources, class) and one
 scatter figure per version (deaths RR vs admissions RR, log scales, one panel per outcome).
 """
@@ -23,6 +25,8 @@ import numpy as np
 import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.ticker import FuncFormatter
+from scipy.stats import pearsonr
+from statsmodels.stats.multitest import multipletests
 
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
@@ -69,7 +73,8 @@ for version, fd, fa in zip(versions, sm.input.deaths, sm.input.admissions):
         row = dict(version=version, outcome=o, label=labels[o], exposures=len(t),
                    municipalities_deaths=int(t["n_deaths"].median()),
                    municipalities_admissions=int(t["n_admissions"].median()),
-                   corr_log_rr=np.corrcoef(ld, la)[0, 1], same_sign_pct=100 * (np.sign(ld) == np.sign(la)).mean(),
+                   corr_log_rr=np.corrcoef(ld, la)[0, 1],
+                   p_corr=pearsonr(ld, la).pvalue if len(t) > 2 else np.nan, same_sign_pct=100 * (np.sign(ld) == np.sign(la)).mean(),
                    marked_deaths=int(t["marked_deaths"].sum()), marked_admissions=int(t["marked_admissions"].sum()),
                    **{k: int((t["class"] == k).sum()) for k in CLASS},
                    replicated_exposures="; ".join(f"{r.exposure} {r.rr_deaths:.2f}/{r.rr_admissions:.2f}"
@@ -80,6 +85,16 @@ for version, fd, fa in zip(versions, sm.input.deaths, sm.input.admissions):
               f"{row['replicated']}, opposite {row['opposite']}: {row['replicated_exposures']}", file=sys.stderr)
 
 S = pd.DataFrame(summary)
+S.insert(S.columns.get_loc("p_corr") + 1, "q_corr", np.nan)
+for _, g in S.groupby("version"):   # adjusted over the outcomes (panels) of one figure
+    ok = g["p_corr"].notna()
+    S.loc[g.index[ok], "q_corr"] = multipletests(g.loc[ok, "p_corr"], method="fdr_bh")[1]
+
+
+def p_text(q):
+    """Adjusted p for a panel title."""
+    return "–" if not np.isfinite(q) else "< 0.001" if q < 0.001 else f"= {q:.3f}" if q < 0.1 else f"= {q:.2f}"
+
 S.to_csv(sm.output.summary, sep="\t", index=False, float_format="%.4g")
 P = pd.concat(pairs)
 P[["version"] + KEYS + ["label", "rr_deaths", "q_bh_deaths", "marked_deaths", "rr_admissions", "q_bh_admissions",
@@ -93,7 +108,7 @@ for version, path in zip(versions, sm.output.figures):
     outs = [o for o in defs if o in set(m["outcome"])]
     NC = 4
     NR = -(-len(outs) // NC)
-    fig, axes = plt.subplots(NR, NC, figsize=(3.5 * NC, 3.5 * NR + 1.4), squeeze=False)
+    fig, axes = plt.subplots(NR, NC, figsize=(3.5 * NC, 3.7 * NR + 1.4), squeeze=False)
     for ax in axes.flat[len(outs):]:
         ax.set_visible(False)
     for ax, o in zip(axes.flat, outs):
@@ -119,7 +134,7 @@ for version, path in zip(versions, sm.output.figures):
             axis.set_minor_formatter(fmt)
         ax.tick_params(labelsize=6.5, length=0, which="both")
         r = S[(S["version"] == version) & (S["outcome"] == o)].iloc[0]
-        ax.set_title(f"{textwrap.fill(labels[o], 34)}\nr = {r['corr_log_rr']:.2f} · replicated {r['replicated']}"
+        ax.set_title(f"{textwrap.fill(labels[o], 34)}\nr = {r['corr_log_rr']:.2f} (adjusted p {p_text(r['q_corr'])})\nreplicated {r['replicated']}"
                      f" · opposite {r['opposite']}", fontsize=8.5, color=ps.TEXT, loc="left")
         ax.grid(False)
     for ax in axes[-1]:
@@ -128,15 +143,16 @@ for version, path in zip(versions, sm.output.figures):
         ax.set_ylabel("RR per SD, SUS admissions", fontsize=8)
     handles = [Line2D([], [], marker="o", color=c, linestyle="", markersize=5, label=lab) for lab, c in CLASS.values()]
     H = fig.get_size_inches()[1]
-    fig.legend(handles=handles, loc="upper left", ncol=5, frameon=False, fontsize=8, bbox_to_anchor=(0.005, 1 - 0.62 / H))
+    fig.legend(handles=handles, loc="upper left", ncol=5, frameon=False, fontsize=8, bbox_to_anchor=(0.005, 1 - 0.70 / H))
     sub = ("all municipalities" if version == "all" else
            f"municipalities with < {version.split('_')[-1]}% ill-defined deaths in the initial period")
     fig.suptitle(f"Change ExWAS: deaths (SIM) vs SUS admissions (SIH), {sub}", x=0.01, y=1 - 0.08 / H, ha="left",
                  fontsize=12.5, fontweight="bold", color=ps.TEXT)
-    fig.text(0.01, 1 - 0.42 / H, "Each point = one exposure of the 2000-2010 mean exposome · diagonal = same RR · "
-             "deaths 2000-2010 -> 2015-2019, admissions 2008-2010 -> 2015-2019 · labelled: marked in both sources",
-             fontsize=8.5, color=ps.TEXT2)
-    fig.tight_layout(rect=(0, 0, 1, 1 - 0.85 / H))
+    fig.text(0.01, 1 - 0.32 / H, "Each point = one exposure of the 2000-2010 mean exposome · diagonal = same RR · "
+             "deaths 2000-2010 -> 2015-2019, admissions 2008-2010 -> 2015-2019 · labelled: marked in both sources\n"
+             "r = Pearson correlation of the log RR; adjusted p = Benjamini-Hochberg over the panels",
+             fontsize=8.5, color=ps.TEXT2, va="top", linespacing=1.4)
+    fig.tight_layout(rect=(0, 0, 1, 1 - 1.05 / H))
     fig.savefig(path, dpi=ps.DPI)
     plt.close(fig)
     # </figure>

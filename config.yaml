@@ -62,15 +62,6 @@ sim:
   # coded by its 30 administrative regions (334501-334530; ~50,000 deaths a year, 6% of Brazil) instead of 330455.
   recode_prefix: {"3345": "330455"}
 
-sinasc:
-  # DATASUS SINASC live births by state of residence (user request 2026-12-06: births outcome group). Files DN<UF><year>
-  # from the FTP folder below (names mix .DBC/.dbc: matched case-insensitively), kept in $DATA. Years: 2000-2024 (my
-  # choice: same span as the POPSVS population; 2025-2026 are still preliminary).
-  dataset: datasus_sinasc
-  ftp_dir: "ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/1996_/Dados/DNRES"
-  file: "DN{uf}{year}.dbc"
-  years: [2000, 2024]
-
 sih:
   # DATASUS SIH/SUS reduced AIH files (RD<UF><yy><mm>, one per state and competence month), kept in $DATA (user
   # request 2026-12-06: hospital admissions outcome group). Years 2008-2024 (my choice: the 200801_ folder, after the
@@ -304,24 +295,6 @@ elevation:
   url: "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_30s_elev.zip"
   file: wc2.1_30s_elev.zip
 
-ivs:
-  # Índice de Vulnerabilidade Social (IPEA, Atlas da Vulnerabilidade Social), census years 2000 and 2010 (the 2022
-  # IVS uses the PNAD Contínua and has no municipal values). The full municipal database is downloaded by hand
-  # (user, 2026-12-05) from https://ivs.ipea.gov.br/ ("Base de dados e shapes") into $DATA/<dataset>/: a zip with
-  # atlasivs_dadosbrutos_pt_v2.xlsx (long table: level x year x colour x sex x urban/rural, 103 columns).
-  dataset: ipea_ivs
-  file: basecompletamunicipal.zip
-  years: [2000, 2010]
-  level: "regiao,uf,rm,municipio"
-  breakdown: {label_cor: "Total Cor", label_sexo: "Total Sexo", label_sit_dom: "Total Situação de Domicílio"}
-  variables:
-    ivs: {label: "Social Vulnerability Index (0 = lowest, 1 = highest)"}
-    ivs_infraestrutura_urbana: {name: ivs_urban_infrastructure, label: "IVS urban infrastructure dimension"}
-    ivs_capital_humano: {name: ivs_human_capital, label: "IVS human capital dimension"}
-    ivs_renda_e_trabalho: {name: ivs_income_work, label: "IVS income and work dimension"}
-  # consistency checks against the socioeconomic layer (same Atlas DH census microdata): IVS column -> layer variable
-  checks: {t_analf_15m: illiteracy, t_sem_agua_esgoto: inadequate_water_sewage, t_densidadem2: crowding}
-
 health_supply:
   # Health-care supply from the DATASUS CNES (Cadastro Nacional de Estabelecimentos de Saúde), monthly files per
   # type x state on the public FTP (August 2005 on; user decisions 2026-12-05): competence July (census reference
@@ -455,17 +428,6 @@ sisagua:
   nitrate_limit: 10                       # mg/L N (drinking-water standard)
   many_pesticides: 10                     # a sample with >= this many pesticides "quantified" is flagged
 
-ibp:
-  # Brazilian Deprivation Index (IBP, CIDACS/Fiocruz), Census 2010, municipal level. Downloaded by hand by the user
-  # (2026-12-05) after the CIDACS Google Form into $DATA/<dataset>/. Columns: codmun6, measure_1f_12 (score; higher =
-  # more deprived), d_ (decile), q_ (quintile).
-  dataset: cidacs_ibp
-  file: BDI_Municipalities-Level_Short.csv
-  year: 2010
-  score: measure_1f_12
-  # direction and consistency checks against the 2010 socioeconomic and IVS layers (Spearman, logged)
-  checks: [poverty, illiteracy, income_per_capita, ivs]
-
 ethnicity:
   # Colour or race (IBGE "cor ou raça", self-declared) of the resident population, census years 2000, 2010, 2022
   # (user decision 2026-12-05: the 5 IBGE categories only; no combined black + brown, quilombola or the broader 2022
@@ -499,7 +461,7 @@ exposome:
   correlation_min_n: 100   # municipalities with both values, else the pair is left empty
   correlation_distance_classes: 20   # Dutilleul's test: Moran's I per distance class (equal numbers of pairs)
   alpha: 0.05               # Benjamini-Hochberg false discovery rate for the correlation tests
-  layers: [physical, socioeconomic, ethnicity, ivs, ibp, health_supply, nutrition, environment, pesticides, hazards]
+  layers: [physical, socioeconomic, ethnicity, health_supply, nutrition, environment, pesticides, hazards]
   # unit -> variables; a `<variable>_normal` takes the unit of <variable>. The script fails if a variable has no unit.
   units:
     "decimal degrees": [latitude, longitude]
@@ -514,8 +476,7 @@ exposome:
     "months per year": [dry_months, severe_drought_months]
     "days per year": [tx90p_days, hot_days]
     "R$ of August 2010": [income_per_capita]
-    "index, 0-1": [gini, ivs, ivs_urban_infrastructure, ivs_human_capital, ivs_income_work]
-    "standardised score": [ibp]
+    "index, 0-1": [gini]
     "inhabitants per km²": [population_density]
     "per 100 aged 15-64": [dependency_ratio]
     "men per 100 women": [sex_ratio]
@@ -566,6 +527,11 @@ maps:
   # a subset of results/exposome_correlation_matrix.tsv. Groups = map sets in `grids` order, plus the altitude map.
   # Short labels for the rows (the dictionary labels are too long for a matrix).
   correlation:
+    # Periods of the matrices (user decision 2026-12-07: "use apenas os dois períodos das análises final e inicial e
+    # não um pra cada censo"): label -> census years averaged (values present; a variable with one of the years keeps
+    # it, as in outcomes.exwas.exposome_means). Initial = the 2000-2010 mean exposome of the outcome analyses; final =
+    # the 2022 census (my reading: the census closest to the final outcome period 2015-2019).
+    periods: {"2000-2010": [2000, 2010], "2022": [2022]}
     extra: {Altitude: [altitude_mean]}
     # asterisk = spatially significant (q < exposome.alpha) AND Cohen effect size in this list (small |rho| 0.1-0.3,
     # moderate 0.3-0.5, large >= 0.5; negligible < 0.1 is never marked). User request 2026-12-05: small included.
@@ -1009,42 +975,3 @@ admissions:
   apc:
     first_year: 2010
     last_year: 2024
-
-births:
-  # Live-birth outcomes from SINASC (user request 2026-12-06; data/births_municipality_mother_age.tsv.gz and
-  # data/birth_anomalies_municipality.tsv.gz). Outcome group folder `births`. Each indicator is a proportion of the
-  # births with a known value (`denominator`); expected = sum over mother's 5-year age groups of the municipality's
-  # births x the national proportion of that age group in the period (indirect standardisation for maternal age), so
-  # O/E 1 = the national level; EB Poisson-gamma as the SMR. Births with unknown mother's age are one more age
-  # group.
-  group: births
-  # Map periods = the change ExWAS periods (user decision 2026-12-06; before 2000-2004, 2008-2012, 2020-2024, windows
-  # around the census years).
-  periods: [[2012, 2016], [2020, 2024]]
-  indicators:
-    low_weight: {label: "Low birth weight (< 2,500 g)", numerator: low_weight, denominator: weight_known}
-    very_low_weight: {label: "Very low birth weight (< 1,500 g)", numerator: very_low_weight,
-                      denominator: weight_known}
-    # GESTACAO is computed from the weeks of gestation from 2011 (new birth certificate): the recorded preterm share
-    # jumps then (series break; compare periods with care).
-    preterm: {label: "Preterm birth (< 37 weeks)", numerator: preterm, denominator: gestation_known}
-    low_apgar5: {label: "Apgar score at 5 minutes < 7", numerator: low_apgar5, denominator: apgar5_known}
-    anomaly: {label: "Any congenital anomaly", numerator: anomaly, denominator: births}
-    # Groups of 3-character Q codes (births summed over the codes: a birth with two codes of one group counts twice,
-  # rare); Brazilian priority anomalies (Ministry of Health
-    # 2021 list) at the 3-character level.
-    neural_tube: {label: "Neural tube defects (Q00, Q01, Q05)", codes: [Q00, Q01, Q05], denominator: births}
-    microcephaly: {label: "Microcephaly (Q02)", codes: [Q02], denominator: births}
-    heart: {label: "Congenital heart defects (Q20-Q28)", codes: [Q20, Q21, Q22, Q23, Q24, Q25, Q26, Q27, Q28],
-            denominator: births}
-    orofacial_cleft: {label: "Orofacial clefts (Q35-Q37)", codes: [Q35, Q36, Q37], denominator: births}
-    limb: {label: "Limb defects (Q66, Q69, Q71-Q73)", codes: [Q66, Q69, Q71, Q72, Q73], denominator: births}
-    down_syndrome: {label: "Down syndrome (Q90)", codes: [Q90], denominator: births}
-  # indicators in the main map figure (the rest in a second figure)
-  map_main: [low_weight, preterm, low_apgar5, anomaly]
-  # Change ExWAS (user request 2026-12-06, same model as the deaths; trend model removed 2026-12-06). My choices: only
-  # years after the 2011 birth-certificate change (gestational age recorded in weeks: preterm jumps 7% -> 12% in
-  # 2011), change 2012-2016 -> 2020-2024. Adjuster (in place of % ill-defined deaths): % of births with an unknown value of the
-  # indicator's field (weight, gestation, Apgar, anomaly).
-  change:
-    periods: [[2012, 2016], [2020, 2024]]

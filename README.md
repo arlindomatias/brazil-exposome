@@ -11,12 +11,11 @@ the figures, and computes every number from the tables.
 
 The repository has one Snakemake workflow at the root, with two parts:
 
-- **The exposome**: 89 outcome-agnostic municipal variables in 10 layers, plus maps, correlations and a multiple
+- **The exposome**: 84 outcome-agnostic municipal variables in 8 layers, plus maps, correlations and a multiple
   factor analysis of the mapped subset. It lives at the root of `data/`, `results/` and `plots/`.
 - **Outcomes**, each group in its own sub-folder of `data/`, `results/` and `plots/`:
   - `neurodegenerative_diseases/`: dementia, Alzheimer disease, Parkinson disease and six more neurological causes
-    (SIM mortality), plus their SUS hospital admissions (SIH);
-  - `births/`: live-birth outcomes (SINASC): low birth weight, preterm birth, low Apgar score, congenital anomalies.
+    (SIM mortality), plus their SUS hospital admissions (SIH).
 
 Cancer mortality was the first outcome and the proof of concept of the methods. It was **archived on 2026-12-05**:
 its ready-to-use tables are in [`data/cancer/`](data/cancer/), and the rest is in the git history (see
@@ -56,7 +55,7 @@ The exposome is built as **one table per layer**: `results/layer_<layer>.tsv` (`
 variable), with a `_variables.tsv` dictionary per layer. The layers are assembled into:
 
 - [`results/exposome_long.tsv`](results/exposome_long.tsv): every value as `mun`, `year`, `variable`, `value`
-  (1,285,590 non-missing values; time-invariant variables repeated in every census year);
+  (1,235,505 non-missing values; time-invariant variables repeated in every census year);
 - [`results/exposome_dictionary.tsv`](results/exposome_dictionary.tsv): one row per variable (layer, domain, label,
   unit, whether it changes over time, census years with data, municipalities per year, source and notes per year);
 - [`results/exposome_dictionary_years.tsv`](results/exposome_dictionary_years.tsv): variable × year statistics
@@ -67,8 +66,6 @@ variable), with a `_variables.tsv` dictionary per layer. The layers are assemble
 | `physical` | Geography, Climate | Latitude, longitude, mean altitude, relief (altitude SD); mean, maximum and minimum temperature, annual temperature range, humidity, solar radiation, rainfall, dry months (census-year window and 1991–2020 normal) | IBGE mesh; WorldClim 2.1; BR-DWGD | 2000, 2010, 2022 (geography and normals time-invariant) |
 | `socioeconomic` | Socioeconomic, Urbanisation, Housing, Occupation, Demography | Income per capita, Gini, poverty, illiteracy, primary and higher education, formal work; urban population, population density; water and sewage, crowding, garbage collection; agriculture, mining, manufacturing work; % aged 65+, dependency ratio, sex ratio | Atlas DH (2000, 2010); Census 2022 (SIDRA); POPSVS | 2000, 2010, 2022 (Gini, urban population, joint water and sewage: 2000, 2010) |
 | `ethnicity` | Ethnicity | % white, black, brown, Asian-descendant, indigenous (IBGE colour or race) | Censuses (SIDRA) | 2000, 2010, 2022 |
-| `ivs` | Social vulnerability | Social Vulnerability Index and its 3 dimensions | IPEA Atlas da Vulnerabilidade Social | 2000, 2010 |
-| `ibp` | Social vulnerability | Brazilian Deprivation Index | CIDACS/Fiocruz | 2010 |
 | `health_supply` | Health-care supply | Hospital and SUS beds, ICU beds, doctors, nurses, CT, MRI, mammographs, Family Health Strategy coverage; distance to ICU, CT and oncology centre; SUS mammograms and Pap smears per woman of the target age; infant vaccination coverage | DATASUS CNES (July); SIA via TabNet; SI-PNI | 2010, 2022 (vaccination 2010 only) |
 | `nutrition` | Nutrition | Obesity (BMI ≥ 30) among adults 20–59 assessed in SISVAN; SISVAN coverage of adults | SISVAN (OpenDataSUS) | 2010, 2022 |
 | `environment` | Air pollution, Land use | PM2.5, NO2, fire hotspots (2010, 2022); agriculture, soybean, sugar cane, pasture, natural forest and savanna, urban area, mining area | ACAG/WashU SatPM; Anenberg et al. NO2; INPE BDQueimadas; MapBiomas Collection 11 | 2000, 2010, 2022 |
@@ -115,7 +112,9 @@ agriculture, mining, poisoning) get their own zero class. There is also an altit
   region, population and the class of each municipality.
 - **Population pyramids**: `plots/population_pyramid_{2000,2010,2022}.png` and `results/population_pyramids.tsv`
   (Brazil and the 5 regions; bars = % of the area's population).
-- **Correlations**: `plots/maps_correlation_{2000,2010,2022}.png`, `results/maps_correlation{,_matrix}.tsv` and
+- **Correlations**: `plots/maps_correlation_{2000-2010,2022}.png` (two periods instead of one
+  matrix per census year: the initial exposome of the outcome analyses = mean of the 2000 and 2010 censuses, and the
+  final one = the 2022 census; config `maps.correlation.periods`), `results/maps_correlation{,_matrix}.tsv` and
   `results/maps_correlation.xlsx`. Spearman ρ, with Dutilleul's spatially corrected test and Benjamini–Hochberg over
   the mapped pairs of each year. Bold = spatial q < 0.05; * = significant with |ρ| ≥ 0.1.
 - **Multiple factor analysis (MFA)** with the map sets as groups, split into between and within states:
@@ -130,7 +129,6 @@ agriculture, mining, poisoning) get their own zero class. There is also an altit
 |---|---|---|
 | Neurodegenerative mortality: dementia (F00–F03, G30, G31), Alzheimer (G30) and Parkinson (G20) as underlying cause; non-Alzheimer dementia (F01–F03, G31.0/.1/.8) on any line of the certificate, deaths with G30/F00 left out; motor neuron disease (G12), multiple sclerosis (G35, comparator), Huntington disease (G10), vascular (F01), unspecified (F03) and other degenerative (G31) dementia; non-degenerative comparators epilepsy (G40–G41) and stroke (I60–I64) | DATASUS SIM (underlying and multiple causes) | **Current.** Age-standardised rates and joinpoint trends; age–period–cohort models; SMR maps for 2000–2010 and 2015–2019; SMR by income and illiteracy fifths; change ExWAS; sex-stratified versions (below) |
 | SUS hospital admissions of the same outcomes as the deaths (main diagnosis; all but the any-mention dementia) | DATASUS SIH/SUS 2008–2024 | **Current.** O/E maps, yearly ASR, change ExWAS ([below](#sus-hospital-admissions-sih)) |
-| Live-birth outcomes: low and very low birth weight, preterm birth, Apgar 5 < 7, any congenital anomaly and six anomaly groups | DATASUS SINASC 2000–2024 | **Current.** O/E maps standardised for the mother's age, yearly trends, change ExWAS ([below](#live-birth-outcomes-sinasc)) |
 | Cancer mortality (ICD-10 C00–C97, 11 sites); SUS cancer cases (Painel-Oncologia) | DATASUS SIM 1996–2024; Painel-Oncologia 2013–2026 | Done and archived (proof of concept) |
 | Deaths of all causes and by cause group (communicable, non-communicable, external, ill-defined) | DATASUS SIM | Planned (all-cause deaths by municipality already in `data/`) |
 | Hospitalisations of other cause groups | DATASUS SIH/SUS | Planned |
@@ -144,9 +142,9 @@ agriculture, mining, poisoning) get their own zero class. There is also an altit
    - non-linear, variance-explained and replication versions of the change ExWAS;
    - seasonality and immediate cause of death (new SIM extracts);
    - SUS dispensing of Alzheimer and Parkinson drugs (SIA/APAC, CEAF).
-2. More outcome groups: all-cause and cause-group mortality, SINAN; robustness (sex, non-linear) of the SIH and SINASC
-   ExWAS. Done (2026-12-06): six more neurological causes of death, SUS admissions (SIH) and live-birth outcomes
-   (SINASC), with maps, trends and ExWAS.
+2. More outcome groups: all-cause and cause-group mortality, SINAN; robustness (sex, non-linear) of the SIH
+   ExWAS. Done (2026-12-06): six more neurological causes of death and SUS admissions (SIH), with maps, trends and
+   ExWAS. The live-birth outcomes (SINASC) were removed on 2026-12-07.
 3. Exposome: decide on SISAGUA nitrate.
 
 ## Neurodegenerative diseases
@@ -186,7 +184,7 @@ associated with mortality above the level expected for the municipality's age an
   Poisson) was dropped on 2026-12-06 (user decision: the change results make more sense). Exposome = mean of the 2000
   and 2010 census years per municipality (rule `exposome_census_mean` → `results/exposome_census_mean.tsv`,
   `exposome_census_mean_variables.tsv`); variables measured in only one of the years (health supply and access, fire,
-  pesticides, IBP: 2010 only) keep that year's value. It replaces the separate 2000 and 2010 models, whose RRs it
+  pesticides: 2010 only) keep that year's value. It replaces the separate 2000 and 2010 models, whose RRs it
   matched closely (log RR correlation 0.96–0.997).
 
   Benjamini–Hochberg within outcome; marked when q < 0.05 and RR ≥ 1.1 or ≤ 1/1.1. There is no
@@ -345,25 +343,6 @@ faster in poorer municipalities (poverty 1.4). Multiple-sclerosis admissions ris
 with the % white (0.51): the spread of infusion care. Stroke and any-mention dementia: nothing marked; epilepsy: one. No exposure
 differs between sexes.
 
-### Live-birth outcomes (SINASC)
-
-Live births 2000–2024 by municipality of the mother's residence × mother's 5-year age (`scripts/births/`; folders
-`data|results|plots/births/`). Config `births`.
-
-- **O/E maps and yearly trends** (`scripts/births/birth_outcomes.py`, `plot_birth_outcomes.py` →
-  `results/births/birth_{outcome_summary,indicators_by_year,national_proportions,outcome_quintiles}.tsv`,
-  `plots/births/birth_outcome_map{,_more}.png`, `birth_indicators_trend.png`): indirect standardisation for the
-  mother's age (unknown age as its own group), periods 2012–2016 and 2020–2024 (the change ExWAS periods, user decision 2026-12-06), empirical-Bayes O/E.
-  Low birth weight rose from 8.4% to 9.1% of births between the two periods. Preterm birth jumps from ~7% to ~12% in 2011, when the new
-  birth certificate recorded gestational age in weeks (a series break). Microcephaly peaks in 2015–2016 (Zika,
-  Northeast O/E 1.9 in 2012–2016), and registration of any anomaly rose from 8.1 to 9.6 per 1,000. Regional differences are small
-  after 2012 (low birth weight O/E Northeast 0.93–0.94); low Apgar is highest in the Northeast (1.18 → 1.11).
-- **Change ExWAS** (rule `exwas_other_change` → `results/births/births_exwas_change.tsv`,
-  `plots/births/births_exwas_change.png`): only years after the 2011 certificate change (2012–2016 → 2020–2024), adjusted for the % of births with an unknown value of the indicator's field. Preterm
-  birth, any anomaly, clefts and limb defects: nothing marked. Low birth weight has many q < 0.05 but every RR within
-  0.9–1.1. Microcephaly rises with natural forest (RR 1.25, 2000–2010 mean exposome), because the window holds the 2015–2016
-  Zika peak (arbovirus geography). Heart defects fall with formal work and urban population (access to diagnosis).
-
 ## Data
 
 ### Sources at a glance
@@ -379,12 +358,9 @@ project (cancer SQLite database, Painel-Oncologia, INMET stations) are listed in
 | **DATASUS POPSVS** (Ministry of Health / IBGE estimates) | Resident population by sex and single year of age (0–79, 80+) | 2000–2024 → 2000–2024 | Municipality | Read from the zip files; root exposome: municipal population density, % aged 65+, dependency ratio and sex ratio for 2000, 2010, 2022; analysis copy `data/population_municipality_sex_age.tsv.gz` (municipality × year × sex × 5-year group, 2000–2024; git-ignored, 20 MB), also used for the population pyramids and as the denominator of the outcomes | Starts in 2000, so rates cover 2000–2024; the older 1990s estimates use another method and were not joined (outcome periods start in 2000) |
 | **IBGE Projeções da População**, revision 2024 (`ftp.ibge.gov.br/Projecao_da_Populacao/Projecao_da_Populacao_2024/projecoes_2024_tab1_idade_simples.xlsx`) | Resident population by sex and single year of age (0–89, 90+) | 2000–2070 → 2000–2024 | Brazil, regions, states (states used) | Rule `download_population_projection`; states, men and women kept; 5-year groups up to 90+ → `data/population_uf_sex_age_projection.tsv`; the states add up to the Brazil rows; ages 60+ identical to POPSVS (ratio 1.000 in every state × year) | Used only for the age-period-cohort models of the outcomes, which need closed age groups above 80 (POPSVS stops at 80+; ~75% of dementia deaths happen at 80+) |
 | **DATASUS SIM**, same files, outcome series by state | Deaths of each outcome and reference series (ill-defined causes, all causes) by year × state of residence × sex × 5-year age group up to 90+ | 1996–2024 → 2000–2024 | State | Rules `sim_outcomes_state_age_year` + `sim_outcomes_state_age` → `data/neurodegenerative_diseases/deaths_state_sex_age.tsv.gz` (git-ignored); same definitions as the municipal outcome counts | For the age–period–cohort models (the municipal table stops at 80+). In 2019, 30% of the dementia deaths were at 90+ |
-| **DATASUS SINASC**, `DNRES/DN<UF><year>.dbc` (Ministry of Health) | Live births by year × municipality of the mother's residence × mother's 5-year age group: births, known and low (< 2,500 g) / very low (< 1,500 g) weight, known gestation and preterm (< 37 weeks), Apgar 5 < 7, congenital anomaly; births per 3-character Q code | 1996–2024 → 2000–2024 | Municipality | Rules `download_sinasc`, `sinasc_births_year`, `sinasc_births` → `data/births_municipality_mother_age.tsv.gz`, `data/birth_anomalies_municipality.tsv.gz` (git-ignored), summary `results/sinasc_births_summary.tsv`; file names mix .DBC/.dbc (matched case-insensitively); weight outside 300–7,000 g = unknown; Federal District regions → 530010 | 72,187,450 births. 2000 files have no IDANOMAL (anomaly = any Q code only); GESTACAO computed from weeks since 2011 (preterm 7% → 12%: series break); Zika microcephaly peak 2015–2016 |
 | **DATASUS SIH/SUS**, reduced AIH files `RD<UF><yy><mm>.dbc` | SUS admissions (AIH type 1, competence year) by year × municipality of residence × sex × 5-year age group × main diagnosis (3-character ICD-10): admissions, in-hospital deaths, days, ICU admissions, cost | 2008–2026 → 2008–2024 | Municipality | Rules `download_sih`, `sih_admissions_year` → `data/sih_admissions/<year>.tsv.gz` (git-ignored, kept per year), summary `results/sih_admissions_summary.tsv`; `sih_outcomes_year` re-reads the files for the outcome series (secondary diagnoses for any mention; state × age to 90+ for APC); personal fields never read; long-stay continuations (type 5) left out; Federal District regions → 530010 | 197,914,729 admissions 2008–2024 (~20 GB of raw files in `$DATA/datasus_sih/`); covers only SUS-financed admissions |
 | **Segi–Doll world standard population** | Age weights for direct standardisation | Fixed | — | 85+ merged into 80+ (POPSVS stops at 80+) | `data/standard_population_segi.tsv`; kept from the cancer project; used for the age-standardised rates of the outcomes |
 | **Atlas do Desenvolvimento Humano** (PNUD/IPEA/FJP), via **Ipeadata** API | Income per capita, Gini, poverty, illiteracy, primary and higher education, formal work, urban population, inadequate water/sewage, crowding, garbage collection, employment in agriculture/manufacturing/mining, life expectancy | Census years 1991, 2000, 2010 → 2000 and 2010 (socioeconomic layer, 15 series; life expectancy 2000/2010 kept in `data/life_expectancy_municipality.tsv`) | Municipality | JSON series parsed; ratios computed where needed (urban population = urban / total) | 6 municipalities created after 2000 have no value. No municipal update from the 2022 census: 2022 comes from the Census 2022 SIDRA tables (next row). Life expectancy is not part of the exposome (an outcome) |
-| **IPEA Atlas da Vulnerabilidade Social** (IVS), full municipal database downloaded by hand from [ivs.ipea.gov.br](https://ivs.ipea.gov.br/) ("Base de dados e shapes") | Social Vulnerability Index (IVS) and its three dimensions: urban infrastructure, human capital, income and work | Census years 2000 and 2010 → 2000, 2010 (root exposome) | Municipality (5,565) | Streaming read of the .xlsx inside the zip (cells placed by their reference; decimal comma or point; "-" = missing); rows of the municipal level with the totals of colour, sex and urban/rural | No municipal IVS for 2022 (the 2022 IVS uses the PNAD Contínua: states and metropolitan regions). Built from the same census data as the Atlas DH variables: illiteracy, inadequate water/sewage and crowding are identical to the socioeconomic layer (checked) |
-| **CIDACS/Fiocruz Brazilian Deprivation Index (IBP)**, municipal file downloaded by hand after the CIDACS form | IBP score (higher = more deprived; income below 1/2 minimum wage, illiteracy, inadequate housing), decile, quintile | Census 2010 → 2010 | Municipality (5,565) | Score kept as published | Strongly overlaps the socioeconomic layer and the IVS (Spearman 2010: poverty +0.95, illiteracy +0.93, income −0.94, IVS +0.90) |
 | **DATASUS CNES** (Cadastro Nacional de Estabelecimentos de Saúde), public FTP `dissemin/publicos/CNES/200508_/Dados/` | Hospital and SUS beds (LT), ICU beds (LT), doctors and nurses (PF), Family Health Strategy teams (EP), CT/MRI scanners and mammographs (EQ), CACON/UNACON oncology habilitations (HB) | August 2005 → July 2010 and July 2022 (census reference month; 2000 empty) | Establishment → municipality where it is located (5,570; DF administrative regions merged into Brasília) | .dbc per type × state read with pyreaddbc; active teams and habilitations of the month; distinct professionals per municipality; rates on the POPSVS population of the year; ESF coverage = teams × 3,450 / population (capped at 100%); great-circle distance between centroids to the nearest municipality with ICU beds, a CT scanner, an oncology centre | Only aggregate counts are kept (the PF files hold names and registration numbers and stay in `$DATA`). Supply where the service is, not where residents use it |
 | **DATASUS SIA/SUS** via TabNet, "Produção Ambulatorial do SUS por local de residência" (`sia/cnv/qbbr.def`) | Approved SUS mammograms (0204030030, 0204030188) of women 50–69 and cervical cytology (0203010019, 0203010086) of women 25–64 | January 2008 → 2008–2012 and 2020–2024 (processing year; 2000 empty) | Municipality of residence | One TabNet query per exam × year (12 monthly files); per woman of the target age per year (POPSVS), mean of the window | SUS only; repeated exams count again; ratios, not the share of women screened |
 | **DATASUS SI-PNI** coverage files `PNI/DADOS/CPNIBR<yy>.DBF` | Doses applied and target population: hepatitis B, polio, DTP/Hib (dose 3, < 1 year), rotavirus (dose 2), MMR (dose 1, 1 year) | 1994–2019 → 2008–2012 (2010 only; 2022 empty) | Municipality of vaccination (DF administrative regions merged into Brasília) | Per vaccine doses / target population over the window; mean of the 5 coverages | Official coverage definition (place of vaccination, can exceed 100%); BCG left out (given in maternity hospitals) |
@@ -462,9 +438,9 @@ pixels; the 300 dpi PNGs stay in `plots/`. While the analyses are being explored
   correlations, MFA, pyramids), plus shared inputs (municipal geography, population and SIM deaths by municipality
   × sex × age × cause, `population_uf_sex_age_projection.tsv` (IBGE projections by state, to 90+),
   `standard_population_segi.tsv`, `life_expectancy_municipality.tsv` from the Atlas DH 2000/2010).
-- `<folder>/neurodegenerative_diseases/` (deaths and SUS admissions) and `<folder>/births/` (SINASC): the outcome
-  groups. Each future group gets its own sub-folder; logs follow the same layout. Per-year SIH tables
-  (`data/sih_admissions/<year>.tsv.gz`) and the SINASC analysis copies are git-ignored and rebuilt from `$DATA`.
+- `<folder>/neurodegenerative_diseases/` (deaths and SUS admissions): the outcome
+  group. Each future group gets its own sub-folder; logs follow the same layout. Per-year SIH tables
+  (`data/sih_admissions/<year>.tsv.gz`) are git-ignored and rebuilt from `$DATA`.
 - `data/cancer/`: ready-to-use tables of the archived cancer project:
   - `municipality_certificate_indicators.tsv`: % of cancer deaths in hospital and with an unspecified site,
     2015–2024;
@@ -488,11 +464,10 @@ snakemake --use-conda reports/report.html   # rebuilds the report (not part of t
 `$DATA` must point to the folder that holds the raw sources, one sub-folder per dataset (`dataset` keys of
 `config.yaml`): `datasus_sim/`, `datasus_pop/`, `datasus_cnes/`, `datasus_sia_tabnet/`, `datasus_pni/`,
 `datasus_sisvan/`, `datasus_sinan/`, `acag_pm25/`, `anenberg_no2/`, `inpe_queimadas/`, `mapbiomas/`, `br_dwgd/`,
-`worldclim/`, `ipea_ivs/`, `cidacs_ibp/`, `ibge_censo_agro/`, `ibge_census_race/`, `sisagua/`, `atlas_desastres/`,
-`ibge_projecao_populacao/`, `datasus_sinasc/`, `datasus_sih/`.
-Most are filled by the download rules. Three were downloaded by hand because their sites refuse automated
-downloads or require a form: the IVS database (`ipea_ivs/`), the IBP file (`cidacs_ibp/`) and the Anenberg NO2
-GeoTIFFs (`anenberg_no2/`). The POPSVS zips were downloaded by hand once (`datasus_pop/POPSVS/`).
+`worldclim/`, `ibge_censo_agro/`, `ibge_census_race/`, `sisagua/`, `atlas_desastres/`,
+`ibge_projecao_populacao/`, `datasus_sih/`.
+Most are filled by the download rules. The Anenberg NO2 GeoTIFFs (`anenberg_no2/`) were downloaded by hand because
+the site refuses automated downloads. The POPSVS zips were downloaded by hand once (`datasus_pop/POPSVS/`).
 
 Settings changed in `config.yaml` are not tracked by Snakemake: rebuild the affected rules with
 `snakemake --use-conda <targets> --forcerun <rules>`.

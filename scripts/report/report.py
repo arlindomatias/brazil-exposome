@@ -79,8 +79,8 @@ n_values = sum(1 for _ in open(inp.long, encoding="utf-8")) - 1
 regions = tsv(inp.regions, dtype={"uf": str})
 names = tsv(inp.names, dtype={"mun": str})
 pyramids = tsv(inp.pyramids)
-corr = tsv(inp.maps_correlation)
-corr_full = tsv(inp.maps_correlation_matrix)
+corr = tsv(inp.maps_correlation, dtype={"year": str})
+corr_full = tsv(inp.maps_correlation_matrix, dtype={"year": str})
 mfa_eig = tsv(inp.mfa_eigenvalues)
 mfa_groups = tsv(inp.mfa_groups)
 mfa_load = tsv(inp.mfa_loadings)
@@ -160,7 +160,7 @@ health outcomes recorded by the Brazilian public health information systems (DAT
    census year, assembled into one long table and a variable dictionary. A subset of the variables is mapped,
    correlated and summarised with a multiple factor analysis.
 2. **Outcomes**, one group at a time: **neurodegenerative diseases** (dementia, Alzheimer disease, Parkinson disease
-   and related outcomes) from deaths (SIM) and SUS hospital admissions (SIH), and **live births** (SINASC):
+   and related outcomes) from deaths (SIM) and SUS hospital admissions (SIH):
    standardised ratios per municipality and period, trends, age–period–cohort models, socioeconomic gradients, and
    exposome-wide association studies of their change over time with a set of robustness checks.
 
@@ -308,28 +308,41 @@ cs = (corr.groupby("year")
            marked=("marked", "sum"),
            median_n_eff=("n_eff", "median"))
       .reset_index())
+CORR_P = {str(k): [int(y) for y in v] for k, v in cfg["maps"]["correlation"]["periods"].items()}
+
+
+def corr_period(label):
+    ys = CORR_P[label]
+    return (f"the {ys[0]} census" if len(ys) == 1 else
+            f"{label.replace('-', '–')} (mean of the {' and '.join(map(str, ys))} censuses)")
+
+
 cs["year"] = cs["year"].astype(str)
-y_mid = YEARS[1]
-c_mid = cs.set_index("year").loc[str(y_mid)]
-r.md(f"""Spearman correlations between the mapped variables of each census year (pairwise complete municipalities).
+cs = cs.set_index("year").loc[list(CORR_P)].reset_index().rename(columns={"year": "period"})
+y_mid = list(CORR_P)[0]
+c_mid = cs.set_index("period").loc[y_mid]
+r.md(f"""Spearman correlations between the mapped variables (pairwise complete municipalities) in the two periods of
+the outcome analyses instead of one matrix per census year: the initial exposome, {corr_period(list(CORR_P)[0])}, which
+is the one used by every ExWAS, and the final one, {corr_period(list(CORR_P)[-1])}.
 Neighbouring municipalities are alike, so a naive test treats thousands of municipalities as independent and calls
 almost every correlation significant. The tests use **Dutilleul's modified t test**: an effective sample size
 (n<sub>eff</sub>) computed from the spatial autocorrelation of both variables (Moran's I of the ranks in distance
-classes), then Benjamini–Hochberg over the pairs of the year. In {y_mid}, {int(c_mid['strong'])} of
+classes), then Benjamini–Hochberg over the pairs of the period. In {y_mid.replace('-', '–')}, {int(c_mid['strong'])} of
 {int(c_mid['pairs'])} pairs had |ρ| > 0.7, but only {int(c_mid['significant'])} were spatially significant (median
 n<sub>eff</sub> {num(c_mid['median_n_eff'])} instead of ~5,570): strong correlations that follow the same
 north–south gradient are often not significant once spatial structure is accounted for. In the figures, bold =
 spatial q < {cfg['exposome']['alpha']} and an asterisk = significant with at least a
 {marked_effects[0]} effect (|ρ| ≥ 0.1).""")
-r.table(cs, "Correlations per census year (from `results/maps_correlation.tsv`): strong = |ρ| > 0.7; significant "
+r.table(cs, "Correlations per period (from `results/maps_correlation.tsv`): strong = |ρ| > 0.7; significant "
             "= spatial q < 0.05; marked = significant with |ρ| ≥ 0.1.", digits=3)
 top = (corr[corr["marked"]].assign(abs_rho=lambda d: d["rho"].abs())
        .sort_values(["year", "abs_rho"], ascending=[True, False]).groupby("year").head(5))
-r.table(top.assign(year=top["year"].astype(str))[["year", "label1", "label2", "rho", "n_eff", "q_spatial"]],
-        "The five strongest spatially significant correlations of each census year.", digits=3)
-for y in YEARS:
+r.table(top.rename(columns={"year": "period"})[["period", "label1", "label2", "rho", "n_eff", "q_spatial"]],
+        "The five strongest spatially significant correlations of each period.", digits=3)
+for y in CORR_P:
     figure(f"plots/maps_correlation_{y}.png",
-           f"Spearman correlations between the mapped variables, {y}; brackets group the variables by map set.",
+           f"Spearman correlations between the mapped variables, {corr_period(y)}; brackets group the variables by "
+           f"map set.",
            code=["maps_correlation"])
 
 # ---- MFA ----------------------------------------------------------------------------------------------------------
@@ -756,34 +769,6 @@ hp = hosp[(hosp["scale"] == "period") & (hosp["area"] == "Brazil")][
     ["period", "label", "admissions", "in_hospital_mortality_pct", "mean_days", "icu_pct", "mean_cost"]]
 r.table(hp, "In-hospital outcomes per period, Brazil (crude; cost in nominal BRL).", digits=3, collapsed=True)
 
-# ---- Births -------------------------------------------------------------------------------------------------------
-r.h2("Outcome: live births (SINASC)")
-bs = tsv("results/births/birth_outcome_summary.tsv")
-bx = tsv("results/births/births_exwas_change.tsv")
-by = tsv("results/births/birth_indicators_by_year.tsv")
-bcfg = cfg["births"]
-BP = [f"{a}-{b}" for a, b in bcfg["periods"]]
-bsi = bs.set_index(["indicator", "period"])
-pre = by[(by["area"] == "Brazil") & (by["indicator"] == "preterm")].set_index("year")["pct"]
-r.md(f"""Live births from the Live Birth Information System (SINASC), by municipality of the mother's residence:
-low and very low birth weight, preterm birth, Apgar < 7 at 5 minutes, any congenital anomaly and six anomaly groups.
-Each indicator is standardised for the mother's 5-year age group (O/E, empirical Bayes) in the periods {' and '.join(BP)},
-which are also the change periods (only after the 2011 certificate change: preterm birth jumps from
-{num(pre.loc[2010])}% in 2010 to {num(pre.loc[2012])}% in 2012 when gestational age started to be recorded in weeks).
-Low birth weight: {arrow([bsi.loc[('low_weight', p), 'pct'] for p in BP])}%; any anomaly
-{arrow([bsi.loc[('anomaly', p), 'per_10000'] / 10 for p in BP])} per 1,000 (registration rising); microcephaly O/E in
-the Northeast {num(bsi.loc[('microcephaly', BP[0]), 'ratio_northeast'])} in {BP[0]} (Zika, 2015–2016).""")
-figure("plots/births/birth_indicators_trend.png", "Birth indicators per year, Brazil and regions.",
-       code=["birth_indicators_trend"])
-figure("plots/births/birth_outcome_map.png", "Empirical Bayes O/E of the birth indicators in quintiles, per period.",
-       code=["birth_outcome_map"])
-figure("plots/births/birth_outcome_map_more.png", "The anomaly groups.", code=["birth_outcome_map_more"])
-bm = bx[bx["marked"]]
-r.md(f"""Change ExWAS {BP[0]} → {BP[1]} (same model; adjuster = % of births with an unknown value of the field):
-{len(bm)} marked associations over {bx['outcome'].nunique()} indicators
-({', '.join(f'{o} {n}' for o, n in bm['outcome'].value_counts().items()) or 'none'}).""")
-figure("plots/births/births_exwas_change.png", "Change ExWAS of the birth indicators.", code=["exwas_outcomes_change"])
-
 # ---- Next steps ---------------------------------------------------------------------------------------------------
 r.h2("Limitations and next steps")
 r.md("""- **Ecological design.** Every association is between places, not people; municipal averages hide who is
@@ -792,7 +777,7 @@ r.md("""- **Ecological design.** Every association is between places, not people
   and on dependence on SUS; both follow the socioeconomic gradient. The robustness checks narrow, but do not close,
   the gap between ascertainment and risk.
 - **Changing definitions.** Some 2022 variables come from different census tables than 2000 and 2010; the
-  dictionary notes each difference. Preterm birth and anomaly registration have series breaks.
+  dictionary notes each difference.
 - **Drug dispensing.** CEAF covers only SUS-dispensed drugs after a specialist protocol; a few state-months are
   missing on the DATASUS FTP each year, and a patient on two drugs counts twice.
 - **Next analyses**: seasonality of the deaths (month of death) and further outcome groups (all causes, SINAN).""")
@@ -817,7 +802,6 @@ outputs = [
      "Change ExWAS and its restricted, sex, control, non-linear, variance and mixture versions"),
     (f"results/{NEURO}/exwas_source_concordance*.tsv, exwas_negative_controls*.tsv", "Concordance and control outcomes"),
     (f"results/{NEURO}/admissions_hospital_outcomes.tsv", "In-hospital outcomes of the SUS admissions"),
-    ("results/births/*.tsv, plots/births/*.png", "Live-birth outcomes and their change ExWAS"),
     (f"plots/{NEURO}/*.png", "Outcome figures"),
 ]
 r.appendix(outputs, env_files=sorted(inp.envs), config_files=[inp.config], session_file=inp.session)

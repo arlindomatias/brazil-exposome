@@ -11,6 +11,7 @@ configfile: "config.yaml"
 
 DATA = Path(os.environ["DATA"])
 YEARS = [int(y) for y in config["years"]]
+CORR_PERIODS = list(config["maps"]["correlation"]["periods"])   # labels of the exposome correlation matrices
 POPSVS = DATA / config["population"]["dataset"] / "POPSVS"
 
 SOC = config["socioeconomic"]
@@ -26,7 +27,6 @@ FIRE_YEARS = sorted({y + d for y in YEARS for d in range(-FIRE["window"], FIRE["
                      if y + d >= FIRE["first_year"]})
 CLIMATE = config["climate"]
 CLIMATE_ZIP = DATA / CLIMATE["dataset"] / CLIMATE["file"]
-IVS_ZIP = DATA / config["ivs"]["dataset"] / config["ivs"]["file"]
 HEALTH = config["health_supply"]
 UFS = [l.split("\t")[1] for l in open("data/uf_regions.tsv").read().splitlines()[1:]]
 CNES_DIR = DATA / HEALTH["dataset"]
@@ -115,10 +115,8 @@ rule all:
         "results/layer_socioeconomic.tsv",
         "results/layer_environment.tsv",
         "results/layer_physical.tsv",
-        "results/layer_ivs.tsv",
         "results/layer_health_supply.tsv",
         "results/layer_pesticides.tsv",
-        "results/layer_ibp.tsv",
         "results/layer_ethnicity.tsv",
         "results/layer_hazards.tsv",
         "results/exposome_long.tsv",
@@ -128,7 +126,7 @@ rule all:
         expand("plots/population_pyramid_{year}.png", year=config["pyramids"]["years"]),
         expand("plots/{grid}_municipality_map.png", grid=config["maps"]["grids"]),
         "results/maps_data.xlsx",
-        expand("plots/maps_correlation_{year}.png", year=YEARS),
+        expand("plots/maps_correlation_{year}.png", year=CORR_PERIODS),
         "results/maps_correlation.tsv",
         "results/maps_correlation.xlsx",
         "results/maps_mfa_eigenvalues.tsv",
@@ -141,9 +139,6 @@ rule all:
         "results/neurodegenerative_diseases/exwas_source_concordance.tsv",
         "results/neurodegenerative_diseases/exwas_negative_controls.tsv",
         "plots/neurodegenerative_diseases/exwas_mixtures.png",
-        "results/sinasc_births_summary.tsv",
-        f"plots/{config['births']['group']}/birth_outcome_map.png",
-        f"plots/{config['births']['group']}/births_exwas_change.png",
         "data/population_municipality_sex_age.tsv.gz",
         "data/deaths_municipality_sex_age_cause.tsv.gz",
         "results/pesticide_sources_comparison.tsv",
@@ -536,30 +531,6 @@ rule environment_layer:
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# Social vulnerability layer: IVS (IPEA), census years 2000 and 2010; database downloaded by hand into $DATA
-# ---------------------------------------------------------------------------------------------------------------
-
-rule ivs_layer:
-    """IVS and its three dimensions per municipality (IPEA database, total of colour, sex and urban/rural)."""
-    input:
-        ivs=IVS_ZIP,
-        coordinates="data/municipality_coordinates.tsv",
-        socioeconomic="results/layer_socioeconomic.tsv",
-        summary="scripts/exposome/layer_summary.py",
-    output:
-        layer="results/layer_ivs.tsv",
-        variables="results/layer_ivs_variables.tsv",
-    params:
-        years=YEARS,
-    log:
-        "logs/ivs_layer.log",
-    conda:
-        "envs/timeseries.yaml"
-    script:
-        "scripts/exposome/ivs_layer.py"
-
-
-# ---------------------------------------------------------------------------------------------------------------
 # Health-care supply layer: DATASUS CNES (beds, professionals, ESF teams, equipment, oncology centres), July
 # ---------------------------------------------------------------------------------------------------------------
 
@@ -860,31 +831,6 @@ rule compare_pesticide_sources:
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# Deprivation: Brazilian Deprivation Index (IBP, CIDACS), Census 2010; file downloaded by hand into $DATA
-# ---------------------------------------------------------------------------------------------------------------
-
-rule ibp_layer:
-    """IBP score per municipality (2010 only), with direction checks against the socioeconomic and IVS layers."""
-    input:
-        ibp=DATA / config["ibp"]["dataset"] / config["ibp"]["file"],
-        coordinates="data/municipality_coordinates.tsv",
-        socioeconomic="results/layer_socioeconomic.tsv",
-        ivs="results/layer_ivs.tsv",
-        summary="scripts/exposome/layer_summary.py",
-    output:
-        layer="results/layer_ibp.tsv",
-        variables="results/layer_ibp_variables.tsv",
-    params:
-        years=YEARS,
-    log:
-        "logs/ibp_layer.log",
-    conda:
-        "envs/timeseries.yaml"
-    script:
-        "scripts/exposome/ibp_layer.py"
-
-
-# ---------------------------------------------------------------------------------------------------------------
 # Physical layer: latitude, longitude, altitude (WorldClim 30") and climate (BR-DWGD census-year windows + normal)
 # ---------------------------------------------------------------------------------------------------------------
 
@@ -1043,12 +989,9 @@ rule sim_deaths:
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# SINASC live births and SIH/SUS hospital admissions (outcome sources; user request 2026-12-06)
+# SIH/SUS hospital admissions (outcome source; user request 2026-12-06)
 # ---------------------------------------------------------------------------------------------------------------
 
-SINASC = config["sinasc"]
-SINASC_YEARS = list(range(SINASC["years"][0], SINASC["years"][1] + 1))
-SINASC_DIR = DATA / SINASC["dataset"]
 SIH = config["sih"]
 SIH_YEARS = list(range(SIH["years"][0], SIH["years"][1] + 1))
 SIH_DIR = DATA / SIH["dataset"]
@@ -1058,21 +1001,6 @@ def sih_files(year):
     """The 27 x 12 RD files of one year in $DATA."""
     return [str(SIH_DIR / SIH["file"].format(uf=uf, yy=f"{int(year) % 100:02d}", mm=f"{m:02d}"))
             for uf in UFS for m in range(1, 13)]
-
-
-rule download_sinasc:
-    """SINASC live-birth files of one year, all states (FTP, case-insensitive names, size checked), kept in $DATA."""
-    output:
-        [str(SINASC_DIR / SINASC["file"].format(uf=uf, year="{year}")) for uf in UFS],
-    params:
-        directory=SINASC["ftp_dir"],
-        names=lambda w: [SINASC["file"].format(uf=uf, year=w.year) for uf in UFS],
-    log:
-        "logs/download_sinasc/{year}.log",
-    conda:
-        "envs/timeseries.yaml"
-    script:
-        "scripts/development/download_datasus_ftp_dir.py"
 
 
 rule download_sih:
@@ -1143,43 +1071,6 @@ rule ceaf_dispensing:
         "envs/timeseries.yaml"
     script:
         "scripts/pharmacy/ceaf_merge.py"
-
-
-rule sinasc_births_year:
-    """Live births of one year by municipality of residence x mother's age group (weight, gestation, Apgar, anomaly
-    counts) and births per 3-character Q code of the congenital anomalies."""
-    input:
-        files=[str(SINASC_DIR / SINASC["file"].format(uf=uf, year="{year}")) for uf in UFS],
-        reader="scripts/development/dbc_reader.py",
-    output:
-        births=temp("data/sinasc_births/{year}.tsv.gz"),
-        anomalies=temp("data/sinasc_anomalies/{year}.tsv.gz"),
-    params:
-        dbc_dir=str(Path(workflow.basedir) / "scripts" / "development"),
-    log:
-        "logs/sinasc_births/{year}.log",
-    conda:
-        "envs/dbc.yaml"
-    script:
-        "scripts/births/sinasc_births_year.py"
-
-
-rule sinasc_births:
-    """All SINASC years in two tables (births by mother's age group; births per anomaly code) + a yearly summary."""
-    input:
-        births=expand("data/sinasc_births/{year}.tsv.gz", year=SINASC_YEARS),
-        anomalies=expand("data/sinasc_anomalies/{year}.tsv.gz", year=SINASC_YEARS),
-        coordinates="data/municipality_coordinates.tsv",
-    output:
-        births="data/births_municipality_mother_age.tsv.gz",
-        anomalies="data/birth_anomalies_municipality.tsv.gz",
-        summary="results/sinasc_births_summary.tsv",
-    log:
-        "logs/sinasc_births.log",
-    conda:
-        "envs/timeseries.yaml"
-    script:
-        "scripts/births/merge_sinasc_births.py"
 
 
 rule sih_admissions_year:
@@ -1262,56 +1153,6 @@ rule sih_admissions:
         "scripts/hospital/sih_admissions_summary.py"
 
 
-BIRTHS = config["births"]
-
-
-rule birth_outcomes:
-    """Maternal-age-standardised O/E of the live-birth indicators per municipality and period; yearly %."""
-    input:
-        births="data/births_municipality_mother_age.tsv.gz",
-        anomalies="data/birth_anomalies_municipality.tsv.gz",
-        coordinates="data/municipality_coordinates.tsv",
-        regions="data/uf_regions.tsv",
-    output:
-        observed_expected=f"data/{BIRTHS['group']}/birth_observed_expected.tsv",
-        annual=f"data/{BIRTHS['group']}/birth_observed_expected_annual.tsv.gz",
-        registry=f"data/{BIRTHS['group']}/birth_unknown_annual.tsv.gz",
-        summary=f"results/{BIRTHS['group']}/birth_outcome_summary.tsv",
-        by_year=f"results/{BIRTHS['group']}/birth_indicators_by_year.tsv",
-        national=f"results/{BIRTHS['group']}/birth_national_proportions.tsv",
-    log:
-        f"logs/{BIRTHS['group']}/birth_outcomes.log",
-    conda:
-        "envs/timeseries.yaml"
-    script:
-        "scripts/births/birth_outcomes.py"
-
-
-rule plot_birth_outcomes:
-    """Quintile maps of the birth O/E (two figures) and the yearly indicator trends."""
-    input:
-        observed_expected=f"data/{BIRTHS['group']}/birth_observed_expected.tsv",
-        summary=f"results/{BIRTHS['group']}/birth_outcome_summary.tsv",
-        by_year=f"results/{BIRTHS['group']}/birth_indicators_by_year.tsv",
-        regions="data/uf_regions.tsv",
-        municipalities="cache/ibge_municipalities.geojson",
-        states="cache/ibge_states.geojson",
-        mesh="scripts/geo/mesh.py",
-        outline="scripts/geo/outline.py",
-        classes="scripts/exposome/grid_classes.py",
-        maps="scripts/outcomes/ratio_maps.py",
-        style="scripts/mortality/plot_style.py",
-    output:
-        map_main=f"plots/{BIRTHS['group']}/birth_outcome_map.png",
-        map_more=f"plots/{BIRTHS['group']}/birth_outcome_map_more.png",
-        trend=f"plots/{BIRTHS['group']}/birth_indicators_trend.png",
-        quintiles=f"results/{BIRTHS['group']}/birth_outcome_quintiles.tsv",
-    log:
-        f"logs/{BIRTHS['group']}/plot_birth_outcomes.log",
-    conda:
-        "envs/report.yaml"
-    script:
-        "scripts/births/plot_birth_outcomes.py"
 
 
 rule admissions_hospital_outcomes:
@@ -1327,64 +1168,6 @@ rule admissions_hospital_outcomes:
         "envs/timeseries.yaml"
     script:
         "scripts/hospital/admissions_hospital_outcomes.py"
-
-
-EXWAS_SETS = {
-    "births": dict(
-        group=BIRTHS["group"], prefix="birth", oe="birth_observed_expected.tsv",
-        registry="birth_unknown_annual.tsv.gz",
-        settings=dict(definitions=list(BIRTHS["indicators"]), periods=BIRTHS["change"]["periods"])),
-}
-EXWAS_TEXT = {
-    "births": dict(labels={k: v["label"] for k, v in BIRTHS["indicators"].items()}, noun="live-birth outcomes",
-                   ratio="O/E", cases="births with the outcome", standard="proportions by mother's 5-year age",
-                   adjuster="% of births with an unknown value", note="Only years after the 2011 birth-certificate "
-                   "change. Anomaly registration improved a lot: changes partly reflect better recording."),
-}
-
-
-rule exwas_other_change:
-    """Change ExWAS of the SINASC birth outcomes (same model as the deaths)."""
-    wildcard_constraints:
-        kind="births",
-        group="births",
-    input:
-        observed_expected=lambda w: f"data/{EXWAS_SETS[w.kind]['group']}/{EXWAS_SETS[w.kind]['oe']}",
-        registry=lambda w: f"data/{EXWAS_SETS[w.kind]['group']}/{EXWAS_SETS[w.kind]['registry']}",
-        exposome="results/exposome_census_mean.tsv",
-        coordinates="data/municipality_coordinates.tsv",
-        variables="scripts/exposome/map_variables.py",
-    output:
-        "results/{group}/{kind}_exwas_change.tsv",
-    params:
-        settings=lambda w: EXWAS_SETS[w.kind]["settings"],
-    log:
-        "logs/{group}/{kind}_exwas_change.log",
-    conda:
-        "envs/timeseries.yaml"
-    script:
-        "scripts/outcomes/exwas_outcomes_change.py"
-
-
-rule plot_exwas_other_change:
-    """Heatmap of the change ExWAS of the SINASC birth outcomes."""
-    wildcard_constraints:
-        kind="births",
-        group="births",
-    input:
-        table="results/{group}/{kind}_exwas_change.tsv",
-        variables="scripts/exposome/map_variables.py",
-        style="scripts/mortality/plot_style.py",
-    output:
-        change="plots/{group}/{kind}_exwas_change.png",
-    params:
-        settings=lambda w: EXWAS_SETS[w.kind]["settings"] | EXWAS_TEXT[w.kind],
-    log:
-        "logs/{group}/plot_{kind}_exwas_change.log",
-    conda:
-        "envs/report.yaml"
-    script:
-        "scripts/outcomes/plot_outcomes_change.py"
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -1535,7 +1318,7 @@ rule hazards_layer:
 
 
 rule maps_correlation_matrix:
-    """Spearman correlation between the mapped variables per census year: effect sizes, naive and spatial tests."""
+    """Spearman correlation between the mapped variables per period (config maps.correlation.periods): effect sizes, naive and spatial tests."""
     input:
         long="results/exposome_long.tsv",
         dictionary="results/exposome_dictionary.tsv",
@@ -1544,7 +1327,7 @@ rule maps_correlation_matrix:
     output:
         "results/maps_correlation_matrix.tsv",
     params:
-        years=YEARS,
+        periods=config["maps"]["correlation"]["periods"],
     log:
         "logs/maps_correlation_matrix.log",
     conda:
@@ -1641,17 +1424,17 @@ rule maps_data_excel:
 
 
 rule plot_maps_correlation:
-    """Spearman correlation matrix of the variables drawn on the maps, one figure per census year."""
+    """Spearman correlation matrix of the variables drawn on the maps, one figure per period."""
     input:
         table="results/maps_correlation_matrix.tsv",
         dictionary="results/exposome_dictionary.tsv",
         style="scripts/mortality/plot_style.py",
         variables="scripts/exposome/map_variables.py",
     output:
-        plots=expand("plots/maps_correlation_{year}.png", year=YEARS),
+        plots=expand("plots/maps_correlation_{year}.png", year=CORR_PERIODS),
         table="results/maps_correlation.tsv",
     params:
-        years=YEARS,
+        years=CORR_PERIODS,
     log:
         "logs/plot_maps_correlation.log",
     conda:
@@ -1670,7 +1453,7 @@ rule maps_correlation_excel:
     output:
         "results/maps_correlation.xlsx",
     params:
-        years=YEARS,
+        years=CORR_PERIODS,
     log:
         "logs/maps_correlation_excel.log",
     conda:
@@ -2574,7 +2357,7 @@ rule exwas_source_concordance:
     log:
         "logs/neurodegenerative_diseases/exwas_source_concordance.log",
     conda:
-        "envs/report.yaml"
+        "envs/timeseries.yaml"
     script:
         "scripts/outcomes/source_concordance.py"
 
@@ -2588,7 +2371,7 @@ REPORT_FIGURES = (
     expand("plots/population_pyramid_{year}.png", year=config["pyramids"]["years"])
     + ["plots/altitude_municipality_map.png"]
     + expand("plots/{grid}_municipality_map.png", grid=config["maps"]["grids"])
-    + expand("plots/maps_correlation_{year}.png", year=YEARS)
+    + expand("plots/maps_correlation_{year}.png", year=CORR_PERIODS)
     + ["plots/maps_mfa_groups.png", "plots/maps_mfa_scores_2d.png"]
     + [f"plots/neurodegenerative_diseases/{s}.png" for s in config["outcomes"]["smr_maps"]]
     + [f"plots/neurodegenerative_diseases/admissions_{s.replace('outcome_', '')}.png" for s in config["outcomes"]["smr_maps"]]
@@ -2598,8 +2381,6 @@ REPORT_FIGURES = (
         "exwas_outcomes_change", "admissions_exwas_outcomes_change", "exwas_outcomes_change_restricted_10",
         "exwas_source_concordance", "exwas_negative_controls", "exwas_mixtures", "exwas_outcomes_change_nonlinear",
         "exwas_outcomes_change_variance", "ceaf_treatment", "certificate_indicators", "exwas_change_diagnosis")]
-    + ["plots/births/birth_indicators_trend.png", "plots/births/birth_outcome_map.png",
-       "plots/births/birth_outcome_map_more.png", "plots/births/births_exwas_change.png"]
 )
 
 
@@ -2644,9 +2425,7 @@ rule report:
             "exwas_outcomes_change_nonlinear_curves", "exwas_outcomes_change_variance",
             "admissions_exwas_outcomes_change_variance", "admissions_hospital_outcomes", "ceaf_fifths",
             "ceaf_correlation", "ceaf_rates", "exwas_change_diagnosis_summary", "exwas_change_diagnosis_covariates",
-            "certificate_fifths", "certificate_lines")]
-        + ["results/births/birth_outcome_summary.tsv", "results/births/births_exwas_change.tsv",
-           "results/births/birth_indicators_by_year.tsv"],
+            "certificate_fifths", "certificate_lines")],
         session="reports/sessionInfo.txt",
         config="config.yaml",
         envs=sorted(str(p) for p in Path("envs").glob("*.yaml")),
@@ -2671,7 +2450,6 @@ rule report:
             "scripts/outcomes/ceaf_treatment.py",
             "scripts/mortality/certificate_analysis.py",
             "scripts/outcomes/exwas_change_diagnosis.py",
-            "scripts/births/plot_birth_outcomes.py",
         ],
     output:
         "reports/report.html",

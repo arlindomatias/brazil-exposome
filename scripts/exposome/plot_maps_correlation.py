@@ -1,4 +1,7 @@
-"""Spearman correlation matrices of the variables drawn on the municipal maps, one per census year (Snakemake script).
+"""Spearman correlation matrices of the variables drawn on the municipal maps, one per period (Snakemake script).
+
+Periods = config `maps.correlation.periods` (user decision 2026-12-07: the initial and the final period of the outcome
+analyses, not one matrix per census year); the column `year` holds the period label.
 
 Variables: every column of config `maps.grids` (a variable, or the share columns of a `predominant` column) plus
 config `maps.correlation.extra` (mean altitude of the altitude map), grouped by map set in config order. Values come
@@ -12,7 +15,7 @@ plots/maps_correlation_<year>.png: lower triangle, rho written in every cell, bo
 q < config `exposome.alpha`, with an asterisk when it is also of a Cohen effect size listed in config
 `maps.correlation.mark_effect` (small |rho| 0.1-0.3, moderate 0.3-0.5, large >= 0.5; column `effect_size`);
 diverging heatmap palette of plot_style on a fixed -1 to 1 scale (blue negative, white
-0, red positive), so the three years compare directly; rows "n. label", columns numbered; brackets name the map sets.
+0, red positive), so the periods compare directly; rows "n. label", columns numbered; brackets name the map sets.
 """
 import os
 import sys
@@ -41,7 +44,17 @@ mark_min = min(COHEN[c] for c in mark_effect)
 mark_text = f"* = bold and |rho| >= {mark_min:g} ({', '.join(c for c in COHEN if c in mark_effect)} effect, Cohen)"
 order, group_of, short = map_variables(sm.config)
 
-cor = pd.read_csv(sm.input.table, sep="\t")
+cor = pd.read_csv(sm.input.table, sep="\t", dtype={"year": str})
+PERIODS = {str(k): [int(y) for y in v] for k, v in sm.config["maps"]["correlation"]["periods"].items()}
+
+
+def period_text(label):
+    """'2000-2010' -> '2000–2010 (mean of the 2000 and 2010 censuses)'; a single census -> '2022 census'."""
+    ys = PERIODS[label]
+    if len(ys) == 1:
+        return f"{ys[0]} census"
+    return f"{label.replace('-', '–')} (mean of the {' and '.join(map(str, ys))} censuses)"
+
 dic = pd.read_csv(sm.input.dictionary, sep="\t").set_index("variable")
 unknown = [v for v in order if v not in dic.index]
 if unknown:
@@ -66,7 +79,7 @@ table.to_csv(sm.output.table, sep="\t", index=False)
 # <figure name="maps_correlation">
 cmap = LinearSegmentedColormap.from_list("div", ps.HEATMAP)
 norm = TwoSlopeNorm(vcenter=0, vmin=-1, vmax=1)
-for year, out in zip(sm.params.years, sm.output.plots):
+for year, out in zip([str(y) for y in sm.params.years], sm.output.plots):
     t = table[table["year"] == year]
     present = [v for v in order if v in set(t["var1"]) | set(t["var2"])]
     k = len(present)
@@ -129,11 +142,11 @@ for year, out in zip(sm.params.years, sm.output.plots):
     cb.outline.set_visible(False)
     cb.set_label("Spearman rho", fontsize=8.5, color=ps.TEXT2)
     n_med = int(t["n"].median())
-    fig.text(0.02, 1 - 0.3 / H, f"Correlation between the mapped variables, {year}", fontsize=14,
+    fig.text(0.02, 1 - 0.3 / H, f"Correlation between the mapped variables, {period_text(year)}", fontsize=14,
              fontweight="bold", color=ps.TEXT, va="top")
     fig.text(0.02, 1 - 0.72 / H,
              f"Spearman rho over municipalities (pairwise complete, median n {n_med:,}); {k} variables with values "
-             f"in {year}\nbold = spatially corrected q < {alpha:g} (Dutilleul effective sample size, "
+             f"in the period\nbold = spatially corrected q < {alpha:g} (Dutilleul effective sample size, "
              f"Benjamini-Hochberg); {mark_text}",
              fontsize=8.5, color=ps.TEXT2, va="top", linespacing=1.5)
     fig.savefig(out, dpi=ps.DPI)

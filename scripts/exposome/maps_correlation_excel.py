@@ -29,18 +29,20 @@ from openpyxl.utils import get_column_letter
 sm = snakemake  # noqa: F821
 sys.stderr = open(sm.log[0], "w")
 alpha = float(sm.config["exposome"]["alpha"])
-cor = pd.read_csv(sm.input.table, sep="\t")
+cor = pd.read_csv(sm.input.table, sep="\t", dtype={"year": str})
 dic = pd.read_csv(sm.input.dictionary, sep="\t")
-subset = pd.read_csv(sm.input.subset, sep="\t") if hasattr(sm.input, "subset") else None
-full_vars = {int(y): len(set(g["var1"]) | set(g["var2"])) for y, g in cor.groupby("year")}
-years = [int(v) for v in sm.params.years]
+subset = pd.read_csv(sm.input.subset, sep="\t", dtype={"year": str}) if hasattr(sm.input, "subset") else None
+full_vars = {str(y): len(set(g["var1"]) | set(g["var2"])) for y, g in cor.groupby("year")}
+years = [str(v) for v in sm.params.years]   # period labels (config maps.correlation.periods)
+PERIOD_NOTE = "; ".join(f"{k} = " + ("mean of the censuses " + " and ".join(map(str, v)) if len(v) > 1 else f"census {v[0]}")
+                        for k, v in sm.config["maps"]["correlation"]["periods"].items())
 FONT, BOLD = Font(name="Arial", size=10), Font(name="Arial", size=10, bold=True)
 HEAD_FILL = PatternFill("solid", fgColor="E6E6E6")
 BLUE, WHITE, RED = "1207A3", "FFFEFE", "BB0103"          # plot_style.HEATMAP
 wb = Workbook()
 
 COLUMNS = {
-    "year": "Census year of the exposome values",
+    "year": "Period of the exposome values (" + PERIOD_NOTE + ")",
     "var1": "Variable 1 (name as in the exposome dictionary)",
     "var2": "Variable 2",
     "domain1": "Domain of variable 1",
@@ -52,10 +54,10 @@ COLUMNS = {
     "effect_size": "Cohen's class of |rho|: negligible < 0.1, small 0.1-0.3, moderate 0.3-0.5, large >= 0.5",
     "n": "Municipalities with both values (pairwise complete)",
     "p_naive": "Two-sided p value of the usual t test (assumes independent municipalities: far too small)",
-    "q_naive": "Benjamini-Hochberg adjusted p value of p_naive (pairs of the same census year)",
+    "q_naive": "Benjamini-Hochberg adjusted p value of p_naive (pairs of the same period)",
     "n_eff": "Effective sample size (Dutilleul) given the spatial autocorrelation of both variables",
     "p_spatial": "Two-sided p value of Dutilleul's modified t test (n_eff - 2 df): MAIN test",
-    "q_spatial": "Benjamini-Hochberg adjusted p value of p_spatial (pairs of the same census year): MAIN adjusted p",
+    "q_spatial": "Benjamini-Hochberg adjusted p value of p_spatial (pairs of the same period): MAIN adjusted p",
 }
 
 if subset is not None:
@@ -100,8 +102,8 @@ if subset is None:
         ("Brazil municipal exposome: correlation between variables", BOLD),
         ("Source tables: results/maps_correlation_matrix.tsv and results/exposome_dictionary.tsv "
          "(github.com/arlindomatias/brazil-exposome).", FONT),
-        ("Unit of analysis: municipality (current IBGE division); one analysis per census year (2000, 2010, 2022) with "
-         "the variables that have values in that year.", FONT)]
+        ("Unit of analysis: municipality (current IBGE division); one analysis per period (" + PERIOD_NOTE + ") with "
+         "the variables that have values in it.", FONT)]
 else:
     lines = [
         ("Brazil municipal exposome: correlation between the variables drawn on the maps", BOLD),
@@ -109,11 +111,11 @@ else:
          "results/maps_correlation_matrix.tsv (all statistics) and results/exposome_dictionary.tsv "
          "(github.com/arlindomatias/brazil-exposome). Figures: plots/maps_correlation_<year>.png.", FONT),
         ("Variables: those of the municipal maps (climate, socioeconomic, demography, health care, land use, air, fire "
-         "and pesticides; config maps.grids) plus mean altitude. A variable without values in a census year is left out "
-         "of that year (e.g. health care in 2000, vaccination in 2022).", FONT),
-        ("Unit of analysis: municipality (current IBGE division); one analysis per census year (2000, 2010, 2022).",
+         "and pesticides; config maps.grids) plus mean altitude. A variable without values in a period is left out "
+         "of it (e.g. vaccination in 2022).", FONT),
+        ("Unit of analysis: municipality (current IBGE division); one analysis per period (" + PERIOD_NOTE + ").",
          FONT),
-        ("The q values are adjusted (Benjamini-Hochberg) over all pairs of the mapped variables of the same census year ("
+        ("The q values are adjusted (Benjamini-Hochberg) over all pairs of the mapped variables of the same period ("
          + ", ".join(f"{y}: {n} variables" for y, n in full_vars.items())
          + "), exactly as in the figures.", FONT)]
 lines += [
@@ -125,7 +127,7 @@ lines += [
         if subset is not None else ")."), FONT),
     ("", FONT), ("Columns of the Pairs sheets", BOLD)]
 lines += [(f"{k}: {v}", FONT) for k, v in COLUMNS.items()]
-lines += [("", FONT), ("Counts per census year", BOLD)]
+lines += [("", FONT), ("Counts per period", BOLD)]
 for y, g in cor.groupby("year"):
     nv = len(set(g["var1"]) | set(g["var2"]))
     sig = g["q_spatial"] < alpha
