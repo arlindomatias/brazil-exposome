@@ -530,7 +530,7 @@ maps:
     # Periods of the matrices (user decision 2026-12-07: "use apenas os dois períodos das análises final e inicial e
     # não um pra cada censo"): label -> census years averaged (values present; a variable with one of the years keeps
     # it, as in outcomes.exwas.exposome_means). Initial = the 2000-2010 mean exposome of the outcome analyses; final =
-    # the 2022 census (my reading: the census closest to the final outcome period 2015-2019).
+    # the 2022 census (the census closest to the final outcome period 2015-2019; my reading, confirmed by the user).
     periods: {"2000-2010": [2000, 2010], "2022": [2022]}
     extra: {Altitude: [altitude_mean]}
     # asterisk = spatially significant (q < exposome.alpha) AND Cohen effect size in this list (small |rho| 0.1-0.3,
