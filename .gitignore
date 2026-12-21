@@ -45,7 +45,7 @@ Thumbs.db
 .idea/
 
 # ---- Claude Code notes ------------------------------------
-CLAUDE*
+CLAUDE.history.md
 
 # ---- Snakemake state and conda envs (regenerated) --------
 .snakemake/
