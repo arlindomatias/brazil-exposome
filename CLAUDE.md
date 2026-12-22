@@ -5,10 +5,6 @@ health outcomes; one Snakemake workflow at the root. Created 2026-12-03 as `time
 `arlindomatias/brazil-exposome` 2026-12-05 (the old name only redirects: never `gh repo delete` it). Outcome groups:
 **neurodegenerative diseases** (SIM deaths + SIH admissions). Births (SINASC) were removed 2026-12-07. Cancer mortality was the proof of concept (archived 2026-12-05).
 
-**This file holds only what is current.** The full dated log (every request, intermediate numbers, superseded
-decisions, the whole cancer project) is in `CLAUDE.history.md` (local, git-ignored, condensed out of here on
-2026-12-06): grep it when a detail is needed (e.g. why a choice was made, earlier results).
-
 ## Project goal and working mode
 - Goal (user, 2026-12-05): an atlas other researchers can consult, linking the exposome to many DATASUS outcomes.
   Exposome layers stay outcome-agnostic (outcome-specific adjusters are not layers); outcome code is generic and
