@@ -163,5 +163,5 @@ Only `data/cancer/`, `data/standard_population_segi.tsv` and `data/life_expectan
 else is in git: full version 5b7073a (scripts reusable from there), Snakefile 1b7d09e, README 861fe36.
 
 ## Standard layout
-Checked with `/repo-standardize` on 2026-12-18 (backup: `~/backup-standardize-2026-12-18/`). Accepted exceptions: the two
+Checked with `/repo-standardize` on 2026-12-18. Accepted exceptions: the two
 `.xlsx` in `results/` (user request).
