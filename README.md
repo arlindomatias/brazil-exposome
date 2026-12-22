@@ -103,8 +103,8 @@ Tables are in `results/neurodegenerative_diseases/` and figures in `plots/neurod
 
 - **Rising rates.** Dementia mortality rose from 1.55 to 9.29 per 100,000 between 2000 and 2024. The rise was faster
   in the North and Northeast. Ill-defined causes fell over the same years.
-- **Regional gap.** Dementia mortality is highest in the South and lowest in the North. The richest income fifth had
-  11 times the ratio of the poorest in 2000–2010, and 3.7 times in 2015–2019.
+- **Regional gap.** Dementia mortality is highest in the South and Southeast and lowest in the North. The richest
+  income fifth had 11 times the ratio of the poorest in 2000–2010, and 3.7 times in 2015–2019.
 - **Catching up.** Deaths rose faster in poorer municipalities. The poverty RR per SD is 1.38 for dementia and 1.51
   for Alzheimer. Admissions show the same pattern, with 2.5 and 2.6.
 - **Robustness.** The pattern holds in municipalities with good registration. Control causes show it too, but more
