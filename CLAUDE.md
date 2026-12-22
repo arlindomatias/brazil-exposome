@@ -75,7 +75,7 @@ climate, fire, disasters, SINAN, SIA; vaccination 2008–2012) or the nearest ed
 | `physical` | Latitude/longitude (mesh centroid), altitude mean/SD (WorldClim 2.1 30″, cells whose centre is inside; validated vs 338 INMET stations, Spearman 0.995); climate from **BR-DWGD** v3.2.4 monthly (`$DATA/br_dwgd/`, read with h5py from the zip; area-weighted zonal mean, 10 × 10 sub-points, `scripts/climate/zonal.py`): temperature ((Tmax+Tmin)/2, ~1.2 °C above hourly means), tmax, tmin, temperature_range (warmest − coldest month, my reading of "amplitude térmica"), humidity, radiation, rainfall, dry_months (< 60 mm); window means + `_normal` 1991–2020 (user choice). brclimr rejected (old version). |
 | `socioeconomic` | **2000/2010 Atlas DH (Ipeadata), 2022 Census 2022 SIDRA** (user decision; differences documented, not harmonised). Equivalences: illiteracy 15+ (10135), primary/higher 25+ (10061), crowding (9940), agriculture/mining/manufacturing work (10262, 14+), income (10295, deflated IPCA Jul 2022 → Aug 2010, 0.4854), formal work 2022 = social-security contributors (10266), poverty 2022 = ≤ 1/4 MW + no income (10296), garbage 2022 = all households (9541; Atlas = urban); 2022 water (6909) and sewage (7555) separate, joint indicator only 2000/2010; Gini and urban population empty in 2022; life expectancy is an outcome, not exposome. Demography from POPSVS: density (over the **official IBGE area**, `data/municipality_area.tsv`: the `minima` mesh shrinks small municipalities), aged_65_plus, dependency_ratio, sex_ratio. |
 | `ethnicity` | 5 IBGE colour-or-race shares (user: no black+brown, no quilombola). 2000 = SIDRA 136 (sample), 2010 and 2022 = 9605 (universe; 136's 2010 sample differs up to 12 points). 2010 Asian overcount noted in the dictionary. |
-| `health_supply` | **CNES July 2010/2022** (FTP, types LT PF EP EQ HB; aggregates only, PF personal columns never written): beds, SUS beds, ICU beds (codes incl. 51–52 COVID ICU; 64–66, 92–96 are not ICU), doctors (CBO 2231 in 2010, 225x in 2022), nurses, CT, MRI, mammographs, ESF coverage, distances (centroids) to ICU / CT / CACON-UNACON; DF administrative regions → 530010. SIA via TabNet by residence (`sia/cnv/qbbr.def`): SUS mammograms (women 50–69) and Pap smears (25–64) per woman/yr. SI-PNI vaccination coverage 2010 only (mean of 5 vaccines; DF pitfalls in the history). |
+| `health_supply` | **CNES July 2010/2022** (FTP, types LT PF EP EQ HB; aggregates only, PF personal columns never written): beds, SUS beds, ICU beds (codes incl. 51–52 COVID ICU; 64–66, 92–96 are not ICU), doctors (CBO 2231 in 2010, 225x in 2022), nurses, CT, MRI, mammographs, ESF coverage, distances (centroids) to ICU / CT / CACON-UNACON; DF administrative regions → 530010. SIA via TabNet by residence (`sia/cnv/qbbr.def`): SUS mammograms (women 50–69) and Pap smears (25–64) per woman/yr. SI-PNI vaccination coverage 2010 only (mean of 5 vaccines). |
 | `nutrition` | SISVAN adults 20–59: obesity (BMI ≥ 30, empty when < 30 assessed) and coverage, 2010/2022 (2022 sample broader: e-SUS APS). |
 | `environment` | PM2.5 (ACAG SatPM V6.GL.03, S3), NO2 (Anenberg 1 km; 2022 = 2018–2020; nodata −999 and NaN), fire hotspots per 100 km²/yr (INPE reference satellite from 2003, 2000 empty), MapBiomas Collection 11 land use (7 groups; no Fernando de Noronha row). |
 | `pesticides` | Censo Agro 2006 → 2010, 2017 → 2022 (share of establishments using pesticides, density); SINAN IEXO confirmed poisonings per 100k (agricultural 02, all 02–05; 2023–2024 from `PRELIM`). **SISAGUA pesticides NOT used** (user, after `results/pesticide_sources_comparison.tsv`: detections are lab artefacts); SISAGUA nitrate undecided. |
@@ -191,7 +191,7 @@ above the age-expected level. Code: `scripts/outcomes/` (generic), config `outco
   identical once the two outcomes are dropped; concordance `q_corr` now over 10 outcomes. The raw extraction rules
   (`sim_certificate`, `ceaf_dispensing`, `sih_outcomes`, `sim_outcomes_state_age`) were NOT rerun (they read `$DATA`):
   their git-ignored data tables still hold the two series, unused; `ceaf_summary.tsv` and `sim_certificate_summary.tsv`
-  had the rows dropped by hand (a rerun of those rules gives the same). Earlier notes on them: `CLAUDE.history.md`.
+  had the rows dropped by hand (a rerun of those rules gives the same).
 - **More neurological outcomes (user, 2026-12-06, commit ab36f26):**
   multiple_sclerosis (G35, comparator, not degenerative), vascular_dementia (F01),
   unspecified_dementia (F03), other_degenerative (G31) as underlying cause, run through every analysis above. SMR maps
@@ -338,8 +338,7 @@ Cancer scripts reusable from git 5b7073a: `age_standardised_rates.py`, `joinpoin
 ## Archived: cancer mortality (proof of concept, 2026-12-03 → 2026-12-05)
 SIM cancer deaths (C00–C97) from a hand-built SQLite (`$DATA/datasus_sim/sim_cancer.db`, `scripts/sim/`), with ASR,
 joinpoint, STL, APC, Painel-Oncologia, ExWAS (NB, BYM2/INLA), qgcomp, BKMR, replication, variance explained. Only
-`data/cancer/` remains; everything else in git: full version 5b7073a, Snakefile 1b7d09e. Notes and results in
-`CLAUDE.history.md` ("Cancer mortality and exposome").
+`data/cancer/` remains; everything else in git: full version 5b7073a, Snakefile 1b7d09e.
 
 ## Standard layout
 
