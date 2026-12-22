@@ -29,8 +29,7 @@ longer version, with intermediate numbers, is `CLAUDE.md` at commit e7e2899.
   user-requested exceptions to "results = TSV only"). Git-ignored: `logs/`, `cache/`, `/data/**/*.tsv.gz`, temp folders.
 - Manual downloads (no rule): Anenberg NO2 GeoTIFFs (`anenberg_no2/`, figshare answers 403), POPSVS zips
   (`datasus_pop/POPSVS/`).
-- Many scripts are unused leftovers of the cancer project (e.g. `scripts/mortality/report.py`, `session_info.py`).
-  `scripts/mortality/plot_style.py` IS used.
+- The unused cancer scripts were deleted on 2026-12-22 (user); they are in git at 5b7073a.
 
 ## Running and working rules
 ```bash
